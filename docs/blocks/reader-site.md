@@ -1,0 +1,63 @@
+# Block: Reader site
+
+| | |
+|---|---|
+| **Kind** | Static site (TypeScript + Vite, no framework) |
+| **Implements** | FR-SITE-01 … FR-SITE-08, FR-PREF-01 … FR-PREF-05, FR-PUB-02, FR-PUB-05, FR-CNT-08, FR-LEG-01 … FR-LEG-03, NFR-04, NFR-05, NFR-06 |
+| **Refs** | PF §10 · AR §13 · TRD §11 · `Theme.md` (all) · `CONTENT.md` (all) |
+| **Code** | `site/` |
+| **Tasks** | T-M3-01 … T-M3-11, T-M4-04 |
+
+## Purpose
+Show the live edition exactly as `Theme.md` describes, with the text from `CONTENT.md`, fast, private and accessible, from static files.
+
+## Structure (`site/src/`)
+| Module | Job |
+|---|---|
+| `main.ts` | Boot: apply theme (no flash), load data, start router |
+| `router.ts` | Hash routes: `#/`, `#/story/<id>`, `#/editions`, `#/edition/<key>`, `#/about`, `#/legal`; unknown → `#/` |
+| `data.ts` | Fetch `data/index.json`, editions, `status.json`; time gating |
+| `time.ts` | Server time from the `Date` header; IST formatting; relative times |
+| `prefs.ts` | Consent + `localStorage` (`sw.consent`, `sw.prefs`), validation, pruning, clear |
+| `render/*.ts` | One renderer per component (masthead, nav, card, section, story, editions, about, legal, settings, states) |
+| `content.ts` | All strings from `CONTENT.md` (one place; no literals in renderers) |
+| `sw.ts` | Service worker (offline) |
+| `styles/` | `tokens.css` (TH §14), `base.css`, `layout.css`, `components.css` |
+
+## Rules
+- **Relative URLs only** (works at `/` and `/SinceWhen/`), Vite `base: './'`.
+- **`textContent` only** for any data-derived text (lint rule bans `innerHTML`).
+- **Every string** comes from `content.ts`, matching `CONTENT.md` exactly.
+- **Banned styles** enforced by Stylelint (TRD §11.5); no images, no icons.
+- Semantic HTML and accessibility per TH §13.
+
+## Data flow
+1. `HEAD data/index.json` (no-store) → server time (fallback: device clock)
+2. `GET data/index.json` → newest edition with `release_at ≤ now`
+3. `GET data/editions/<key>.json`; `GET data/status.json`
+4. Render route; if a later `release_at` exists in the index, set a timer to swap at that second
+
+## Preferences (TRD §11.4)
+- Nothing stored until **Yes** on the consent line (CONTENT §2)
+- `sw.prefs = {v:1, hidden, theme, lastVisit, read}`; `read` pruned to IDs in the last 7 days; invalid → discarded
+- "Since your last visit" uses `lastVisit` (capped at 7 days); `lastVisit` updates when the page is hidden or closed
+
+## Pages and components
+Follow TH §7 (front page), §8 (card), §9 (story page), §10 (other pages), §11 (states) exactly. The Legal page (`#/legal`) holds CONTENT §6 (Disclaimer, Privacy Policy, AI policy) and is linked from the footer.
+
+## Tests
+- Vitest: time gating, relative times, prefs (consent, validation, pruning, clear), router
+- Playwright at 375 / 768 / 1280 px, light and dark: every page and state; section layout (full-row lead, two columns, rank order L→R); Trending (lead + 4); Forming quieter styles; read marking; hidden sections removed from page and nav; Copy link
+- axe: zero violations on every page, both themes
+- Performance budgets (TRD §11.6) on the fixture edition
+- Sub-path test: built site served under `/SinceWhen/` works
+- Offline test with the service worker
+- Network check: only same-origin requests
+
+## Done when
+All tests pass and the owner approves the look against `Theme.md` in both themes.
+
+## Don't
+- Add a framework, router library, analytics, remote fonts or any third-party request
+- Use cookies
+- Hard-code strings outside `content.ts`

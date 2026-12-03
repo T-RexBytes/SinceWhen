@@ -388,7 +388,7 @@ flowchart TD
 
 | Produces | Rules |
 |---|---|
-| **Headline** | The plainest available: no loaded words, questions or exclamation marks |
+| **Headline** | Sharp and never false: leads with the most newsworthy concrete fact, active verb, specific names, a number only if confirmed. No questions, exclamation marks, loaded or hype words; claims attributed ("…, X says") |
 | **3 bullets** | Short, factual, enough to make the reader want to open it |
 | **Brief** | What it is → Why it matters → Key numbers (with labels) → Confirmed vs claimed → Timeline (updates only) |
 | **Source lines** | One line per evidence source explaining why it was used |
@@ -523,9 +523,9 @@ sequenceDiagram
 ```mermaid
 flowchart TD
     OPEN["Visitor opens the site"] --> LOAD["Load the live edition"]
-    LOAD --> CONSENT{"Cookies allowed?"}
+    LOAD --> CONSENT{"Device storage allowed?"}
     CONSENT -->|"No"| PLAIN["Show full edition,<br/>remember nothing"]
-    CONSENT -->|"Yes"| PREF["Read cookies"]
+    CONSENT -->|"Yes"| PREF["Read saved preferences"]
     PREF --> HIDE["Hide chosen sections"]
     PREF --> READ["Mark stories already read"]
     PREF --> LAST["Show: since your last visit"]
@@ -538,7 +538,7 @@ flowchart TD
 ```
 
 - **Since your last visit** looks back at most **7 days** (the archive limit).
-- Cookies hold only: hidden sections, read story IDs, last visit time, theme.
+- Device storage (opt-in, on the device only) holds only: hidden sections, read story IDs, last visit time, theme.
 - Nothing from the reader is ever sent anywhere.
 
 ---
@@ -665,7 +665,7 @@ flowchart TD
 
 ### 13.5 Sources and registry
 - Every section has **several evidence sources**, so one outage never empties a section.
-- The Source Steward's changes are **checked before they replace the registry**. If the new registry fails validation, or shrinks by more than 20% in one run, it is rejected and the last-known-good registry stays in use.
+- The Source Steward's changes are **checked before they replace the registry**. If the new registry fails validation, leaves any section with evidence from fewer than 3 owner groups, or shrinks by more than 20% in one run, it is rejected and the last-known-good registry stays in use.
 - If every evidence source for a section is unreachable, the section says so. The bar is never lowered to fill it.
 
 ### 13.6 Edition and site

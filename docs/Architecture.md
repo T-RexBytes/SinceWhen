@@ -101,10 +101,10 @@ GitHub · Cloudflare · Google AI Studio (Gemini key) · Groq
 
 ## 2. Repository layout
 
-One public repository, `since-when`.
+One public repository: **`github.com/t-rexbytes/SinceWhen`** (owner: Sourish Panda).
 
 ```
-since-when/                       (main branch: code)
+SinceWhen/                        (main branch: code)
 ├── .github/workflows/
 │   ├── build.yml                 Orchestrator + A1–A9           (PF §5.2, §6)
 │   ├── watchdog.yml              Watchdog                        (PF §5.4)
@@ -136,7 +136,7 @@ since-when/                       (main branch: code)
 │   │   ├── exclusions.py         Opinion / clickbait / etc. patterns
 │   │   ├── independence.py       Owner groups, republished copies
 │   │   ├── numbers.py            Number normalisation and matching
-│   │   └── headlines.py          Plain-headline rules
+│   │   └── headlines.py          Headline rules (sharp, never false)
 │   ├── stores/                   Read/validate/swap for each store
 │   ├── schemas/                  Data contracts (§10.2)
 │   └── local_models/             Embeddings + entity extraction (§7.3)
@@ -312,7 +312,7 @@ These run **on the GitHub runner itself**, so they cost nothing and have no limi
 - **Full article text** (extracted from each evidence page): facts are checked against what the article actually says, not just its excerpt.
 
 ### 7.4 What never degrades, whatever the quota
-The bar (A4), independence counting, fact labels, the Auditor's rule checks, plain-headline rules, the 7-day rule, the schedule.
+The bar (A4), independence counting, fact labels, the Auditor's rule checks, headline rules, the 7-day rule, the schedule.
 
 ---
 
@@ -385,9 +385,9 @@ Every agent: reads its input checkpoint → does its job → writes its output c
   - Every name (spaCy) and number (normalised) in the draft must appear in the story's evidence text → otherwise the line is removed.
   - Every "confirmed" fact must match 2 evidence sources.
   - Claims must use claim wording.
-  - Headline rules from `rules/headlines.py`: no `?` or `!`, banned loaded-word list, length limits.
+  - Headline rules from `rules/headlines.py`: 6–14 words and at most 90 characters; no `?` or `!`; banned loaded and hype words; every name and number supported by the sources; any number used must be a confirmed fact; a one-sided statement must be attributed ("…, X says").
 - **Then:** the AI second review checks tone and claim wording.
-- **Failure path:** one rewrite (back to A7, same story) → plain fallback (headline = the plainest evidence headline after headline rules; bullets = top evidence sentences) → drop.
+- **Failure path:** one rewrite (back to A7, same story) → plain fallback (headline = the strongest evidence headline that passes the headline rules; bullets = top evidence sentences) → drop.
 - **On approval:** the story is added to Story Memory (written at commit, §10.4).
 - **Output:** approved stories → checkpoint `a8`.
 
@@ -403,7 +403,7 @@ Every agent: reads its input checkpoint → does its job → writes its output c
 - **Discovery of candidates:** counts the domains linked from discovery sources in the last 7 days' Run Logs → frequent domains not yet in the registry.
 - **Vetting:** rules (feed exists and parses, posting frequency, not on exclusion lists) + AI judgement (reporting vs opinion, owner identification, content-farm signals) + **track record** (how often its stories were also reported by existing evidence sources).
 - **Health of existing sources:** consecutive fetch failures, silence, low track record → demote or remove.
-- **Safe replace:** writes `sources.new.json` → validates it (schema, no section left without evidence sources, shrink ≤ 20%) → swaps it in and keeps the old one as `sources.lkg.json`. On failure, the old registry stays.
+- **Safe replace:** writes `sources.new.json` → validates it (schema, every section keeps evidence from ≥ 3 owner groups, shrink ≤ 20%) → swaps it in and keeps the old one as `sources.lkg.json`. On failure, the old registry stays.
 - **First setup run:** loads `seed_sources.yaml`, finds and tests each feed, records owner groups, writes the first registry.
 
 ---
@@ -446,7 +446,7 @@ All stores are JSON files on the **`data` branch** (layout in §2). Git gives hi
 - After A9, `publisher.py`:
   1. Writes the edition to `archive/editions/`, adds it to `archive/index.json` with `release_at` = 8:00:00 or 7:00:00 IST
   2. Removes editions older than 7 days from the index
-  3. Deploys `site/` + `archive/` to **Cloudflare Pages** (direct upload with `wrangler`)
+  3. Deploys the built site (`site/dist/`) + `archive/` to **Cloudflare Pages** (direct upload with `wrangler`)
   4. Deploys the same files to **GitHub Pages** (mirror)
 - Deploys finish well before release time (staged by 7:45 / 6:45).
 
@@ -480,11 +480,11 @@ All stores are JSON files on the **`data` branch** (layout in §2). Git gives hi
 ---
 
 ## 13. Reader site (PF §10)
-- **Static files:** plain HTML, CSS and JavaScript, no framework, no server code. Visual design is decided separately.
+- **Static files:** written in TypeScript and built with Vite into plain HTML, CSS and JavaScript. No UI framework, no server code. Visual design: `Theme.md`.
 - **Installable** on a phone (web app manifest + offline cache of the site's own files and recently opened editions).
 - **Loads:** `archive/index.json` → picks the edition by server time (§11.2) → renders it → `status.json` for a delayed note.
-- **Opt-in cookies only** (first party): hidden sections, read story IDs, last-visit time, theme. Validated on read. Nothing is sent anywhere.
-- **Since your last visit:** compares stories' `updated` times with the last-visit cookie, looking back at most 7 days.
+- **Opt-in device storage only** (`localStorage`, never sent to any server): hidden sections, read story IDs, last-visit time, theme. Validated on read. Nothing is sent anywhere.
+- **Since your last visit:** compares stories' `updated` times with the stored last-visit time, looking back at most 7 days.
 - **Headers:** strict Content-Security-Policy (scripts from self only), no third-party scripts, no analytics.
 
 ---
@@ -523,7 +523,8 @@ Artifacts are kept for 1 day. That's enough for any resume within the same editi
 | `GEMINI_API_KEY` | GitHub Actions secrets | build, steward |
 | `GROQ_API_KEY` | GitHub Actions secrets | build, steward |
 | `CF_API_TOKEN` (Pages deploy only) | GitHub Actions secrets | publisher |
-| `CF_ACCOUNT_ID` | GitHub Actions secrets | publisher |
+| `CF_ACCOUNT_ID` | GitHub Actions secrets | publisher, build |
+| `CF_AI_TOKEN` (Workers AI only) | GitHub Actions secrets | build |
 | `GH_DISPATCH_TOKEN` (fine-grained, Actions: write, this repo only) | Cloudflare Worker secret | trigger Worker |
 | GitHub Models | Built-in `GITHUB_TOKEN` with `models: read` | build |
 
@@ -544,7 +545,7 @@ Each block's own `.md` (in `docs/blocks/`) will contain its inputs, outputs, rul
 
 ## 17. One-time setup
 
-1. Create the free accounts (§1.3) and the public `since-when` repo.
+1. Create the free accounts (§1.3) and confirm access to the public repo `t-rexbytes/SinceWhen`.
 2. Create the `data` branch (empty stores).
 3. Add the secrets (§15).
 4. **Measure free limits:** for each provider and model, read the current limits from its console or rate-limit headers and fill `providers.yaml`.

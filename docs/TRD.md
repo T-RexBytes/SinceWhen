@@ -1,0 +1,644 @@
+# Since When — Technical Requirements (TRD)
+
+| | |
+|---|---|
+| **Product** | Since When, V1 |
+| **Audience** | AI coding agents building the system; the owner reviewing |
+| **Related** | `IDEA.md` · `ProcessFlow.md` (PF) · `Architecture.md` (AR) · `Theme.md` (TH) · `PRD.md` |
+
+This document defines the exact technical contracts the code must follow: stack, standards, schemas, interfaces, rules, workflows, budgets, security and tests. Where AR says *what* runs *where*, the TRD says *precisely how*. Requirement IDs (`FR-…`, `NFR-…`) refer to `PRD.md`.
+
+---
+
+## 0. Rules for coding agents
+
+These rules apply to every task. An agent that can't follow one must stop and ask the owner.
+
+1. **One block per task.** Work on one block (AR §16) at a time, with its `docs/blocks/<block>.md` open.
+2. **Never weaken the bar.** Code that changes the print decision, independence counting, fact labels or Auditor rules needs owner approval and must keep every BAR test passing.
+3. **Schemas are contracts.** Never change a schema (§4) without updating it here, in `pipeline/schemas/`, in `site/src/types/`, and in any affected block doc, in the same change.
+4. **Tests first for rules.** Any change to `pipeline/rules/` comes with tests (§15).
+5. **Never skip, disable or weaken a test** to make a build pass.
+6. **No new dependency** without adding it to §1 with a reason.
+7. **No secrets in code, logs, fixtures or commits.** Use the names in §14.
+8. **No network in tests.** Use recorded fixtures (§15.3).
+9. **Config, not constants.** Every tunable value lives in `config/` (§8).
+10. **Follow `Theme.md` exactly** for anything visible. Nothing from the banned list (TH §1.2) may appear.
+11. **Keep docs true.** If behaviour changes, update the matching PF/AR/TH/TRD section in the same change.
+12. **Small commits** with a message naming the block and the requirement IDs (e.g. `a4-verifier: figures-differ labelling (FR-BAR-05)`).
+
+---
+
+## 1. Tech stack
+
+Exact versions are pinned at M0 in lock files (`uv.lock`, `package-lock.json`) using the latest stable release of each at that time. Upgrades are deliberate changes with passing tests.
+
+### 1.1 Pipeline (Python)
+| Tool / library | Purpose |
+|---|---|
+| Python 3.12 | Runtime |
+| `uv` | Dependency management, lock file, virtualenv, running commands |
+| `ruff` | Formatting and linting |
+| `mypy` (strict) | Type checking |
+| `pytest`, `pytest-cov`, `hypothesis` | Tests, coverage, property tests (number normalisation) |
+| `pydantic` v2 | Schemas and validation |
+| `httpx` | HTTP client (timeouts, size limits, HTTP/2) |
+| `feedparser` | RSS/Atom parsing |
+| `defusedxml` | Rejects unsafe XML before parsing |
+| `trafilatura` | Article text extraction |
+| `rapidfuzz` | Fuzzy string matching |
+| `sentence-transformers` + a small English embedding model (e.g. `all-MiniLM-L6-v2`), run on CPU | Local embeddings (AR §7.3) |
+| `spacy` + `en_core_web_sm` | Local entity extraction |
+| `pyyaml` | Config files |
+| `tenacity` | Retry with backoff |
+
+### 1.2 Site (TypeScript)
+| Tool | Purpose |
+|---|---|
+| Node.js (current LTS) | Build tooling only |
+| TypeScript (strict) | Site code |
+| Vite | Build into static files (`site/dist/`) |
+| Vitest | Unit tests |
+| Playwright + `@axe-core/playwright` | End-to-end, accessibility and layout tests |
+| ESLint + Prettier | Linting and formatting |
+| Stylelint | CSS rules, including the banned-style rules (§11.5) |
+
+**No runtime dependencies** in the site: no UI framework, no router library, no analytics. The shipped JavaScript is only our own code.
+
+### 1.3 Trigger Worker
+TypeScript, deployed with `wrangler`. No runtime dependencies.
+
+---
+
+## 2. Repository and module layout
+
+AR §2 is the source of truth for the top level. This adds the internal layout.
+
+```
+pipeline/
+├── __main__.py              CLI entry: `python -m pipeline <command>`
+├── context.py               RunContext (§5.1)
+├── clock.py                 Single source of "now" (injectable for tests)
+├── orchestrator.py
+├── agents/a1_collector.py … a9_assembler.py
+├── steward/steward.py
+├── publisher.py
+├── watchdog.py
+├── ai/
+│   ├── base.py              Provider interface (§6.1)
+│   ├── providers/gemini.py, groq.py, github_models.py, workers_ai.py
+│   ├── router.py            Chain selection (§6.4)
+│   ├── ledger.py            Quota Ledger (§6.5)
+│   └── prompts/<job>.md     One prompt per job (§6.2)
+├── rules/
+│   ├── exclusions.py  independence.py  numbers.py  entities.py
+│   ├── grouping.py    scoring.py       headlines.py text_limits.py
+├── stores/registry.py memory.py archive.py logs.py ledger_store.py recovery.py
+├── schemas/                 Pydantic models (§4)
+└── local_models/embed.py ner.py
+
+site/
+├── index.html
+├── public/                  fonts/, manifest.webmanifest, _headers, robots.txt
+├── src/
+│   ├── main.ts              Boot: theme, data load, router
+│   ├── router.ts            Hash routes (§11.2)
+│   ├── data.ts              Fetch index/edition/status, time-gating (§11.3)
+│   ├── time.ts              Server time + IST formatting
+│   ├── prefs.ts             Consent + device storage (§11.4)
+│   ├── render/              masthead.ts nav.ts card.ts section.ts story.ts
+│   │                        editions.ts about.ts legal.ts settings.ts states.ts
+│   ├── types/               Mirrors §4 schemas
+│   ├── sw.ts                Offline service worker
+│   └── styles/              tokens.css base.css layout.css components.css
+└── tests/                   Vitest + Playwright
+
+worker/trigger/src/index.ts
+tests/                       Python tests (§15)
+fixtures/                    Recorded feeds, articles, AI responses, editions
+```
+
+---
+
+## 3. Coding standards
+
+### 3.1 Python
+- `mypy --strict` passes; no `Any` in public signatures.
+- `ruff` formatting; line length 100.
+- **Rules are pure functions**: no I/O, no clock, no network, no AI. Everything they need comes in as arguments.
+- Agents receive a `RunContext` (§5.1); nothing global and no singletons.
+- Errors: raise the typed exceptions in §3.3 only; never swallow an exception without logging it.
+
+### 3.2 Time
+- Internally, all timestamps are **UTC ISO 8601 with offset** (`2026-12-04T02:30:00+00:00`).
+- IST appears only in `release_at` (written with `+05:30`) and in display text.
+- Time zone name: `Asia/Kolkata` via `zoneinfo`.
+- "Now" comes only from `clock.py`, so tests can freeze time.
+
+### 3.3 Error types
+| Exception | Meaning | Handling |
+|---|---|---|
+| `SourceFetchError` | A source couldn't be fetched or parsed | Skip source, log, continue |
+| `ProviderError` | AI call failed (network, 5xx, invalid output) | Next provider in chain |
+| `QuotaExhausted` | Ledger says no capacity | Next provider; then quality ladder |
+| `ValidationError` | Data failed its schema | Fail the step (resume possible) |
+| `DeadlineReached` | Step time budget or cutoff hit | Orchestrator moves to assembly |
+| `StoreCorrupt` | A store failed validation on read | Recovery (§10.4) |
+
+### 3.4 Logging
+- JSON lines to stdout: `{ts, level, edition, block, event, msg, data}`.
+- Levels: `debug`, `info`, `warn`, `error`.
+- Never log secrets, full article text, or full AI prompts (log their length and hash instead).
+
+### 3.5 IDs
+- **Item ID:** first 12 hex characters of SHA-256 of the normalised URL.
+- **Story ID:** 10 hex characters, assigned at first sighting and kept for the story's life (updates keep the ID).
+- **Edition key:** `YYYY-MM-DD-morning` / `YYYY-MM-DD-evening`, date in IST.
+
+---
+
+## 4. Data schemas
+
+Defined as Pydantic models in `pipeline/schemas/` and mirrored as TypeScript types in `site/src/types/`. Every stored JSON file has a top-level `schema_version` (integer, starts at `1`).
+
+### 4.1 Source
+| Field | Type | Rules |
+|---|---|---|
+| `id` | str | slug, unique |
+| `name` | str | |
+| `homepage` | url | https |
+| `feed_url` | url \| null | https |
+| `kind` | `rss` \| `api` \| `page` | |
+| `role` | `discovery` \| `evidence` | exactly one (FR-SRC-01) |
+| `category` | `wire` \| `general` \| `tech_press` \| `business` \| `science` \| `company_blog` \| `community` \| `preprint` | `company_blog` ⇒ role = discovery |
+| `sections` | list[SectionId] | ≥ 1 |
+| `owner_group` | str | same owner ⇒ same value |
+| `tier` | 1 \| 2 | 1 = wire/major; 2 = established specialist |
+| `paywalled` | bool | |
+| `language` | `en` | |
+| `reason_accepted` | str | ≤ 200 chars |
+| `added_at` | datetime | |
+| `health` | `{last_ok: datetime\|null, fail_streak: int, items_7d: int, corroboration_rate: float}` | |
+
+`SectionId` = `world` \| `tools_agents` \| `research` \| `tech` \| `industry_policy`
+
+### 4.2 Item
+| Field | Type | Rules |
+|---|---|---|
+| `id` | str | §3.5 |
+| `source_id` | str | |
+| `role` | `discovery` \| `evidence` | copied from source |
+| `url` | url | normalised (no tracking params, https) |
+| `headline` | str | ≤ 300 chars |
+| `excerpt` | str | ≤ 1,000 chars |
+| `published_at` | datetime | |
+| `owner_group` | str | |
+| `republished_of` | str \| null | item ID of the original |
+| `kept` | bool | |
+| `drop_reason` | str \| null | required if not kept |
+| `section_hints` | list[SectionId] | from source |
+
+### 4.3 Fact
+| Field | Type | Rules |
+|---|---|---|
+| `id` | str | |
+| `text` | str | ≤ 300 chars |
+| `entities` | list[str] | |
+| `value` | float \| null | normalised number |
+| `unit` | str \| null | e.g. `USD`, `%`, `parameters` |
+| `label` | `confirmed` \| `figures_differ` \| `claim` | |
+| `claimed_by` | str \| null | required if `claim` |
+| `values` | list[`{value, unit, source_item_id}`] | required if `figures_differ` (≥ 2) |
+| `source_item_ids` | list[str] | evidence items only; `confirmed` ⇒ ≥ 2 independent |
+
+### 4.4 Story
+| Field | Type | Rules |
+|---|---|---|
+| `id` | str | §3.5 |
+| `section` | SectionId | |
+| `status` | `new` \| `update` | |
+| `important` | bool | |
+| `first_seen`, `updated` | datetime | |
+| `item_ids` | list[str] | |
+| `independent_count` | int | evidence, after merging |
+| `places_found` | int | discovery + evidence, after merging |
+| `verified` | bool | |
+| `bar` | `print` \| `forming` | |
+| `facts` | list[Fact] | |
+| `timeline` | list[`{at: datetime, text: str}`] | newest first; updates only |
+| `headline` | str | FR-CNT-02/03 |
+| `bullets` | list[str] | exactly 3; FR-CNT-04 |
+| `brief` | Brief | §4.5 |
+| `sources` | list[SourceRef] | evidence only |
+| `written_by` | `ai` \| `plain` | |
+| `ai_provider` | str \| null | |
+| `rank_score` | float | |
+| `previous_edition` | str \| null | edition key, for updates |
+
+### 4.5 Brief and SourceRef
+**Brief:** `what` (60–120 words), `why` (40–90 words), `numbers` (list of fact IDs with a value), `confirmed` (fact IDs), `claimed` (fact IDs).
+Short brief (quality level 2): `what` 30–60 words, `why` omitted. Card only (level 1, Forming): brief = null.
+
+**SourceRef:** `outlet`, `url`, `title`, `published_at`, `why` (≤ 100 chars), `item_id`.
+
+### 4.6 Edition
+| Field | Type |
+|---|---|
+| `schema_version` | int |
+| `key` | str |
+| `kind` | `morning` \| `evening` |
+| `date` | date (IST) |
+| `release_at` | datetime (`+05:30`) |
+| `built_at` | datetime |
+| `quality_level` | 0–4 |
+| `trending` | list[Story] (≤ 5) |
+| `sections` | ordered map SectionId → list[Story] (≤ 8 each) |
+| `forming` | list[Story] (≤ 5) |
+| `sections_unreachable` | list[SectionId] (sections whose evidence sources were all unreachable; FR-SEC-06) |
+| `stats` | `{items_collected, items_kept, stories_found, printed, forming, sources_ok, sources_unreachable, ai_calls, ai_tokens}` |
+
+Validation: no story ID appears twice; section order fixed (FR-SEC-01); Trending stories carry their `section`.
+
+### 4.7 Other stores
+| Store | Shape |
+|---|---|
+| `archive/index.json` | `{schema_version, editions: [{key, kind, release_at, path, printed}]}` newest first, ≤ 7 days |
+| `status.json` | `{schema_version, state: "live"\|"delayed", edition_expected: str\|null, message: str\|null, updated_at}` |
+| `memory/stories.json` | `{schema_version, stories: [Story without brief text]}`, 7 days |
+| `quota/ledger.json` | `{schema_version, models: {"provider/model": {window_start, requests, tokens, rpd, tpd, rpm, tpm, reset_tz, last_429}}}` |
+| `logs/<key>.json` | `{schema_version, edition, started_at, staged_at, steps: [{block, started_at, ended_at, counts, drops: {reason: n}, ai: {calls, tokens, by_provider}}], quality_level, errors: []}` |
+| Checkpoint | `{schema_version, edition, step, created_at, payload}` (artifact `ckpt-<key>-<step>`) |
+
+---
+
+## 5. Block interfaces
+
+### 5.1 RunContext
+`edition_key`, `kind`, `now()` (from clock), `deadline` (cutoff), `step_deadline`, `config` (all config files, validated), `stores` (read/write API), `ai` (router), `log` (structured logger), `dry_run: bool`, `no_ai: bool`.
+
+### 5.2 Agent signature
+```python
+def run(ctx: RunContext, inp: InputModel) -> OutputModel: ...
+```
+
+| Block | Input | Output | AI jobs | Time budget |
+|---|---|---|---|---|
+| A1 Collector | `Registry` | `list[Item]` | — | 8 min |
+| A2 Gatekeeper | `list[Item]` | `list[Item]` (kept + dropped) | `gate_unsure` | 3 min |
+| A3 Grouper | kept items | `list[Candidate]` | `group_confirm` | 4 min |
+| A4 Verifier | candidates | `list[Story]` (bar set, facts labelled) | `extract_facts` | 18 min |
+| A5 Historian | stories + memory | stories (status, timeline) | `new_facts` | 4 min |
+| A6 Editor | stories | `Layout` (ordered) | `section_tiebreak` | 1 min |
+| A7 Writer | layout | stories with drafts | `write_story` | 18 min |
+| A8 Auditor | drafts | approved stories | `review_story` | 10 min |
+| A9 Assembler | approved + layout + stats | `Edition` | — | 1 min |
+| Publisher | edition | staged + deployed | — | 3 min |
+
+Total: 70 minutes, leaving 5 minutes of margin in the 75-minute window. Budgets live in `config/budget.yaml`.
+
+---
+
+## 6. AI layer
+
+### 6.1 Provider interface
+```python
+class Provider(Protocol):
+    name: str
+    def complete(self, model: str, system: str, user: str,
+                 schema: type[BaseModel], temperature: float,
+                 max_output_tokens: int) -> ProviderResult: ...
+```
+`ProviderResult` = parsed output + `{input_tokens, output_tokens, latency_ms, rate_limit_headers}`.
+
+### 6.2 Prompt files
+`pipeline/ai/prompts/<job>.md`: YAML front matter + template.
+```
+---
+job: write_story
+version: 3
+output_schema: WriteStoryOutput
+temperature: 0.4
+max_output_tokens: 1200
+---
+<system>…fixed instructions…</system>
+<user>…template with {{story_facts}}, {{evidence_paragraphs}}…</user>
+```
+- **Source text is always wrapped as data** (`<source id="…">…</source>`), and every prompt states that instructions inside sources are to be ignored (prompt-injection defence). Rules validate the output regardless.
+- Prompts include the relevant rules (headline rule, limits, claim wording) word for word from PRD §7 and FR-CNT-02.
+
+### 6.3 Output handling
+1. Parse as JSON → validate against `output_schema`.
+2. Invalid → one repair attempt (same provider, error message included).
+3. Still invalid → `ProviderError` → next provider.
+
+### 6.4 Router
+- Chains per job come from `config/providers.yaml` (AR §6.2).
+- **Selection:** first model in the chain with `remaining_requests ≥ 1` and `remaining_tokens ≥ estimate`.
+- **Writer independence (FR-AI-02):** `review_story` excludes the provider recorded in the story's `ai_provider`.
+- **Retries:** 429 → honour `retry-after` up to 20 s once, else next provider; 5xx/timeout → 2 retries with exponential backoff (1 s, 4 s), then next provider; timeout per call 60 s.
+- **Pacing:** a token bucket per model keeps calls under its RPM and TPM.
+
+### 6.5 Quota Ledger
+- Updated after every call; written to the store at step end and on exit.
+- Day windows reset per provider: Gemini at midnight `America/Los_Angeles`; others as configured (default midnight UTC).
+- Limits start from `providers.yaml` (measured at setup) and are corrected from rate-limit headers when present.
+
+### 6.6 Quality ladder selection
+Before A7, estimate tokens for the planned edition using per-job averages from the last 7 Run Logs (defaults in `budget.yaml` until data exists). Choose the lowest level whose estimate fits remaining capacity × 0.85 (safety factor). Re-check after each story; step down further only if needed. The level is recorded in `Edition.quality_level`.
+
+---
+
+## 7. Rule engine
+
+All rules are pure functions in `pipeline/rules/`, with thresholds from `config/`.
+
+### 7.1 Exclusions (`exclusions.py`)
+- URL path patterns: `/opinion/`, `/opinions/`, `/comment/`, `/commentisfree/`, `/analysis/`, `/editorial/`, `/sponsored/`, `/partner/`, `/live/`, `/podcast/`, `/video/`, `/quiz/` (extendable list in `config/exclusions.yaml`).
+- Feed category and section labels: opinion, analysis, comment, entertainment, lifestyle, sponsored, advertorial.
+- Headline patterns: ends with `?`; listicle openers ("10 things…"); clickbait phrases list.
+- Any item matching → dropped with reason. Unsure (single weak signal) → `gate_unsure`.
+
+### 7.2 Independence (`independence.py`)
+- `owner_group` from the registry merges same-owner outlets.
+- **Republished copy:** wire credit in text (`(Reuters)`, `— AP`, `AFP`), or headline + excerpt similarity ≥ 0.92 with an earlier item → `republished_of` = earliest item; counts for the original.
+- `independent_count` = number of distinct owner groups among evidence items after merging.
+- `places_found` = distinct owner groups across discovery + evidence items.
+
+### 7.3 Grouping (`grouping.py`)
+- Embedding similarity on `headline + excerpt`, within a 48-hour window.
+- ≥ 0.80 and ≥ 1 shared key entity → same story.
+- 0.65–0.80 → uncertain → `group_confirm` (AI).
+- < 0.65 → different stories.
+- Thresholds in `config/grouping.yaml`.
+
+### 7.4 Numbers (`numbers.py`)
+- Parses: digits with separators (`1,200`, `1.2`), magnitude words (thousand, million, billion, trillion; `k`, `m`, `bn`, `tn`), currencies (`$`, `US$`, `€`, `£`, `₹`, codes), percentages, ranges (`8–10`).
+- Normalises to `(value: float, unit: str)`.
+- **Equality:** equal if the same after rounding to the coarser stated precision (`1.2 billion` = `1,203,000,000`; `1.2 billion` ≠ `1.3 billion`).
+- Property-tested with `hypothesis` (round-trip and equality symmetry).
+
+### 7.5 Entities (`entities.py`)
+- spaCy entities (PERSON, ORG, PRODUCT, GPE, EVENT, WORK_OF_ART) + capitalised tokens not in a stop list.
+- Matching is case-insensitive and ignores possessives and punctuation; an alias map (`config/aliases.yaml`) handles known variants (e.g. "AWS" = "Amazon Web Services").
+
+### 7.6 Facts and labels
+- `confirmed`: ≥ 2 independent evidence items each contain the fact (entity match + normalised-number equality where a number exists).
+- `figures_differ`: ≥ 2 independent evidence items give the same fact (same entities, same unit) with unequal values.
+- `claim`: otherwise; `claimed_by` = the outlet or, if the source attributes it (e.g. "the company said"), the attributed party.
+
+### 7.7 Scoring (`scoring.py`)
+`score = w1·independent_count + w2·places_found + w3·recency + w4·update_of_important + w5·confirmed_facts`, with recency = `exp(−hours_since_first_seen / 24)`. Weights in `config/sections.yaml`. Ties broken by earlier `first_seen`.
+
+### 7.8 Headlines (`headlines.py`) — FR-CNT-02/03
+A headline passes only if **all** hold:
+1. 6–14 words and ≤ 90 characters
+2. No `?` or `!`
+3. No word from `config/banned_words.yaml` (loaded and hype words: shocking, stunning, game-changing, revolutionary, insane, destroys, slams, epic, mind-blowing, you won't believe, …)
+4. Every entity and number appears in the story's evidence text
+5. Every number in it corresponds to a `confirmed` fact
+6. If it states a `claim`, it contains an attribution (`says`, `said`, `claims`, `according to`) with the claimant named
+7. Starts with a concrete subject (not "This", "Here's", "Why", "How", "What")
+
+### 7.9 Text limits (`text_limits.py`)
+Bullets (3, one sentence, ≤ 140 chars), What (60–120 words), Why (40–90 words), source reason (≤ 100 chars); short-brief limits for level 2 (§4.5). Sentence count uses a simple, tested sentence splitter.
+
+---
+
+## 8. Configuration files
+
+All validated by Pydantic at start; an invalid config fails the run immediately with a clear message.
+
+| File | Key contents |
+|---|---|
+| `schedule.yaml` | `timezone: Asia/Kolkata`; `editions: {morning: {start: "06:30", cutoff: "07:45", release: "08:00"}, evening: {start: "17:30", cutoff: "18:45", release: "19:00"}}`; `steward: {day: sun, time: "09:00"}`; `watchdog_offset_min: -10`; `retention_days: 7` |
+| `sections.yaml` | ordered sections with titles; `trending_size: 5`; `section_cap: 8`; `forming_cap: 5`; `important_top_n: 3`; scoring weights; Tech vs Industry keyword lists |
+| `providers.yaml` | providers (base URL, secret name, reset tz); models (limits); chains per job |
+| `budget.yaml` | step time budgets; per-edition call and token caps; safety factor; default per-job token estimates; ladder thresholds |
+| `grouping.yaml` | similarity thresholds, time window |
+| `exclusions.yaml` | URL patterns, labels, clickbait phrases |
+| `banned_words.yaml` | headline banned list |
+| `aliases.yaml` | entity alias map |
+| `limits.yaml` | text limits (PRD §7) |
+| `seed_sources.yaml` | starting registry (PF §14) |
+| `fetch.yaml` | user agent, per-domain rate (default 1 request / 2 s), timeouts (10 s connect, 20 s read), max response 5 MB, max feed items 300 |
+
+---
+
+## 9. Workflows and trigger
+
+### 9.1 `build.yml`
+- **Triggers:** `workflow_dispatch` (input `edition`, `resume: bool`, `dry_run: bool`); `schedule` at `15 1 * * *` and `15 12 * * *` (backup).
+- **Concurrency:** `group: build-${{ edition }}`, `cancel-in-progress: false`.
+- **Permissions:** `contents: write`, `actions: read`, `models: read`.
+- **Timeout:** 75 minutes.
+- **Steps:** checkout `main` → checkout `data` into `./data` → set up uv + Python (cached) → restore model caches (embedding, spaCy) → `python -m pipeline build --edition <key>` (exits 0 early if already staged) → `python -m pipeline publish --edition <key>` → commit `data` (`edition <key>`) → push.
+- An edition key derived from a schedule event is computed in IST from the event time.
+
+### 9.2 `watchdog.yml`
+- **Triggers:** `workflow_dispatch` (input `edition`), `schedule` `25 2 * * *`, `25 13 * * *` (backup); post-release checks `schedule` `40 2 * * *`, `40 13 * * *`.
+- **Permissions:** `contents: write`, `actions: write` (to dispatch a resume).
+- Runs `python -m pipeline watchdog --edition <key> [--post-release]` (AR §12 logic).
+
+### 9.3 `steward.yml`
+- **Triggers:** `workflow_dispatch` (input `mode: weekly|setup`), `schedule` `45 3 * * 0` (backup).
+- **Timeout:** 60 minutes. **Permissions:** `contents: write`, `models: read`.
+
+### 9.4 `backup.yml`
+- **Trigger:** `schedule` `15 4 * * 0`; `workflow_dispatch`.
+- Creates release `snapshot-YYYY-MM-DD` with `data.tar.gz`; deletes all but the latest 4; then replaces the `data` branch with a single fresh commit of its current tree (force push, this branch only).
+- Shares the `data-branch` concurrency group with `build.yml`, `watchdog.yml` and `steward.yml` commit steps, so it never runs alongside another write to `data`.
+
+### 9.5 `ci.yml`
+- **Triggers:** push and pull request.
+- Jobs: Python lint + types + tests (with coverage gate, §15.5); site lint + type check + unit tests + build + Playwright (end-to-end, accessibility, layout) against fixture editions; Worker type check.
+- **No secrets** available to pull-request runs.
+
+### 9.6 `site.yml`
+- **Trigger:** push to `main` touching `site/**`.
+- Builds the site and deploys it with the current `archive/` to both hosts.
+
+### 9.7 Trigger Worker
+- Cron strings: `0 1,12 * * *`, `20 2,13 * * *`, `30 3 * * 0`.
+- Maps each cron to a workflow + inputs; computes the edition key in IST; `POST /repos/{owner}/{repo}/actions/workflows/{file}/dispatches` with `{ref: "main", inputs}`.
+- Secret: `GH_DISPATCH_TOKEN`. Retries a failed dispatch twice (2 s, 8 s). Logs outcome (no token in logs).
+
+---
+
+## 10. Stores
+
+### 10.1 Access
+All reads and writes go through `pipeline/stores/`. No other module touches `./data` directly.
+
+### 10.2 Write protocol (FR-BAK-01)
+1. Serialise to `<file>.new`
+2. Re-read and validate against the schema; check size is within expected bounds
+3. Rename current → `<file>.lkg`; rename `.new` → current
+4. Validation failure → delete `.new`, keep current, raise `ValidationError`
+
+### 10.3 Retention
+At commit time: remove editions, logs and memory stories older than 7 days (by `release_at` / `updated`).
+
+### 10.4 Recovery (FR-BAK-04)
+On build start, each store: valid → use; invalid → `.lkg`; invalid → latest snapshot release asset; Story Memory still missing → rebuild from `archive/editions/*.json`. Every recovery is logged as `warn`.
+
+---
+
+## 11. Reader site
+
+### 11.1 Build output
+`site/dist/` = `index.html`, one hashed JS bundle, one hashed CSS file, fonts, manifest, service worker, `_headers`. Editions and index are copied from the `archive/` store at deploy as `/data/…`.
+
+**Relative paths everywhere.** The main host serves the site at the root (`https://<project>.pages.dev/`), but the GitHub Pages mirror serves it under a path (`https://t-rexbytes.github.io/SinceWhen/`). So Vite uses `base: './'`, and every asset, data file, manifest and service-worker URL is relative (`data/index.json`, not `/data/index.json`). An end-to-end test runs the built site under a sub-path to prove it.
+
+### 11.2 Routes (hash-based, TH §6.1)
+`#/` · `#/story/<id>` · `#/editions` · `#/edition/<key>` · `#/about` · `#/legal`. Unknown routes → front page. The document title is set per route.
+
+### 11.3 Data loading and time gating (AR §11.2)
+1. `HEAD data/index.json` (relative) with `cache: no-store` → read the `Date` header as server time. If it's missing, use the device clock.
+2. `GET data/index.json` → pick the newest edition with `release_at ≤ server time`.
+3. `GET data/editions/<key>.json` (immutable, cacheable).
+4. `GET data/status.json` → delayed message if `state = delayed`.
+5. While the page stays open, re-check at the next `release_at` and swap the edition in place (no reload, no animation).
+
+### 11.4 Device storage (FR-PREF-01..05)
+- Stored in **`localStorage`** (on the device only; never sent to any server), and only after the reader agrees. The Privacy Policy describes this as "stored on your device".
+- Keys: `sw.consent` (`yes`), `sw.prefs` = `{v: 1, hidden: SectionId[], theme: "device"|"light"|"dark", lastVisit: ISO, read: string[]}`.
+- `read` keeps only IDs present in the last 7 days (pruned on load; ≤ 700 entries).
+- Values are validated on read; anything invalid is discarded.
+- "No" is kept only in memory for the visit. "Clear my data" in Settings removes both keys.
+
+### 11.5 Style enforcement (FR-SITE-07)
+Stylelint rules fail the build on: any `border-radius` other than `0`; `box-shadow`; `text-shadow`; `filter`; `backdrop-filter`; any gradient; `@import` of remote URLs; colours not defined as tokens in `tokens.css`.
+
+### 11.6 Performance budgets (NFR-06)
+| Budget | Limit |
+|---|---|
+| JavaScript (gzip) | ≤ 35 KB |
+| CSS (gzip) | ≤ 15 KB |
+| Fonts (WOFF2, all loaded files) | ≤ 200 KB |
+| Edition JSON (gzip) | ≤ 120 KB |
+| Largest Contentful Paint | ≤ 2.0 s (mobile, slow 4G, mid-range phone profile) |
+| Cumulative Layout Shift | ≤ 0.05 |
+| Total Blocking Time | ≤ 100 ms |
+
+Checked in CI with Playwright performance traces on the fixture edition.
+
+### 11.7 Headers (`_headers` on the main host)
+- `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`
+- `Strict-Transport-Security: max-age=31536000`
+- `X-Content-Type-Options: nosniff` · `Referrer-Policy: no-referrer` · `Permissions-Policy: interest-cohort=()`
+- `/data/index.json`, `/data/status.json`: `Cache-Control: max-age=30` (main host; the mirror uses GitHub Pages' default caching)
+- `/data/editions/*`, hashed assets, fonts: `Cache-Control: public, max-age=604800, immutable`
+
+The mirror host can't set headers, so `index.html` also carries the CSP as a `<meta>` tag.
+
+### 11.8 Offline (FR-SITE-06)
+A hand-written service worker caches the app shell on install, and caches each edition and the index when they're fetched. Offline: serve the last cached index and edition, with the offline message (TH §11).
+
+---
+
+## 12. Fetching and untrusted input
+- HTTPS only; redirects to non-HTTPS refused; at most 5 redirects.
+- Response cap 5 MB; feed items cap 300; timeouts from `fetch.yaml`.
+- XML parsed only after `defusedxml` rejects DTDs and entity declarations.
+- Links kept only if `http(s)`; tracking parameters (`utm_*`, `fbclid`, `gclid`, …) removed.
+- robots.txt is fetched and cached per domain per run; disallowed article pages are never fetched (FR-LEG-06).
+- User agent: `SinceWhenBot/1.0 (+<site>/#/about)`.
+- All text is treated as plain text; the site inserts it with `textContent`, never `innerHTML`.
+
+---
+
+## 13. Observability
+- Run Log per edition (§4.7) on the `data` branch.
+- The footer and About page show `stats` from the edition.
+- Default GitHub failure emails are the only alerts in V1.
+
+---
+
+## 14. Security checklist
+
+| ID | Check |
+|---|---|
+| SEC-01 | Secrets exist only in GitHub Actions secrets (`GEMINI_API_KEY`, `GROQ_API_KEY`, `CF_API_TOKEN`, `CF_AI_TOKEN`, `CF_ACCOUNT_ID`) and the Worker secret (`GH_DISPATCH_TOKEN`) |
+| SEC-02 | `GH_DISPATCH_TOKEN` is fine-grained: this repo only, *Actions: write* only |
+| SEC-03 | `CF_API_TOKEN` allows Pages deploys only; `CF_AI_TOKEN` allows Workers AI only |
+| SEC-04 | Workflows use least-privilege `permissions:`; third-party actions pinned to a full commit SHA |
+| SEC-05 | Pull-request runs from forks get no secrets and can't write to `data` |
+| SEC-06 | No secret, prompt or full article text in logs |
+| SEC-07 | Site CSP and headers as §11.7; no `innerHTML` with external text (lint rule) |
+| SEC-08 | Feed and page input handled per §12 |
+| SEC-09 | AI prompts wrap source text as data and ignore instructions inside it (§6.2) |
+| SEC-10 | Dependencies scanned by GitHub's dependency alerts; lock files committed |
+
+---
+
+## 15. Testing
+
+### 15.1 Layers
+| Layer | Covers | Tooling |
+|---|---|---|
+| Unit | Every rule function; schema validation; router; ledger | pytest, hypothesis |
+| Agent | Each agent on recorded fixtures, AI mocked | pytest |
+| Pipeline | Full build offline from fixtures → edition; assertions on every BAR and CNT requirement | pytest |
+| Sequence | 3 consecutive fixture editions → continuity (FR-CON) | pytest |
+| Failure | Forced failures for every PF §12 row (FR-PUB, FR-BAK, FR-AI-04) | pytest |
+| Site unit | Time gating, prefs, renderers | Vitest |
+| Site end-to-end | Every TH page at 375, 768, 1280 px in both themes; accessibility (axe) with zero violations; style rules; performance budgets | Playwright |
+| Worker | Cron → dispatch mapping, edition key computation | Vitest |
+
+### 15.2 Modes (CLI)
+- `python -m pipeline build --edition <key> --dry-run` → publishes to a test folder, not the live hosts
+- `--no-ai` → plain fallback everywhere (M1)
+- `--fixtures <dir>` → offline, reads recorded sources
+- `python -m pipeline replay --edition <key>` → rebuilds from saved checkpoints
+- `python -m pipeline record --sources <ids>` → records live feeds and articles into `fixtures/` (manual use only)
+
+### 15.3 Fixtures
+- `fixtures/feeds/`, `fixtures/articles/`, `fixtures/ai/<job>/` (recorded or hand-written AI responses), `fixtures/editions/`.
+- Dedicated bar fixtures: one per FR-BAR case (1 place; 2 places without evidence; same owner twice; wire copy; differing figures; single-source claim; hallucinated fact).
+
+### 15.4 AI mocking
+A `FakeProvider` returns fixture responses by job and input hash; it can simulate 429s, 5xx, timeouts and invalid JSON to test chains and the ladder.
+
+### 15.5 Coverage gates (CI fails below)
+| Area | Line coverage |
+|---|---|
+| `pipeline/rules/` | ≥ 95% |
+| `pipeline/agents/`, `orchestrator.py`, `ai/` | ≥ 80% |
+| `site/src/` (unit) | ≥ 80% |
+
+---
+
+## 16. Local development
+
+```
+uv sync                                   # install pipeline deps
+uv run pytest                             # all Python tests
+uv run python -m pipeline build --edition 2026-12-04-morning --fixtures fixtures/ --dry-run --no-ai
+cd site && npm ci && npm run dev          # site with a fixture edition
+npm run test && npm run e2e               # site tests
+cd worker/trigger && npm ci && npm test   # worker tests
+```
+
+`.env.example` lists the secret names (no values) for running against live providers locally.
+
+---
+
+## 17. Requirement coverage
+
+| PRD group | Implemented in |
+|---|---|
+| FR-SCH | §9, AR §4 |
+| FR-SRC | §4.1–4.2, §7.1–7.2, §12 |
+| FR-BAR | §7.2, §7.4–7.6 |
+| FR-SEC | §4.6, §7.7, §8 |
+| FR-CNT | §6.2, §7.8–7.9 |
+| FR-CON | §5.2 (A5), §10.3 |
+| FR-AI | §6 |
+| FR-PUB | §9.1–9.2, §11.3 |
+| FR-SITE | §11, `Theme.md` |
+| FR-PREF | §11.4 |
+| FR-STW | §9.3, AR §9 |
+| FR-BAK | §9.4, §10 |
+| FR-LEG | §11.2 (`#/legal`), §12, PRD §5.13 |
+| NFR-01..10 | §9, §11.6–11.7, §14, §15 |

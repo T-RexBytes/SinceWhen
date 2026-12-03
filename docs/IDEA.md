@@ -26,7 +26,7 @@ Since When does the searching, checking and summarising automatically and keeps 
 2. **Every claim shows how strong it is.** Confirmed facts, one-sided claims and disputed figures are labelled differently.
 3. **Every story shows its sources.** Readers can always go to the original.
 4. **Numbers over words.** Real, sourced figures count for more than claims made only in words.
-5. **Plain language.** No hype, no loaded words, no clickbait.
+5. **Sharp, honest language.** Headlines are specific and attention-worthy; nothing is hyped, loaded or clickbait.
 6. **Fully autonomous.** It runs by itself, on time, whether or not the author's computer or internet is on.
 7. **₹0 cost, permanently**, without lowering quality.
 8. **No accounts.** Reading needs nothing from the reader.
@@ -78,7 +78,7 @@ Opinion, analysis, clickbait, entertainment, tabloids, state-directed media, con
 - **Claim:** anything stated by only one side is labelled a claim and is never presented as fact.
 
 ### 6.5 Headlines
-The plainest available: no loaded words, no questions, no exclamation marks.
+**Sharp, and never false.** Lead with the most newsworthy concrete fact, use an active verb and specific names, and include a number when it is confirmed. Never: questions, exclamation marks, loaded or hype words ("shocking", "game-changing", "destroys"), a claim written as fact (one-sided statements are attributed: "…, Amazon says"), or any word the sources don't support.
 
 ### 6.6 Ranking
 - The **5 most important stories** go to **Trending** on the front page.
@@ -122,7 +122,7 @@ One story is built from many sources into one complete overview:
 
 ## 10. The front page
 
-1. **Since your last visit:** what's new or updated since the reader last came (only for readers who allowed the cookie).
+1. **Since your last visit:** what's new or updated since the reader last came (only for readers who allowed device storage).
 2. **Trending:** the top 5 stories.
 3. **The sections:** World News, Tools & Agents, Research, Tech News, Industry & Policy, each ranked separately.
 4. **Forming:** unconfirmed stories that could become big, at the very end.
@@ -159,13 +159,13 @@ The AI is a helper that is **never trusted on its own**:
 - **Any line containing a name or number not found in the sources is thrown out.**
 - **It cannot invent stories, add facts, or decide on its own that a story is true.** Only the bar in §6 decides what is printed.
 - Confirmed facts are re-checked against the original sources before publishing.
-- Headlines must follow the plain-headline rule.
+- Headlines must follow the headline rule (§6.5).
 - No reader information is ever sent to any AI.
 
 ## 13. Readers and privacy
 
 - **No accounts, no sign-up, no ads, no tracking.**
-- Readers can **opt in** to cookies that remember:
+- Readers can **opt in** to device storage (kept in their browser, never sent anywhere) that remembers:
   - **Their taste:** sections they've hidden.
   - **Read stories:** which stories they've already read.
   - **Last visit:** powers "Since your last visit".

@@ -1,0 +1,131 @@
+# Since When — Task Backlog (V1)
+
+The ordered list of work from an empty repository to the V1 launch. Coding agents take **the first task that isn't done and whose dependencies are done** (`AGENTS.md` §1).
+
+- **ID:** `T-M<milestone>-<nn>`
+- **Block:** the spec to open in `blocks/`
+- **Reqs:** the `PRD.md` requirements the task must satisfy
+- **Done when:** the check that closes the task (plus the general definition of done, `AGENTS.md` §6)
+- **Owner tasks** (marked **[Owner]**) need Sourish Panda: accounts, secrets, approvals. Agents don't do these.
+
+Mark a task done by changing `[ ]` to `[x]` and adding the commit reference.
+
+---
+
+## M0 — Setup
+
+Exit check: CI passes on the skeleton; the `data` branch exists; secrets are set (PRD §4).
+
+| | ID | Task | Block | Depends | Reqs | Done when |
+|---|---|---|---|---|---|---|
+| [ ] | T-M0-01 | **[Owner]** Create free accounts: Cloudflare, Google AI Studio, Groq; confirm admin access to `t-rexbytes/SinceWhen` | — | — | NFR-03 | Accounts exist, no card on any |
+| [ ] | T-M0-02 | Repository skeleton per AR §2 and TRD §2: folders, `pyproject.toml`, `uv` lock, `site/` Vite + TS project, `worker/trigger/`, `.env.example`, `LICENSE` (MIT), `AGENTS.md` at root | — | — | FR-LEG-05 | Tree matches TRD §2; `uv sync` and `npm ci` succeed |
+| [ ] | T-M0-03 | Tooling: ruff, mypy strict, pytest + coverage, ESLint, Prettier, Stylelint with banned-style rules (TRD §11.5), Vitest, Playwright | — | T-M0-02 | FR-SITE-07 | All tools run locally on the skeleton |
+| [ ] | T-M0-04 | `ci.yml` (TRD §9.5) with coverage gates | — | T-M0-03 | NFR-10 | CI green on push |
+| [ ] | T-M0-05 | Config files with schemas and validation (TRD §8); `seed_sources.yaml` from `SOURCES.md` | — | T-M0-02 | NFR-09 | Invalid config fails with a clear message (test) |
+| [ ] | T-M0-06 | Create the `data` branch with empty, valid stores (TRD §4.7) | stores | T-M0-02 | — | Every store file validates |
+| [ ] | T-M0-07 | **[Owner]** Add secrets (TRD §14); create Cloudflare Pages project; enable GitHub Pages (Actions source); check subdomain (OPEN-02) | — | T-M0-01 | SEC-01..03 | `RUNBOOK.md` §2 checklist complete |
+| [ ] | T-M0-08 | **[Owner]** Measure free limits per provider/model and fill `providers.yaml` (`RUNBOOK.md` §3) | ai-layer | T-M0-07 | FR-AI-06 | `providers.yaml` validates with real numbers |
+
+## M1 — Pipeline without AI
+
+Exit check: a dry-run edition built from live sources passes schema validation, and every printed story meets the bar (PRD §4).
+
+| | ID | Task | Block | Depends | Reqs | Done when |
+|---|---|---|---|---|---|---|
+| [ ] | T-M1-01 | Schemas (TRD §4) as Pydantic models + matching TS types | stores | T-M0-05 | — | Round-trip tests for every model |
+| [ ] | T-M1-02 | `clock.py`, `context.py`, logging, error types (TRD §3) | orchestrator | T-M1-01 | — | Unit tests; frozen-clock test |
+| [ ] | T-M1-03 | Store access layer: validate-then-swap, `.lkg`, retention, recovery (TRD §10) | stores | T-M1-01 | FR-BAK-01, FR-BAK-04, FR-CON-04 | Corrupt-write and recovery tests pass |
+| [ ] | T-M1-04 | Fetch layer: safe HTTP, robots.txt, defusedxml, URL normalisation (TRD §12) | a1-collector | T-M1-02 | FR-LEG-06, SEC-08 | Tests with hostile fixtures (DTD, oversize, http redirect) |
+| [ ] | T-M1-05 | `record` CLI + first fixture set (feeds, articles) from the seed sources | a1-collector | T-M1-04 | NFR-10 | Fixtures committed; no secrets inside |
+| [ ] | T-M1-06 | **Steward setup mode**: build the first registry from `seed_sources.yaml`, discover and test feeds | source-steward | T-M1-04, T-M0-06 | FR-STW-01, FR-SRC-01/03/06 | Registry validates; each section has evidence sources |
+| [ ] | T-M1-07 | A1 Collector | a1-collector | T-M1-06 | FR-SRC-02 | Agent tests on fixtures |
+| [ ] | T-M1-08 | Rules: exclusions, independence (TRD §7.1–7.2) | a2-gatekeeper | T-M1-01 | FR-SRC-04/05 | ≥ 95% coverage; every exclusion fixture dropped |
+| [ ] | T-M1-09 | A2 Gatekeeper (rules only; AI job stubbed to "keep") | a2-gatekeeper | T-M1-07, T-M1-08 | FR-SRC-04/05 | Agent tests |
+| [ ] | T-M1-10 | Local models: embeddings + NER, with caching (TRD §1.1) | a3-grouper | T-M1-02 | — | Deterministic outputs on fixtures |
+| [ ] | T-M1-11 | Rules: grouping, entities, numbers (TRD §7.3–7.5) incl. property tests | a3-grouper, a4-verifier | T-M1-10 | FR-CNT-09 | ≥ 95% coverage; hypothesis tests pass |
+| [ ] | T-M1-12 | A3 Grouper (rules only; uncertain band → separate stories) | a3-grouper | T-M1-11 | FR-CNT-09 | Duplicate-event fixtures → one story |
+| [ ] | T-M1-13 | Rules: facts and labels (TRD §7.6) | a4-verifier | T-M1-11 | FR-BAR-04/05/06 | Every bar fixture labelled correctly |
+| [ ] | T-M1-14 | A4 Verifier: the bar + article text + rule-based fact matching (AI extraction stubbed) | a4-verifier | T-M1-12, T-M1-13 | FR-BAR-01/02/03/07, FR-SRC-09 | All FR-BAR fixtures route correctly with AI off |
+| [ ] | T-M1-15 | Rules: scoring; A6 Editor (sections, Trending, caps, no padding) | a6-editor | T-M1-14 | FR-SEC-01..05 | Layout tests incl. "no story twice" |
+| [ ] | T-M1-16 | Plain fallback writer: headline + bullets from evidence text; headline + text-limit rules (TRD §7.8–7.9) | a8-auditor | T-M1-15 | FR-CNT-01/02/03/04 | Every fallback headline passes all 7 checks |
+| [ ] | T-M1-17 | A9 Assembler + edition validation | a9-assembler | T-M1-16 | FR-SEC-01/02, FR-PUB-05 | Fixture edition validates |
+| [ ] | T-M1-18 | Orchestrator: step order, checkpoints, resume, deadlines (TRD §5, §3) | orchestrator | T-M1-17 | FR-PUB-03 | Kill-and-resume test passes |
+| [ ] | T-M1-19 | Publisher: archive, index, `release_at`, deploy to a **test** location (dry run) | publisher | T-M1-18 | FR-PUB-01 | Dry-run deploy works |
+| [ ] | T-M1-20 | `build.yml` (manual dispatch only for now) | scheduler | T-M1-19 | — | A manual run builds a dry-run edition from live sources |
+| [ ] | T-M1-21 | Pipeline test: full offline build from fixtures, asserting every FR-BAR and FR-CNT rule | orchestrator | T-M1-20 | NFR-10 | Test passes in CI |
+
+## M2 — AI writing
+
+Exit check: full edition with AI text; zero unsupported names/numbers; provider failover proven (PRD §4).
+
+| | ID | Task | Block | Depends | Reqs | Done when |
+|---|---|---|---|---|---|---|
+| [ ] | T-M2-01 | Provider interface + 4 clients + `FakeProvider` (TRD §6.1, §15.4) | ai-layer | T-M1-21 | FR-AI-01 | Fake 429/5xx/invalid-JSON tests |
+| [ ] | T-M2-02 | Prompt loader + output validation + repair attempt (TRD §6.2–6.3) | ai-layer | T-M2-01 | — | Tests with invalid outputs |
+| [ ] | T-M2-03 | Router with chains, pacing, writer-independence (TRD §6.4) | ai-layer | T-M2-02 | FR-AI-01/02 | Disable-each-primary tests |
+| [ ] | T-M2-04 | Quota Ledger + store (TRD §6.5) | ai-layer | T-M2-03 | FR-AI-06 | Reset-time tests (incl. Pacific midnight) |
+| [ ] | T-M2-05 | Prompts for all 8 jobs from `PROMPTS.md` | ai-layer | T-M2-02 | FR-CNT-02/07, SEC-09 | Prompt files load; fixture responses validate |
+| [ ] | T-M2-06 | A2 `gate_unsure`, A3 `group_confirm` AI jobs | a2-gatekeeper, a3-grouper | T-M2-05 | — | Agent tests with FakeProvider |
+| [ ] | T-M2-07 | A4 `extract_facts` + match-back to text | a4-verifier | T-M2-05 | FR-BAR-07 | Hallucinated-fact fixture discarded |
+| [ ] | T-M2-08 | A6 `section_tiebreak` | a6-editor | T-M2-05 | FR-SEC-05 | Tests |
+| [ ] | T-M2-09 | A7 Writer | a7-writer | T-M2-07 | FR-CNT-01..05/07/08 | Drafts validate on fixtures |
+| [ ] | T-M2-10 | A8 Auditor: rule checks + AI review + rewrite + fallback + drop | a8-auditor | T-M2-09 | FR-CNT-02/06, FR-BAR-06 | 0 unsupported names/numbers on fixture editions |
+| [ ] | T-M2-11 | Quality ladder selection (TRD §6.6) | orchestrator | T-M2-10 | FR-AI-03/04, FR-BAR-08 | Each level reached in tests; bar decisions identical |
+| [ ] | T-M2-12 | Live dry-run edition with real providers; review output with the owner | orchestrator | T-M2-11, T-M0-08 | — | **[Owner]** approves a sample edition |
+
+## M3 — Reader site
+
+Exit check: every Theme.md layout in both themes; accessibility checks pass; budgets met (PRD §4).
+
+| | ID | Task | Block | Depends | Reqs | Done when |
+|---|---|---|---|---|---|---|
+| [ ] | T-M3-01 | Fonts subset + self-hosted; tokens.css; base styles (TH §2–5) | reader-site | T-M0-03 | FR-SITE-04/07 | Stylelint passes; fonts ≤ 200 KB |
+| [ ] | T-M3-02 | Router, data loading, server-time gating, relative paths (TRD §11.1–11.3) | reader-site | T-M3-01 | FR-SCH-01, FR-PUB-01 | Vitest gating tests; sub-path e2e test |
+| [ ] | T-M3-03 | Masthead, nav (sticky), footer | reader-site | T-M3-02 | FR-SITE-02, FR-PUB-05 | Layout tests at 375/768/1280 |
+| [ ] | T-M3-04 | Story card + Trending + sections (full-row lead, two columns) + Forming | reader-site | T-M3-03 | FR-SITE-02/03, FR-SEC-04/06 | Layout tests both themes |
+| [ ] | T-M3-05 | Story page incl. numbers table, timeline, sources, disclosure, Copy link | reader-site | T-M3-04 | FR-SITE-03/08, FR-CNT-08 | Layout + interaction tests |
+| [ ] | T-M3-06 | Past editions, About, Legal pages with `CONTENT.md` text | reader-site | T-M3-03 | FR-SITE-01/05, FR-LEG-01..03 | Content matches `CONTENT.md` |
+| [ ] | T-M3-07 | Theme switch, no-flash script, settings sheet, storage consent line | reader-site | T-M3-03 | FR-SITE-04, FR-PREF-01/02/03 | Interaction tests |
+| [ ] | T-M3-08 | States: loading, delayed, empty, not found, offline, error (TH §11) | reader-site | T-M3-04 | FR-PUB-02 | One test per state |
+| [ ] | T-M3-09 | Service worker + manifest (installable, offline) | reader-site | T-M3-08 | FR-SITE-06 | Offline e2e test |
+| [ ] | T-M3-10 | `_headers`, CSP meta, accessibility + performance gates in CI | reader-site | T-M3-09 | NFR-04/05/06, SEC-07 | axe: 0 violations; budgets met |
+| [ ] | T-M3-11 | Publisher deploys to Cloudflare Pages + GitHub Pages; `site.yml` | publisher | T-M3-10, T-M0-07 | FR-PUB-04 | Both hosts serve the fixture edition |
+
+## M4 — Continuity
+
+Exit check: an important story with new facts appears as an Update with its timeline across 3 test editions (PRD §4).
+
+| | ID | Task | Block | Depends | Reqs | Done when |
+|---|---|---|---|---|---|---|
+| [ ] | T-M4-01 | Story Memory read/write; `important` flag | stores | T-M2-12 | FR-CON-01 | Tests |
+| [ ] | T-M4-02 | A5 Historian: matching, importance, `new_facts` job, timelines | a5-historian | T-M4-01 | FR-CON-01/02/03 | 3-edition sequence test |
+| [ ] | T-M4-03 | Re-emergence after 7 days → New | a5-historian | T-M4-02 | FR-CON-04 | Test |
+| [ ] | T-M4-04 | Site: Update label, timeline, read marking, "since your last visit" | reader-site | T-M4-02, T-M3-07 | FR-PREF-04 | Interaction tests |
+
+## M5 — Resilience
+
+Exit check: every backup path in PF §13 exercised by a test or forced-failure run (PRD §4).
+
+| | ID | Task | Block | Depends | Reqs | Done when |
+|---|---|---|---|---|---|---|
+| [ ] | T-M5-01 | Trigger Worker with 3 crons; deploy | scheduler | T-M3-11 | FR-SCH-01/02/05 | Worker tests; a real dispatch observed |
+| [ ] | T-M5-02 | Backup schedules in workflows + "already staged" exit + concurrency | scheduler | T-M5-01 | FR-SCH-03 | Both-triggers-fire test → one build |
+| [ ] | T-M5-03 | Watchdog: checks, resume dispatch, delayed status, post-release check | watchdog | T-M5-02 | FR-PUB-02 | Forced-failure runs |
+| [ ] | T-M5-04 | Steward weekly mode: candidates, vetting, health, safe replace | source-steward | T-M1-06 | FR-STW-02/03, FR-SRC-07 | Bad-registry test rejected |
+| [ ] | T-M5-05 | `backup.yml`: snapshot release, keep 4, squash data branch | backups | T-M1-03 | FR-BAK-02 | Snapshot created and restored in a test repo |
+| [ ] | T-M5-06 | Story Memory rebuild from archive | backups | T-M4-01 | FR-BAK-03 | Delete-and-rebuild test |
+| [ ] | T-M5-07 | Failure suite: one test per PF §12 row | orchestrator | T-M5-03 | NFR-08, FR-AI-04, FR-SEC-06 | All pass |
+| [ ] | T-M5-08 | Security checklist pass (TRD §14) | — | T-M5-07 | NFR-07, SEC-01..10 | Every SEC item checked and recorded |
+
+## M6 — Burn-in and launch
+
+Exit check: launch criteria met (PRD §12).
+
+| | ID | Task | Block | Depends | Reqs | Done when |
+|---|---|---|---|---|---|---|
+| [ ] | T-M6-01 | Switch on schedules; run 7 days unannounced on live hosts | scheduler | T-M5-08 | NFR-01/02 | 14 editions attempted |
+| [ ] | T-M6-02 | Daily review of Run Logs; tune `budget.yaml`, grouping thresholds, scoring weights | orchestrator | T-M6-01 | NFR-01 | Changes recorded |
+| [ ] | T-M6-03 | **[Owner]** Read every burn-in edition; log any accuracy issue | — | T-M6-01 | G-2 | Review notes |
+| [ ] | T-M6-04 | **[Owner]** Close OPEN-01 (removal contact) and update `CONTENT.md` | — | — | FR-LEG-04 | Contact live on Legal page |
+| [ ] | T-M6-05 | Launch check: PRD §12 items 1–5 | — | T-M6-02..04 | All | **[Owner]** declares V1 launched |

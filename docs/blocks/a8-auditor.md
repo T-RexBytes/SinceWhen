@@ -1,0 +1,62 @@
+# Block: A8 Auditor
+
+| | |
+|---|---|
+| **Kind** | Agent (rules first; AI second review on a different provider) |
+| **Implements** | FR-CNT-02, FR-CNT-03, FR-CNT-04, FR-CNT-05, FR-CNT-06, FR-BAR-06, FR-AI-02, FR-AI-04 |
+| **Refs** | PF §6.8 · AR §8.8 · TRD §7.8–7.9 · `PROMPTS.md` §7 |
+| **Code** | `pipeline/agents/a8_auditor.py`, `pipeline/rules/headlines.py`, `pipeline/rules/text_limits.py`, `pipeline/fallback.py` |
+| **Tasks** | T-M1-16, T-M2-10 |
+
+## Purpose
+Treat every draft as untrusted. Approve, send back once, replace with plain fallback, or drop.
+
+## Input → output
+- In: stories with drafts (or marked for fallback)
+- Out: approved stories (final text), dropped story IDs; approved stories queued for Story Memory
+
+## Rule checks (always run, every quality level)
+1. **Names and numbers (FR-CNT-06):** every entity (spaCy + capitalised tokens) and every number (normalised) in headline, bullets, what, why must appear in the story's evidence text. Offending **sentences** are removed. If the headline fails → fail the draft.
+2. **Confirmed facts:** each fact shown as confirmed re-matches ≥ 2 independent evidence sources.
+3. **Claims:** a sentence that contains a `claim` fact's key content must contain an attribution (`says`, `said`, `claims`, `according to`) with the claimant → else fail.
+4. **Figures differ:** a sentence may not state just one of the differing values without "figures differ"/range wording → else fail.
+5. **Headline (TRD §7.8):** all 7 checks.
+6. **Limits (TRD §7.9):** 3 bullets, one sentence each, ≤ 140 chars; what/why word counts (or short-brief limits); source lines ≤ 100 chars.
+
+Removing sentences can break limits (e.g. *what* drops under 60 words): that's a fail.
+
+## AI second review
+- After rule checks pass, at quality levels 0–2: `review_story` with `exclude_providers = {story.ai_provider}`.
+- Level 3+: skipped (rules only).
+- AI unavailable → skipped (rules already passed).
+
+## Outcomes
+```
+pass rules + pass review        → approved
+fail (first time)               → back to A7 once, with reasons as reviewer_notes
+fail (second time)              → plain fallback
+plain fallback fails rules      → drop (logged)
+```
+
+## Plain fallback (`fallback.py`)
+- **Headline:** candidate headlines from evidence items (tier 1 first), cleaned (outlet suffixes like " - Reuters" removed); the first that passes all headline checks. Claims in it must already carry attribution from the source text.
+- **Bullets:** the 3 highest-ranked evidence sentences (by similarity to the event) that pass the limits, from at least 2 different sources where possible.
+- **Brief:** *what* = the first evidence paragraph trimmed to ≤ 120 words at a sentence end; *why* omitted.
+- **Source lines:** "Report from {outlet}" for each source.
+- `written_by = plain`.
+
+## Logging
+`audit.story {id, result: approved|rewrite|fallback|dropped, checks_failed[]}`, `audit.end {approved, rewrites, fallbacks, dropped}`.
+
+## Tests
+- One fixture per rule check failure (incl. each bad headline in `PROMPTS.md` §6.1)
+- Rewrite path then pass; rewrite path then fallback; fallback failing → drop
+- Writer exclusion respected
+- Fixture editions: **0 unsupported names or numbers** in approved stories
+
+## Done when
+All tests pass and the regression check reports zero violations on every fixture edition.
+
+## Don't
+- Skip rule checks at any level
+- Approve a draft whose headline failed any check
