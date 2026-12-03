@@ -46,6 +46,46 @@ name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
+# ---- Tooling (T-M0-03) -----------------------------------------------------
+
+[tool.ruff]
+line-length = 100 # TRD §3.1
+target-version = "py312"
+# Python files only: never reformat code samples inside docs/*.md.
+include = ["pipeline/**/*.py", "tests/**/*.py"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # import order
+    "N",   # naming
+    "UP",  # modern syntax for 3.12
+    "B",   # likely bugs
+    "C4",  # comprehensions
+    "SIM", # simplifications
+    "PT",  # pytest style
+    "DTZ", # naive datetimes (TRD §3.2: all timestamps carry an offset)
+    "RUF", # ruff-specific
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true # TRD §3.1
+files = ["pipeline", "tests"]
+plugins = ["pydantic.mypy"]
+warn_unreachable = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+addopts = ["--strict-markers", "--strict-config", "-ra"]
+
+[tool.coverage.run]
+source = ["pipeline"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
