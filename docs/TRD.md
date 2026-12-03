@@ -595,7 +595,7 @@ A hand-written service worker caches the app shell on install, and caches each e
 - `python -m pipeline record --sources <ids>` → records live feeds and articles into `fixtures/` (manual use only)
 
 ### 15.3 Fixtures
-- `fixtures/feeds/`, `fixtures/articles/`, `fixtures/ai/<job>/` (recorded or hand-written AI responses), `fixtures/editions/`.
+- `fixtures/feeds/`, `fixtures/articles/`, `fixtures/ai/<job>/` (recorded or hand-written AI responses), `fixtures/editions/`, `fixtures/stores/empty/` (the empty stores a fresh `data` branch starts with, laid out as on that branch).
 - Dedicated bar fixtures: one per FR-BAR case (1 place; 2 places without evidence; same owner twice; wire copy; differing figures; single-source claim; hallucinated fact).
 
 ### 15.4 AI mocking
