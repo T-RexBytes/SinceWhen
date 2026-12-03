@@ -22,13 +22,14 @@ Show the live edition exactly as `Theme.md` describes, with the text from `CONTE
 | `render/*.ts` | One renderer per component (masthead, nav, card, section, story, editions, about, legal, settings, states) |
 | `content.ts` | All strings from `CONTENT.md` (one place; no literals in renderers) |
 | `sw.ts` | Service worker (offline) |
-| `styles/` | `tokens.css` (TH §14), `base.css`, `layout.css`, `components.css` |
+| `styles/` | `tokens.css` (TH §14, `@font-face`), `base.css`, `layout.css`, `components.css`, imported from `main.ts` |
 
 ## Rules
 - **Relative URLs only** (works at `/` and `/SinceWhen/`), Vite `base: './'`.
 - **`textContent` only** for any data-derived text (lint rule bans `innerHTML`).
 - **Every string** comes from `content.ts`, matching `CONTENT.md` exactly.
 - **Banned styles** enforced by Stylelint (TRD §11.5); no images, no icons.
+- **Fonts** are self-hosted in `site/public/fonts/` (TH §2.1): Newsreader and *Since When Sans*, our renamed subset of IBM Plex Sans (OFL Reserved Font Name). Rebuilt only with `site/scripts/build-fonts.py`; credits and licences in `site/public/fonts/README.md`.
 - Semantic HTML and accessibility per TH §13.
 
 ## Data flow

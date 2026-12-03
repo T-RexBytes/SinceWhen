@@ -47,23 +47,30 @@ These are the visual habits that make a site look generic or AI-generated. All a
 
 | Role | Family | Weights | Why |
 |---|---|---|---|
-| Nameplate, headlines, body | **Newsreader** (variable, with optical sizes) | 400, 400 italic, 600 | Designed for reading news on screens. Optical sizing keeps it sharp both at large headline sizes and at body size. |
-| Labels, meta, navigation, buttons, tables | **IBM Plex Sans** | 400, 500, 600 | Precise and neutral, with a slight technical tone suited to a tech-leaning paper. Clearly different from the serif. |
+| Nameplate, headlines, body | **Newsreader** (600 variable in optical size; 400 and 400 italic fixed at optical size 18) | 400, 400 italic, 600 | Designed for reading news on screens. Optical sizing keeps headlines sharp from 20 to 56px; body text uses the cut drawn for its size. |
+| Labels, meta, navigation, buttons, tables | **Since When Sans**: our subset of **IBM Plex Sans**, renamed (see below) | 400, 500, 600 | Precise and neutral, with a slight technical tone suited to a tech-leaning paper. Clearly different from the serif. |
 
-- **Licence:** both are under the SIL Open Font License, which allows free use and self-hosting.
-- **Self-hosted** as WOFF2 files in `site/public/fonts/` (TRD §2), subset to Latin + Latin Extended + common punctuation and symbols. No requests to font CDNs.
+- **Licence:** both are under the SIL Open Font License, which allows free use, self-hosting and modification. The licence texts ship next to the font files.
+- **Since When Sans:** IBM Plex Sans has the Reserved Font Name "Plex", and a subset is a modified version under the OFL, so our subset can't use that name. It is renamed *Since When Sans* in the font file and in CSS. The origin is credited in `site/public/fonts/README.md` (owner's decision, T-M3-01).
+- **Self-hosted** as WOFF2 files in `site/public/fonts/` (TRD §2), subset to Latin + Latin Extended + common punctuation and symbols. No requests to font CDNs. Four files, **at most 200 KB in total** (TRD §11.6):
+  - `Newsreader-Regular.woff2`: 400, optical size fixed at 18 (body sizes 16.5–19px)
+  - `Newsreader-Italic.woff2`: 400 italic, optical size fixed at 18
+  - `Newsreader-SemiBold.woff2`: 600, variable optical size 20–56 (every headline size)
+  - `SinceWhenSans.woff2`: variable weight 400–600
+- Fixing the 400 styles at optical size 18 keeps the fonts within the size budget (variable optical size roughly doubles each file). It was the owner's decision (T-M3-01).
 - `font-display: swap` with metric-matched fallbacks, so the layout doesn't jump while fonts load:
   - Serif fallback: `Georgia, "Times New Roman", serif`
   - Sans fallback: `system-ui, -apple-system, "Segoe UI", sans-serif`
-- Only the files used on a page are preloaded: Newsreader regular and semibold, Plex Sans medium.
+  - Metric matching: `"Newsreader fallback"` (local Georgia) and `"Since When Sans fallback"` (local Segoe UI) are scaled with `size-adjust` and ascent/descent overrides to the web fonts' metrics, and come first in each fallback list (§14).
+- Only the files used on every page are preloaded: Newsreader regular and semibold, Since When Sans (one file for all its weights).
 
 ### 2.2 Font features
 | Where | Feature |
 |---|---|
 | Everywhere | Kerning on, standard ligatures on |
 | Numbers in tables, meta, counts | Tabular lining figures (`font-variant-numeric: tabular-nums lining-nums`) |
-| Body text | Proportional old-style figures, so numbers sit naturally in sentences |
-| Newsreader at every size | Optical size matched automatically (`font-optical-sizing: auto`) |
+| Body text | Proportional lining figures (`font-variant-numeric: proportional-nums`). Newsreader has no old-style figures (owner's decision, T-M3-01) |
+| Newsreader headlines (600) | Optical size matched automatically (`font-optical-sizing: auto`), 20–56 |
 
 ### 2.3 Type scale
 
@@ -78,11 +85,11 @@ Desktop / phone sizes. Phone applies below 720px.
 | `headline` | Standard story headline | Newsreader | 22 / 20px | 600 | 1.25 | −0.005em |
 | `body` | Briefs, bullets on story page | Newsreader | 19 / 18px | 400 | 1.6 | 0 |
 | `bullet` | Card bullets | Newsreader | 17 / 16.5px | 400 | 1.5 | 0 |
-| `section-title` | Section names | Plex Sans | 13px | 600 | 1.2 | 0.12em, uppercase |
-| `label` | Status and verification labels | Plex Sans | 11.5px | 600 | 1.2 | 0.1em, uppercase |
-| `meta` | Dates, source counts, edition line | Plex Sans | 13px | 400 | 1.4 | 0.01em |
-| `ui` | Nav, buttons, settings | Plex Sans | 14px | 500 | 1.3 | 0.01em |
-| `table` | Numbers tables | Plex Sans | 14px | 400 | 1.45 | 0, tabular figures |
+| `section-title` | Section names | Since When Sans | 13px | 600 | 1.2 | 0.12em, uppercase |
+| `label` | Status and verification labels | Since When Sans | 11.5px | 600 | 1.2 | 0.1em, uppercase |
+| `meta` | Dates, source counts, edition line | Since When Sans | 13px | 400 | 1.4 | 0.01em |
+| `ui` | Nav, buttons, settings | Since When Sans | 14px | 500 | 1.3 | 0.01em |
+| `table` | Numbers tables | Since When Sans | 14px | 400 | 1.45 | 0, tabular figures |
 
 ### 2.4 Text rules
 - Body and bullets are left-aligned, never justified.
@@ -134,7 +141,7 @@ Every text colour meets WCAG AA on its background (the lowest is 5.2 : 1), so al
 
 ## 4. Labels
 
-Labels are **words only**: small uppercase Plex Sans in colour, with **no border, no background and no pill shape**. They identify; they don't decorate.
+Labels are **words only**: small uppercase Since When Sans in colour, with **no border, no background and no pill shape**. They identify; they don't decorate.
 
 | Label | Light | Dark | Where it appears | Meaning |
 |---|---|---|---|---|
@@ -418,7 +425,7 @@ Next in Tech News: Headline →          ← Back to the front page
 | Key numbers | `table` | See §9.3 |
 | Confirmed / Claimed | `body` list; sources at the right in `meta` | Each fact carries its label word |
 | Timeline | Two columns: date (`meta`, tabular figures) and event (`body`) | Updates only; newest first |
-| Sources | Outlet in Plex Sans 600; linked title in Newsreader; date and reason in `meta` | Opens in a new tab |
+| Sources | Outlet in Since When Sans 600; linked title in Newsreader; date and reason in `meta` | Opens in a new tab |
 | Disclosure | `meta`, `--muted` | *Written by AI from the sources above and checked against them.* or *Text taken directly from the sources.* |
 | Navigation | `ui` | Next in section; back to the front page |
 
@@ -521,8 +528,8 @@ All state messages are plain sentences in `meta` or `body` style. No icons, no c
   --label-confirmed: #2E6A3E;  --label-claim: #855A0C;  --label-differ: #9E3A2C;
 
   /* type */
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", "Newsreader fallback", Georgia, "Times New Roman", serif;
+  --font-sans: "Since When Sans", "Since When Sans fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* space */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;

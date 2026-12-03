@@ -1,1 +1,145 @@
-/* tokens.css: Theme.md tokens and styles. Built in T-M3-01. */
+/*
+ * tokens.css: fonts (Theme.md §2.1), design tokens (§14) and theme switching (§3.3).
+ * The only file allowed to hold raw colour values (TRD §11.5). Every token here must
+ * match Theme.md §14 exactly; tests/styles/tokens.test.ts checks this.
+ */
+
+/* ---- Fonts (Theme.md §2.1). Files, sizes and licences: public/fonts/README.md ---- */
+
+/* Newsreader 400: static, optical size fixed at 18 (body sizes 16.5–19px). */
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Newsreader-Regular.woff2") format("woff2");
+}
+
+/* Newsreader 400 italic: static, optical size fixed at 18. */
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Newsreader-Italic.woff2") format("woff2");
+}
+
+/* Newsreader 600: variable optical size 20–56, covering every headline size (§2.3). */
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/Newsreader-SemiBold.woff2") format("woff2");
+}
+
+/* Since When Sans: renamed subset of IBM Plex Sans (OFL Reserved Font Name), weights 400–600. */
+@font-face {
+  font-family: "Since When Sans";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/SinceWhenSans.woff2") format("woff2");
+}
+
+/*
+ * Metric-matched fallbacks (§2.1): the local fallback font is scaled to the web font's
+ * average width and line metrics, so text doesn't jump when the web font swaps in.
+ * Values printed by site/scripts/build-fonts.py (Georgia and Segoe UI, regular weights).
+ */
+@font-face {
+  font-family: "Newsreader fallback";
+  src: local("Georgia");
+  size-adjust: 92.51%;
+  ascent-override: 79.45%;
+  descent-override: 28.65%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Since When Sans fallback";
+  src: local("Segoe UI");
+  size-adjust: 101.64%;
+  ascent-override: 100.85%;
+  descent-override: 27.06%;
+  line-gap-override: 0%;
+}
+
+/* ---- Tokens (Theme.md §14). Light is the default. ---- */
+
+:root {
+  color-scheme: light;
+
+  /* colour: light (§3.1, §4) */
+  --bg: #f8f5ee;
+  --ink: #1b1a17;
+  --ink-2: #47443d;
+  --muted: #6b665c;
+  --rule: #ddd7ca;
+  --accent: #234b7a;
+  --sheet: #fcfaf6;
+  --selection: #e4ddcd;
+  --label-confirmed: #2e6a3e;
+  --label-claim: #855a0c;
+  --label-differ: #9e3a2c;
+
+  /* type (§2.1) */
+  --font-serif: "Newsreader", "Newsreader fallback", Georgia, "Times New Roman", serif;
+  --font-sans:
+    "Since When Sans", "Since When Sans fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* space (§5.1) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  /* layout (§5.2, §5.3) */
+  --content-max: 1180px;
+  --measure: 66ch;
+  --rule-w: 1px;
+}
+
+/*
+ * Dark (§3.2). By default the theme follows the device (§3.3). A saved choice sets
+ * data-theme="light" or data-theme="dark" on <html>, which wins over the device.
+ * The two dark blocks below must stay identical (the token test checks both).
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #151412;
+    --ink: #ece7dd;
+    --ink-2: #beb8ac;
+    --muted: #948e82;
+    --rule: #2f2d28;
+    --accent: #93b4e0;
+    --sheet: #1c1b18;
+    --selection: #3a372f;
+    --label-confirmed: #8cc79b;
+    --label-claim: #e0b567;
+    --label-differ: #e8917f;
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #151412;
+  --ink: #ece7dd;
+  --ink-2: #beb8ac;
+  --muted: #948e82;
+  --rule: #2f2d28;
+  --accent: #93b4e0;
+  --sheet: #1c1b18;
+  --selection: #3a372f;
+  --label-confirmed: #8cc79b;
+  --label-claim: #e0b567;
+  --label-differ: #e8917f;
+}

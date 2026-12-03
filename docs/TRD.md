@@ -520,7 +520,7 @@ Stylelint rules fail the build on: any `border-radius` other than `0`; `box-shad
 |---|---|
 | JavaScript (gzip) | ≤ 35 KB |
 | CSS (gzip) | ≤ 15 KB |
-| Fonts (WOFF2, all loaded files) | ≤ 200 KB |
+| Fonts (WOFF2, all shipped files in total; owner's decision, T-M3-01) | ≤ 200 KB (200,000 bytes), checked by `site/tests/styles/fonts.test.ts` |
 | Edition JSON (gzip) | ≤ 120 KB |
 | Largest Contentful Paint | ≤ 2.0 s (mobile, slow 4G, mid-range phone profile) |
 | Cumulative Layout Shift | ≤ 0.05 |
