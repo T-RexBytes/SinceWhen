@@ -428,7 +428,7 @@ All stores are JSON files on the **`data` branch** (layout in §2). Git gives hi
 `key, kind (morning|evening), date, release_at (ISO, IST), built_at, quality_level, trending[], sections{name: [story]}, forming[], stats {items_collected, stories_found, printed, forming, sources_unreachable, ai_calls}`
 
 **Archive index**
-`editions[] {key, release_at, path}`, newest first, 7 days only.
+`editions[] {key, kind, release_at, path, printed}`, newest first, 7 days only (exact shape: TRD §4.7).
 
 ### 10.3 Starting registry
 `config/seed_sources.yaml` holds the PF §14 list. The Steward's first run (§9) turns it into `registry/sources.json`.

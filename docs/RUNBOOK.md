@@ -27,7 +27,7 @@ Work through in order. Each line is a box to tick.
 - [ ] Repository is **public** (Actions is only free on standard runners in public repos)
 - [ ] Settings → Actions → General: allow GitHub Actions; workflow permissions *Read and write*
 - [ ] Settings → Pages: Source = *GitHub Actions* (mirror host)
-- [ ] Create the `data` branch (an agent does this in T-M0-06)
+- [ ] Create the `data` branch (an agent does this in T-M0-06): an orphan branch holding exactly the files in `fixtures/stores/empty/`. The registry is not there yet; the Steward's setup run (§2.5) writes it
 
 ### 2.2 Cloudflare
 - [ ] Create a Pages project (direct upload). Pick the subdomain, e.g. `sincewhen.pages.dev`; if it's taken, pick another and record it in `CONTENT.md` (closes OPEN-02)
