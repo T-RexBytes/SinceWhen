@@ -1,1 +1,85 @@
-/* layout.css: Theme.md tokens and styles. Built in T-M3-01. */
+/*
+ * layout.css: page width, margins, the newspaper grid and rules (Theme.md §5).
+ * Breakpoints: phone < 720px, tablet 720–1079px, desktop ≥ 1080px (§5.2).
+ */
+
+/* Content column: at most 1180px, centred, with the page side margin (§5.1, §5.2). */
+.page {
+  --page-margin: 20px;
+
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+/* Reading width: at most 66 characters (§2.4). */
+.measure {
+  max-width: var(--measure);
+}
+
+/* Story page and About: one centred reading column (§5.2, §9.1). */
+.reading-column {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/*
+ * Two newspaper columns (§5.2, §7.8): items fill in rank order, left to right then down,
+ * with a vertical 1px --rule at the middle of the gutter (§5.3). One column on phones.
+ */
+.columns {
+  --gutter: 32px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Between sections: 64px on phones, 96px from tablet up (§5.1). */
+.section-gap {
+  margin-block-start: var(--s-8);
+}
+
+/* Rules (§5.3): 1px, --rule by default; --ink for the masthead and section rules. */
+.rule {
+  border: 0;
+  border-top: var(--rule-w) solid var(--rule);
+}
+
+.rule-ink {
+  border: 0;
+  border-top: var(--rule-w) solid var(--ink);
+}
+
+@media (width >= 720px) {
+  .page {
+    --page-margin: 32px;
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .columns > :nth-child(odd) {
+    padding-inline-end: calc(var(--gutter) / 2);
+    border-inline-end: var(--rule-w) solid var(--rule);
+  }
+
+  .columns > :nth-child(even) {
+    padding-inline-start: calc(var(--gutter) / 2);
+  }
+
+  .section-gap {
+    margin-block-start: var(--s-9);
+  }
+}
+
+@media (width >= 1080px) {
+  .page {
+    --page-margin: 48px;
+  }
+
+  .columns {
+    --gutter: 48px;
+  }
+}
