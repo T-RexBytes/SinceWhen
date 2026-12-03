@@ -13,7 +13,13 @@ Nothing is printed as fact unless two independent outlets state it. Everything e
 | Reader site | Static TypeScript site on Cloudflare Pages, mirrored on GitHub Pages |
 | AI writing | Free tiers of several providers with automatic fallback; plain text if all are down |
 
+**Rules decide, AI writes.** Whether a story is printed is decided by rules only. AI drafts the text and the Auditor checks it against the sources: every name and number must appear in them.
+
 It costs nothing to run, uses no analytics or tracking, and stores reader preferences only on the reader's device, only after they agree.
+
+## Status
+
+Building milestone **M0 (Setup)**. See [`docs/TASKS.md`](docs/TASKS.md) for the build order and what is done.
 
 ## Repository
 
@@ -29,7 +35,18 @@ docs/            Product, technical and design documentation
 
 ## Documentation
 
-Start with [`docs/README.md`](docs/README.md). Coding agents read [`AGENTS.md`](AGENTS.md) first.
+| Document | What it covers |
+|---|---|
+| [`docs/README.md`](docs/README.md) | Map of all documents and how they relate |
+| [`docs/IDEA.md`](docs/IDEA.md) | Why Since When exists and the rules of the paper |
+| [`docs/PRD.md`](docs/PRD.md) | Requirements and acceptance checks for V1 |
+| [`docs/TRD.md`](docs/TRD.md) | Stack, schemas, interfaces, rules, workflows, security, tests |
+| [`docs/ProcessFlow.md`](docs/ProcessFlow.md) | What happens, in what order, for every edition |
+| [`docs/Architecture.md`](docs/Architecture.md) | Where each block runs and how they connect |
+| [`docs/Theme.md`](docs/Theme.md) | How the site looks and reads |
+| [`docs/TASKS.md`](docs/TASKS.md) | Ordered task backlog, M0–M6 |
+| [`docs/RUNBOOK.md`](docs/RUNBOOK.md) | Setup and day-to-day operations |
+| [`AGENTS.md`](AGENTS.md) | How coding agents work in this repository (read first) |
 
 ## Development
 
