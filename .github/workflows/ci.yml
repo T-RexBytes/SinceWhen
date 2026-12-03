@@ -1,0 +1,123 @@
+# CI (TRD §9.5): lint, type checks, tests and coverage gates (TRD §15.5) for the
+# pipeline, the reader site and the Trigger Worker. Everything runs offline on
+# fixtures (NFR-10).
+#
+# No secrets are used here. `pull_request` (never `pull_request_target`) gives
+# runs from forks a read-only token and no secrets (TRD §9.5, SEC-05).
+# Actions are pinned to full commit SHAs (SEC-04).
+
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: "Python: lint, types, tests, coverage"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Fail instead of re-locking if uv.lock is out of date with pyproject.toml.
+      UV_LOCKED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          # The uv release that wrote uv.lock. Python comes from .python-version.
+          version: "0.10.11"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Format check (ruff)
+        run: uv run ruff format --check .
+
+      - name: Lint (ruff)
+        run: uv run ruff check .
+
+      - name: Type check (mypy strict)
+        run: uv run mypy
+
+      - name: Tests with coverage (pytest)
+        run: uv run pytest --cov --cov-report=term --cov-report=json
+
+      - name: Coverage gates (TRD §15.5)
+        run: uv run python tests/coverage_gates.py coverage.json
+
+  site:
+    name: "Site: lint, types, unit, build, end-to-end"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint (ESLint, Stylelint, Prettier)
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit tests with coverage gate (Vitest, TRD §15.5)
+        run: npm run test:coverage
+
+      - name: Build
+        run: npm run build
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end and accessibility tests (Playwright)
+        run: npm run e2e
+
+  worker:
+    name: "Worker: types, tests"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: worker/trigger
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: worker/trigger/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Tests (Vitest)
+        run: npm test

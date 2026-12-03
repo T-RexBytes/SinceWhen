@@ -55,12 +55,14 @@ docs/            Product, technical and design documentation
 uv sync
 uv run ruff format . && uv run ruff check .
 uv run mypy
-uv run pytest --cov
+uv run pytest --cov --cov-report=json
+uv run python tests/coverage_gates.py   # coverage gates (TRD §15.5)
 
 # Reader site
 cd site && npm ci
 npm run lint && npm run typecheck
 npm run test           # Vitest, incl. banned-style and banned-HTML rule tests
+npm run test:coverage  # Vitest with the coverage gate (TRD §15.5)
 npm run e2e            # Playwright + axe (first run: npx playwright install chromium)
 
 # Trigger Worker
