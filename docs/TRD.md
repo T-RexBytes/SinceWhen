@@ -57,7 +57,7 @@ Exact versions are pinned at M0 in lock files (`uv.lock`, `package-lock.json`) u
 | Tool | Purpose |
 |---|---|
 | Node.js (current LTS) | Build tooling only |
-| TypeScript (strict) | Site code |
+| TypeScript (strict), `~6.0.x` | Site and Worker code. Held below 6.1 because `typescript-eslint` does not support TypeScript 7 yet; upgrade when it does |
 | Vite | Build into static files (`site/dist/`) |
 | Vitest | Unit tests |
 | Playwright + `@axe-core/playwright` | End-to-end, accessibility and layout tests |
@@ -509,7 +509,7 @@ On build start, each store: valid → use; invalid → `.lkg`; invalid → lates
 - "No" is kept only in memory for the visit. "Clear my data" in Settings removes both keys.
 
 ### 11.5 Style enforcement (FR-SITE-07)
-Stylelint rules fail the build on: any `border-radius` other than `0`; `box-shadow`; `text-shadow`; `filter`; `backdrop-filter`; any gradient; `@import` of remote URLs; colours not defined as tokens in `tokens.css`.
+Stylelint rules fail the build on: any `border-radius` other than `0`; `box-shadow`; `text-shadow`; `filter`; `backdrop-filter`; any gradient; any `@import` (CSS files are imported from TypeScript through Vite, which also rules out remote imports); URLs with a scheme (including `data:`) or protocol-relative URLs; images in CSS (`url()`/`image-set()` outside `@font-face`); colours not defined as tokens in `tokens.css`.
 
 ### 11.6 Performance budgets (NFR-06)
 | Budget | Limit |

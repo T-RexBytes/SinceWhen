@@ -51,7 +51,7 @@ These are the visual habits that make a site look generic or AI-generated. All a
 | Labels, meta, navigation, buttons, tables | **IBM Plex Sans** | 400, 500, 600 | Precise and neutral, with a slight technical tone suited to a tech-leaning paper. Clearly different from the serif. |
 
 - **Licence:** both are under the SIL Open Font License, which allows free use and self-hosting.
-- **Self-hosted** as WOFF2 files in `site/fonts/`, subset to Latin + Latin Extended + common punctuation and symbols. No requests to font CDNs.
+- **Self-hosted** as WOFF2 files in `site/public/fonts/` (TRD §2), subset to Latin + Latin Extended + common punctuation and symbols. No requests to font CDNs.
 - `font-display: swap` with metric-matched fallbacks, so the layout doesn't jump while fonts load:
   - Serif fallback: `Georgia, "Times New Roman", serif`
   - Sans fallback: `system-ui, -apple-system, "Segoe UI", sans-serif`

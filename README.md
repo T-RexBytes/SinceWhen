@@ -51,10 +51,20 @@ docs/            Product, technical and design documentation
 ## Development
 
 ```bash
-uv sync                      # pipeline dependencies (Python 3.12)
-uv run pytest                # Python tests
-cd site && npm ci            # reader site
-cd worker/trigger && npm ci  # trigger worker
+# Pipeline (Python 3.12, uv)
+uv sync
+uv run ruff format . && uv run ruff check .
+uv run mypy
+uv run pytest --cov
+
+# Reader site
+cd site && npm ci
+npm run lint && npm run typecheck
+npm run test           # Vitest, incl. banned-style and banned-HTML rule tests
+npm run e2e            # Playwright + axe (first run: npx playwright install chromium)
+
+# Trigger Worker
+cd worker/trigger && npm ci && npm test
 ```
 
 ## Licence
