@@ -80,6 +80,7 @@ pipeline/
 ├── __main__.py              CLI entry: `python -m pipeline <command>`
 ├── context.py               RunContext (§5.1)
 ├── clock.py                 Single source of "now" (injectable for tests)
+├── config.py                Config file models and loader (§8)
 ├── orchestrator.py
 ├── agents/a1_collector.py … a9_assembler.py
 ├── steward/steward.py
@@ -145,6 +146,7 @@ fixtures/                    Recorded feeds, articles, AI responses, editions
 | `ValidationError` | Data failed its schema | Fail the step (resume possible) |
 | `DeadlineReached` | Step time budget or cutoff hit | Orchestrator moves to assembly |
 | `StoreCorrupt` | A store failed validation on read | Recovery (§10.4) |
+| `ConfigError` | A config file is missing, unreadable or invalid (§8) | Fail the run at start with the message |
 
 ### 3.4 Logging
 - JSON lines to stdout: `{ts, level, edition, block, event, msg, data}`.
@@ -409,19 +411,21 @@ Bullets (3, one sentence, ≤ 140 chars), What (60–120 words), Why (40–90 wo
 
 All validated by Pydantic at start; an invalid config fails the run immediately with a clear message.
 
+Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe loader (duplicate keys rejected first) and validated by a strict model: no type coercion, unknown keys rejected, values range-checked. Times are quoted `"HH:MM"` strings (YAML reads an unquoted `06:30` as a number). Any problem raises `ConfigError` naming the file and the field; `load_config()` reports every invalid file at once and then checks that files agree (step budgets + margin fit the build window; the short-brief rank is within the section cap).
+
 | File | Key contents |
 |---|---|
 | `schedule.yaml` | `timezone: Asia/Kolkata`; `editions: {morning: {start: "06:30", cutoff: "07:45", release: "08:00"}, evening: {start: "17:30", cutoff: "18:45", release: "19:00"}}`; `steward: {day: sun, time: "09:00"}`; `watchdog_offset_min: -10`; `retention_days: 7` |
-| `sections.yaml` | ordered sections with titles; `trending_size: 5`; `section_cap: 8`; `forming_cap: 5`; `important_top_n: 3`; scoring weights; Tech vs Industry keyword lists |
-| `providers.yaml` | providers (base URL, secret name, reset tz); models (limits); chains per job |
-| `budget.yaml` | step time budgets; per-edition call and token caps; safety factor; default per-job token estimates; ladder thresholds |
-| `grouping.yaml` | similarity thresholds, time window |
-| `exclusions.yaml` | URL patterns, labels, clickbait phrases |
-| `banned_words.yaml` | headline banned list |
+| `sections.yaml` | ordered sections with titles and rule keywords (Tech vs Industry and the others, A6); `trending_size: 5`; `section_cap: 8`; `forming_cap: 5`; `important_top_n: 3`; scoring weights and `recency_hours: 24` (§7.7) |
+| `providers.yaml` | providers (base URL, secret names, reset tz); models (provider model name, limits); chains per job. Model names and limits are placeholders (`name: null`, zero limits: never called) until the owner measures them (RUNBOOK §3, T-M0-08) |
+| `budget.yaml` | step time budgets (§5.2) and margin; fallback start before cutoff (5 min); per-edition call and token caps; default per-job estimates (AR §7.1); ladder: safety factor, short-brief rank; A4 paragraph token budget |
+| `grouping.yaml` | similarity thresholds, time window, max cluster span (A3); republished-copy similarity (§7.2); Story Memory match (A5) |
+| `exclusions.yaml` | URL patterns, labels, listicle patterns, clickbait phrases |
+| `banned_words.yaml` | headline banned list; vague openers (§7.8 rule 7) |
 | `aliases.yaml` | entity alias map |
 | `limits.yaml` | text limits (PRD §7) |
 | `seed_sources.yaml` | starting registry (PF §14) |
-| `fetch.yaml` | user agent, per-domain rate (default 1 request / 2 s), timeouts (10 s connect, 20 s read), max response 5 MB, max feed items 300 |
+| `fetch.yaml` | user agent, per-domain rate (default 1 request / 2 s), timeouts (10 s connect, 20 s read), max response 5 MB, max feed items 300, max redirects 5, parallel sources 8, tracking parameters |
 
 ---
 

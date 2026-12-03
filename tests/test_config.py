@@ -1,0 +1,544 @@
+"""Config files validate, and invalid config fails with a clear message (T-M0-05, NFR-09)."""
+
+import shutil
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+import pytest
+import yaml
+
+from pipeline.config import (
+    CONFIG_DIR,
+    CONFIG_FILES,
+    SECTION_ORDER,
+    Config,
+    ConfigError,
+    StrictModel,
+    load_config,
+    load_file,
+)
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCES_MD = ROOT / "docs" / "SOURCES.md"
+
+# Secret names allowed in providers.yaml: TRD §14 SEC-01 plus the workflow's built-in token.
+KNOWN_SECRETS = {"GEMINI_API_KEY", "GROQ_API_KEY", "CF_AI_TOKEN", "CF_ACCOUNT_ID", "GITHUB_TOKEN"}
+
+
+# ---- The committed config ----------------------------------------------------------------
+
+
+@pytest.mark.parametrize("field", list(CONFIG_FILES))
+def test_every_config_file_loads(field: str) -> None:
+    filename, model = CONFIG_FILES[field]
+    assert isinstance(load_file(CONFIG_DIR / filename, model), model)
+
+
+def test_whole_config_loads() -> None:
+    assert isinstance(load_config(), Config)
+
+
+def test_config_dir_holds_exactly_the_known_files() -> None:
+    on_disk = {p.name for p in CONFIG_DIR.iterdir()}
+    assert on_disk == {filename for filename, _ in CONFIG_FILES.values()}
+
+
+def test_config_files_cover_every_config_field() -> None:
+    assert set(CONFIG_FILES) == set(Config.model_fields)
+
+
+def test_schedule_matches_trd() -> None:
+    schedule = load_config().schedule
+    assert schedule.timezone == "Asia/Kolkata"
+    morning, evening = schedule.editions.morning, schedule.editions.evening
+    assert [str(t)[:5] for t in (morning.start, morning.cutoff, morning.release)] == [
+        "06:30",
+        "07:45",
+        "08:00",
+    ]
+    assert [str(t)[:5] for t in (evening.start, evening.cutoff, evening.release)] == [
+        "17:30",
+        "18:45",
+        "19:00",
+    ]
+    assert morning.build_minutes == evening.build_minutes == 75
+    assert (schedule.steward.day, str(schedule.steward.time)[:5]) == ("sun", "09:00")
+    assert (schedule.watchdog_offset_min, schedule.retention_days) == (-10, 7)
+
+
+def test_sections_match_prd() -> None:
+    sections = load_config().sections
+    assert tuple(s.id for s in sections.sections) == SECTION_ORDER
+    assert sections.title("industry_policy") == "Industry & Policy"
+    caps = (
+        sections.trending_size,
+        sections.section_cap,
+        sections.forming_cap,
+        sections.important_top_n,
+    )
+    assert caps == (5, 8, 5, 3)
+
+
+def test_budget_steps_match_trd() -> None:
+    budget = load_config().budget
+    assert budget.steps_min.total == 70
+    assert budget.margin_min == 5
+    assert budget.ladder.safety_factor == 0.85
+
+
+def test_providers_hold_secret_names_only() -> None:
+    providers = load_config().providers
+    for provider in providers.providers.values():
+        assert set(provider.secrets) <= KNOWN_SECRETS
+    assert providers.providers["gemini"].reset_tz == "America/Los_Angeles"
+
+
+def test_unset_models_are_listed() -> None:
+    providers = load_config().providers
+    unset = [key for key, model in providers.models.items() if model.name is None]
+    assert providers.unconfigured_models == sorted(unset)
+
+
+def test_company_blogs_are_discovery() -> None:
+    seeds = load_config().seed_sources.sources
+    assert all(s.role == "discovery" for s in seeds if s.category == "company_blog")
+
+
+# ---- seed_sources.yaml is a faithful copy of SOURCES.md ------------------------------------
+
+
+def _table_rows(heading: str) -> list[list[str]]:
+    text = SOURCES_MD.read_text(encoding="utf-8")
+    part = text.split(heading, 1)[1].split("\n## ", 1)[0]
+    return [
+        [cell.strip() for cell in line.strip().strip("|").split("|")]
+        for line in part.splitlines()
+        if line.startswith("| `")
+    ]
+
+
+def _seeds() -> dict[str, Any]:
+    return {s.id: s for s in load_config().seed_sources.sources}
+
+
+def test_seed_ids_match_sources_md() -> None:
+    ids = {row[0].strip("`") for row in _table_rows("## 1.") + _table_rows("## 2.")}
+    assert set(_seeds()) == ids
+
+
+def test_seed_evidence_matches_sources_md() -> None:
+    seeds = _seeds()
+    rows = _table_rows("## 1.")
+    assert len(rows) == 30
+    for sid, name, homepage, sections, owner, tier, paywalled in rows:
+        seed = seeds[sid.strip("`")]
+        assert seed.role == "evidence"
+        assert seed.name == name
+        assert seed.homepage == f"https://{homepage}"
+        expected_sections = list(SECTION_ORDER) if sections == "all five" else sections.split(", ")
+        assert seed.sections == expected_sections, sid
+        if owner == "*confirm*":
+            assert seed.confirm_owner, sid
+        elif owner.endswith("(*confirm*)"):
+            assert (seed.owner_group, seed.confirm_owner) == (owner.split()[0], True)
+        else:
+            assert (seed.owner_group, seed.confirm_owner) == (owner, False)
+        assert seed.tier == int(tier)
+        # "partly" and "yes" both mean facts come only from visible text (FR-SRC-09).
+        assert seed.paywalled is (not paywalled.startswith("no")), sid
+
+
+def test_seed_discovery_matches_sources_md() -> None:
+    seeds = _seeds()
+    rows = _table_rows("## 2.")
+    assert len(rows) == 20
+    for sid, name, _where, sections, category, owner in rows:
+        seed = seeds[sid.strip("`")]
+        assert seed.role == "discovery"
+        assert seed.name == name
+        assert seed.sections == sections.split(", "), sid
+        assert seed.category == category
+        assert seed.owner_group == owner
+
+
+# ---- Invalid files fail with the file and the field named -----------------------------------
+
+
+def _original(filename: str) -> dict[str, Any]:
+    data = yaml.safe_load((CONFIG_DIR / filename).read_text(encoding="utf-8"))
+    assert isinstance(data, dict)
+    return data
+
+
+def _dig(data: Any, path: tuple[Any, ...]) -> Any:
+    for key in path:
+        data = data[key]
+    return data
+
+
+def set_(path: tuple[Any, ...], value: Any) -> Callable[[dict[str, Any]], None]:
+    def apply(data: dict[str, Any]) -> None:
+        _dig(data, path[:-1])[path[-1]] = value
+
+    return apply
+
+
+def del_(path: tuple[Any, ...]) -> Callable[[dict[str, Any]], None]:
+    def apply(data: dict[str, Any]) -> None:
+        del _dig(data, path[:-1])[path[-1]]
+
+    return apply
+
+
+def append(path: tuple[Any, ...], value: Any) -> Callable[[dict[str, Any]], None]:
+    def apply(data: dict[str, Any]) -> None:
+        _dig(data, path).append(value)
+
+    return apply
+
+
+def _swap_first_sections(data: dict[str, Any]) -> None:
+    sections = data["sections"]
+    sections[0], sections[1] = sections[1], sections[0]
+
+
+def _company_blog_as_evidence(data: dict[str, Any]) -> None:
+    blog = next(s for s in data["sources"] if s["id"] == "openai-blog")
+    blog.update(role="evidence", tier=2)
+
+
+def _thin_world_coverage(data: dict[str, Any]) -> None:
+    keep = {"reuters", "ap"}
+    data["sources"] = [
+        s for s in data["sources"] if "world" not in s["sections"] or s["id"] in keep
+    ]
+
+
+def _duplicate_seed_id(data: dict[str, Any]) -> None:
+    data["sources"].append(dict(data["sources"][0]))
+
+
+def _evidence_without_tier(data: dict[str, Any]) -> None:
+    del data["sources"][0]["tier"]
+
+
+INVALID_CASES = [
+    # (file, mutation, fragments the message must contain)
+    ("schedule.yaml", del_(("timezone",)), ["timezone", "Field required"]),
+    ("schedule.yaml", set_(("retention_days",), "7"), ["retention_days", "valid integer"]),
+    ("schedule.yaml", set_(("retention_days",), 0), ["retention_days", "greater than 0"]),
+    ("schedule.yaml", set_(("colour",), "red"), ["colour", "Extra inputs are not permitted"]),
+    (
+        "schedule.yaml",
+        set_(("editions", "morning", "start"), 390),
+        ["editions.morning.start", "HH:MM"],
+    ),
+    ("schedule.yaml", set_(("editions", "morning", "cutoff"), "7:45"), ["editions.morning.cutoff"]),
+    (
+        "schedule.yaml",
+        set_(("editions", "morning", "cutoff"), "08:30"),
+        ["editions.morning", "start < cutoff < release"],
+    ),
+    (
+        "schedule.yaml",
+        set_(("editions", "evening", "start"), "07:55"),
+        ["editions", "before the evening build"],
+    ),
+    ("schedule.yaml", set_(("timezone",), "Mars/Olympus"), ["timezone", "unknown time zone"]),
+    ("schedule.yaml", set_(("watchdog_offset_min",), 5), ["watchdog_offset_min", "less than 0"]),
+    ("schedule.yaml", set_(("watchdog_offset_min",), -20), ["watchdog", "before the build cutoff"]),
+    ("schedule.yaml", set_(("steward", "time"), "07:00"), ["steward.time", "FR-SCH-05"]),
+    ("schedule.yaml", set_(("steward", "day"), "sunday"), ["steward.day"]),
+    ("sections.yaml", _swap_first_sections, ["FR-SEC-01"]),
+    (
+        "sections.yaml",
+        append(("sections", 3, "keywords"), "funding"),
+        ["'funding' appears more than once"],
+    ),
+    (
+        "sections.yaml",
+        set_(("important_top_n",), 9),
+        ["important_top_n must not exceed section_cap"],
+    ),
+    ("sections.yaml", set_(("scoring", "weights", "recency"), -1), ["scoring.weights.recency"]),
+    ("sections.yaml", set_(("sections", 0, "id"), "sport"), ["sections[0].id"]),
+    (
+        "providers.yaml",
+        set_(("chains", "write_story"), ["groq/big"]),
+        ["chains.write_story", "'groq/big'"],
+    ),
+    (
+        "providers.yaml",
+        set_(("chains", "review_story"), ["groq/main"]),
+        ["chains.review_story", "FR-AI-02"],
+    ),
+    (
+        "providers.yaml",
+        set_(("chains", "new_facts"), ["groq/main", "groq/main"]),
+        ["chains.new_facts", "more than once"],
+    ),
+    ("providers.yaml", del_(("chains", "judge_source")), ["chains.judge_source", "Field required"]),
+    (
+        "providers.yaml",
+        set_(("providers", "groq", "secrets"), ["gsk_live_abc123"]),
+        ["providers.groq.secrets[0]"],
+    ),
+    (
+        "providers.yaml",
+        set_(("providers", "groq", "base_url"), "http://api.groq.com"),
+        ["providers.groq.base_url", "https://"],
+    ),
+    (
+        "providers.yaml",
+        set_(("providers", "workers_ai", "secrets"), ["CF_AI_TOKEN"]),
+        ["providers.workers_ai", "{CF_ACCOUNT_ID}"],
+    ),
+    (
+        "providers.yaml",
+        set_(
+            ("providers", "openai"),
+            {"base_url": "https://x.example", "secrets": ["OPENAI_API_KEY"]},
+        ),
+        ["providers.openai (key)"],
+    ),
+    (
+        "providers.yaml",
+        set_(
+            ("models", "mistral/main"),
+            {"name": None, "limits": {"rpm": 0, "rpd": 0, "tpm": 0, "tpd": 0}},
+        ),
+        ["models.mistral/main", "'mistral'"],
+    ),
+    (
+        "providers.yaml",
+        set_(("models", "groq/main", "limits", "rpm"), -1),
+        ["models.groq/main.limits.rpm"],
+    ),
+    ("providers.yaml", set_(("models", "groq/main", "name"), ""), ["models.groq/main.name"]),
+    ("budget.yaml", set_(("edition_caps", "max_calls"), 100), ["max_calls"]),
+    ("budget.yaml", set_(("edition_caps", "max_tokens"), 1000), ["max_tokens"]),
+    ("budget.yaml", set_(("ladder", "safety_factor"), 1.5), ["ladder.safety_factor"]),
+    (
+        "budget.yaml",
+        del_(("steps_min", "a4_verifier")),
+        ["steps_min.a4_verifier", "Field required"],
+    ),
+    (
+        "budget.yaml",
+        set_(("steps_min", "a1_collector"), 8.5),
+        ["steps_min.a1_collector", "valid integer"],
+    ),
+    ("grouping.yaml", set_(("uncertain_min",), 0.9), ["uncertain_min must be below same_story"]),
+    ("grouping.yaml", set_(("same_story",), 1.2), ["same_story", "less than or equal to 1"]),
+    (
+        "grouping.yaml",
+        set_(("memory_match", "min_shared_entities"), 0),
+        ["memory_match.min_shared_entities"],
+    ),
+    (
+        "exclusions.yaml",
+        set_(("headline", "listicle_patterns"), ["(unclosed"]),
+        ["headline.listicle_patterns[0]", "invalid regular expression"],
+    ),
+    ("exclusions.yaml", set_(("url_path_patterns",), ["opinion"]), ["url_path_patterns[0]"]),
+    ("exclusions.yaml", append(("labels",), "Opinion"), ["labels", "more than once"]),
+    (
+        "exclusions.yaml",
+        append(("headline", "clickbait_phrases"), "Here's why"),
+        ["clickbait_phrases"],
+    ),
+    ("banned_words.yaml", set_(("words",), []), ["words", "at least 1"]),
+    ("banned_words.yaml", append(("words",), "   "), ["words[11]"]),
+    ("banned_words.yaml", append(("vague_openers",), "this"), ["vague_openers", "more than once"]),
+    (
+        "aliases.yaml",
+        set_(("aliases", "Amazon"), ["AWS"]),
+        ["'AWS' already names", "one entity only"],
+    ),
+    ("aliases.yaml", set_(("aliases", "amazon web services"), ["Amazon AWS"]), ["listed twice"]),
+    ("aliases.yaml", set_(("aliases", "Meta"), []), ["aliases.Meta"]),
+    (
+        "limits.yaml",
+        set_(("headline", "words", "min"), 20),
+        ["headline.words", "min must not exceed max"],
+    ),
+    ("limits.yaml", set_(("bullets", "count"), "3"), ["bullets.count", "valid integer"]),
+    ("fetch.yaml", set_(("user_agent",), "Mozilla/5.0"), ["user_agent"]),
+    ("fetch.yaml", set_(("timeouts", "connect_s"), 0), ["timeouts.connect_s"]),
+    ("fetch.yaml", set_(("tracking_params",), ["UTM_*"]), ["tracking_params[0]"]),
+    ("fetch.yaml", append(("tracking_params",), "ref"), ["tracking_params", "more than once"]),
+    ("seed_sources.yaml", _duplicate_seed_id, ["'reuters' appears more than once"]),
+    ("seed_sources.yaml", _company_blog_as_evidence, ["FR-SRC-03"]),
+    ("seed_sources.yaml", _evidence_without_tier, ["sources[0]", "tier"]),
+    ("seed_sources.yaml", _thin_world_coverage, ["'world'", "FR-STW-03"]),
+    (
+        "seed_sources.yaml",
+        set_(("sources", 0, "homepage"), "http://reuters.com"),
+        ["sources[0].homepage", "https://"],
+    ),
+    ("seed_sources.yaml", set_(("sources", 0, "language"), "de"), ["sources[0].language"]),
+    ("seed_sources.yaml", set_(("sources", 0, "sections"), ["sport"]), ["sources[0].sections[0]"]),
+    (
+        "seed_sources.yaml",
+        set_(("sources", 0, "sections"), ["world", "world"]),
+        ["sources[0]", "more than once"],
+    ),
+    ("seed_sources.yaml", set_(("sources", 0, "id"), "Reuters"), ["sources[0].id"]),
+    ("seed_sources.yaml", set_(("sources", 0, "paywalled"), "partly"), ["sources[0].paywalled"]),
+    ("seed_sources.yaml", set_(("sources", 0, "tier"), 3), ["sources[0].tier"]),
+]
+
+
+@pytest.mark.parametrize(("filename", "mutate", "fragments"), INVALID_CASES)
+def test_invalid_file_fails_naming_file_and_field(
+    tmp_path: Path,
+    filename: str,
+    mutate: Callable[[dict[str, Any]], None],
+    fragments: list[str],
+) -> None:
+    data = _original(filename)
+    mutate(data)
+    path = tmp_path / filename
+    path.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+    model = next(model for name, model in CONFIG_FILES.values() if name == filename)
+
+    with pytest.raises(ConfigError) as caught:
+        load_file(path, model)
+
+    message = str(caught.value)
+    assert str(path) in message
+    for fragment in fragments:
+        assert fragment in message
+
+
+# ---- Unreadable or malformed YAML ------------------------------------------------------------
+
+YAML_CASES = [
+    ("timezone: [Asia/Kolkata\n", ["invalid YAML", "line 2"]),
+    ("timezone: Asia/Kolkata\ntimezone: UTC\n", ["duplicate key 'timezone'", "line 2, column 1"]),
+    ("steward:\n  day: sun\n  day: mon\n", ["duplicate key 'day'", "line 3"]),
+    ("sources:\n  - id: a\n    id: b\n", ["duplicate key 'id'", "line 3"]),
+    ("", ["file is empty"]),
+    ("# only a comment\n", ["file is empty"]),
+    ("- a\n- b\n", ["top level must be a mapping", "list"]),
+    ("just text\n", ["top level must be a mapping", "str"]),
+    ("a: !!python/object/apply:os.system ['echo hi']\n", ["invalid YAML"]),
+    ("? [a, b]\n: 1\n", ["invalid YAML", "unhashable"]),
+]
+
+
+@pytest.mark.parametrize(("text", "fragments"), YAML_CASES)
+def test_bad_yaml_fails_naming_file(tmp_path: Path, text: str, fragments: list[str]) -> None:
+    path = tmp_path / "schedule.yaml"
+    path.write_text(text, encoding="utf-8")
+
+    with pytest.raises(ConfigError) as caught:
+        load_file(path, StrictModel)
+
+    message = str(caught.value)
+    assert message.startswith(str(path))
+    for fragment in fragments:
+        assert fragment in message
+
+
+def test_missing_file(tmp_path: Path) -> None:
+    with pytest.raises(ConfigError, match=r"schedule\.yaml: file not found"):
+        load_file(tmp_path / "schedule.yaml", StrictModel)
+
+
+def test_file_not_utf8(tmp_path: Path) -> None:
+    path = tmp_path / "aliases.yaml"
+    path.write_bytes(b"aliases: {\xff: [x]}\n")
+    with pytest.raises(ConfigError, match=r"aliases\.yaml: not valid UTF-8"):
+        load_file(path, StrictModel)
+
+
+def test_unreadable_file(tmp_path: Path) -> None:
+    path = tmp_path / "fetch.yaml"
+    path.mkdir()
+    with pytest.raises(ConfigError, match=r"fetch\.yaml: cannot read file"):
+        load_file(path, StrictModel)
+
+
+def test_errors_at_top_level_are_labelled(tmp_path: Path) -> None:
+    path = tmp_path / "x.yaml"
+    path.write_text("a: 1\n", encoding="utf-8")
+    with pytest.raises(ConfigError) as caught:
+        load_file(path, StrictModel)
+    assert "a: Extra inputs are not permitted" in str(caught.value)
+
+
+# ---- The whole config directory ---------------------------------------------------------------
+
+
+@pytest.fixture
+def config_copy(tmp_path: Path) -> Path:
+    target = tmp_path / "config"
+    shutil.copytree(CONFIG_DIR, target)
+    return target
+
+
+def _rewrite(config_dir: Path, filename: str, mutate: Callable[[dict[str, Any]], None]) -> None:
+    data = _original(filename)
+    mutate(data)
+    (config_dir / filename).write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+
+
+def test_copied_config_loads(config_copy: Path) -> None:
+    assert isinstance(load_config(config_copy), Config)
+
+
+def test_every_invalid_file_is_reported(config_copy: Path) -> None:
+    _rewrite(config_copy, "limits.yaml", del_(("bullets",)))
+    (config_copy / "fetch.yaml").unlink()
+
+    with pytest.raises(ConfigError) as caught:
+        load_config(config_copy)
+
+    message = str(caught.value)
+    assert "limits.yaml" in message
+    assert "bullets: Field required" in message
+    assert "fetch.yaml: file not found" in message
+
+
+CROSS_FILE_CASES = [
+    (
+        "budget.yaml",
+        set_(("steps_min", "a4_verifier"), 30),
+        ["budget.yaml steps_min total", "build window in schedule.yaml (75 min)"],
+    ),
+    (
+        "schedule.yaml",
+        set_(("editions", "evening", "cutoff"), "18:30"),
+        ["exceeds the evening build window", "(60 min)"],
+    ),
+    (
+        "budget.yaml",
+        set_(("fallback_before_cutoff_min",), 75),
+        ["fallback_before_cutoff_min must be shorter than the morning build window"],
+    ),
+    (
+        "sections.yaml",
+        set_(("section_cap",), 5),
+        ["short_brief_from_rank must not exceed section_cap"],
+    ),
+]
+
+
+@pytest.mark.parametrize(("filename", "mutate", "fragments"), CROSS_FILE_CASES)
+def test_files_that_disagree_fail(
+    config_copy: Path,
+    filename: str,
+    mutate: Callable[[dict[str, Any]], None],
+    fragments: list[str],
+) -> None:
+    _rewrite(config_copy, filename, mutate)
+
+    with pytest.raises(ConfigError) as caught:
+        load_config(config_copy)
+
+    message = str(caught.value)
+    assert str(config_copy) in message
+    for fragment in fragments:
+        assert fragment in message

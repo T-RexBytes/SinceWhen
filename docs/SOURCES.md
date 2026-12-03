@@ -6,6 +6,8 @@ The starting list the Source Steward turns into the first registry (setup mode, 
 
 **Owner groups** marked *confirm* are checked by the Steward at setup (publisher "About" pages). Getting them right matters: same-owner outlets count as **one** independent source (FR-SRC-05).
 
+**In `seed_sources.yaml`**, an owner group marked *confirm* has `confirm_owner: true` (it is written as the outlet's own name until confirmed), and Paywalled "partly" and "yes" are both `paywalled: true` (facts are confirmed only from visible text, FR-SRC-09), with the difference kept in `notes`. A test checks that the file matches the tables below.
+
 ---
 
 ## 1. Evidence sources
@@ -68,28 +70,30 @@ Nature and Scientific American share an owner group, so together they count as o
 
 Help notice stories and count toward "found in 2+ places". **Never** evidence, **never** shown to readers, **never** confirm facts (FR-SRC-02).
 
-| id | Name | Where | Sections | Category |
-|---|---|---|---|---|
-| `hn` | Hacker News | Official API: top stories + Show HN | tools_agents, tech, research | community |
-| `r-opencode` | r/opencode | Public subreddit feed | tools_agents | community |
-| `r-antigravity` | r/google_antigravity | Public subreddit feed | tools_agents | community |
-| `r-localllama` | r/LocalLLaMA | Public subreddit feed | tools_agents, research | community |
-| `r-machinelearning` | r/MachineLearning | Public subreddit feed | research | community |
-| `gh-trending` | GitHub trending | Page read | tools_agents | community |
-| `arxiv-ai` | arXiv cs.AI | arXiv listing/API | research | preprint |
-| `arxiv-cl` | arXiv cs.CL | arXiv listing/API | research | preprint |
-| `arxiv-lg` | arXiv cs.LG | arXiv listing/API | research | preprint |
-| `openai-blog` | OpenAI news | openai.com/news | tools_agents, tech | company_blog |
-| `anthropic-blog` | Anthropic news | anthropic.com/news | tools_agents, tech | company_blog |
-| `google-blog` | Google blog (AI) | blog.google | tools_agents, tech | company_blog |
-| `deepmind-blog` | Google DeepMind blog | deepmind.google | research, tools_agents | company_blog |
-| `meta-ai-blog` | Meta AI blog | ai.meta.com/blog | research, tools_agents | company_blog |
-| `microsoft-blog` | Microsoft blogs | blogs.microsoft.com | tech, tools_agents | company_blog |
-| `aws-blog` | AWS / Amazon news | aws.amazon.com/blogs, aboutamazon.com | tech, tools_agents | company_blog |
-| `nvidia-blog` | NVIDIA blog | blogs.nvidia.com | tech | company_blog |
-| `hf-blog` | Hugging Face blog | huggingface.co/blog | tools_agents, research | company_blog |
-| `mistral-blog` | Mistral AI news | mistral.ai/news | tools_agents | company_blog |
-| `github-blog` | GitHub blog | github.blog | tools_agents | company_blog |
+| id | Name | Where | Sections | Category | Owner group |
+|---|---|---|---|---|---|
+| `hn` | Hacker News | Official API: top stories + Show HN | tools_agents, tech, research | community | y-combinator |
+| `r-opencode` | r/opencode | Public subreddit feed | tools_agents | community | reddit |
+| `r-antigravity` | r/google_antigravity | Public subreddit feed | tools_agents | community | reddit |
+| `r-localllama` | r/LocalLLaMA | Public subreddit feed | tools_agents, research | community | reddit |
+| `r-machinelearning` | r/MachineLearning | Public subreddit feed | research | community | reddit |
+| `gh-trending` | GitHub trending | Page read | tools_agents | community | microsoft |
+| `arxiv-ai` | arXiv cs.AI | arXiv listing/API | research | preprint | arxiv |
+| `arxiv-cl` | arXiv cs.CL | arXiv listing/API | research | preprint | arxiv |
+| `arxiv-lg` | arXiv cs.LG | arXiv listing/API | research | preprint | arxiv |
+| `openai-blog` | OpenAI news | openai.com/news | tools_agents, tech | company_blog | openai |
+| `anthropic-blog` | Anthropic news | anthropic.com/news | tools_agents, tech | company_blog | anthropic |
+| `google-blog` | Google blog (AI) | blog.google | tools_agents, tech | company_blog | google |
+| `deepmind-blog` | Google DeepMind blog | deepmind.google | research, tools_agents | company_blog | google |
+| `meta-ai-blog` | Meta AI blog | ai.meta.com/blog | research, tools_agents | company_blog | meta |
+| `microsoft-blog` | Microsoft blogs | blogs.microsoft.com | tech, tools_agents | company_blog | microsoft |
+| `aws-blog` | AWS / Amazon news | aws.amazon.com/blogs, aboutamazon.com | tech, tools_agents | company_blog | amazon |
+| `nvidia-blog` | NVIDIA blog | blogs.nvidia.com | tech | company_blog | nvidia |
+| `hf-blog` | Hugging Face blog | huggingface.co/blog | tools_agents, research | company_blog | hugging-face |
+| `mistral-blog` | Mistral AI news | mistral.ai/news | tools_agents | company_blog | mistral-ai |
+| `github-blog` | GitHub blog | github.blog | tools_agents | company_blog | microsoft |
+
+Owner groups merge discovery sources run by one company (same owner = one place, FR-SRC-05): the four subreddits are one place (Reddit), the three arXiv listings one (arXiv), Google and Google DeepMind one (Google), and GitHub trending, the GitHub blog and Microsoft's blogs one (Microsoft, GitHub's owner).
 
 Subreddits and GitHub trending may block requests from cloud servers. They are discovery only, so losing them never breaks an edition.
 

@@ -1,0 +1,21 @@
+# Fetching feeds and pages (TRD §12, docs/blocks/a1-collector.md).
+# HTTPS only, never redirected to http, and unsafe XML rejected: those are fixed in code.
+
+# Contact URL: the GitHub Pages mirror (FR-PUB-04) until the main pages.dev subdomain is
+# chosen (OPEN-02); both serve the same About page.
+user_agent: "SinceWhenBot/1.0 (+https://t-rexbytes.github.io/SinceWhen/#/about)"
+
+# At most one request per domain every this many seconds.
+per_domain_interval_s: 2
+
+timeouts:
+  connect_s: 10
+  read_s: 20
+
+max_response_bytes: 5000000   # 5 MB
+max_feed_items: 300
+max_redirects: 5
+max_parallel_sources: 8
+
+# Query parameters removed when normalising URLs; a trailing * matches any suffix.
+tracking_params: [utm_*, fbclid, gclid, ref]

@@ -1,0 +1,22 @@
+# Text limits (PRD §7 and FR-CNT-03/04/05, FR-SRC-08; TRD §4.5, §7.9).
+
+headline:
+  words: {min: 6, max: 14}
+  max_chars: 90
+
+bullets:
+  count: 3          # exactly 3 (FR-CNT-01)
+  max_sentences: 1
+  max_chars: 140
+
+# Full brief (quality levels 0-1).
+brief:
+  what: {min: 60, max: 120}   # words
+  why: {min: 40, max: 90}     # words
+
+# Short brief (quality level 2): shorter What, no Why.
+short_brief:
+  what: {min: 30, max: 60}    # words
+
+# One-line reason each published source was used (sources[].why).
+source_reason_max_chars: 100
