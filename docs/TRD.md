@@ -608,6 +608,8 @@ A `FakeProvider` returns fixture responses by job and input hash; it can simulat
 | `pipeline/agents/`, `orchestrator.py`, `ai/` | ≥ 80% |
 | `site/src/` (unit) | ≥ 80% |
 
+Each row is one gate on the combined line coverage of its paths. `ci.yml` (§9.5) enforces the Python rows with `tests/coverage_gates.py` after `pytest --cov --cov-report=json`, and the site row with Vitest's `coverage.thresholds` (`npm run test:coverage`). A row whose files have no statements yet passes; a row that matches no file fails.
+
 ---
 
 ## 16. Local development
