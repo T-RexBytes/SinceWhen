@@ -1,0 +1,51 @@
+[project]
+name = "since-when"
+version = "0.1.0"
+description = "Since When: a free, fully automated newspaper that prints only stories independent sources confirm."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+# Runtime stack: TRD §1.1. Exact versions are pinned in uv.lock.
+dependencies = [
+    "pydantic>=2",
+    "httpx[http2]",
+    "feedparser",
+    "defusedxml",
+    "trafilatura",
+    "rapidfuzz",
+    "sentence-transformers",
+    # CPU build only (TRD §1.1: embeddings run on CPU). Listed directly so the
+    # CPU wheel index below applies; sentence-transformers needs it anyway.
+    "torch",
+    "spacy",
+    "en-core-web-sm",
+    "pyyaml",
+    "tenacity",
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+    "mypy",
+    "pytest",
+    "pytest-cov",
+    "hypothesis",
+]
+
+[tool.uv]
+# The pipeline runs as `python -m pipeline` from the repository root; it is not
+# built or published as a distribution.
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

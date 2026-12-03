@@ -1,0 +1,41 @@
+# Secrets (names only live in .env.example; TRD §14)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Node / site / worker
+node_modules/
+site/dist/
+site/coverage/
+site/test-results/
+site/playwright-report/
+worker/trigger/.wrangler/
+
+# Local checkout of the data branch (stores live on the `data` branch, not main)
+/data/
+
+# Local model caches
+.cache/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code local state
+.claude/worktrees/
+.claude/settings.local.json

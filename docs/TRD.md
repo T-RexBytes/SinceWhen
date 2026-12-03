@@ -42,12 +42,13 @@ Exact versions are pinned at M0 in lock files (`uv.lock`, `package-lock.json`) u
 | `mypy` (strict) | Type checking |
 | `pytest`, `pytest-cov`, `hypothesis` | Tests, coverage, property tests (number normalisation) |
 | `pydantic` v2 | Schemas and validation |
-| `httpx` | HTTP client (timeouts, size limits, HTTP/2) |
+| `httpx[http2]` | HTTP client (timeouts, size limits, HTTP/2; the `http2` extra adds `h2`) |
 | `feedparser` | RSS/Atom parsing |
 | `defusedxml` | Rejects unsafe XML before parsing |
 | `trafilatura` | Article text extraction |
 | `rapidfuzz` | Fuzzy string matching |
 | `sentence-transformers` + a small English embedding model (e.g. `all-MiniLM-L6-v2`), run on CPU | Local embeddings (AR §7.3) |
+| `torch`, CPU build only | Required by `sentence-transformers`. Listed directly in `pyproject.toml` so `uv` takes it from the PyTorch CPU wheel index, which keeps CUDA packages (several GB) out of CI |
 | `spacy` + `en_core_web_sm` | Local entity extraction |
 | `pyyaml` | Config files |
 | `tenacity` | Retry with backoff |

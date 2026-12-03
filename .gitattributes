@@ -1,0 +1,6 @@
+# Keep LF line endings in the repository and working copies on every OS,
+# so CI on Linux and local work on Windows see identical files.
+* text=auto eol=lf
+
+*.woff2 binary
+*.png binary
