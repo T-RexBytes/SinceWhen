@@ -1,0 +1,63 @@
+# AI providers, models and the chain of models for each job (AR §6, TRD §6, docs/blocks/ai-layer.md).
+#
+# PLACEHOLDERS: the owner fills this in at setup (RUNBOOK §3, task T-M0-08):
+#   - each model's `name`: the strongest model on that provider's free tier at the time;
+#   - each model's `limits`: measured from the provider's console.
+# Until then every model has `name: null` and zero limits, so the router treats it as
+# unavailable and stories use the plain fallback text (FR-AI-04). Nothing here is a real limit.
+#
+# `secrets` are the NAMES of GitHub Actions secrets or environment variables (TRD §14),
+# never their values. `{NAME}` in a base_url is filled from that secret at run time.
+# Base URLs are the providers' OpenAI-compatible endpoints; check them at setup.
+# `reset_tz`: the zone whose midnight resets the provider's daily limits (default UTC).
+
+providers:
+  gemini:
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    secrets: [GEMINI_API_KEY]
+    reset_tz: America/Los_Angeles
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    secrets: [GROQ_API_KEY]
+    reset_tz: UTC
+  github_models:
+    base_url: https://models.github.ai/inference
+    secrets: [GITHUB_TOKEN]   # the workflow's built-in token, with `models: read`
+    reset_tz: UTC
+  workers_ai:
+    base_url: https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai/v1
+    secrets: [CF_AI_TOKEN, CF_ACCOUNT_ID]
+    reset_tz: UTC
+
+# Keys are "<provider>/<slot>". Gemini has two models, A and B, whose daily limits count
+# separately (AR §6.2). rpm/rpd = requests per minute/day; tpm/tpd = tokens per minute/day.
+models:
+  gemini/model-a:
+    name: null   # SET AT SETUP
+    limits: {rpm: 0, rpd: 0, tpm: 0, tpd: 0}
+  gemini/model-b:
+    name: null   # SET AT SETUP
+    limits: {rpm: 0, rpd: 0, tpm: 0, tpd: 0}
+  groq/main:
+    name: null   # SET AT SETUP
+    limits: {rpm: 0, rpd: 0, tpm: 0, tpd: 0}
+  github_models/main:
+    name: null   # SET AT SETUP
+    limits: {rpm: 0, rpd: 0, tpm: 0, tpd: 0}
+  workers_ai/main:
+    name: null   # SET AT SETUP
+    limits: {rpm: 0, rpd: 0, tpm: 0, tpd: 0}
+
+# First model with capacity wins; on failure the next one is tried (FR-AI-01).
+# AR §6.2 names only the provider for most backups; Gemini backups use model A.
+chains:
+  gate_unsure: [groq/main, workers_ai/main, gemini/model-a]
+  group_confirm: [groq/main, gemini/model-a, github_models/main]
+  extract_facts: [gemini/model-a, github_models/main, groq/main]
+  new_facts: [gemini/model-b, github_models/main, groq/main]
+  section_tiebreak: [groq/main, gemini/model-a]
+  write_story: [gemini/model-b, github_models/main, groq/main]
+  # Never the provider that wrote the story (FR-AI-02): the router skips it.
+  review_story: [github_models/main, groq/main]
+  # Steward, weekly, on leftover quota before the Gemini reset (AR §7.2).
+  judge_source: [gemini/model-b, github_models/main]

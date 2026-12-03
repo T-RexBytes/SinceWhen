@@ -1,0 +1,10 @@
+# Known names for the same entity (TRD §7.5). Used by grouping and the Auditor's
+# name checks. Canonical name -> other names. Matching ignores case. A name may map to
+# one entity only. Add an alias only when the names are unambiguous.
+
+aliases:
+  Amazon Web Services: [AWS]
+  Google DeepMind: [DeepMind]
+  European Union: [EU]
+  United States: [US, U.S.]
+  United Kingdom: [UK, U.K.]

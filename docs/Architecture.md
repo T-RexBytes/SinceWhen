@@ -145,7 +145,8 @@ SinceWhen/                        (main branch: code)
 │   ├── sections.yaml             Sections, caps, ranking weights (PF §6.6)
 │   ├── providers.yaml            Provider chains per job, limits (§6)
 │   ├── budget.yaml               AI budget, quality ladder thresholds (§7)
-│   └── seed_sources.yaml         Starting registry (PF §14)
+│   ├── seed_sources.yaml         Starting registry (PF §14)
+│   └── …                         Rule settings and fetch limits (full list: TRD §8)
 ├── site/                         Static reader site (PF §10)
 └── docs/
     ├── IDEA.md

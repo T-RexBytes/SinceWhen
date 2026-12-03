@@ -1,0 +1,44 @@
+# Items that are never news (PRD FR-SRC-04, TRD §7.1, docs/blocks/a2-gatekeeper.md).
+# A URL pattern or label is a strong signal: the item is dropped. A headline pattern alone
+# is a weak signal: the item is unsure and goes to the gate_unsure AI job (dropped if AI is
+# unavailable). Headlines ending in "?" are always a weak signal (rule in code). Matching
+# ignores case.
+
+# Path segments in an item's URL.
+url_path_patterns:
+  - /opinion/
+  - /opinions/
+  - /comment/
+  - /commentisfree/
+  - /analysis/
+  - /editorial/
+  - /sponsored/
+  - /partner/
+  - /live/
+  - /podcast/
+  - /video/
+  - /quiz/
+
+# Feed category or section labels.
+labels:
+  - opinion
+  - analysis
+  - comment
+  - entertainment
+  - lifestyle
+  - sponsored
+  - advertorial
+
+headline:
+  # Listicle openers such as "10 things..." (Python regular expressions).
+  listicle_patterns:
+    - '(?i)^\d+\s+(things|ways|reasons|tips|tricks|facts|signs|secrets|lessons|mistakes)\b'
+  # Phrases that withhold the point to get clicks (PROMPTS.md §1).
+  clickbait_phrases:
+    - you won't believe
+    - this one trick
+    - what happened next
+    - will blow your mind
+    - here's why
+    - here's what
+    - everything you need to know

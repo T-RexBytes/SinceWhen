@@ -1,0 +1,56 @@
+# Sections, caps and ranking (PRD FR-SEC-01..05, PF §6.6, TRD §7.7, docs/blocks/a6-editor.md).
+
+# Fixed order (FR-SEC-01); Trending comes first and Forming last, outside this list.
+# `keywords` place a story by rule: when Industry & Policy and Tech keywords both appear,
+# Industry & Policy wins (FR-SEC-05). World has none: it takes stories that are not
+# tech-related and come from world-news sources.
+sections:
+  - id: world
+    title: World News
+    keywords: []
+  - id: tools_agents
+    title: Tools & Agents
+    keywords: [agents, coding assistants, plugins, skills, SDKs, developer tools]
+  - id: research
+    title: Research
+    keywords: [paper, study, researchers, preprint, journal]
+  - id: tech
+    title: Tech News
+    keywords: [launches, releases, ships, unveils, outage, update, rolls out]
+  - id: industry_policy
+    title: Industry & Policy
+    keywords:
+      - funding
+      - raises
+      - acquires
+      - acquisition
+      - earnings
+      - revenue
+      - lawsuit
+      - sues
+      - court
+      - ruling
+      - regulation
+      - regulator
+      - fine
+      - antitrust
+      - ban
+      - policy
+
+trending_size: 5      # top stories across all sections (FR-SEC-02)
+section_cap: 8        # at most per section, never padded (FR-SEC-03)
+forming_cap: 5        # at most in Forming (FR-SEC-04)
+important_top_n: 3    # Trending or top 3 of its section = important (FR-CON-01)
+
+# score = w1*independent_count + w2*places_found + w3*recency
+#       + w4*update_of_important + w5*confirmed_facts
+# recency = exp(-hours_since_first_seen / recency_hours). Ties go to the earlier first_seen.
+# The docs don't set the weights: they start equal and are tuned from Run Logs (RUNBOOK §6.3).
+scoring:
+  weights:
+    independent_count: 1.0
+    places_found: 1.0
+    recency: 1.0
+    update_of_important: 1.0
+    confirmed_facts: 1.0
+  recency_hours: 24

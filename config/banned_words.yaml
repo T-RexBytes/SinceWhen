@@ -1,0 +1,23 @@
+# Headline rules (PRD FR-CNT-02, TRD §7.8, PROMPTS.md §6). Matching ignores case.
+
+# Loaded and hype words: a headline containing any of these fails (rule 3).
+words:
+  - shocking
+  - stunning
+  - game-changing
+  - revolutionary
+  - insane
+  - destroys
+  - slams
+  - epic
+  - mind-blowing
+  - you won't believe
+  - changes everything
+
+# Vague openers: a headline must start with a concrete subject, not these (rule 7).
+vague_openers:
+  - This
+  - Here's
+  - Why
+  - How
+  - What

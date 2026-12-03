@@ -1,0 +1,594 @@
+# Starting Source Registry (docs/SOURCES.md, PF §14). The Source Steward turns this into
+# registry/sources.json in setup mode (T-M1-06) and maintains the registry after that
+# (FR-SRC-07): this file is not edited to manage sources day to day.
+#
+# Fields follow the Source schema (TRD §4.1). Not set here, on purpose:
+#   - feed_url: the Steward finds and tests each feed from the homepage (SOURCES.md);
+#   - reason_accepted, added_at, health: written by the Steward.
+# confirm_owner: true = the owner group is marked *confirm* in SOURCES.md; until the
+#   Steward confirms it, the outlet counts as its own owner group.
+# paywalled: true for "partly" and "yes" in SOURCES.md (the stricter reading: facts are
+#   confirmed only from visible text, FR-SRC-09); `notes` keeps the distinction.
+# kind: evidence and company blogs are read from RSS/Atom feeds; other discovery
+#   sources as SOURCES.md §2 "Where" says.
+# Discovery owner groups (SOURCES.md §2) merge sources run by one company: same owner,
+#   one place (FR-SRC-05).
+
+sources:
+
+  # ---- Evidence (SOURCES.md §1) ----
+
+  # 1.1 Wire services and major general outlets
+  - id: reuters
+    name: Reuters
+    homepage: https://reuters.com
+    kind: rss
+    role: evidence
+    category: wire
+    sections: [world, tools_agents, research, tech, industry_policy]
+    owner_group: thomson-reuters
+    tier: 1
+    paywalled: false
+    language: en
+  - id: ap
+    name: Associated Press
+    homepage: https://apnews.com
+    kind: rss
+    role: evidence
+    category: wire
+    sections: [world, tools_agents, research, tech, industry_policy]
+    owner_group: associated-press
+    tier: 1
+    paywalled: false
+    language: en
+  - id: afp
+    name: "AFP (English)"
+    homepage: https://afp.com
+    kind: rss
+    role: evidence
+    category: wire
+    sections: [world]
+    owner_group: afp
+    tier: 1
+    paywalled: false
+    language: en
+  - id: bbc
+    name: BBC News
+    homepage: https://bbc.com/news
+    kind: rss
+    role: evidence
+    category: general
+    sections: [world, tech, research]
+    owner_group: bbc
+    tier: 1
+    paywalled: false
+    language: en
+  - id: guardian
+    name: The Guardian
+    homepage: https://theguardian.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [world, tech, industry_policy]
+    owner_group: guardian-media-group
+    tier: 1
+    paywalled: false
+    language: en
+  - id: npr
+    name: NPR
+    homepage: https://npr.org
+    kind: rss
+    role: evidence
+    category: general
+    sections: [world, tech]
+    owner_group: npr
+    tier: 1
+    paywalled: false
+    language: en
+  - id: dw
+    name: Deutsche Welle
+    homepage: https://dw.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [world]
+    owner_group: dw
+    tier: 1
+    paywalled: false
+    language: en
+  - id: thehindu
+    name: The Hindu
+    homepage: https://thehindu.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [world, industry_policy]
+    owner_group: the-hindu-group
+    tier: 1
+    paywalled: true
+    language: en
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: indianexpress
+    name: The Indian Express
+    homepage: https://indianexpress.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [world, tech]
+    owner_group: indian-express-group
+    tier: 1
+    paywalled: true
+    language: en
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+
+  # 1.2 Established tech press
+  - id: arstechnica
+    name: Ars Technica
+    homepage: https://arstechnica.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech, tools_agents, research]
+    owner_group: conde-nast
+    tier: 2
+    paywalled: false
+    language: en
+  - id: wired
+    name: Wired
+    homepage: https://wired.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech, tools_agents]
+    owner_group: conde-nast
+    tier: 2
+    paywalled: true
+    language: en
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: theverge
+    name: The Verge
+    homepage: https://theverge.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech, tools_agents]
+    owner_group: vox-media
+    confirm_owner: true
+    tier: 2
+    paywalled: true
+    language: en
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: techcrunch
+    name: TechCrunch
+    homepage: https://techcrunch.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech, tools_agents, industry_policy]
+    owner_group: techcrunch
+    confirm_owner: true
+    tier: 2
+    paywalled: false
+    language: en
+  - id: theregister
+    name: The Register
+    homepage: https://theregister.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech, tools_agents]
+    owner_group: the-register
+    confirm_owner: true
+    tier: 2
+    paywalled: false
+    language: en
+  - id: venturebeat
+    name: VentureBeat
+    homepage: https://venturebeat.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tools_agents, tech]
+    owner_group: venturebeat
+    confirm_owner: true
+    tier: 2
+    paywalled: false
+    language: en
+  - id: infoq
+    name: InfoQ
+    homepage: https://infoq.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tools_agents]
+    owner_group: infoq
+    confirm_owner: true
+    tier: 2
+    paywalled: false
+    language: en
+  - id: thenewstack
+    name: The New Stack
+    homepage: https://thenewstack.io
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tools_agents]
+    owner_group: the-new-stack
+    confirm_owner: true
+    tier: 2
+    paywalled: false
+    language: en
+  - id: ieeespectrum
+    name: IEEE Spectrum
+    homepage: https://spectrum.ieee.org
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech, research]
+    owner_group: ieee
+    tier: 2
+    paywalled: false
+    language: en
+  - id: mittr
+    name: MIT Technology Review
+    homepage: https://technologyreview.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech, research, tools_agents]
+    owner_group: mit
+    tier: 2
+    paywalled: true
+    language: en
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+
+  # 1.3 Business, industry and policy
+  - id: cnbc
+    name: CNBC
+    homepage: https://cnbc.com
+    kind: rss
+    role: evidence
+    category: business
+    sections: [industry_policy, tech]
+    owner_group: cnbc
+    confirm_owner: true
+    tier: 1
+    paywalled: false
+    language: en
+  - id: axios
+    name: Axios
+    homepage: https://axios.com
+    kind: rss
+    role: evidence
+    category: business
+    sections: [industry_policy, tech]
+    owner_group: axios
+    confirm_owner: true
+    tier: 2
+    paywalled: false
+    language: en
+  - id: politico
+    name: "Politico (technology)"
+    homepage: https://politico.com
+    kind: rss
+    role: evidence
+    category: business
+    sections: [industry_policy]
+    owner_group: politico
+    confirm_owner: true
+    tier: 2
+    paywalled: true
+    language: en
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: mint
+    name: Mint
+    homepage: https://livemint.com
+    kind: rss
+    role: evidence
+    category: business
+    sections: [industry_policy, tech]
+    owner_group: mint
+    confirm_owner: true
+    tier: 1
+    paywalled: true
+    language: en
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: bloomberg
+    name: Bloomberg
+    homepage: https://bloomberg.com
+    kind: rss
+    role: evidence
+    category: business
+    sections: [industry_policy]
+    owner_group: bloomberg
+    tier: 1
+    paywalled: true
+    language: en
+    notes: "Paywalled: headline and excerpt only (FR-SRC-09)."
+  - id: ft
+    name: Financial Times
+    homepage: https://ft.com
+    kind: rss
+    role: evidence
+    category: business
+    sections: [industry_policy]
+    owner_group: ft
+    confirm_owner: true
+    tier: 1
+    paywalled: true
+    language: en
+    notes: "Paywalled: headline and excerpt only (FR-SRC-09)."
+
+  # 1.4 Science and research publications
+  - id: nature
+    name: "Nature (news)"
+    homepage: https://nature.com
+    kind: rss
+    role: evidence
+    category: science
+    sections: [research]
+    owner_group: springer-nature
+    tier: 2
+    paywalled: true
+    language: en
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: science
+    name: "Science (news)"
+    homepage: https://science.org
+    kind: rss
+    role: evidence
+    category: science
+    sections: [research]
+    owner_group: aaas
+    tier: 2
+    paywalled: true
+    language: en
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: newscientist
+    name: New Scientist
+    homepage: https://newscientist.com
+    kind: rss
+    role: evidence
+    category: science
+    sections: [research]
+    owner_group: new-scientist
+    confirm_owner: true
+    tier: 2
+    paywalled: true
+    language: en
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: quanta
+    name: Quanta Magazine
+    homepage: https://quantamagazine.org
+    kind: rss
+    role: evidence
+    category: science
+    sections: [research]
+    owner_group: simons-foundation
+    tier: 2
+    paywalled: false
+    language: en
+  - id: sciam
+    name: Scientific American
+    homepage: https://scientificamerican.com
+    kind: rss
+    role: evidence
+    category: science
+    sections: [research]
+    owner_group: springer-nature
+    tier: 2
+    paywalled: true
+    language: en
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+
+  # ---- Discovery (SOURCES.md §2): never evidence, never shown, never confirm facts ----
+  - id: hn
+    name: Hacker News
+    homepage: https://news.ycombinator.com
+    kind: api
+    role: discovery
+    category: community
+    sections: [tools_agents, tech, research]
+    owner_group: y-combinator
+    paywalled: false
+    language: en
+    notes: "Official API: top stories + Show HN."
+  - id: r-opencode
+    name: "r/opencode"
+    homepage: https://www.reddit.com/r/opencode
+    kind: rss
+    role: discovery
+    category: community
+    sections: [tools_agents]
+    owner_group: reddit
+    paywalled: false
+    language: en
+    notes: Public subreddit feed.
+  - id: r-antigravity
+    name: "r/google_antigravity"
+    homepage: https://www.reddit.com/r/google_antigravity
+    kind: rss
+    role: discovery
+    category: community
+    sections: [tools_agents]
+    owner_group: reddit
+    paywalled: false
+    language: en
+    notes: Public subreddit feed.
+  - id: r-localllama
+    name: "r/LocalLLaMA"
+    homepage: https://www.reddit.com/r/LocalLLaMA
+    kind: rss
+    role: discovery
+    category: community
+    sections: [tools_agents, research]
+    owner_group: reddit
+    paywalled: false
+    language: en
+    notes: Public subreddit feed.
+  - id: r-machinelearning
+    name: "r/MachineLearning"
+    homepage: https://www.reddit.com/r/MachineLearning
+    kind: rss
+    role: discovery
+    category: community
+    sections: [research]
+    owner_group: reddit
+    paywalled: false
+    language: en
+    notes: Public subreddit feed.
+  - id: gh-trending
+    name: GitHub trending
+    homepage: https://github.com/trending
+    kind: page
+    role: discovery
+    category: community
+    sections: [tools_agents]
+    owner_group: microsoft
+    paywalled: false
+    language: en
+    notes: Page read.
+  - id: arxiv-ai
+    name: arXiv cs.AI
+    homepage: https://arxiv.org/list/cs.AI/recent
+    kind: api
+    role: discovery
+    category: preprint
+    sections: [research]
+    owner_group: arxiv
+    paywalled: false
+    language: en
+    notes: "arXiv listing/API."
+  - id: arxiv-cl
+    name: arXiv cs.CL
+    homepage: https://arxiv.org/list/cs.CL/recent
+    kind: api
+    role: discovery
+    category: preprint
+    sections: [research]
+    owner_group: arxiv
+    paywalled: false
+    language: en
+    notes: "arXiv listing/API."
+  - id: arxiv-lg
+    name: arXiv cs.LG
+    homepage: https://arxiv.org/list/cs.LG/recent
+    kind: api
+    role: discovery
+    category: preprint
+    sections: [research]
+    owner_group: arxiv
+    paywalled: false
+    language: en
+    notes: "arXiv listing/API."
+  - id: openai-blog
+    name: OpenAI news
+    homepage: https://openai.com/news
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [tools_agents, tech]
+    owner_group: openai
+    paywalled: false
+    language: en
+  - id: anthropic-blog
+    name: Anthropic news
+    homepage: https://anthropic.com/news
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [tools_agents, tech]
+    owner_group: anthropic
+    paywalled: false
+    language: en
+  - id: google-blog
+    name: "Google blog (AI)"
+    homepage: https://blog.google
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [tools_agents, tech]
+    owner_group: google
+    paywalled: false
+    language: en
+  - id: deepmind-blog
+    name: Google DeepMind blog
+    homepage: https://deepmind.google
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [research, tools_agents]
+    owner_group: google
+    paywalled: false
+    language: en
+  - id: meta-ai-blog
+    name: Meta AI blog
+    homepage: https://ai.meta.com/blog
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [research, tools_agents]
+    owner_group: meta
+    paywalled: false
+    language: en
+  - id: microsoft-blog
+    name: Microsoft blogs
+    homepage: https://blogs.microsoft.com
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [tech, tools_agents]
+    owner_group: microsoft
+    paywalled: false
+    language: en
+  - id: aws-blog
+    name: "AWS / Amazon news"
+    homepage: https://aws.amazon.com/blogs
+    extra_homepages: [https://aboutamazon.com]
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [tech, tools_agents]
+    owner_group: amazon
+    paywalled: false
+    language: en
+  - id: nvidia-blog
+    name: NVIDIA blog
+    homepage: https://blogs.nvidia.com
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [tech]
+    owner_group: nvidia
+    paywalled: false
+    language: en
+  - id: hf-blog
+    name: Hugging Face blog
+    homepage: https://huggingface.co/blog
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [tools_agents, research]
+    owner_group: hugging-face
+    paywalled: false
+    language: en
+  - id: mistral-blog
+    name: Mistral AI news
+    homepage: https://mistral.ai/news
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [tools_agents]
+    owner_group: mistral-ai
+    paywalled: false
+    language: en
+  - id: github-blog
+    name: GitHub blog
+    homepage: https://github.blog
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [tools_agents]
+    owner_group: microsoft
+    paywalled: false
+    language: en

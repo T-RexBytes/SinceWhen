@@ -1,0 +1,795 @@
+"""Config files in `config/`: strict Pydantic models and a validating loader (TRD §8, NFR-09).
+
+Every tunable value lives in a YAML file in `config/`. Each file is read with PyYAML's safe
+loader (after a check that rejects duplicate keys) and validated against a strict model: no
+type coercion, unknown keys rejected, values range-checked. Any problem raises `ConfigError`
+with a message naming the file and the field, so an invalid config fails the run at start
+with a clear message instead of misbehaving later.
+
+`load_config()` loads all files and also checks that they agree with each other (for example,
+that the step time budgets fit the build window).
+"""
+
+import re
+from collections.abc import Iterable
+from datetime import time
+from pathlib import Path
+from typing import Annotated, Literal, Self
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+import yaml
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    ValidationError,
+    model_validator,
+)
+
+CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
+
+
+class ConfigError(Exception):
+    """A config file is missing, unreadable or invalid; the run stops (TRD §3.3, §8)."""
+
+
+# ---- Shared types -------------------------------------------------------------------------
+
+SectionId = Literal["world", "tools_agents", "research", "tech", "industry_policy"]
+
+# Fixed section order (FR-SEC-01). A contract, not a tunable: sections.yaml must match it.
+SECTION_ORDER: tuple[SectionId, ...] = (
+    "world",
+    "tools_agents",
+    "research",
+    "tech",
+    "industry_policy",
+)
+
+# Every section needs evidence from at least this many owner groups (FR-STW-03).
+MIN_EVIDENCE_OWNER_GROUPS = 3
+
+# Categories that can only be discovery: company blogs (FR-SRC-03), community sites and
+# forums (FR-SRC-04: never evidence) and preprint listings.
+DISCOVERY_ONLY_CATEGORIES = frozenset({"company_blog", "community", "preprint"})
+
+
+class StrictModel(BaseModel):
+    """Base for every config model: no coercion, no unknown keys, immutable."""
+
+    model_config = ConfigDict(strict=True, extra="forbid", frozen=True)
+
+
+Text = Annotated[str, Field(min_length=1, pattern=r"\S")]
+Slug = Annotated[str, Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")]
+Similarity = Annotated[float, Field(ge=0, le=1)]
+PositiveInt = Annotated[int, Field(gt=0)]
+NonNegativeInt = Annotated[int, Field(ge=0)]
+
+_HHMM = re.compile(r"([01]\d|2[0-3]):([0-5]\d)")
+
+
+def _parse_clock_time(value: object) -> time:
+    # YAML reads an unquoted 06:30 as the base-60 integer 390, so times must be quoted strings.
+    if not isinstance(value, str) or not _HHMM.fullmatch(value):
+        raise ValueError(f'expected a quoted 24-hour "HH:MM" time such as "06:30", got {value!r}')
+    hours, minutes = value.split(":")
+    return time(int(hours), int(minutes))
+
+
+ClockTime = Annotated[time, BeforeValidator(_parse_clock_time)]
+
+
+def _check_time_zone(value: str) -> str:
+    try:
+        ZoneInfo(value)
+    except (ZoneInfoNotFoundError, ValueError, OSError):
+        raise ValueError(
+            f"unknown time zone {value!r} (use an IANA name such as 'Asia/Kolkata')"
+        ) from None
+    return value
+
+
+TimeZoneName = Annotated[str, AfterValidator(_check_time_zone)]
+
+
+def _check_https_url(value: str) -> str:
+    parts = urlsplit(value)
+    if parts.scheme != "https" or not parts.netloc or any(c.isspace() for c in value):
+        raise ValueError(f"must be an https:// URL with a host, got {value!r}")
+    return value
+
+
+HttpsUrl = Annotated[str, AfterValidator(_check_https_url)]
+
+
+def _check_regex(value: str) -> str:
+    try:
+        re.compile(value)
+    except re.error as exc:
+        raise ValueError(f"invalid regular expression {value!r}: {exc}") from exc
+    return value
+
+
+Regex = Annotated[str, Field(min_length=1), AfterValidator(_check_regex)]
+
+
+def _minutes(t: time) -> int:
+    return t.hour * 60 + t.minute
+
+
+def _require_unique(values: Iterable[str], what: str) -> None:
+    """Raise if two values are equal ignoring case."""
+    seen: set[str] = set()
+    for value in values:
+        key = value.casefold()
+        if key in seen:
+            raise ValueError(f"{what}: {value!r} appears more than once")
+        seen.add(key)
+
+
+# ---- schedule.yaml (PF §2, AR §4.1) ---------------------------------------------------------
+
+
+class EditionTimes(StrictModel):
+    start: ClockTime
+    cutoff: ClockTime
+    release: ClockTime
+
+    @model_validator(mode="after")
+    def _ordered(self) -> Self:
+        if not self.start < self.cutoff < self.release:
+            raise ValueError("times must be in the order start < cutoff < release")
+        return self
+
+    @property
+    def build_minutes(self) -> int:
+        """Minutes from build start to cutoff (the build window)."""
+        return _minutes(self.cutoff) - _minutes(self.start)
+
+
+class Editions(StrictModel):
+    morning: EditionTimes
+    evening: EditionTimes
+
+    @model_validator(mode="after")
+    def _no_overlap(self) -> Self:
+        if not self.morning.release < self.evening.start:
+            raise ValueError("the morning edition must be released before the evening build starts")
+        return self
+
+
+class StewardSlot(StrictModel):
+    day: Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+    time: ClockTime
+
+
+class ScheduleConfig(StrictModel):
+    timezone: TimeZoneName
+    editions: Editions
+    steward: StewardSlot
+    watchdog_offset_min: Annotated[int, Field(lt=0)]
+    retention_days: PositiveInt
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        for kind in ("morning", "evening"):
+            times: EditionTimes = getattr(self.editions, kind)
+            watchdog = _minutes(times.release) + self.watchdog_offset_min
+            if watchdog < _minutes(times.cutoff):
+                raise ValueError(
+                    f"watchdog_offset_min {self.watchdog_offset_min} puts the {kind} watchdog "
+                    "before the build cutoff; it must run between cutoff and release"
+                )
+            # FR-SCH-05: the Steward runs outside both build windows.
+            if times.start <= self.steward.time <= times.release:
+                raise ValueError(
+                    f"steward.time falls inside the {kind} build window "
+                    "(FR-SCH-05: the Steward runs outside both build windows)"
+                )
+        return self
+
+
+# ---- sections.yaml (PF §6.6, TRD §7.7) -------------------------------------------------------
+
+
+class Section(StrictModel):
+    id: SectionId
+    title: Text
+    # Rule keywords that place a story in this section (A6 Editor). World has none: it takes
+    # whatever is not tech-related.
+    keywords: list[Text] = []
+
+
+class ScoringWeights(StrictModel):
+    independent_count: Annotated[float, Field(ge=0)]
+    places_found: Annotated[float, Field(ge=0)]
+    recency: Annotated[float, Field(ge=0)]
+    update_of_important: Annotated[float, Field(ge=0)]
+    confirmed_facts: Annotated[float, Field(ge=0)]
+
+
+class Scoring(StrictModel):
+    weights: ScoringWeights
+    recency_hours: Annotated[float, Field(gt=0)]
+
+
+class SectionsConfig(StrictModel):
+    sections: list[Section]
+    trending_size: PositiveInt
+    section_cap: PositiveInt
+    forming_cap: PositiveInt
+    important_top_n: PositiveInt
+    scoring: Scoring
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        ids = tuple(section.id for section in self.sections)
+        if ids != SECTION_ORDER:
+            raise ValueError(
+                f"sections must be exactly {', '.join(SECTION_ORDER)} in that order "
+                f"(FR-SEC-01), got {', '.join(ids) or 'none'}"
+            )
+        _require_unique(
+            (k for section in self.sections for k in section.keywords),
+            "sections keywords (a keyword may belong to one section only)",
+        )
+        if self.important_top_n > self.section_cap:
+            raise ValueError("important_top_n must not exceed section_cap")
+        return self
+
+    def title(self, section: SectionId) -> str:
+        return next(s.title for s in self.sections if s.id == section)
+
+
+# ---- providers.yaml (AR §6, TRD §6) ----------------------------------------------------------
+
+ProviderName = Literal["gemini", "groq", "github_models", "workers_ai"]
+# Secret *names* only (TRD §14). The pattern also rejects a pasted key value.
+SecretName = Annotated[str, Field(pattern=r"^[A-Z][A-Z0-9_]*$")]
+ModelKey = Annotated[str, Field(pattern=r"^[a-z_]+/[A-Za-z0-9._-]+$")]
+
+
+class Provider(StrictModel):
+    base_url: HttpsUrl
+    # The first secret is the API token; others are extra values such as an account ID.
+    secrets: Annotated[list[SecretName], Field(min_length=1)]
+    reset_tz: TimeZoneName = "UTC"
+
+    @model_validator(mode="after")
+    def _placeholders_are_secrets(self) -> Self:
+        _require_unique(self.secrets, "secrets")
+        for name in re.findall(r"\{([^}]*)\}", self.base_url):
+            if name not in self.secrets:
+                raise ValueError(
+                    f"base_url placeholder {{{name}}} is not one of this provider's secrets"
+                )
+        return self
+
+
+class ModelLimits(StrictModel):
+    rpm: NonNegativeInt
+    rpd: NonNegativeInt
+    tpm: NonNegativeInt
+    tpd: NonNegativeInt
+
+
+class AiModel(StrictModel):
+    # The provider's model name; null until chosen at setup (RUNBOOK §3). A model without a
+    # name is never called.
+    name: Text | None
+    limits: ModelLimits
+
+
+Chain = Annotated[list[ModelKey], Field(min_length=1)]
+
+
+class Chains(StrictModel):
+    """Ordered model chain per AI job (AR §6.2, PROMPTS.md)."""
+
+    gate_unsure: Chain
+    group_confirm: Chain
+    extract_facts: Chain
+    new_facts: Chain
+    section_tiebreak: Chain
+    write_story: Chain
+    review_story: Chain
+    judge_source: Chain
+
+
+class ProvidersConfig(StrictModel):
+    providers: dict[ProviderName, Provider]
+    models: dict[ModelKey, AiModel]
+    chains: Chains
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        for key in self.models:
+            provider = key.split("/", 1)[0]
+            if provider not in self.providers:
+                raise ValueError(f"models.{key}: provider {provider!r} is not defined in providers")
+        for job, chain in self.chains:
+            for key in chain:
+                if key not in self.models:
+                    raise ValueError(f"chains.{job}: model {key!r} is not defined in models")
+            if len(set(chain)) != len(chain):
+                raise ValueError(f"chains.{job}: a model appears more than once")
+        # FR-AI-02: the reviewer is never the writer's provider, so the review chain needs at
+        # least two providers to always have one left.
+        if len({key.split("/", 1)[0] for key in self.chains.review_story}) < 2:
+            raise ValueError("chains.review_story must include at least two providers (FR-AI-02)")
+        return self
+
+    @property
+    def unconfigured_models(self) -> list[str]:
+        """Model keys whose provider model name has not been set yet."""
+        return sorted(key for key, model in self.models.items() if model.name is None)
+
+
+# ---- budget.yaml (TRD §5.2, §6.6; AR §5.3, §7.1) ---------------------------------------------
+
+
+class StepBudgets(StrictModel):
+    """Time budget per step, in minutes (TRD §5.2)."""
+
+    a1_collector: PositiveInt
+    a2_gatekeeper: PositiveInt
+    a3_grouper: PositiveInt
+    a4_verifier: PositiveInt
+    a5_historian: PositiveInt
+    a6_editor: PositiveInt
+    a7_writer: PositiveInt
+    a8_auditor: PositiveInt
+    a9_assembler: PositiveInt
+    publisher: PositiveInt
+
+    @property
+    def total(self) -> int:
+        return sum(minutes for _, minutes in self)
+
+
+class EditionCaps(StrictModel):
+    max_calls: PositiveInt
+    max_tokens: PositiveInt
+
+
+class JobEstimate(StrictModel):
+    calls: NonNegativeInt
+    tokens: NonNegativeInt
+
+
+class JobEstimates(StrictModel):
+    """Default worst-case AI use per edition, until Run Logs give real averages (TRD §6.6)."""
+
+    gate_unsure: JobEstimate
+    group_confirm: JobEstimate
+    extract_facts: JobEstimate
+    new_facts: JobEstimate
+    section_tiebreak: JobEstimate
+    write_story: JobEstimate
+    review_story: JobEstimate
+    rewrites: JobEstimate
+
+
+class Ladder(StrictModel):
+    safety_factor: Annotated[float, Field(gt=0, le=1)]
+    # Level 2: stories ranked this or lower in a section get a short brief (PF §5.2).
+    short_brief_from_rank: PositiveInt
+
+
+class BudgetConfig(StrictModel):
+    steps_min: StepBudgets
+    margin_min: NonNegativeInt
+    fallback_before_cutoff_min: NonNegativeInt
+    edition_caps: EditionCaps
+    job_estimates: JobEstimates
+    ladder: Ladder
+    paragraph_token_budget: PositiveInt
+
+    @model_validator(mode="after")
+    def _estimates_fit_caps(self) -> Self:
+        calls = sum(estimate.calls for _, estimate in self.job_estimates)
+        tokens = sum(estimate.tokens for _, estimate in self.job_estimates)
+        if calls > self.edition_caps.max_calls:
+            raise ValueError(
+                f"job_estimates total {calls} calls, above edition_caps.max_calls "
+                f"{self.edition_caps.max_calls}"
+            )
+        if tokens > self.edition_caps.max_tokens:
+            raise ValueError(
+                f"job_estimates total {tokens} tokens, above edition_caps.max_tokens "
+                f"{self.edition_caps.max_tokens}"
+            )
+        return self
+
+
+# ---- grouping.yaml (TRD §7.2, §7.3; A3, A5) --------------------------------------------------
+
+
+class MemoryMatch(StrictModel):
+    """A5 Historian: same story as one in Story Memory."""
+
+    similarity: Similarity
+    min_shared_entities: PositiveInt
+
+
+class GroupingConfig(StrictModel):
+    same_story: Similarity
+    uncertain_min: Similarity
+    min_shared_entities: PositiveInt
+    window_hours: PositiveInt
+    max_span_hours: PositiveInt
+    republished_similarity: Similarity
+    memory_match: MemoryMatch
+
+    @model_validator(mode="after")
+    def _ordered(self) -> Self:
+        if not self.uncertain_min < self.same_story:
+            raise ValueError("uncertain_min must be below same_story")
+        return self
+
+
+# ---- exclusions.yaml (TRD §7.1) --------------------------------------------------------------
+
+UrlPathPattern = Annotated[str, Field(pattern=r"^/[a-z0-9-]+/$")]
+
+
+class HeadlineExclusions(StrictModel):
+    listicle_patterns: list[Regex]
+    clickbait_phrases: list[Text]
+
+    @model_validator(mode="after")
+    def _unique(self) -> Self:
+        _require_unique(self.clickbait_phrases, "clickbait_phrases")
+        return self
+
+
+class ExclusionsConfig(StrictModel):
+    url_path_patterns: Annotated[list[UrlPathPattern], Field(min_length=1)]
+    labels: Annotated[list[Text], Field(min_length=1)]
+    headline: HeadlineExclusions
+
+    @model_validator(mode="after")
+    def _unique(self) -> Self:
+        _require_unique(self.url_path_patterns, "url_path_patterns")
+        _require_unique(self.labels, "labels")
+        return self
+
+
+# ---- banned_words.yaml (TRD §7.8) ------------------------------------------------------------
+
+
+class BannedWordsConfig(StrictModel):
+    words: Annotated[list[Text], Field(min_length=1)]
+    # Headline rule 7: a headline starts with a concrete subject, never one of these.
+    vague_openers: Annotated[list[Text], Field(min_length=1)]
+
+    @model_validator(mode="after")
+    def _unique(self) -> Self:
+        _require_unique(self.words, "words")
+        _require_unique(self.vague_openers, "vague_openers")
+        return self
+
+
+# ---- aliases.yaml (TRD §7.5) -----------------------------------------------------------------
+
+
+class AliasesConfig(StrictModel):
+    # Canonical name -> other names for the same entity.
+    aliases: dict[Text, Annotated[list[Text], Field(min_length=1)]]
+
+    @model_validator(mode="after")
+    def _unambiguous(self) -> Self:
+        owner: dict[str, str] = {}
+        for canonical in self.aliases:
+            key = canonical.casefold()
+            if key in owner:
+                raise ValueError(f"aliases: {canonical!r} is listed twice")
+            owner[key] = canonical
+        for canonical, variants in self.aliases.items():
+            for variant in variants:
+                key = variant.casefold()
+                if key in owner:
+                    raise ValueError(
+                        f"aliases.{canonical}: {variant!r} already names {owner[key]!r}; "
+                        "a name may map to one entity only"
+                    )
+                owner[key] = canonical
+        return self
+
+
+# ---- limits.yaml (PRD §7, TRD §4.5, §7.9) ----------------------------------------------------
+
+
+class WordRange(StrictModel):
+    min: PositiveInt
+    max: PositiveInt
+
+    @model_validator(mode="after")
+    def _ordered(self) -> Self:
+        if self.min > self.max:
+            raise ValueError("min must not exceed max")
+        return self
+
+
+class HeadlineLimits(StrictModel):
+    words: WordRange
+    max_chars: PositiveInt
+
+
+class BulletLimits(StrictModel):
+    count: PositiveInt
+    max_sentences: PositiveInt
+    max_chars: PositiveInt
+
+
+class BriefLimits(StrictModel):
+    what: WordRange
+    why: WordRange
+
+
+class ShortBriefLimits(StrictModel):
+    """Quality level 2 (TRD §4.5): shorter What, no Why."""
+
+    what: WordRange
+
+
+class LimitsConfig(StrictModel):
+    headline: HeadlineLimits
+    bullets: BulletLimits
+    brief: BriefLimits
+    short_brief: ShortBriefLimits
+    source_reason_max_chars: PositiveInt
+
+
+# ---- fetch.yaml (TRD §12, A1) ----------------------------------------------------------------
+
+
+class Timeouts(StrictModel):
+    connect_s: Annotated[float, Field(gt=0)]
+    read_s: Annotated[float, Field(gt=0)]
+
+
+class FetchConfig(StrictModel):
+    user_agent: Annotated[str, Field(pattern=r"^SinceWhenBot/\S+ \(\+https://\S+\)$")]
+    per_domain_interval_s: Annotated[float, Field(gt=0)]
+    timeouts: Timeouts
+    max_response_bytes: PositiveInt
+    max_feed_items: PositiveInt
+    max_redirects: NonNegativeInt
+    max_parallel_sources: PositiveInt
+    # Query parameters removed from URLs; a trailing * matches any suffix (utm_*).
+    tracking_params: list[Annotated[str, Field(pattern=r"^[a-z0-9_]+\*?$")]]
+
+    @model_validator(mode="after")
+    def _unique(self) -> Self:
+        _require_unique(self.tracking_params, "tracking_params")
+        return self
+
+
+# ---- seed_sources.yaml (SOURCES.md, PF §14, TRD §4.1) ----------------------------------------
+
+
+class SeedSource(StrictModel):
+    id: Slug
+    name: Text
+    homepage: HttpsUrl
+    extra_homepages: list[HttpsUrl] = []
+    kind: Literal["rss", "api", "page"]
+    role: Literal["discovery", "evidence"]
+    category: Literal[
+        "wire",
+        "general",
+        "tech_press",
+        "business",
+        "science",
+        "company_blog",
+        "community",
+        "preprint",
+    ]
+    sections: Annotated[list[SectionId], Field(min_length=1)]
+    owner_group: Slug
+    # True where SOURCES.md marks the owner group *confirm*: the Steward checks it at setup.
+    confirm_owner: bool = False
+    tier: Literal[1, 2] | None = None
+    paywalled: bool
+    language: Literal["en"]
+    notes: Annotated[str, Field(min_length=1, max_length=200)] | None = None
+
+    @model_validator(mode="after")
+    def _role_rules(self) -> Self:
+        if self.category in DISCOVERY_ONLY_CATEGORIES and self.role != "discovery":
+            raise ValueError(
+                f"category {self.category!r} must have role discovery (FR-SRC-03, FR-SRC-04)"
+            )
+        if self.role == "evidence" and self.tier is None:
+            raise ValueError("evidence sources need a tier (1 or 2)")
+        if len(set(self.sections)) != len(self.sections):
+            raise ValueError("sections: a section appears more than once")
+        return self
+
+
+class SeedSourcesConfig(StrictModel):
+    sources: Annotated[list[SeedSource], Field(min_length=1)]
+
+    @model_validator(mode="after")
+    def _registry_rules(self) -> Self:
+        _require_unique((source.id for source in self.sources), "sources id")
+        for section in SECTION_ORDER:
+            owners = {
+                source.owner_group
+                for source in self.sources
+                if source.role == "evidence" and section in source.sections
+            }
+            if len(owners) < MIN_EVIDENCE_OWNER_GROUPS:
+                raise ValueError(
+                    f"section {section!r} has evidence from {len(owners)} owner group(s); "
+                    f"at least {MIN_EVIDENCE_OWNER_GROUPS} are required (FR-STW-03)"
+                )
+        return self
+
+
+# ---- All files together ----------------------------------------------------------------------
+
+
+class Config(StrictModel):
+    """Every config file, validated, plus the checks that span files (RunContext.config)."""
+
+    schedule: ScheduleConfig
+    sections: SectionsConfig
+    providers: ProvidersConfig
+    budget: BudgetConfig
+    grouping: GroupingConfig
+    exclusions: ExclusionsConfig
+    banned_words: BannedWordsConfig
+    aliases: AliasesConfig
+    limits: LimitsConfig
+    seed_sources: SeedSourcesConfig
+    fetch: FetchConfig
+
+    @model_validator(mode="after")
+    def _files_agree(self) -> Self:
+        needed = self.budget.steps_min.total + self.budget.margin_min
+        for kind in ("morning", "evening"):
+            window = getattr(self.schedule.editions, kind).build_minutes
+            if needed > window:
+                raise ValueError(
+                    f"budget.yaml steps_min total ({self.budget.steps_min.total} min) plus "
+                    f"margin_min ({self.budget.margin_min} min) exceeds the {kind} build window "
+                    f"in schedule.yaml ({window} min)"
+                )
+            if self.budget.fallback_before_cutoff_min >= window:
+                raise ValueError(
+                    f"budget.yaml fallback_before_cutoff_min must be shorter than the {kind} "
+                    f"build window in schedule.yaml ({window} min)"
+                )
+        if self.budget.ladder.short_brief_from_rank > self.sections.section_cap:
+            raise ValueError(
+                "budget.yaml ladder.short_brief_from_rank must not exceed section_cap in "
+                "sections.yaml"
+            )
+        return self
+
+
+# Config field -> (file name, model). Every file in config/ appears here.
+CONFIG_FILES: dict[str, tuple[str, type[StrictModel]]] = {
+    "schedule": ("schedule.yaml", ScheduleConfig),
+    "sections": ("sections.yaml", SectionsConfig),
+    "providers": ("providers.yaml", ProvidersConfig),
+    "budget": ("budget.yaml", BudgetConfig),
+    "grouping": ("grouping.yaml", GroupingConfig),
+    "exclusions": ("exclusions.yaml", ExclusionsConfig),
+    "banned_words": ("banned_words.yaml", BannedWordsConfig),
+    "aliases": ("aliases.yaml", AliasesConfig),
+    "limits": ("limits.yaml", LimitsConfig),
+    "seed_sources": ("seed_sources.yaml", SeedSourcesConfig),
+    "fetch": ("fetch.yaml", FetchConfig),
+}
+
+
+# ---- Loader ----------------------------------------------------------------------------------
+
+
+def _find_duplicate_key(node: yaml.Node) -> yaml.Node | None:
+    """Return the first repeated mapping key node (PyYAML would silently keep the last)."""
+    if isinstance(node, yaml.MappingNode):
+        seen: set[tuple[str, str]] = set()
+        for key_node, value_node in node.value:
+            if isinstance(key_node, yaml.ScalarNode):
+                key = (key_node.tag, key_node.value)
+                if key in seen:
+                    return key_node
+                seen.add(key)
+            found = _find_duplicate_key(value_node)
+            if found is not None:
+                return found
+    elif isinstance(node, yaml.SequenceNode):
+        for item in node.value:
+            found = _find_duplicate_key(item)
+            if found is not None:
+                return found
+    return None
+
+
+def _read_yaml(path: Path) -> object:
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        raise ConfigError(f"{path}: file not found") from None
+    except UnicodeDecodeError:
+        raise ConfigError(f"{path}: not valid UTF-8 text") from None
+    except OSError as exc:
+        raise ConfigError(f"{path}: cannot read file ({exc.strerror})") from None
+    try:
+        # Composing builds only the node tree (no objects), so keys can be checked for
+        # duplicates first; safe_load then builds plain data.
+        root = yaml.compose(text, Loader=yaml.SafeLoader)
+        duplicate = None if root is None else _find_duplicate_key(root)
+        if duplicate is not None:
+            mark = duplicate.start_mark
+            raise ConfigError(
+                f"{path}: duplicate key {duplicate.value!r} at line {mark.line + 1}, "
+                f"column {mark.column + 1}"
+            )
+        data = yaml.safe_load(text)
+    except yaml.YAMLError as exc:
+        mark = getattr(exc, "problem_mark", None)
+        where = f" at line {mark.line + 1}, column {mark.column + 1}" if mark else ""
+        problem = getattr(exc, "problem", None) or str(exc)
+        raise ConfigError(f"{path}: invalid YAML{where}: {problem}") from None
+    if data is None:
+        raise ConfigError(f"{path}: file is empty")
+    if not isinstance(data, dict):
+        raise ConfigError(
+            f"{path}: the top level must be a mapping of keys to values, got {type(data).__name__}"
+        )
+    return data
+
+
+def _field_path(loc: tuple[int | str, ...]) -> str:
+    out = ""
+    for part in loc:
+        if isinstance(part, int):
+            out += f"[{part}]"
+        elif part == "[key]":
+            out += " (key)"
+        else:
+            out += f".{part}" if out else str(part)
+    return out or "(top level)"
+
+
+def _format_errors(source: str, exc: ValidationError) -> str:
+    lines = [f"{source}: {exc.error_count()} invalid field(s):"]
+    for error in exc.errors(include_url=False, include_input=False):
+        message = error["msg"].removeprefix("Value error, ")
+        lines.append(f"  - {_field_path(error['loc'])}: {message}")
+    return "\n".join(lines)
+
+
+def load_file[M: StrictModel](path: Path, model: type[M]) -> M:
+    """Read one config file and validate it; raise `ConfigError` naming the file and field."""
+    data = _read_yaml(path)
+    try:
+        return model.model_validate(data)
+    except ValidationError as exc:
+        raise ConfigError(_format_errors(str(path), exc)) from None
+
+
+def load_config(config_dir: Path = CONFIG_DIR) -> Config:
+    """Load and validate every config file; report all invalid files at once."""
+    loaded: dict[str, StrictModel] = {}
+    errors: list[str] = []
+    for field, (filename, model) in CONFIG_FILES.items():
+        try:
+            loaded[field] = load_file(config_dir / filename, model)
+        except ConfigError as exc:
+            errors.append(str(exc))
+    if errors:
+        raise ConfigError("\n".join(errors))
+    try:
+        return Config.model_validate(loaded)
+    except ValidationError as exc:
+        raise ConfigError(_format_errors(f"{config_dir} (files disagree)", exc)) from None

@@ -1,0 +1,25 @@
+# Similarity thresholds and time windows (TRD §7.2, §7.3; docs/blocks/a2-gatekeeper.md,
+# a3-grouper.md, a5-historian.md). Similarities are cosine similarities from 0 to 1.
+
+# A3 Grouper: two items are the same event at >= same_story with at least
+# min_shared_entities key entities in common; from uncertain_min up to same_story the
+# AI is asked (group_confirm); below uncertain_min they are different stories.
+same_story: 0.80
+uncertain_min: 0.65
+min_shared_entities: 1
+
+# Only items published within this many hours of each other are compared.
+window_hours: 48
+
+# A cluster spanning more than this many hours of publish times is split at its largest gap.
+max_span_hours: 72
+
+# A2 Gatekeeper: headline + excerpt at least this similar to an earlier item from a
+# different owner = a republished copy, counted once for the original (FR-SRC-05).
+republished_similarity: 0.92
+
+# A5 Historian: a story matches one in Story Memory at this similarity with at least
+# this many shared key entities.
+memory_match:
+  similarity: 0.80
+  min_shared_entities: 2
