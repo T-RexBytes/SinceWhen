@@ -22,8 +22,8 @@ Exit check: CI passes on the skeleton; the `data` branch exists; secrets are set
 | [x] `de10289` | T-M0-02 | Repository skeleton per AR §2 and TRD §2: folders, `pyproject.toml`, `uv` lock, `site/` Vite + TS project, `worker/trigger/`, `.env.example`, `LICENSE` (MIT), `AGENTS.md` at root | — | — | FR-LEG-05 | Tree matches TRD §2; `uv sync` and `npm ci` succeed |
 | [x] `26db64f` | T-M0-03 | Tooling: ruff, mypy strict, pytest + coverage, ESLint, Prettier, Stylelint with banned-style rules (TRD §11.5), Vitest, Playwright | — | T-M0-02 | FR-SITE-07 | All tools run locally on the skeleton |
 | [x] `ad38595` | T-M0-04 | `ci.yml` (TRD §9.5) with coverage gates | — | T-M0-03 | NFR-10 | CI green on push |
-| [ ] | T-M0-05 | Config files with schemas and validation (TRD §8); `seed_sources.yaml` from `SOURCES.md` | — | T-M0-02 | NFR-09 | Invalid config fails with a clear message (test) |
-| [ ] | T-M0-06 | Create the `data` branch with empty, valid stores (TRD §4.7) | stores | T-M0-02 | — | Every store file validates |
+| [x] `c76a6c5` | T-M0-05 | Config files with schemas and validation (TRD §8); `seed_sources.yaml` from `SOURCES.md` | — | T-M0-02 | NFR-09 | Invalid config fails with a clear message (test) |
+| [x] `99f2e40` | T-M0-06 | Create the `data` branch with empty, valid stores (TRD §4.7) | stores | T-M0-02 | — | Every store file validates |
 | [ ] | T-M0-07 | **[Owner]** Add secrets (TRD §14); create Cloudflare Pages project; enable GitHub Pages (Actions source); check subdomain (OPEN-02) | — | T-M0-01 | SEC-01..03 | `RUNBOOK.md` §2 checklist complete |
 | [ ] | T-M0-08 | **[Owner]** Measure free limits per provider/model and fill `providers.yaml` (`RUNBOOK.md` §3) | ai-layer | T-M0-07 | FR-AI-06 | `providers.yaml` validates with real numbers |
 
