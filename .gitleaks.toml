@@ -1,0 +1,13 @@
+# gitleaks configuration (used by .github/workflows/secret-scan.yml).
+# Default rules, plus an allowlist of exact synthetic test values only.
+# Never allowlist a path or a whole rule: add the exact fake value instead.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic credential-like strings in sanitiser tests"
+regexTarget = "match"
+regexes = [
+  '''token=abcdef123456''',
+]
