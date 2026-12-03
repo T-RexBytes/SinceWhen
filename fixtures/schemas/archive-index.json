@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "editions": [
+    {
+      "key": "2026-12-04-morning",
+      "kind": "morning",
+      "release_at": "2026-12-04T08:00:00+05:30",
+      "path": "editions/2026-12-04-morning.json",
+      "printed": 2
+    },
+    {
+      "key": "2026-12-03-evening",
+      "kind": "evening",
+      "release_at": "2026-12-03T19:00:00+05:30",
+      "path": "editions/2026-12-03-evening.json",
+      "printed": 31
+    }
+  ]
+}

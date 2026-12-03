@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "edition": "2026-12-04-morning",
+  "started_at": "2026-12-04T01:00:04+00:00",
+  "staged_at": "2026-12-04T02:12:40+00:00",
+  "steps": [
+    {
+      "block": "a1_collector",
+      "started_at": "2026-12-04T01:00:30+00:00",
+      "ended_at": "2026-12-04T01:06:52+00:00",
+      "counts": {"items": 2140, "sources_ok": 47, "sources_unreachable": 3},
+      "drops": {},
+      "ai": {"calls": 0, "tokens": 0, "by_provider": {}}
+    },
+    {
+      "block": "a2_gatekeeper",
+      "started_at": "2026-12-04T01:06:52+00:00",
+      "ended_at": "2026-12-04T01:08:30+00:00",
+      "counts": {"kept": 1630, "dropped": 510},
+      "drops": {"duplicate_url": 402, "opinion": 61, "headline_question": 47},
+      "ai": {
+        "calls": 3,
+        "tokens": 9120,
+        "by_provider": {"gemini": {"calls": 2, "tokens": 6100}, "groq": {"calls": 1, "tokens": 3020}}
+      }
+    }
+  ],
+  "quality_level": null,
+  "errors": [
+    {
+      "at": "2026-12-04T01:03:12+00:00",
+      "block": "a1_collector",
+      "type": "SourceFetchError",
+      "msg": "source r-localllama: HTTP 403"
+    }
+  ]
+}

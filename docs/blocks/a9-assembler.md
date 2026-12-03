@@ -20,8 +20,8 @@ Build one finished, self-contained, validated edition.
 2. Fill `key`, `kind`, `date` (IST), `release_at` (8:00:00 or 19:00:00 `+05:30` on the IST date), `built_at`, `quality_level`.
 3. Fill `stats` from the Run Log counters.
 4. Sections with zero stories stay in the map as empty lists; the site shows the empty-section line. If the Run Log shows every evidence source for that section unreachable, set `sections_unreachable: [SectionId]` (rendered the same way, FR-SEC-06).
-5. Strip internal fields not needed by the site (item lists, scores) to keep the file small (≤ 120 KB gzip, TRD §11.6).
-6. **Validate:** schema; no duplicate story IDs; section order; caps; every story has headline + 3 bullets + `written_by`; every source is evidence. Fail → `ValidationError` (the Orchestrator retries once).
+5. Keep the file small (≤ 120 KB gzip, TRD §11.6): stories carry exactly the TRD §4.4 fields (including `item_ids` and `rank_score`, which Story Memory needs when it is rebuilt from editions, TRD §10.4); working data such as article text, paragraphs, embeddings and candidates is not part of `Story` and never enters the edition.
+6. **Validate:** schema (`Edition` in `pipeline/schemas/`, which checks no duplicate story IDs, section order, caps, headline + 3 bullets + `written_by` on every story, and the rules in TRD §4.6); caps from `sections.yaml`; every source is evidence. Fail → `ValidationError` (the Orchestrator retries once).
 
 ## Logging
 `assemble.end {printed, forming, size_bytes}`.

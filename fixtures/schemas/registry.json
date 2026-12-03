@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "reuters",
+      "name": "Reuters",
+      "homepage": "https://www.reuters.com",
+      "feed_url": "https://www.reuters.com/technology/rss",
+      "kind": "rss",
+      "role": "evidence",
+      "category": "wire",
+      "sections": ["world", "tech", "industry_policy"],
+      "owner_group": "thomson-reuters",
+      "tier": 1,
+      "paywalled": false,
+      "language": "en",
+      "reason_accepted": "Global wire service with a standing corrections policy.",
+      "added_at": "2026-11-29T03:30:00+00:00",
+      "health": {
+        "last_ok": "2026-12-04T01:02:11+00:00",
+        "fail_streak": 0,
+        "items_7d": 412,
+        "corroboration_rate": 0.86
+      }
+    },
+    {
+      "id": "hn",
+      "name": "Hacker News",
+      "homepage": "https://news.ycombinator.com",
+      "feed_url": null,
+      "kind": "api",
+      "role": "discovery",
+      "category": "community",
+      "sections": ["tools_agents", "tech", "research"],
+      "owner_group": "y-combinator",
+      "tier": null,
+      "paywalled": false,
+      "language": "en",
+      "reason_accepted": "Early signal for developer tools; discovery only.",
+      "added_at": "2026-11-29T03:30:00+00:00",
+      "health": {
+        "last_ok": null,
+        "fail_streak": 2,
+        "items_7d": 0,
+        "corroboration_rate": 0.0
+      }
+    }
+  ]
+}

@@ -415,18 +415,19 @@ Every agent: reads its input checkpoint → does its job → writes its output c
 All stores are JSON files on the **`data` branch** (layout in §2). Git gives history for free, and the weekly snapshot (§14.4) keeps the branch small.
 
 ### 10.2 Data contracts (schemas in `pipeline/schemas/`)
+A summary for orientation. The exact fields, types and rules are in TRD §4, which wins if this list ever differs.
 
-**Source**
-`id, name, homepage, feed_url, kind (rss|api|page), role (discovery|evidence), sections[], owner_group, tier, paywalled, reason_accepted, added_at, health {last_ok, fail_streak}`
+**Source** (Source Registry `registry/sources.json` = `{schema_version, sources[]}`)
+`id, name, homepage, feed_url, kind (rss|api|page), role (discovery|evidence), category, sections[], owner_group, tier (1|2, null for discovery), paywalled, language (en), reason_accepted, added_at, health {last_ok, fail_streak, items_7d, corroboration_rate}`
 
-**Item** (A1–A3)
-`id, source_id, role, url, headline, excerpt, published_at, owner_group, republished_of?, kept, drop_reason?`
+**Item** (A1–A3; checkpoints only)
+`id, source_id, role, url, headline, excerpt, published_at, owner_group, republished_of, kept, drop_reason, section_hints[]`
 
-**Story** (A4–A8, Story Memory)
-`id, section, status (new|update), important, first_seen, updated, items[], independent_count, places_found, verified, facts[] {text, value?, unit?, label (confirmed|figures_differ|claim), sources[]}, timeline[], headline, bullets[3], brief {what, why, numbers[], confirmed[], claimed[], timeline[]}, sources[] {outlet, url, title, published_at, why}, written_by (ai|plain), ai_provider?`
+**Story** (A4–A8, editions; Story Memory keeps every field except `brief`)
+`id, section, status (new|update), important, first_seen, updated, item_ids[], independent_count, places_found, verified, bar (print|forming), facts[] {id, text, entities[], value, unit, label (confirmed|figures_differ|claim), claimed_by, values[] {value, unit, source_item_id}, source_item_ids[]}, timeline[] {at, text}, headline, bullets[3], brief {what, why, numbers[], confirmed[], claimed[]} or null, sources[] {outlet, url, title, published_at, why, item_id}, written_by (ai|plain), ai_provider, rank_score, previous_edition`
 
 **Edition**
-`key, kind (morning|evening), date, release_at (ISO, IST), built_at, quality_level, trending[], sections{name: [story]}, forming[], stats {items_collected, stories_found, printed, forming, sources_unreachable, ai_calls}`
+`schema_version, key, kind (morning|evening), date, release_at (ISO, IST), built_at, quality_level, trending[], sections {world, tools_agents, research, tech, industry_policy: [story]}, forming[], sections_unreachable[], stats {items_collected, items_kept, stories_found, printed, forming, sources_ok, sources_unreachable, ai_calls, ai_tokens}`
 
 **Archive index**
 `editions[] {key, kind, release_at, path, printed}`, newest first, 7 days only (exact shape: TRD §4.7).
