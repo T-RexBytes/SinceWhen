@@ -41,7 +41,7 @@ prune(now) -> int        # 7-day rule; returns removed count
 At build start, `read()` each store: valid → use; invalid → `.lkg`; invalid → latest `snapshot-*` release asset (GitHub API, extract that file); Story Memory still missing → rebuild from `archive/editions/*.json` (every printed story with its facts and timeline). Each recovery logs `warn` with the step used.
 
 ## Story Memory write
-After A8: for each approved **printed** story, upsert by ID: facts, timeline, `important`, `first_seen`, `updated`, `section`, headline. Forming stories are stored with `bar = forming` so a later edition can promote them.
+After A8: for each approved **printed** story, upsert by ID: facts, timeline, `important`, `first_seen`, `updated`, `section`, headline. Forming stories are stored with `bar = forming` so a later edition can promote them. A memory story is the `Story` without its `brief` (`MemoryStory`, TRD §4.7).
 
 ## Commit
 One commit per run at the end: `edition <key>` (or `steward <date>`, `watchdog <key>`), after `prune()` on every store with retention.

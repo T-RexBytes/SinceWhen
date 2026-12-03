@@ -1,0 +1,30 @@
+[
+  {
+    "id": "a1b2c3d4e5f6",
+    "source_id": "reuters",
+    "role": "evidence",
+    "url": "https://www.reuters.com/technology/acme-releases-atlas-2-2026-12-03/",
+    "headline": "Acme releases Atlas 2 language model",
+    "excerpt": "Acme on Wednesday released Atlas 2, a language model with 400 billion parameters.",
+    "published_at": "2026-12-03T13:10:00+00:00",
+    "owner_group": "thomson-reuters",
+    "republished_of": null,
+    "kept": true,
+    "drop_reason": null,
+    "section_hints": ["world", "tech", "industry_policy"]
+  },
+  {
+    "id": "0f1e2d3c4b5a",
+    "source_id": "hn",
+    "role": "discovery",
+    "url": "https://news.ycombinator.com/item?id=4242",
+    "headline": "Is Atlas 2 the best model yet?",
+    "excerpt": "",
+    "published_at": "2026-12-03T14:00:00+00:00",
+    "owner_group": "y-combinator",
+    "republished_of": "a1b2c3d4e5f6",
+    "kept": false,
+    "drop_reason": "headline_question",
+    "section_hints": []
+  }
+]

@@ -96,7 +96,7 @@ pipeline/
 │   ├── exclusions.py  independence.py  numbers.py  entities.py
 │   ├── grouping.py    scoring.py       headlines.py text_limits.py
 ├── stores/registry.py memory.py archive.py logs.py ledger_store.py recovery.py
-├── schemas/                 Pydantic models (§4)
+├── schemas/                 Pydantic models (§4); typescript.py writes site/src/types/schemas.ts
 └── local_models/embed.py ner.py
 
 site/
@@ -110,7 +110,7 @@ site/
 │   ├── prefs.ts             Consent + device storage (§11.4)
 │   ├── render/              masthead.ts nav.ts card.ts section.ts story.ts
 │   │                        editions.ts about.ts legal.ts settings.ts states.ts
-│   ├── types/               Mirrors §4 schemas
+│   ├── types/               Mirrors the §4 schemas the site reads (schemas.ts is generated)
 │   ├── sw.ts                Offline service worker
 │   └── styles/              tokens.css base.css layout.css components.css
 └── tests/                   Vitest + Playwright
@@ -162,7 +162,15 @@ fixtures/                    Recorded feeds, articles, AI responses, editions
 
 ## 4. Data schemas
 
-Defined as Pydantic models in `pipeline/schemas/` and mirrored as TypeScript types in `site/src/types/`. Every stored JSON file has a top-level `schema_version` (integer, starts at `1`).
+Defined as Pydantic models in `pipeline/schemas/` and mirrored as TypeScript types in `site/src/types/`.
+
+- **Strict.** No type coercion (`"1"` is not `1`, `true` is not `1`), unknown keys rejected, no NaN or infinity. Models are immutable. Stored files are read with `Model.model_validate_json(text)`.
+- **Every key is always present.** An empty value is `null` or `[]`, never a missing key; "omitted" in this section means `null`.
+- **Times** are ISO 8601 text in exactly the form §3.2 gives: UTC as `2026-12-04T02:30:00+00:00` (not `Z`, never naive), IST (`release_at` only) as `2026-12-04T08:00:00+05:30`. Anything else is rejected, so a file round-trips byte for byte.
+- **IDs** follow §3.5: item `^[0-9a-f]{12}$`, story `^[0-9a-f]{10}$`, edition key `YYYY-MM-DD-morning|evening` (a real date); `id` and `owner_group` of sources are lowercase slugs.
+- **`schema_version`.** Every stored JSON file (and each checkpoint) has a top-level `schema_version` (integer, starts at `1`). A reader accepts only the version it was built for; any other value fails validation (a store then goes to recovery, §10.4). Changing a stored shape is a schema change (§0 rule 3) and bumps the version.
+- **TypeScript.** The files the site reads (`index.json`, editions, `status.json`; §11.3) are mirrored in `site/src/types/schemas.ts`, which is **generated** from the models (`uv run python -m pipeline.schemas.typescript`). A test fails when it is out of date, so the two can't drift.
+- Sample documents for every shape are in `fixtures/schemas/`; every model has a round-trip test.
 
 ### 4.1 Source
 | Field | Type | Rules |
@@ -173,15 +181,15 @@ Defined as Pydantic models in `pipeline/schemas/` and mirrored as TypeScript typ
 | `feed_url` | url \| null | https |
 | `kind` | `rss` \| `api` \| `page` | |
 | `role` | `discovery` \| `evidence` | exactly one (FR-SRC-01) |
-| `category` | `wire` \| `general` \| `tech_press` \| `business` \| `science` \| `company_blog` \| `community` \| `preprint` | `company_blog` ⇒ role = discovery |
-| `sections` | list[SectionId] | ≥ 1 |
+| `category` | `wire` \| `general` \| `tech_press` \| `business` \| `science` \| `company_blog` \| `community` \| `preprint` | `company_blog`, `community`, `preprint` ⇒ role = discovery (FR-SRC-03/04, as in `seed_sources.yaml`) |
+| `sections` | list[SectionId] | ≥ 1, no repeats |
 | `owner_group` | str | same owner ⇒ same value |
-| `tier` | 1 \| 2 | 1 = wire/major; 2 = established specialist |
+| `tier` | 1 \| 2 \| null | 1 = wire/major; 2 = established specialist; required for evidence, may be null for discovery (`SOURCES.md` gives discovery sources no tier) |
 | `paywalled` | bool | |
 | `language` | `en` | |
 | `reason_accepted` | str | ≤ 200 chars |
 | `added_at` | datetime | |
-| `health` | `{last_ok: datetime\|null, fail_streak: int, items_7d: int, corroboration_rate: float}` | |
+| `health` | `{last_ok: datetime\|null, fail_streak: int, items_7d: int, corroboration_rate: float}` | counts ≥ 0; rate 0–1 |
 
 `SectionId` = `world` \| `tools_agents` \| `research` \| `tech` \| `industry_policy`
 
@@ -196,9 +204,9 @@ Defined as Pydantic models in `pipeline/schemas/` and mirrored as TypeScript typ
 | `excerpt` | str | ≤ 1,000 chars |
 | `published_at` | datetime | |
 | `owner_group` | str | |
-| `republished_of` | str \| null | item ID of the original |
+| `republished_of` | str \| null | item ID of the original (never the item itself) |
 | `kept` | bool | |
-| `drop_reason` | str \| null | required if not kept |
+| `drop_reason` | str \| null | required if not kept; null if kept |
 | `section_hints` | list[SectionId] | from source |
 
 ### 4.3 Fact
@@ -210,9 +218,9 @@ Defined as Pydantic models in `pipeline/schemas/` and mirrored as TypeScript typ
 | `value` | float \| null | normalised number |
 | `unit` | str \| null | e.g. `USD`, `%`, `parameters` |
 | `label` | `confirmed` \| `figures_differ` \| `claim` | |
-| `claimed_by` | str \| null | required if `claim` |
-| `values` | list[`{value, unit, source_item_id}`] | required if `figures_differ` (≥ 2) |
-| `source_item_ids` | list[str] | evidence items only; `confirmed` ⇒ ≥ 2 independent |
+| `claimed_by` | str \| null | required if `claim`; null otherwise |
+| `values` | list[`{value: float, unit: str\|null, source_item_id}`] | ≥ 2 if `figures_differ`; empty otherwise; each `source_item_id` is one of the fact's `source_item_ids` |
+| `source_item_ids` | list[str] | evidence items only; ≥ 1, no repeats; `confirmed` ⇒ ≥ 2 independent (the model checks ≥ 2 items; independence is §7.6's) |
 
 ### 4.4 Story
 | Field | Type | Rules |
@@ -221,28 +229,28 @@ Defined as Pydantic models in `pipeline/schemas/` and mirrored as TypeScript typ
 | `section` | SectionId | |
 | `status` | `new` \| `update` | |
 | `important` | bool | |
-| `first_seen`, `updated` | datetime | |
-| `item_ids` | list[str] | |
-| `independent_count` | int | evidence, after merging |
-| `places_found` | int | discovery + evidence, after merging |
-| `verified` | bool | |
-| `bar` | `print` \| `forming` | |
-| `facts` | list[Fact] | |
+| `first_seen`, `updated` | datetime | `first_seen` ≤ `updated` |
+| `item_ids` | list[str] | ≥ 1, no repeats; every item ID in `facts` and `sources` is one of these |
+| `independent_count` | int | evidence, after merging; ≤ `places_found` |
+| `places_found` | int | discovery + evidence, after merging; ≥ 1 |
+| `verified` | bool | `independent_count ≥ 1` (A4) |
+| `bar` | `print` \| `forming` | `print` ⇒ `verified` and `places_found ≥ 2` (FR-BAR-01) |
+| `facts` | list[Fact] | IDs unique within the story |
 | `timeline` | list[`{at: datetime, text: str}`] | newest first; updates only |
 | `headline` | str | FR-CNT-02/03 |
 | `bullets` | list[str] | exactly 3; FR-CNT-04 |
-| `brief` | Brief | §4.5 |
-| `sources` | list[SourceRef] | evidence only |
+| `brief` | Brief \| null | §4.5 |
+| `sources` | list[SourceRef] | evidence only; one per item |
 | `written_by` | `ai` \| `plain` | |
-| `ai_provider` | str \| null | |
-| `rank_score` | float | |
-| `previous_edition` | str \| null | edition key, for updates |
+| `ai_provider` | str \| null | provider name (e.g. `gemini`); required if `written_by = ai` |
+| `rank_score` | float | ≥ 0 |
+| `previous_edition` | str \| null | edition key; required for `update`, null for `new` |
 
 ### 4.5 Brief and SourceRef
-**Brief:** `what` (60–120 words), `why` (40–90 words), `numbers` (list of fact IDs with a value), `confirmed` (fact IDs), `claimed` (fact IDs).
-Short brief (quality level 2): `what` 30–60 words, `why` omitted. Card only (level 1, Forming): brief = null.
+**Brief:** `what` (60–120 words), `why` (40–90 words), `numbers` (list of fact IDs with a `value` or `values`), `confirmed` (fact IDs labelled `confirmed`), `claimed` (fact IDs labelled `claim`). Every ID is one of the story's facts, listed once.
+Short brief (quality level 2): `what` 30–60 words, `why` = null. Card only (level 1, Forming): brief = null. Word counts are checked by `rules/text_limits.py` with `config/limits.yaml` (§7.9), not by the model.
 
-**SourceRef:** `outlet`, `url`, `title`, `published_at`, `why` (≤ 100 chars), `item_id`.
+**SourceRef:** `outlet`, `url` (https), `title`, `published_at`, `why` (≤ 100 chars, FR-SRC-08), `item_id`.
 
 ### 4.6 Edition
 | Field | Type |
@@ -255,22 +263,23 @@ Short brief (quality level 2): `what` 30–60 words, `why` omitted. Card only (l
 | `built_at` | datetime |
 | `quality_level` | 0–4 |
 | `trending` | list[Story] (≤ 5) |
-| `sections` | ordered map SectionId → list[Story] (≤ 8 each) |
+| `sections` | ordered map SectionId → list[Story] (≤ 8 each): an object with all five section keys in FR-SEC-01 order; an empty section is `[]` |
 | `forming` | list[Story] (≤ 5) |
 | `sections_unreachable` | list[SectionId] (sections whose evidence sources were all unreachable; FR-SEC-06) |
 | `stats` | `{items_collected, items_kept, stories_found, printed, forming, sources_ok, sources_unreachable, ai_calls, ai_tokens}` |
 
-Validation: no story ID appears twice; section order fixed (FR-SEC-01); Trending stories carry their `section`.
+Validation: no story ID appears twice; section order fixed (FR-SEC-01); Trending stories carry their `section`; a story in `sections.<id>` has `section = <id>`; Trending and section stories have `bar = print`, Forming stories `bar = forming`; `key` = `<date>-<kind>`; `release_at` falls on `date`; a section in `sections_unreachable` (no repeats) has no stories. Stories carry every §4.4 field (Story Memory can be rebuilt from editions, §10.4).
 
 ### 4.7 Other stores
 | Store | Shape |
 |---|---|
-| `archive/index.json` | `{schema_version, editions: [{key, kind, release_at, path, printed}]}` newest first, ≤ 7 days |
-| `status.json` | `{schema_version, state: "live"\|"delayed", edition_expected: str\|null, message: str\|null, updated_at}` |
-| `memory/stories.json` | `{schema_version, stories: [Story without brief text]}`, 7 days |
-| `quota/ledger.json` | `{schema_version, models: {"provider/model": {window_start, requests, tokens, rpd, tpd, rpm, tpm, reset_tz, last_429}}}` |
-| `logs/<key>.json` | `{schema_version, edition, started_at, staged_at, steps: [{block, started_at, ended_at, counts, drops: {reason: n}, ai: {calls, tokens, by_provider}}], quality_level, errors: []}` |
-| Checkpoint | `{schema_version, edition, step, created_at, payload}` (artifact `ckpt-<key>-<step>`) |
+| `registry/sources.json` | `{schema_version, sources: [Source]}`, source IDs unique. Size bounds (e.g. ≥ 10 sources) are checked by the write protocol (§10.2), and the section evidence rule (FR-STW-03) by the Steward |
+| `archive/index.json` | `{schema_version, editions: [{key, kind, release_at, path, printed}]}` newest first (by `release_at`, keys unique), ≤ 7 days. `release_at` is IST (`+05:30`) on the key's date; `path` = `editions/<key>.json`, relative to the index file's folder (`archive/` on the `data` branch, `data/` on the hosts) |
+| `status.json` | `{schema_version, state: "live"\|"delayed", edition_expected: str\|null, message: str\|null, updated_at}`; `delayed` ⇒ `edition_expected` is set |
+| `memory/stories.json` | `{schema_version, stories: [Story without brief text]}`, 7 days. A memory story has every §4.4 field except `brief`; IDs unique |
+| `quota/ledger.json` | `{schema_version, models: {"provider/model": {window_start, requests, tokens, rpd, tpd, rpm, tpm, reset_tz, last_429}}}`. Keys as in `providers.yaml`; counts and limits ≥ 0; `reset_tz` an IANA zone; `last_429` datetime \| null |
+| `logs/<key>.json` | `{schema_version, edition, started_at, staged_at, steps: [{block, started_at, ended_at, counts, drops: {reason: n}, ai: {calls, tokens, by_provider}}], quality_level, errors: []}`. `staged_at` null until staged; `block` is a step name as in `budget.yaml` `steps_min` (`a1_collector` … `publisher`); `counts` `{name: n}`; `by_provider` `{provider: {calls, tokens}}`; `quality_level` 0–4, null until chosen; `errors` `[{at, block\|null, type, msg}]` with `type` the exception name (§3.3) |
+| Checkpoint | `{schema_version, edition, step, created_at, payload}` (artifact `ckpt-<key>-<step>`). `step` is `a1` … `a9`; `payload` is the step's output as JSON, validated against that step's output model on load |
 
 ---
 
@@ -599,7 +608,7 @@ A hand-written service worker caches the app shell on install, and caches each e
 - `python -m pipeline record --sources <ids>` → records live feeds and articles into `fixtures/` (manual use only)
 
 ### 15.3 Fixtures
-- `fixtures/feeds/`, `fixtures/articles/`, `fixtures/ai/<job>/` (recorded or hand-written AI responses), `fixtures/editions/`, `fixtures/stores/empty/` (the empty stores a fresh `data` branch starts with, laid out as on that branch).
+- `fixtures/feeds/`, `fixtures/articles/`, `fixtures/ai/<job>/` (recorded or hand-written AI responses), `fixtures/editions/`, `fixtures/stores/empty/` (the empty stores a fresh `data` branch starts with, laid out as on that branch), `fixtures/schemas/` (one valid sample of every §4 shape, used by the schema round-trip tests).
 - Dedicated bar fixtures: one per FR-BAR case (1 place; 2 places without evidence; same owner twice; wire copy; differing figures; single-source claim; hallucinated fact).
 
 ### 15.4 AI mocking

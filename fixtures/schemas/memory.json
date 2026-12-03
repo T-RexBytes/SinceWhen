@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "stories": [
+    {
+      "id": "3fa9c1e07b",
+      "section": "tech",
+      "status": "update",
+      "important": true,
+      "first_seen": "2026-12-03T13:10:00+00:00",
+      "updated": "2026-12-04T01:40:00+00:00",
+      "item_ids": [
+        "a1b2c3d4e5f6",
+        "b2c3d4e5f6a1",
+        "c3d4e5f6a1b2",
+        "0f1e2d3c4b5a"
+      ],
+      "independent_count": 3,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [
+        {
+          "id": "f1",
+          "text": "Acme released the Atlas 2 language model on 3 December.",
+          "entities": [
+            "Acme",
+            "Atlas 2"
+          ],
+          "value": null,
+          "unit": null,
+          "label": "confirmed",
+          "claimed_by": null,
+          "values": [],
+          "source_item_ids": [
+            "a1b2c3d4e5f6",
+            "b2c3d4e5f6a1"
+          ]
+        },
+        {
+          "id": "f2",
+          "text": "Atlas 2 has 400 billion or 405 billion parameters.",
+          "entities": [
+            "Atlas 2"
+          ],
+          "value": null,
+          "unit": "parameters",
+          "label": "figures_differ",
+          "claimed_by": null,
+          "values": [
+            {
+              "value": 400000000000.0,
+              "unit": "parameters",
+              "source_item_id": "a1b2c3d4e5f6"
+            },
+            {
+              "value": 405000000000.0,
+              "unit": "parameters",
+              "source_item_id": "b2c3d4e5f6a1"
+            }
+          ],
+          "source_item_ids": [
+            "a1b2c3d4e5f6",
+            "b2c3d4e5f6a1"
+          ]
+        },
+        {
+          "id": "f3",
+          "text": "Atlas 2 is the fastest model in its class.",
+          "entities": [
+            "Atlas 2"
+          ],
+          "value": null,
+          "unit": null,
+          "label": "claim",
+          "claimed_by": "Acme",
+          "values": [],
+          "source_item_ids": [
+            "c3d4e5f6a1b2"
+          ]
+        },
+        {
+          "id": "f4",
+          "text": "Acme cut the price of Atlas API access by 20%.",
+          "entities": [
+            "Acme",
+            "Atlas"
+          ],
+          "value": 20.0,
+          "unit": "%",
+          "label": "confirmed",
+          "claimed_by": null,
+          "values": [],
+          "source_item_ids": [
+            "a1b2c3d4e5f6",
+            "c3d4e5f6a1b2"
+          ]
+        }
+      ],
+      "timeline": [
+        {
+          "at": "2026-12-04T01:40:00+00:00",
+          "text": "Acme published the parameter count and cut API prices."
+        },
+        {
+          "at": "2026-12-03T13:10:00+00:00",
+          "text": "Acme released Atlas 2."
+        }
+      ],
+      "headline": "Acme cuts Atlas API prices by 20% a day after the Atlas 2 release",
+      "bullets": [
+        "Acme cut the price of Atlas API access by 20%, Reuters and Ars Technica report.",
+        "Reports put the model's size at 400 billion or 405 billion parameters.",
+        "Acme says Atlas 2 is the fastest model in its class."
+      ],
+      "sources": [
+        {
+          "outlet": "Reuters",
+          "url": "https://www.reuters.com/technology/acme-releases-atlas-2-2026-12-03/",
+          "title": "Acme releases Atlas 2 language model",
+          "published_at": "2026-12-03T13:10:00+00:00",
+          "why": "Wire service; first independent report",
+          "item_id": "a1b2c3d4e5f6"
+        },
+        {
+          "outlet": "The Verge",
+          "url": "https://www.theverge.com/2026/12/3/acme-atlas-2",
+          "title": "Acme's Atlas 2 is here",
+          "published_at": "2026-12-03T15:02:00+00:00",
+          "why": "Technology desk with hands-on detail",
+          "item_id": "b2c3d4e5f6a1"
+        },
+        {
+          "outlet": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/acme-atlas-2-pricing/",
+          "title": "Acme cuts Atlas prices",
+          "published_at": "2026-12-04T00:55:00+00:00",
+          "why": "Reported the price change",
+          "item_id": "c3d4e5f6a1b2"
+        }
+      ],
+      "written_by": "ai",
+      "ai_provider": "gemini",
+      "rank_score": 7.25,
+      "previous_edition": "2026-12-03-evening"
+    },
+    {
+      "id": "7c2e9b41d0",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-04T00:20:00+00:00",
+      "updated": "2026-12-04T00:20:00+00:00",
+      "item_ids": [
+        "d4e5f6a1b2c3",
+        "e5f6a1b2c3d4"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [
+        {
+          "id": "g1",
+          "text": "Globex restored its cloud service after a four-hour outage.",
+          "entities": [
+            "Globex"
+          ],
+          "value": null,
+          "unit": null,
+          "label": "confirmed",
+          "claimed_by": null,
+          "values": [],
+          "source_item_ids": [
+            "d4e5f6a1b2c3",
+            "e5f6a1b2c3d4"
+          ]
+        }
+      ],
+      "timeline": [],
+      "headline": "Globex restores its cloud service after a four-hour outage",
+      "bullets": [
+        "Globex restored its cloud service after a four-hour outage.",
+        "The outage affected customers in Europe and Asia.",
+        "Globex said it would publish a full report."
+      ],
+      "sources": [
+        {
+          "outlet": "Associated Press",
+          "url": "https://apnews.com/article/globex-outage",
+          "title": "Globex cloud outage ends",
+          "published_at": "2026-12-04T00:20:00+00:00",
+          "why": "Report from Associated Press",
+          "item_id": "d4e5f6a1b2c3"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.com/news/technology-globex",
+          "title": "Globex outage hits customers",
+          "published_at": "2026-12-04T00:31:00+00:00",
+          "why": "Report from BBC News",
+          "item_id": "e5f6a1b2c3d4"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 3.5,
+      "previous_edition": null
+    },
+    {
+      "id": "b80d5e2a96",
+      "section": "research",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-03T22:45:00+00:00",
+      "updated": "2026-12-03T22:45:00+00:00",
+      "item_ids": [
+        "f6a1b2c3d4e5"
+      ],
+      "independent_count": 0,
+      "places_found": 1,
+      "verified": false,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [],
+      "headline": "Researchers post a preprint on sparse attention for long documents",
+      "bullets": [
+        "A new preprint describes sparse attention for long documents.",
+        "No outlet has reported on it yet.",
+        "It appeared on one discovery listing."
+      ],
+      "sources": [],
+      "written_by": "ai",
+      "ai_provider": "groq",
+      "rank_score": 0.82,
+      "previous_edition": null
+    }
+  ]
+}
