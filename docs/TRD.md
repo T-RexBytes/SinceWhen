@@ -381,6 +381,8 @@ All rules are pure functions in `pipeline/rules/`, with thresholds from `config/
 - ≥ 0.80 and ≥ 1 shared key entity → same story.
 - 0.65–0.80 → uncertain → `group_confirm` (AI).
 - < 0.65 → different stories.
+- ≥ 0.80 with no shared key entity → uncertain too (rules cannot decide it; without the AI it stays separate).
+- Items published more than `window_hours` apart are never linked. Clusters are the connected components of "same story" links; one spanning more than `max_span_hours` is split at its largest time gap, repeatedly (ties: the earliest gap).
 - Thresholds in `config/grouping.yaml`.
 
 ### 7.4 Numbers (`numbers.py`)
@@ -388,10 +390,13 @@ All rules are pure functions in `pipeline/rules/`, with thresholds from `config/
 - Normalises to `(value: float, unit: str)`.
 - **Equality:** equal if the same after rounding to the coarser stated precision (`1.2 billion` = `1,203,000,000`; `1.2 billion` ≠ `1.3 billion`).
 - Property-tested with `hypothesis` (round-trip and equality symmetry).
+- Each figure keeps the precision it was written with (`1.2 billion` is exact to 10^8, `1,203,000,000` to 1); Indian digit grouping (`1,00,000`), `lakh`/`crore`, percentages (`%`, percent, per cent; percentage points and basis points are separate units), ranges and qualifiers (about, over, up to, `5,000+`) are parsed. Different units are never compared: no currency conversion.
+- `compare` answers `agree`, `differ` or `unknown`. `unknown` (different units, a bound or range against a plain figure that it does not contradict) never confirms a fact and never counts as differing figures: only `agree` gives `confirmed`, only `differ` gives `figures_differ` (§7.6). Two ranges agree only if both ends are equal.
 
 ### 7.5 Entities (`entities.py`)
 - spaCy entities (PERSON, ORG, PRODUCT, GPE, EVENT, WORK_OF_ART) + capitalised tokens not in a stop list.
-- Matching is case-insensitive and ignores possessives and punctuation; an alias map (`config/aliases.yaml`) handles known variants (e.g. "AWS" = "Amazon Web Services").
+- Matching is case-insensitive and ignores possessives and punctuation; an alias map (`config/aliases.yaml`) handles known variants (e.g. "AWS" = "Amazon Web Services"). All-capital aliases (`US`) match case-sensitively when looking for a mention in text, so "us" is not the United States.
+- Capitalised tokens are taken as runs of capitalised words (one entity per run, e.g. "Tata Motors"), cut at punctuation and at the `stop_words` of `config/aliases.yaml`.
 
 ### 7.6 Facts and labels
 - `confirmed`: ≥ 2 independent evidence items each contain the fact (entity match + normalised-number equality where a number exists).
@@ -432,7 +437,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 | `models.yaml` | local models (§1.1): embedding model, its pinned revision, vector size, batch size and rounding; spaCy model and version; entity labels; PyTorch threads and seed |
 | `exclusions.yaml` | URL patterns, labels, listicle patterns, clickbait phrases |
 | `banned_words.yaml` | headline banned list; vague openers (§7.8 rule 7) |
-| `aliases.yaml` | entity alias map |
+| `aliases.yaml` | entity alias map; stop words for capitalised-token entities (§7.5) |
 | `limits.yaml` | text limits (PRD §7) |
 | `seed_sources.yaml` | starting registry (PF §14) |
 | `stores.yaml` | store size bounds (§10.2): `registry_min_sources: 10`, `edition_max_bytes: 2000000` |

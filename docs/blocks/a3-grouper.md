@@ -23,6 +23,8 @@ One event = one story. Turn kept items into candidate stories.
    - similarity ≥ 0.80 **and** ≥ 1 shared key entity → same event
    - 0.65 ≤ similarity < 0.80 → uncertain
    - < 0.65 → different
+   - ≥ 0.80 but no shared key entity → uncertain (rules do not decide it)
+   - items more than 48 hours apart are never linked
 5. **Clusters:** connected components of "same event" links.
 6. **Uncertain pairs:** gather the clusters they'd join into a doubtful group → `group_confirm` AI job (batched). Apply its grouping. AI unavailable → keep them **separate** (safer: never merge on doubt).
 7. **Guard:** a cluster spanning > 72 hours of publish times is split at the largest time gap (stops slow drift into one mega-story).

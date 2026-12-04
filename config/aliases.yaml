@@ -8,3 +8,115 @@ aliases:
   European Union: [EU]
   United States: [US, U.S.]
   United Kingdom: [UK, U.K.]
+
+# Capitalised words that are never entity names on their own: rules/entities.py skips them
+# when it picks entities out of capitalised tokens (TRD §7.5). Matching ignores case. A name
+# that spaCy finds is never dropped because of this list. Quote "No" and "On": YAML reads
+# them as booleans.
+stop_words:
+  # Articles, pronouns, conjunctions, prepositions
+  - A
+  - An
+  - The
+  - This
+  - That
+  - These
+  - Those
+  - It
+  - Its
+  - He
+  - She
+  - They
+  - We
+  - You
+  - I
+  - Our
+  - Their
+  - His
+  - Her
+  - And
+  - Or
+  - But
+  - Nor
+  - So
+  - If
+  - As
+  - At
+  - By
+  - For
+  - From
+  - In
+  - Into
+  - Of
+  - "On"
+  - Over
+  - Under
+  - To
+  - With
+  - Without
+  - After
+  - Before
+  - Amid
+  - Despite
+  - During
+  - Until
+  - While
+  - Why
+  - How
+  - What
+  - When
+  - Where
+  - Who
+  - Which
+  - Here
+  - There
+  - Not
+  - "No"
+  - All
+  - Some
+  - More
+  - New
+  # Common verbs that open headlines
+  - Is
+  - Are
+  - Was
+  - Were
+  - Has
+  - Have
+  - Had
+  - Will
+  - Would
+  - Could
+  - Should
+  - Can
+  - May
+  - Says
+  - Said
+  - Say
+  - Reports
+  - Report
+  - Reportedly
+  - Announces
+  - Announced
+  # Calendar words
+  - Monday
+  - Tuesday
+  - Wednesday
+  - Thursday
+  - Friday
+  - Saturday
+  - Sunday
+  - January
+  - February
+  - March
+  - April
+  - June
+  - July
+  - August
+  - September
+  - October
+  - November
+  - December
+  - Today
+  - Yesterday
+  - Tomorrow
