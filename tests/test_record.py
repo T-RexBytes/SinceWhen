@@ -20,6 +20,7 @@ from pipeline.fetch import SafeFetcher
 from pipeline.log import SECRET_NAMES, Logger
 from pipeline.record import (
     MANIFEST_NAME,
+    RecordReport,
     find_secret_like,
     record_sources,
     sanitise_feed,
@@ -86,7 +87,7 @@ def source(source_id: str = "guardian", **update: object) -> SeedSource:
     return SOURCES[source_id].model_copy(update={"homepage": "https://news.example/", **update})
 
 
-def record(tmp_path: Path, sources: list[SeedSource], **kwargs: object):
+def record(tmp_path: Path, sources: list[SeedSource], **kwargs: object) -> RecordReport:
     with make_fetcher(site) as fetcher:
         return record_sources(
             fetcher,
