@@ -581,6 +581,16 @@ class FetchConfig(StrictModel):
         return self
 
 
+# ---- stores.yaml (TRD §10.2) -------------------------------------------------------------------
+
+
+class StoresConfig(StrictModel):
+    """Size bounds every store write (and read) must meet (TRD §10.2, FR-BAK-01)."""
+
+    registry_min_sources: PositiveInt
+    edition_max_bytes: PositiveInt
+
+
 # ---- seed_sources.yaml (SOURCES.md, PF §14, TRD §4.1) ----------------------------------------
 
 
@@ -660,6 +670,7 @@ class Config(StrictModel):
     limits: LimitsConfig
     seed_sources: SeedSourcesConfig
     fetch: FetchConfig
+    stores: StoresConfig
 
     @model_validator(mode="after")
     def _files_agree(self) -> Self:
@@ -682,6 +693,12 @@ class Config(StrictModel):
                 "budget.yaml ladder.short_brief_from_rank must not exceed section_cap in "
                 "sections.yaml"
             )
+        if self.stores.registry_min_sources > len(self.seed_sources.sources):
+            raise ValueError(
+                f"stores.yaml registry_min_sources ({self.stores.registry_min_sources}) exceeds "
+                f"the {len(self.seed_sources.sources)} sources in seed_sources.yaml, so the "
+                "first registry could never be written"
+            )
         return self
 
 
@@ -698,6 +715,7 @@ CONFIG_FILES: dict[str, tuple[str, type[StrictModel]]] = {
     "limits": ("limits.yaml", LimitsConfig),
     "seed_sources": ("seed_sources.yaml", SeedSourcesConfig),
     "fetch": ("fetch.yaml", FetchConfig),
+    "stores": ("stores.yaml", StoresConfig),
 }
 
 
