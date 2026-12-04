@@ -10,12 +10,13 @@ Setup and day-to-day operations for the owner (Sourish Panda) and anyone helping
 
 | Service | Purpose | Note |
 |---|---|---|
-| GitHub | Code, workflows, stores, mirror site, GitHub Models | You need admin on `t-rexbytes/SinceWhen` |
+| GitHub | Code, workflows, stores, mirror site | You need admin on `t-rexbytes/SinceWhen` |
 | Cloudflare | Trigger Worker, main site host (Pages) | Free plan |
 | Google AI Studio | Gemini API key | Free tier |
 | Groq | Groq API key | Free plan |
+| OpenRouter | OpenRouter API key (backup writer and reviewer) | Free models only; no credits needed (§2.6) |
 
-Done 2026-12-04: all four accounts exist (T-M0-01).
+Done 2026-12-04: all accounts exist (T-M0-01).
 
 Use **one account per service**. Never create extra accounts to get more free quota; that breaks the providers' terms.
 
@@ -51,18 +52,23 @@ Secrets live in the GitHub **environment** `production` (Settings → Environmen
 |---|---|---|
 | [x] `GEMINI_API_KEY` | GitHub environment `production` (main only) | Google AI Studio |
 | [x] `GROQ_API_KEY` | same | Groq console |
-| [x] `OPENROUTER_API_KEY` | same | OpenRouter |
+| [x] `OPENROUTER_API_KEY` | same | OpenRouter → Keys (§2.6) |
 | [x] `CF_API_TOKEN` | same | §2.2 |
 | [x] `CF_AI_TOKEN` | same | §2.2 |
 | [x] `CF_ACCOUNT_ID` | same | §2.2 |
 | `GH_DISPATCH_TOKEN` | Cloudflare Worker → Settings → Variables → Secret | §2.3 |
 
-GitHub Models needs no secret: the workflow's built-in token is used.
+The built-in `GITHUB_TOKEN` is supplied by GitHub for each run and needs no setup. It is not used for any AI provider.
 
 ### 2.5 First runs
 - [ ] Run **steward** manually with `mode: setup` → builds the first registry (check the Run Log: every section has evidence sources)
 - [ ] Run **build** manually with `dry_run: true` → check the test edition
 - [ ] Deploy the Trigger Worker (an agent does this in T-M5-01)
+
+### 2.6 OpenRouter
+- [ ] Create an OpenRouter account and an API key → `OPENROUTER_API_KEY`
+- [ ] Do not add credits. The free models allow about 20 requests a minute and 50 a day. Buying $10 or more of credits raises the free-model allowance to 1,000 a day, but it costs money, so it is your decision and the design does not rely on it
+- [ ] Use only models whose id ends in `:free`: `providers.yaml` refuses to load otherwise
 
 ---
 
@@ -71,10 +77,13 @@ GitHub Models needs no secret: the workflow's built-in token is used.
 Free limits change, so they're measured rather than assumed.
 
 For each provider and each model listed in `config/providers.yaml`:
-1. Open the provider's console limits page (AI Studio → rate limits; Groq console → Settings → Limits; GitHub Marketplace → Models; Cloudflare → Workers AI).
-2. Record **requests per minute, requests per day, tokens per minute, tokens per day** for your account.
-3. Record the **reset time** (Gemini resets at midnight Pacific; check the others).
-4. Enter them in `providers.yaml` and commit.
+1. Open the provider's console limits page (AI Studio → rate limits; Groq console → Settings → Limits; OpenRouter → docs and credits page; Cloudflare → Workers AI).
+2. Each model has its **own pool**. Record its **requests per minute and per day** (`rpm`, `rpd`) and its **tokens per minute and per day** (`tpm`, `tpd`). Workers AI counts **neurons per day** (`npd`, about 10,000 on the free plan). Use `null` for a limit the provider does not set, but every model needs at least one daily limit.
+3. Set `limit_kind`: `requests` if the requests-per-day limit runs out first (Gemini), `tokens` if the token or neuron limit does (Groq, Workers AI).
+4. Record the **reset**: `resets_at` is a clock time and an IANA zone. Gemini resets at midnight `America/Los_Angeles`, which is 13:30 IST (12:30 IST in US summer time), between the two editions. Groq and Workers AI reset at 00:00 UTC (05:30 IST), so both editions of a day share one pool and `edition_share` stays at 0.5.
+5. Record each model's `name` and its `maker` (the company that made it, not the host). The reviewer is always a different company from the writer.
+6. For OpenRouter, pick `:free` models only (the file will not load otherwise) and confirm the account's real daily allowance.
+7. Enter them in `providers.yaml` and commit.
 
 The Quota Ledger corrects itself from the providers' rate-limit headers, but starting values matter for the first editions.
 
@@ -116,7 +125,7 @@ GitHub emails you when a workflow fails. That's the only alert.
 
 ### 5.3 A provider stopped working or changed its free tier
 1. Check the Run Log: `ai.by_provider` and errors.
-2. Re-measure its limits (§3) and update `providers.yaml`.
+2. Re-measure its limits (§3) and update `providers.yaml`. If the provider is OpenRouter, also check that its models are still free.
 3. If the provider ended its free tier: remove it from the chains in `providers.yaml`. The other providers take over.
 
 ### 5.4 Quality level is often above 0

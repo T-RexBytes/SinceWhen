@@ -21,7 +21,7 @@ The only way any block reads or writes persistent data. Guarantees every write i
 | Run Log | `logs/<key>.json` | all blocks via Orchestrator | 7 days |
 | Quota Ledger | `quota/ledger.json` | AI layer | rolling windows |
 
-Checkpoints are **not** stores; they're workflow artifacts (orchestrator.md).
+Checkpoints are **not** stores; they're workflow artifacts holding small state only, never article text (orchestrator.md).
 
 ## API (per store)
 ```python
