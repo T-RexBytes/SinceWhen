@@ -344,6 +344,26 @@ INVALID_CASES = [
         ["memory_match.min_shared_entities"],
     ),
     (
+        "models.yaml",
+        set_(("embedding", "revision"), "main"),
+        ["embedding.revision", "String should match pattern"],
+    ),
+    ("models.yaml", set_(("embedding", "model"), "all-MiniLM-L6-v2"), ["embedding.model"]),
+    ("models.yaml", set_(("embedding", "decimals"), 12), ["embedding.decimals"]),
+    ("models.yaml", set_(("entities", "labels"), []), ["entities.labels"]),
+    (
+        "models.yaml",
+        set_(("entities", "labels"), ["ORG", "org"]),
+        ["entities.labels[1]", "String should match pattern"],
+    ),
+    (
+        "models.yaml",
+        set_(("entities", "labels"), ["ORG", "ORG"]),
+        ["entities.labels", "appears more than once"],
+    ),
+    ("models.yaml", set_(("entities", "version"), "3.8"), ["entities.version"]),
+    ("models.yaml", set_(("torch_threads",), 0), ["torch_threads"]),
+    (
         "exclusions.yaml",
         set_(("headline", "listicle_patterns"), ["(unclosed"]),
         ["headline.listicle_patterns[0]", "invalid regular expression"],

@@ -443,6 +443,38 @@ class GroupingConfig(StrictModel):
         return self
 
 
+# ---- models.yaml (TRD §1.1, §7.3, §7.5; A3 local models) ------------------------------------
+
+EntityLabel = Annotated[str, Field(pattern=r"^[A-Z][A-Z_]*$")]
+GitRevision = Annotated[str, Field(pattern=r"^[0-9a-f]{40}$")]
+
+
+class EmbeddingModel(StrictModel):
+    model: Annotated[str, Field(pattern=r"^[\w.-]+/[\w.-]+$")]
+    revision: GitRevision
+    dimensions: PositiveInt
+    batch_size: PositiveInt
+    decimals: Annotated[int, Field(ge=3, le=9)]
+
+
+class EntityModel(StrictModel):
+    model: Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]*$")]
+    version: Annotated[str, Field(pattern=r"^\d+\.\d+\.\d+$")]
+    labels: Annotated[list[EntityLabel], Field(min_length=1)]
+
+    @model_validator(mode="after")
+    def _unique(self) -> Self:
+        _require_unique(self.labels, "entities.labels")
+        return self
+
+
+class ModelsConfig(StrictModel):
+    embedding: EmbeddingModel
+    entities: EntityModel
+    torch_threads: PositiveInt
+    seed: NonNegativeInt
+
+
 # ---- exclusions.yaml (TRD §7.1) --------------------------------------------------------------
 
 UrlPathPattern = Annotated[str, Field(pattern=r"^/[a-z0-9-]+/$")]
@@ -691,6 +723,7 @@ class Config(StrictModel):
     providers: ProvidersConfig
     budget: BudgetConfig
     grouping: GroupingConfig
+    models: ModelsConfig
     exclusions: ExclusionsConfig
     banned_words: BannedWordsConfig
     aliases: AliasesConfig
@@ -737,6 +770,7 @@ CONFIG_FILES: dict[str, tuple[str, type[StrictModel]]] = {
     "providers": ("providers.yaml", ProvidersConfig),
     "budget": ("budget.yaml", BudgetConfig),
     "grouping": ("grouping.yaml", GroupingConfig),
+    "models": ("models.yaml", ModelsConfig),
     "exclusions": ("exclusions.yaml", ExclusionsConfig),
     "banned_words": ("banned_words.yaml", BannedWordsConfig),
     "aliases": ("aliases.yaml", AliasesConfig),

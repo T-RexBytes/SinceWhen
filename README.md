@@ -53,6 +53,7 @@ docs/            Product, technical and design documentation
 ```bash
 # Pipeline (Python 3.12, uv)
 uv sync
+uv run python -m pipeline.local_models download   # once: fetch the pinned embedding model (network)
 uv run ruff format . && uv run ruff check .
 uv run mypy
 uv run pytest --cov --cov-report=json

@@ -1,0 +1,33 @@
+# Local CPU models (TRD §1.1, §7.3, §7.5; docs/blocks/a3-grouper.md).
+#
+# Both models run on the runner, cost nothing and have no limits. Nothing is downloaded
+# while the pipeline or the tests run: `python -m pipeline.local_models download` fetches
+# them once into the model cache (CI restores that cache between runs), and loading is
+# offline. The embedding model is pinned to one revision, so a change upstream never
+# changes grouping silently; to move to a newer revision, change it here and re-check the
+# grouping fixtures. The CI cache key is built from this file.
+
+embedding:
+  # Sentence embedding model (Hugging Face repo) and the exact commit of that repo.
+  model: sentence-transformers/all-MiniLM-L6-v2
+  revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+  # Vectors have this many dimensions; checked on load so a wrong model fails loudly.
+  dimensions: 384
+  # Texts per forward pass.
+  batch_size: 32
+  # Vector values are rounded to this many decimals, so reruns, caches and platforms agree.
+  decimals: 6
+
+entities:
+  # spaCy package (pinned in pyproject.toml, locked in uv.lock) and the version it must be.
+  model: en_core_web_sm
+  version: 3.8.0
+  # Entity labels kept (TRD §7.5); capitalised tokens are added by rules/entities.py.
+  labels: [PERSON, ORG, PRODUCT, GPE, EVENT, WORK_OF_ART]
+
+# Threads PyTorch may use. One keeps results reproducible from run to run and machine to
+# machine; the corpus of an edition is small enough that it is fast anyway.
+torch_threads: 1
+
+# Seed for PyTorch's random number generator (inference is deterministic; this is a guard).
+seed: 0
