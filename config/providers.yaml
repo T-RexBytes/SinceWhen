@@ -17,6 +17,7 @@
 #   pool, but the NEXT morning edition draws on that same pool, so every Gemini pool still
 #   serves two editions. Groq, Workers AI and OpenRouter reset at 00:00 UTC (05:30 IST), before
 #   the morning build, so both editions of a day share one pool.
+# `timeout_s`: per-call timeout (TRD §6.4). `max_response_bytes`: a client refuses a longer reply.
 # `edition_share`: the fraction of each model's daily pool one edition may use (TRD §6.5).
 #   Every provider resets once a day, so every pool serves two consecutive editions and the
 #   share is at most 0.5 for all of them (checked when this file loads).
@@ -27,16 +28,22 @@ providers:
     secrets: [GEMINI_API_KEY]
     resets_at: {time: "00:00", tz: America/Los_Angeles}
     edition_share: 0.5
+    timeout_s: 60
+    max_response_bytes: 1000000
   groq:
     base_url: https://api.groq.com/openai/v1
     secrets: [GROQ_API_KEY]
     resets_at: {time: "00:00", tz: UTC}   # assumed; not shown in the console
     edition_share: 0.5
+    timeout_s: 60
+    max_response_bytes: 1000000
   workers_ai:
     base_url: https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai/v1
     secrets: [CF_AI_TOKEN, CF_ACCOUNT_ID]
     resets_at: {time: "00:00", tz: UTC}
     edition_share: 0.5
+    timeout_s: 60
+    max_response_bytes: 1000000
   # Backup writer or reviewer from a different company. Free models only. Free limits: about
   # 20 requests a minute and 50 a day (1,000 a day once the account has bought $10 or more of
   # credits; buying credits costs money, so that is the owner's decision).
@@ -45,6 +52,8 @@ providers:
     secrets: [OPENROUTER_API_KEY]
     resets_at: {time: "00:00", tz: UTC}
     edition_share: 0.5
+    timeout_s: 60
+    max_response_bytes: 1000000
 
 # Keys are "<provider>/<slot>". Every model has its own pool: its limits count separately.
 # `limits` (null = the provider sets no limit of that kind): rpm/rpd = requests per minute/day;
