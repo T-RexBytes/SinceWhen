@@ -87,6 +87,11 @@ ignore_missing_imports = true
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = ["--strict-markers", "--strict-config", "-ra"]
+markers = [
+    # Tests that load the real embedding and spaCy models from the local model cache. CI
+    # downloads the models in a step of their own first; pytest itself never downloads.
+    "local_models: needs the real local models (python -m pipeline.local_models download)",
+]
 
 [tool.coverage.run]
 source = ["pipeline"]

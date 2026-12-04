@@ -30,6 +30,7 @@ One event = one story. Turn kept items into candidate stories.
 
 ## Config
 `grouping.yaml`: thresholds, window, max span.
+`models.yaml`: the embedding model and its pinned revision, the spaCy model and version, entity labels (T-M1-10). The models sit behind the `Embedder` and `EntityExtractor` interfaces in `pipeline/local_models/` (with caching per text and deterministic fakes for tests); they load offline, and only `python -m pipeline.local_models download` uses the network.
 
 ## Logging
 `group.end {items, candidates, uncertain_groups, ai_calls}`.

@@ -1,0 +1,45 @@
+{
+  "description": "Hand-written headline + excerpt texts for the local-model determinism checks (T-M1-10). Fictional events; groups: same-event (release), related-different (lawsuit about the same product), unrelated.",
+  "items": [
+    {
+      "id": "release-1",
+      "group": "release",
+      "text": "OpenAI releases GPT-5 with a larger context window. The San Francisco company said the model is available to ChatGPT subscribers from Tuesday."
+    },
+    {
+      "id": "release-2",
+      "group": "release",
+      "text": "OpenAI launches GPT-5 for ChatGPT users. The new model has a larger context window, the San Francisco company said on Tuesday."
+    },
+    {
+      "id": "release-3",
+      "group": "release",
+      "text": "GPT-5 arrives: OpenAI unveils its latest model. Sam Altman said ChatGPT subscribers get access from Tuesday."
+    },
+    {
+      "id": "release-4",
+      "group": "release",
+      "text": "OpenAI debuts GPT-5, promising a bigger context window. The model is rolling out to ChatGPT subscribers."
+    },
+    {
+      "id": "lawsuit-1",
+      "group": "lawsuit",
+      "text": "Authors sue OpenAI over GPT-5 training data. The Authors Guild filed the lawsuit in a New York court on Wednesday."
+    },
+    {
+      "id": "lawsuit-2",
+      "group": "lawsuit",
+      "text": "Publishers file suit against OpenAI, alleging GPT-5 was trained on copyrighted books. The case was filed in Manhattan."
+    },
+    {
+      "id": "unrelated-1",
+      "group": "unrelated",
+      "text": "Heavy rain floods Mumbai railway lines. Commuters were stranded for hours as Central Railway suspended suburban services on Monday."
+    },
+    {
+      "id": "unrelated-2",
+      "group": "unrelated",
+      "text": "Apple unveils the iPhone 17 at its Cupertino event. Tim Cook said the phone ships in September."
+    }
+  ]
+}
