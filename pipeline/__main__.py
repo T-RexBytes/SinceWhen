@@ -28,7 +28,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command")
     record = commands.add_parser(
         "record",
-        help="record live feeds and articles into fixtures/ (manual use only)",
+        help="record excerpts of live feeds and articles into fixtures/ (manual use only)",
         description="Record live feeds and a few articles from seed sources as test fixtures "
         "(TRD §15.2). Polite: robots.txt, rate limit and size cap apply.",
     )
@@ -36,9 +36,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--sources", nargs="+", required=True, metavar="ID", help="seed source ids (or commas)"
     )
     record.add_argument("--out", type=Path, default=REPO_ROOT / "fixtures", help="fixtures dir")
-    record.add_argument("--max-items", type=int, default=15, help="entries kept per feed")
-    record.add_argument("--articles", type=int, default=1, help="article pages per feed")
-    record.add_argument("--max-article-kb", type=int, default=120, help="size cap per article")
+    record.add_argument(
+        "--max-items",
+        type=int,
+        default=None,
+        help="entries kept per feed (at most record.max_items in config/fetch.yaml)",
+    )
+    record.add_argument("--articles", type=int, default=1, help="article excerpts per feed")
     record.add_argument(
         "--feed-url",
         action="append",
@@ -59,6 +63,11 @@ def _run_record(args: argparse.Namespace) -> int:
         print(f"unknown source ids: {', '.join(unknown)}", file=sys.stderr)
         return 2
     feed_urls = dict(item.split("=", 1) for item in args.feed_url if "=" in item)
+    limits = config.fetch.record
+    if args.max_items is not None:  # a flag can lower the limit, never raise it
+        limits = limits.model_copy(
+            update={"max_items": max(1, min(args.max_items, limits.max_items))}
+        )
     clock = SystemClock()
     redactor = Redactor(secret_values(SECRET_NAMES, os.environ))
     log = Logger(clock, block="record", stream=sys.stderr, redactor=redactor)
@@ -72,9 +81,8 @@ def _run_record(args: argparse.Namespace) -> int:
             tracking_params=config.fetch.tracking_params,
             feed_urls=feed_urls,
             feed_paths=config.steward.feed_paths,
-            max_items=args.max_items,
             articles_per_feed=args.articles,
-            max_article_bytes=args.max_article_kb * 1000,
+            limits=limits,
         )
     print(f"recorded {len(report.recorded)} sources, {len(report.files)} files")
     for source_id, reason in report.skipped.items():

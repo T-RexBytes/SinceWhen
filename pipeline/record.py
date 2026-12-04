@@ -1,5 +1,14 @@
 """`python -m pipeline record`: record live feeds and articles into `fixtures/` (TRD §15.2, §15.3).
 
+Excerpts only (copyright): the repository is public, so a recorded fixture never holds more of a
+publisher's text than a short excerpt. A feed keeps `record.max_items` entries, each with its
+title, link, id, dates, author and categories and a plain-text description of at most
+`record.summary_chars` characters; full-text bodies (`content:encoded`, Atom `<content>`,
+`<media:...>` blocks) are removed. A page is reduced to a minimal document: its title, first
+`<h1>` and at most two paragraphs (400 characters in all). The limits live in `config/fetch.yaml`
+(`RecordLimits` caps them), and every file goes through `sanitise_feed` / `sanitise_html`, which
+`excerpt_recorded_file` also applies to files recorded earlier.
+
 Manual use only (NFR-10: everything else runs offline on what this writes). It goes through
 `SafeFetcher`, so it is as polite as the collector: HTTPS only, per-domain rate limit, size cap,
 and robots.txt for every article page and homepage. A source that fails or is disallowed is
@@ -7,28 +16,31 @@ skipped and reported, never forced.
 
 Layout under the output directory (default `fixtures/`):
 
-    feeds/<source-id>.xml            the feed, trimmed to the newest `max_items` entries
+    feeds/<source-id>.xml            the feed: the newest `max_items` entries, as excerpts
     feeds/<source-id>.json           (HN only) the top-stories listing
-    articles/<source-id>-<id>.html   a few article pages, `<id>` = the Item id (a1-collector.md)
+    articles/<source-id>-<id>.html   a few article excerpts, `<id>` = the Item id (a1-collector.md)
     recorded.json                    manifest: where each file came from, when, and what was skipped
 
-Nothing secret or personal is written: scripts, styles and tracking markup are removed from
-pages, URL query values that look like credentials are blanked, and a file that still looks like
-it carries a secret is refused (`find_secret_like`, also run over all of `fixtures/` by a test).
-Request headers and cookies are never stored, and nothing is read from the environment into a
-fixture (SEC-06).
+Nothing secret or personal is written: only text is kept from pages (no scripts, styles or
+tracking markup), URL query values that look like credentials are blanked, and a file that
+still looks like it carries a secret is refused (`find_secret_like`, also run over all of
+`fixtures/` by a test). Request headers and cookies are never stored, and nothing is read
+from the environment into a fixture (SEC-06).
 """
 
 import hashlib
+import html
 import json
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
+from html.parser import HTMLParser
 from pathlib import Path
+from typing import Literal, NamedTuple
 from urllib.parse import urlsplit, urlunsplit
 
-from pipeline.config import SeedSource
+from pipeline.config import RecordLimits, SeedSource
 from pipeline.errors import SourceFetchError
 from pipeline.fetch import FetchResponse, SafeFetcher, normalise_url, parse_feed
 from pipeline.log import SECRET_NAMES, Logger
@@ -36,7 +48,9 @@ from pipeline.steward.steward import discover_feed_links, guess_feed_urls
 
 __all__ = [
     "MANIFEST_NAME",
+    "RecordLimits",
     "RecordReport",
+    "excerpt_recorded_file",
     "find_secret_like",
     "record_sources",
     "sanitise_feed",
@@ -67,24 +81,7 @@ _API_FEEDS: dict[str, tuple[str, str]] = {
 }
 _FEED_PATHS = ("/feed", "/rss", "/feed.xml", "/rss.xml", "/atom.xml", "/index.xml")
 
-_ENTRY_BLOCK = re.compile(r"<(item|entry)(?=[\s>/])[\s\S]*?</\1>", re.IGNORECASE)
 _XML_DECL_ENCODING = re.compile(r"""(<\?xml[^>]*?encoding\s*=\s*)(["'])[^"']*\2""", re.IGNORECASE)
-
-_STRIP_BLOCKS = re.compile(
-    r"<(script|style|svg|noscript|iframe|template|form|button|nav|footer|header)\b[\s\S]*?</\1\s*>"
-    r"|<!--[\s\S]*?-->",
-    re.IGNORECASE,
-)
-_STRIP_TAGS = re.compile(
-    r"<(?:link|meta)\b[^>]*(?:csrf|token|nonce|nosniff|preload|preconnect|prefetch|"
-    r"manifest|stylesheet|icon)[^>]*>",
-    re.IGNORECASE,
-)
-_STRIP_ATTRS = re.compile(
-    r"""\s(?:nonce|integrity|on[a-z]+|data-(?:[a-z-]*(?:token|key|csrf|nonce|session|user)[a-z-]*))
-    \s*=\s*(?:"[^"]*"|'[^']*')""",
-    re.IGNORECASE | re.VERBOSE,
-)
 
 # Query parameters whose values are credentials or personal identifiers.
 _SENSITIVE_PARAM = (
@@ -142,35 +139,352 @@ def _drop_secret_params(url: str) -> str:
     return urlunsplit(parts._replace(query="&".join(keep)))
 
 
-def sanitise_feed(content: bytes, *, max_items: int) -> str:
-    """The feed as UTF-8 text with only its first `max_items` entries and no URL credentials."""
+# ---- Excerpts (copyright) -------------------------------------------------------------------
+#
+# Everything below is linear in the size of its input: feeds are cut up by a scanner that only
+# moves forward (`str.find` and anchored regexes with no nested quantifiers), pages by the
+# standard library's `html.parser`. Nothing uses a lazy `[\s\S]*?` over untrusted text.
+
+_TAG_NAME = re.compile(r"</?\s*([^\s/>]+)")
+_TAG_CHUNK = re.compile(r"""[^>"']*""")
+_MARKUP = re.compile(r"<[^<>]*>")
+_CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+_ENTRY_NAMES = frozenset({"item", "entry"})
+_EXCERPT_NAMES = frozenset({"description", "summary", "subtitle"})
+_ELLIPSIS = "…"
+
+
+class _Token(NamedTuple):
+    kind: Literal["text", "cdata", "other", "start", "end", "empty"]
+    raw: str
+    prefix: str = ""
+    local: str = ""
+
+    @property
+    def name(self) -> str:
+        return f"{self.prefix}:{self.local}" if self.prefix else self.local
+
+
+def _tag_end(text: str, start: int) -> int:
+    """Index just past the `>` of the tag at `start`, skipping quoted attribute values."""
+    pos = start + 1
+    size = len(text)
+    while True:
+        pos = _TAG_CHUNK.match(text, pos).end()  # type: ignore[union-attr]
+        if pos >= size:
+            return size
+        if text[pos] == ">":
+            return pos + 1
+        close = text.find(text[pos], pos + 1)
+        if close == -1:
+            return size
+        pos = close + 1
+
+
+def _tokenise(text: str) -> list[_Token]:
+    tokens: list[_Token] = []
+    pos = 0
+    size = len(text)
+    while pos < size:
+        lt = text.find("<", pos)
+        if lt == -1:
+            tokens.append(_Token("text", text[pos:]))
+            break
+        if lt > pos:
+            tokens.append(_Token("text", text[pos:lt]))
+        if text.startswith("<!--", lt):
+            end = text.find("-->", lt + 4)
+            end = size if end == -1 else end + 3
+            tokens.append(_Token("other", text[lt:end]))
+        elif text.startswith("<![CDATA[", lt):
+            end = text.find("]]>", lt + 9)
+            end = size if end == -1 else end + 3
+            tokens.append(_Token("cdata", text[lt:end]))
+        elif text.startswith("<?", lt):
+            end = text.find("?>", lt + 2)
+            end = size if end == -1 else end + 2
+            tokens.append(_Token("other", text[lt:end]))
+        elif text.startswith("<!", lt):
+            end = _tag_end(text, lt)
+            tokens.append(_Token("other", text[lt:end]))
+        else:
+            end = _tag_end(text, lt)
+            raw = text[lt:end]
+            named = _TAG_NAME.match(raw)
+            if named is None or not raw.endswith(">"):
+                tokens.append(_Token("other", raw))
+            else:
+                prefix, _, local = named.group(1).lower().rpartition(":")
+                kind: Literal["start", "end", "empty"]
+                if raw.startswith("</"):
+                    kind = "end"
+                elif raw.endswith("/>"):
+                    kind = "empty"
+                else:
+                    kind = "start"
+                tokens.append(_Token(kind, raw, prefix, local))
+        pos = end
+    return tokens
+
+
+def _element_end(tokens: list[_Token], start: int, stop: int) -> int:
+    """Index just past the end tag matching the start tag at `start` (`stop` if never closed)."""
+    name = tokens[start].name
+    depth = 1
+    for index in range(start + 1, stop):
+        token = tokens[index]
+        if token.name != name:
+            continue
+        if token.kind == "start":
+            depth += 1
+        elif token.kind == "end":
+            depth -= 1
+            if depth == 0:
+                return index + 1
+    return stop
+
+
+def _cut(text: str, limit: int) -> str:
+    """`text` as is when it fits `limit` characters, else cut at a word boundary with `…`."""
+    if len(text) <= limit:
+        return text
+    head = text[: limit - 1]
+    space = head.rfind(" ")
+    if space > limit // 2:
+        head = head[:space]
+    return head.rstrip() + _ELLIPSIS
+
+
+def _plain(markup: str) -> str:
+    """Plain text of `markup`: tags dropped, entities decoded, whitespace collapsed. Repeated
+    until stable so the result survives being fed through again (idempotent)."""
+    text = markup
+    for _ in range(8):
+        before = text
+        text = _MARKUP.sub(" ", text)
+        text = html.unescape(text).replace("<", "").replace(">", "")
+        text = " ".join(_CONTROL.sub("", text).split())
+        if text == before:
+            break
+    return text
+
+
+def _xml_escape(text: str) -> str:
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _excerpt_text(inner: list[_Token], limit: int) -> str:
+    parts: list[str] = []
+    for token in inner:
+        if token.kind == "text":
+            parts.append(html.unescape(token.raw))
+        elif token.kind == "cdata":
+            parts.append(token.raw.removeprefix("<![CDATA[").removesuffix("]]>"))
+        else:
+            parts.append(" ")  # a tag between two pieces of text is a break, not a join
+    return _xml_escape(_cut(_plain("".join(parts)), limit))
+
+
+def _is_body_block(token: _Token) -> bool:
+    """`<content:encoded>`, Atom `<content>` and `<media:...>` with a body: full text, dropped."""
+    if token.local == "encoded":
+        return True
+    if token.prefix == "media":
+        return token.kind == "start"
+    return token.local == "content" and token.kind in {"start", "empty"}
+
+
+def _excerpt_range(
+    tokens: list[_Token], start: int, stop: int, limits: RecordLimits, in_entry: bool
+) -> list[str]:
+    out: list[str] = []
+    index = start
+    seen = 0
+    while index < stop:
+        token = tokens[index]
+        if token.kind == "empty" and in_entry and _is_body_block(token):
+            index += 1
+            continue
+        if token.kind != "start":
+            out.append(token.raw)
+            index += 1
+            continue
+        is_entry = not in_entry and token.local in _ENTRY_NAMES
+        is_body = in_entry and _is_body_block(token)
+        if not (is_entry or is_body or token.local in _EXCERPT_NAMES):
+            out.append(token.raw)
+            index += 1
+            continue
+        end = _element_end(tokens, index, stop)  # only for the elements handled below
+        if is_entry:
+            seen += 1
+            if seen <= limits.max_items:
+                out.extend(_excerpt_range(tokens, index, end, limits, in_entry=True))
+        elif not is_body:
+            closed = tokens[end - 1].kind == "end" and end - 1 > index
+            inner = tokens[index + 1 : end - 1 if closed else end]
+            out.append(token.raw)
+            out.append(_excerpt_text(inner, limits.summary_chars))
+            if closed:
+                out.append(tokens[end - 1].raw)
+        index = end
+    return out
+
+
+def sanitise_feed(content: bytes, *, limits: RecordLimits) -> str:
+    """An excerpt of the feed as UTF-8 text (excerpts only, copyright).
+
+    At most `limits.max_items` entries (RSS `<item>`, Atom and RSS 1.0 `<entry>`/`<item>`); in
+    each, full-text blocks (`<content:encoded>`, Atom `<content>`, `<media:...>` with a body)
+    are removed and `<description>` / `<summary>` become plain text of at most
+    `limits.summary_chars` characters, cut at a word with `…`. Title, link, id, dates, author and
+    categories are kept. Credential-like URL parameters are blanked. Deterministic and
+    idempotent.
+    """
     text = _XML_DECL_ENCODING.sub(r"\1\2utf-8\2", _decode(content))
-    count = 0
-
-    def keep(match: re.Match[str]) -> str:
-        nonlocal count
-        count += 1
-        return match.group(0) if count <= max_items else ""
-
-    text = _ENTRY_BLOCK.sub(keep, text)
+    tokens = _tokenise(text)
+    text = "".join(_excerpt_range(tokens, 0, len(tokens), limits, in_entry=False))
     return _blank_query_secrets(text)
 
 
-def sanitise_html(content: bytes, *, max_bytes: int) -> str:
-    """An article page reduced to its markup and text: no scripts, styles, forms, tracking tags,
-    event handlers or credential-like URL parameters; cut to `max_bytes` (UTF-8) at a tag edge."""
-    text = _decode(content)
-    text = _STRIP_BLOCKS.sub("", text)
-    text = _STRIP_TAGS.sub("", text)
-    text = _STRIP_ATTRS.sub("", text)
-    text = _blank_query_secrets(text)
-    text = re.sub(r"\n\s*\n+", "\n", text).strip()
-    encoded = text.encode("utf-8")
-    if len(encoded) > max_bytes:
-        text = encoded[:max_bytes].decode("utf-8", errors="ignore")
-        text = text[: text.rfind(">") + 1] if ">" in text else text
-        text += "\n</body></html>\n"
-    return text + ("\n" if not text.endswith("\n") else "")
+# Elements whose text is never body text.
+_SKIP_TEXT = frozenset(
+    {"script", "style", "noscript", "template", "svg", "iframe", "nav", "footer", "aside", "button"}
+)
+_TITLE_CHARS = 200
+
+
+_RAW_TEXT_START = re.compile(r"<(script|style)[\s>]", re.IGNORECASE)
+
+
+def _complete(token: _Token) -> bool:
+    """Whether `token` is closed. An unterminated tag or comment is dropped, not parsed."""
+    if token.kind == "text":
+        return True
+    if token.raw.startswith("<!--"):
+        return token.raw.endswith("-->") and len(token.raw) >= 7
+    return token.raw.endswith(">")
+
+
+def _feed_tokens(parser: HTMLParser, text: str) -> None:
+    """Give `parser` the page one complete token at a time.
+
+    `html.parser` re-scans its buffer whenever a tag or comment is left open, which is quadratic
+    on a page made of unterminated tags. The scanner above splits the page in linear time first,
+    so the parser only ever sees whole tokens; scripts and styles are skipped unread.
+    """
+    tokens = _tokenise(text)
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        index += 1
+        if not _complete(token):
+            continue
+        parser.feed(token.raw)
+        raw_text = _RAW_TEXT_START.match(token.raw)
+        if raw_text is not None and token.kind == "start":
+            closing = re.compile(rf"</{raw_text.group(1)}[\s>]", re.IGNORECASE)
+            while index < len(tokens) and not closing.match(tokens[index].raw):
+                index += 1  # the body of a script or style is never read
+
+
+class _PageExcerpt(HTMLParser):
+    """Collects the page title, the first `<h1>` and the paragraphs (standard library only)."""
+
+    def __init__(self, limits: RecordLimits) -> None:
+        super().__init__(convert_charrefs=True)
+        self.limits = limits
+        self.title = ""
+        self.h1 = ""
+        self.paragraphs: list[str] = []
+        self._budget = limits.article_chars
+        self._skip = 0
+        self._target: Literal["title", "h1", "p"] | None = None
+        self._parts: list[str] = []
+        self._room = 4 * max(limits.article_chars, _TITLE_CHARS)  # bound what one element buffers
+
+    def _close(self) -> None:
+        target, self._target = self._target, None
+        text = " ".join("".join(self._parts).split())
+        self._parts = []
+        if target == "title" and not self.title:
+            self.title = text
+        elif target == "h1" and not self.h1:
+            self.h1 = text
+        elif target == "p" and self._wants_paragraph(text):
+            self.paragraphs.append(_cut(text, self._budget))
+            self._budget -= len(self.paragraphs[-1])
+
+    def _wants_paragraph(self, text: str) -> bool:
+        if len(self.paragraphs) >= self.limits.article_paragraphs or self._budget <= 0:
+            return False
+        if len(text) < self.limits.min_paragraph_chars:
+            return False
+        # A cut paragraph must stay a paragraph when the excerpt is read again.
+        return not (self.paragraphs and self._budget < 2 * self.limits.min_paragraph_chars)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in _SKIP_TEXT:
+            self._close()
+            self._skip += 1
+        elif self._skip:
+            return
+        elif tag == "p":
+            self._close()
+            self._target = "p"
+        elif (tag == "title" and not self.title) or (tag == "h1" and not self.h1):
+            self._close()
+            self._target = "title" if tag == "title" else "h1"
+        elif tag in {"br", "div", "li"} and self._target == "p":
+            self._parts.append(" ")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in _SKIP_TEXT:
+            self._skip = max(0, self._skip - 1)
+        elif tag in {"p", "title", "h1"} and not self._skip:
+            self._close()
+
+    def handle_data(self, data: str) -> None:
+        if self._target is None or self._skip or self._room <= 0:
+            return
+        self._parts.append(data)
+        self._room -= len(data)
+
+    def finish(self) -> None:
+        self._close()
+
+
+def sanitise_html(content: bytes, *, limits: RecordLimits) -> str:
+    """An article page reduced to a minimal excerpt document (excerpts only, copyright).
+
+    Only the page title, the first `<h1>` and at most `limits.article_paragraphs` paragraphs
+    (`<p>` of at least `limits.min_paragraph_chars` characters, `limits.article_chars` in all) are
+    kept, as escaped plain text; markup, scripts, styles, forms and attributes never are.
+    Deterministic and idempotent.
+    """
+    parser = _PageExcerpt(limits)
+    _feed_tokens(parser, _decode(content))
+    parser.close()
+    parser.finish()
+    heading = _xml_escape(_cut(parser.h1, _TITLE_CHARS))
+    body = "".join(f"<p>{_xml_escape(p)}</p>" for p in parser.paragraphs)
+    out = (
+        '<!doctype html><html><head><meta charset="utf-8">'
+        f"<title>{_xml_escape(_cut(parser.title, _TITLE_CHARS))}</title></head><body><article>"
+        f"{f'<h1>{heading}</h1>' if heading else ''}{body}</article></body></html>\n"
+    )
+    return _blank_query_secrets(out)
+
+
+def excerpt_recorded_file(kind: Literal["feed", "html"], content: bytes) -> str:
+    """A recorded feed or page reduced to an excerpt with the configured defaults
+    (`record:` in `config/fetch.yaml`). Deterministic, and applying it to its own output gives the
+    same text, so it can rewrite files that were recorded before the recorder kept only
+    excerpts."""
+    limits = RecordLimits()
+    if kind == "feed":
+        return sanitise_feed(content, limits=limits)
+    return sanitise_html(content, limits=limits)
 
 
 # ---- Recording -----------------------------------------------------------------------------
@@ -184,7 +498,7 @@ class RecordReport:
 
 
 def _discover_feed(
-    fetcher: SafeFetcher, source: SeedSource, max_items: int, feed_paths: Sequence[str]
+    fetcher: SafeFetcher, source: SeedSource, limits: RecordLimits, feed_paths: Sequence[str]
 ) -> str:
     """The feed URL of `source`: `<link rel=alternate>` tags on its homepages (robots.txt
     respected), then common paths. Raises `SourceFetchError` when none parses."""
@@ -202,7 +516,7 @@ def _discover_feed(
         try:
             if parse_feed(
                 fetcher.fetch(url, respect_robots=False).content,
-                max_items=max_items,
+                max_items=limits.max_items,
                 tracking_params=[],
             ).entries:
                 return url
@@ -221,14 +535,14 @@ def _write(path: Path, text: str, report: RecordReport) -> None:
 
 
 def _record_feed(
-    fetcher: SafeFetcher, feed_url: str, ext: str, max_items: int
+    fetcher: SafeFetcher, feed_url: str, ext: str, limits: RecordLimits
 ) -> tuple[FetchResponse, str]:
     response = fetcher.fetch(feed_url, respect_robots=False)
     if ext == "json":
-        ids = json.loads(_decode(response.content))[:max_items]
+        ids = json.loads(_decode(response.content))[: limits.max_items]
         return response, json.dumps(ids) + "\n"
-    parse_feed(response.content, max_items=max_items, tracking_params=[])  # safe + parseable
-    return response, sanitise_feed(response.content, max_items=max_items)
+    parse_feed(response.content, max_items=limits.max_items, tracking_params=[])  # safe + parseable
+    return response, sanitise_feed(response.content, limits=limits)
 
 
 def record_sources(
@@ -241,12 +555,13 @@ def record_sources(
     tracking_params: list[str],
     feed_urls: dict[str, str] | None = None,
     feed_paths: Sequence[str] = (),
-    max_items: int = 15,
     articles_per_feed: int = 1,
-    max_article_bytes: int = 120_000,
+    limits: RecordLimits | None = None,
 ) -> RecordReport:
-    """Record each source's feed and a few of its articles under `out_dir`, and update the
-    manifest. A failing or disallowed source is skipped with its reason (TRD §3.3)."""
+    """Record each source's feed and a few of its articles under `out_dir`, as excerpts (never
+    more than `limits` allows), and update the manifest. A failing or disallowed source is
+    skipped with its reason (TRD §3.3)."""
+    limits = limits or RecordLimits()
     report = RecordReport()
     manifest_path = out_dir / MANIFEST_NAME
     manifest: dict[str, object] = (
@@ -257,8 +572,8 @@ def record_sources(
     for source in sources:
         try:
             entry = _record_source(
-                fetcher, source, out_dir, report, feed_urls or {}, max_items,
-                articles_per_feed, max_article_bytes, tracking_params, now, feed_paths,
+                fetcher, source, out_dir, report, feed_urls or {}, limits,
+                articles_per_feed, tracking_params, now, feed_paths,
             )  # fmt: skip
         except (SourceFetchError, ValueError) as exc:
             report.skipped[source.id] = f"{type(exc).__name__}: {exc}"
@@ -271,8 +586,8 @@ def record_sources(
         report.recorded.append(source.id)
         log.info("record.source", source=source.id, files=len(report.files))
     manifest = {
-        "note": "Written by `python -m pipeline record` (TRD §15.2). Third-party content, "
-        "recorded for offline tests only.",
+        "note": "Written by `python -m pipeline record` (TRD §15.2). Short excerpts of third-party "
+        "content (copyright), recorded for offline tests only.",
         "sources": dict(sorted(entries.items())),
         "skipped": dict(sorted(skipped.items())),
     }
@@ -286,9 +601,8 @@ def _record_source(
     out_dir: Path,
     report: RecordReport,
     feed_urls: dict[str, str],
-    max_items: int,
+    limits: RecordLimits,
     articles_per_feed: int,
-    max_article_bytes: int,
     tracking_params: list[str],
     now: datetime,
     feed_paths: Sequence[str],
@@ -296,19 +610,17 @@ def _record_source(
     if source.id in _API_FEEDS:
         feed_url, ext = _API_FEEDS[source.id]
     elif source.kind == "rss":
-        feed_url = feed_urls.get(source.id) or _discover_feed(
-            fetcher, source, max_items, feed_paths
-        )
+        feed_url = feed_urls.get(source.id) or _discover_feed(fetcher, source, limits, feed_paths)
         ext = "xml"
     else:
         raise SourceFetchError(f"kind {source.kind!r} is not recorded yet")
-    response, text = _record_feed(fetcher, feed_url, ext, max_items)
+    response, text = _record_feed(fetcher, feed_url, ext, limits)
     feed_file = out_dir / "feeds" / f"{source.id}.{ext}"
     _write(feed_file, text, report)
     articles: list[dict[str, object]] = []
     if ext == "xml" and articles_per_feed > 0:
         parsed = parse_feed(
-            text.encode("utf-8"), max_items=max_items, tracking_params=tracking_params
+            text.encode("utf-8"), max_items=limits.max_items, tracking_params=tracking_params
         )
         for item in parsed.entries:
             if len(articles) >= articles_per_feed:
@@ -318,7 +630,7 @@ def _record_source(
             try:
                 url = _drop_secret_params(normalise_url(item.link, tracking_params))
                 page = fetcher.fetch(url, respect_robots=True)
-                html = sanitise_html(page.content, max_bytes=max_article_bytes)
+                html = sanitise_html(page.content, limits=limits)
                 name = f"{source.id}-{hashlib.sha256(url.encode()).hexdigest()[:12]}.html"
                 _write(out_dir / "articles" / name, html, report)
             except (SourceFetchError, ValueError):
