@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	xmlns:media="http://search.yahoo.com/mrss/"
+>
+
+<channel>
+	<title>New Scientist</title>
+	<atom:link href="https://www.newscientist.com/feed/" rel="self" type="application/rss+xml" />
+	<link>https://www.newscientist.com/</link>
+	<description>Science news and science articles from New Scientist</description>
+	<lastBuildDate>Thu, 03 Dec 2026 20:10:18 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.0.9</generator>
+<site xmlns="com-wordpress:feed-additions:1">242057827</site>	<item>
+		<title>Oldest evidence of humans relocating animals found on remote island</title>
+		<link>https://www.newscientist.com/article/2601615-oldest-evidence-of-humans-relocating-animals-found-on-remote-island/?utm_campaign=RSS|NSNS&#038;utm_content=home&#038;utm_medium=RSS&#038;utm_source=NSNS</link>
+		
+		<dc:creator><![CDATA[James Woodford]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 19:00:00 +0000</pubDate>
+				<category><![CDATA[Humans]]></category>
+		<category><![CDATA[Ancient humans]]></category>
+		<category><![CDATA[Animals]]></category>
+		<category><![CDATA[Archaeology]]></category>
+		<guid isPermaLink="false">https://www.newscientist.com/article/2601615-auto-draft/</guid>
+
+					<description>Wallabies colonised an Indonesian island 42,000 years ago, despite being native to New Guinea and Australia. So why did ancient humans take them there?</description>
+		
+		
+		
+		
+		<media:thumbnail url="https://www.newscientist.com/wp-content/uploads/2026/12/SEI_322760987.jpg" width="1350" height="900" />
+<post-id xmlns="com-wordpress:feed-additions:1">2601615</post-id>	</item>
+		<item>
+		<title>What is recursive self-improvement – and is AI already doing it?</title>
+		<link>https://www.newscientist.com/article/2602440-what-is-recursive-self-improvement-and-is-ai-already-doing-it/?utm_campaign=RSS|NSNS&#038;utm_content=home&#038;utm_medium=RSS&#038;utm_source=NSNS</link>
+		
+		<dc:creator><![CDATA[Jacob Aron]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 16:01:00 +0000</pubDate>
+				<category><![CDATA[Artificial intelligence]]></category>
+		<category><![CDATA[Technology]]></category>
+		<category><![CDATA[AI]]></category>
+		<guid isPermaLink="false">https://www.newscientist.com/article/2602440-auto-draft/</guid>
+
+					<description>An old idea in the tech world has come to forefront recently – even the UK’s prime minister chimed in on whether AI is dangerously improving. Columnist Jacob Aron explains recursive self-improvement and cuts through the hype on how advanced AI really is</description>
+										
+					
+		
+		
+		
+		<media:thumbnail url="https://www.newscientist.com/wp-content/uploads/2026/12/SEI_322897383.jpg" width="1350" height="900" />
+<post-id xmlns="com-wordpress:feed-additions:1">2602440</post-id>	</item>
+		<item>
+		<title>Plants can hear – and their music tastes are very different from yours</title>
+		<link>https://www.newscientist.com/article/2599091-plants-can-hear-and-their-music-tastes-are-very-different-from-yours/?utm_campaign=RSS|NSNS&#038;utm_content=home&#038;utm_medium=RSS&#038;utm_source=NSNS</link>
+		
+		<dc:creator><![CDATA[Kate Douglas]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 16:00:00 +0000</pubDate>
+				<category><![CDATA[Life]]></category>
+		<category><![CDATA[Plants]]></category>
+		<category><![CDATA[Ecology]]></category>
+		<category><![CDATA[Environment]]></category>
+		<category><![CDATA[Nature]]></category>
+		<guid isPermaLink="false">https://www.newscientist.com/article/2599091-auto-draft/</guid>
+
+					<description>After decades of debate, we now know the remarkable ways that plants sense sound. It turns out music can influence their growth, but not the kind you might think</description>
+		
+		
+		
+		
+		<media:thumbnail url="https://www.newscientist.com/wp-content/uploads/2026/12/SEI_321995388.jpg" width="1800" height="1200" />
+<post-id xmlns="com-wordpress:feed-additions:1">2599091</post-id>	</item>
+		<item>
+		<title>What are the different ways that AI could break encryption?</title>
+		<link>https://www.newscientist.com/article/2602143-what-are-the-different-ways-that-ai-could-break-encryption/?utm_campaign=RSS|NSNS&#038;utm_content=home&#038;utm_medium=RSS&#038;utm_source=NSNS</link>
+		
+		<dc:creator><![CDATA[Karmela Padavic-Callaghan]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 15:50:24 +0000</pubDate>
+				<category><![CDATA[Internet]]></category>
+		<category><![CDATA[Technology]]></category>
+		<category><![CDATA[AI]]></category>
+		<category><![CDATA[Data]]></category>
+		<category><![CDATA[quantum computing]]></category>
+		<guid isPermaLink="false">https://www.newscientist.com/article/2602143-auto-draft/</guid>
+
+					<description>AI’s tremendous progress in mathematics and computer science raises the possibility that common encryption methods could be broken – here is how it could play out</description>
+		
+		
+		
+		
+		<media:thumbnail url="https://www.newscientist.com/wp-content/uploads/2026/12/SEI_322913228.jpg" width="1350" height="900" />
+<post-id xmlns="com-wordpress:feed-additions:1">2602143</post-id>	</item>
+		<item>
+		<title>UK security agency confirms there is a real threat to encryption</title>
+		<link>https://www.newscientist.com/article/2602346-uk-security-agency-confirms-there-is-a-real-threat-to-encryption/?utm_campaign=RSS|NSNS&#038;utm_content=home&#038;utm_medium=RSS&#038;utm_source=NSNS</link>
+		
+		<dc:creator><![CDATA[Matthew Sparkes]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 15:18:00 +0000</pubDate>
+				<category><![CDATA[Internet]]></category>
+		<category><![CDATA[Technology]]></category>
+		<category><![CDATA[AI]]></category>
+		<category><![CDATA[Data]]></category>
+		<category><![CDATA[quantum computing]]></category>
+		<category><![CDATA[security]]></category>
+		<guid isPermaLink="false">https://www.newscientist.com/article/2602346-auto-draft/</guid>
+
+					<description>Following warnings from the US National Security Agency, the UK National Cyber Security Centre has confirmed that there is a genuine new threat to encryption, but details must remain classified</description>
+										
+					
+		
+		
+		
+		<media:thumbnail url="https://www.newscientist.com/wp-content/uploads/2026/12/SEI_322925773.jpg" width="1350" height="900" />
+<post-id xmlns="com-wordpress:feed-additions:1">2602346</post-id>	</item>
+		
+		
+		
+		
+		
+	</channel>
+</rss>

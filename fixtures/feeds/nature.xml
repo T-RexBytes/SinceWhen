@@ -1,0 +1,390 @@
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:prism="http://prismstandard.org/namespaces/basic/2.0/" xmlns:dc="http://purl.org/dc/elements/1.1/"
+         xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns="http://purl.org/rss/1.0/" xmlns:admin="http://webns.net/mvcb/">
+    <channel rdf:about="http://feeds.nature.com/nature/rss/current">
+        <title>Nature</title>
+        <description>Nature is the foremost international weekly scientific journal in the world and is the flagship journal for Nature Portfolio. It publishes the finest peer-reviewed research in all fields of science and technology on the basis of its originality, importance, interdisciplinary…</description>
+        <link>http://feeds.nature.com/nature/rss/current</link>
+        <admin:generatorAgent rdf:resource="https://www.nature.com/"/>
+        <admin:errorReportsTo rdf:resource="mailto:feedback@nature.com"/>
+        <dc:publisher>Nature Publishing Group</dc:publisher>
+        <dc:language>en</dc:language>
+        <dc:rights>© 2026 Macmillan Publishers Limited, part of Springer Nature. All rights reserved.</dc:rights>
+        <prism:publicationName>Nature</prism:publicationName>
+        
+        
+        <prism:copyright>© 2026 Macmillan Publishers Limited, part of Springer Nature. All rights reserved.</prism:copyright>
+        <prism:rightsAgent>permissions@nature.com</prism:rightsAgent>
+        <image rdf:resource="https://www.nature.com/uploads/product/nature/rss.png"/>
+        <items>
+            <rdf:Seq>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11476-6"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03902-6"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11500-9"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03876-5"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03893-4"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03794-6"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03969-1"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03971-7"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03931-1"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03903-5"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03524-y"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03616-9"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03289-4"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11447-x"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03614-x"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03892-5"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03916-0"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03685-w"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03433-0"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11261-5"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03612-z"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03615-w"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03898-z"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03881-8"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03917-z"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03686-9"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03613-y"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03929-9"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03868-5"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03611-0"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11260-6"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11392-9"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11355-0"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11343-4"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11291-z"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11346-1"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11379-6"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11310-z"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11334-5"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11193-0"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11358-x"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11360-3"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11393-8"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11365-y"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11306-9"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11363-0"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11396-5"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11370-1"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11356-z"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11347-0"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11316-7"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11323-8"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11359-w"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11286-w"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11329-2"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11357-y"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11340-7"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03909-z"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03911-5"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03726-4"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11486-4"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03908-0"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03910-6"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03913-3"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03880-9"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03848-9"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03514-0"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03891-6"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03887-2"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03927-x"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11468-6"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/s41586-026-11472-w"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03882-7"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03883-6"/>
+                
+                    <rdf:li rdf:resource="https://www.nature.com/articles/d41586-026-03919-x"/>
+                
+            </rdf:Seq>
+        </items>
+    </channel>
+    <image rdf:about="https://www.nature.com/uploads/product/nature/rss.png">
+        <title>Nature</title>
+        <url>https://www.nature.com/uploads/product/nature/rss.png</url>
+        <link>http://feeds.nature.com/nature/rss/current</link>
+    </image>
+    
+        <item rdf:about="https://www.nature.com/articles/s41586-026-11476-6">
+            <title><![CDATA[Editorial Expression of Concern: The prolyl isomerase Pin1 reveals a mechanism to control p53 functions after genotoxic insults]]></title>
+            <link>https://www.nature.com/articles/s41586-026-11476-6</link>
+            
+            <dc:title><![CDATA[Editorial Expression of Concern: The prolyl isomerase Pin1 reveals a mechanism to control p53 functions after genotoxic insults]]></dc:title>
+            <dc:creator>Paola Zacchi</dc:creator><dc:creator>Monica Gostissa</dc:creator><dc:creator>Takafumi Uchida</dc:creator><dc:creator>Clio Salvagno</dc:creator><dc:creator>Fabio Avolio</dc:creator><dc:creator>Stefano Volinia</dc:creator><dc:creator>Ze’ev Ronai</dc:creator><dc:creator>Giovanni Blandino</dc:creator><dc:creator>Claudio Schneider</dc:creator><dc:creator>Giannino Del Sal</dc:creator>
+            <dc:identifier>doi:10.1038/s41586-026-11476-6</dc:identifier>
+            <dc:source>Nature, Published online: 2026-12-03; | doi:10.1038/s41586-026-11476-6</dc:source>
+            <dc:date>2026-12-03</dc:date>
+            <prism:publicationName>Nature</prism:publicationName>
+            <prism:doi>10.1038/s41586-026-11476-6</prism:doi>
+            <prism:url>https://www.nature.com/articles/s41586-026-11476-6</prism:url>
+        </item>
+    
+        <item rdf:about="https://www.nature.com/articles/d41586-026-03902-6">
+            <title><![CDATA[A drug to help keep common breast tumours at bay]]></title>
+            <link>https://www.nature.com/articles/d41586-026-03902-6</link>
+            
+            <dc:title><![CDATA[A drug to help keep common breast tumours at bay]]></dc:title>
+            
+            <dc:identifier>doi:10.1038/d41586-026-03902-6</dc:identifier>
+            <dc:source>Nature, Published online: 2026-12-03; | doi:10.1038/d41586-026-03902-6</dc:source>
+            <dc:date>2026-12-03</dc:date>
+            <prism:publicationName>Nature</prism:publicationName>
+            <prism:doi>10.1038/d41586-026-03902-6</prism:doi>
+            <prism:url>https://www.nature.com/articles/d41586-026-03902-6</prism:url>
+        </item>
+    
+        <item rdf:about="https://www.nature.com/articles/s41586-026-11500-9">
+            <title><![CDATA[Photochemical isomerization of alkyl pyridines]]></title>
+            <link>https://www.nature.com/articles/s41586-026-11500-9</link>
+            
+            <dc:title><![CDATA[Photochemical isomerization of alkyl pyridines]]></dc:title>
+            <dc:creator>Colin C. Regli</dc:creator><dc:creator>Camille Pinard</dc:creator><dc:creator>Enrique Arpa</dc:creator><dc:creator>Joyce A. A. Grimm</dc:creator><dc:creator>Daniele Leonori</dc:creator>
+            <dc:identifier>doi:10.1038/s41586-026-11500-9</dc:identifier>
+            <dc:source>Nature, Published online: 2026-12-03; | doi:10.1038/s41586-026-11500-9</dc:source>
+            <dc:date>2026-12-03</dc:date>
+            <prism:publicationName>Nature</prism:publicationName>
+            <prism:doi>10.1038/s41586-026-11500-9</prism:doi>
+            <prism:url>https://www.nature.com/articles/s41586-026-11500-9</prism:url>
+        </item>
+    
+        <item rdf:about="https://www.nature.com/articles/d41586-026-03876-5">
+            <title><![CDATA[What is Lean? A guide to the software verifying AI maths breakthroughs]]></title>
+            <link>https://www.nature.com/articles/d41586-026-03876-5</link>
+            
+            <dc:title><![CDATA[What is Lean? A guide to the software verifying AI maths breakthroughs]]></dc:title>
+            <dc:creator>Kaia Glickman</dc:creator>
+            <dc:identifier>doi:10.1038/d41586-026-03876-5</dc:identifier>
+            <dc:source>Nature, Published online: 2026-12-03; | doi:10.1038/d41586-026-03876-5</dc:source>
+            <dc:date>2026-12-03</dc:date>
+            <prism:publicationName>Nature</prism:publicationName>
+            <prism:doi>10.1038/d41586-026-03876-5</prism:doi>
+            <prism:url>https://www.nature.com/articles/d41586-026-03876-5</prism:url>
+        </item>
+    
+        <item rdf:about="https://www.nature.com/articles/d41586-026-03893-4">
+            <title><![CDATA[Jon Clardy obituary: virtuosic detective of natural molecules]]></title>
+            <link>https://www.nature.com/articles/d41586-026-03893-4</link>
+            
+            <dc:title><![CDATA[Jon Clardy obituary: virtuosic detective of natural molecules]]></dc:title>
+            <dc:creator>Ramnik Xavier</dc:creator>
+            <dc:identifier>doi:10.1038/d41586-026-03893-4</dc:identifier>
+            <dc:source>Nature, Published online: 2026-12-03; | doi:10.1038/d41586-026-03893-4</dc:source>
+            <dc:date>2026-12-03</dc:date>
+            <prism:publicationName>Nature</prism:publicationName>
+            <prism:doi>10.1038/d41586-026-03893-4</prism:doi>
+            <prism:url>https://www.nature.com/articles/d41586-026-03893-4</prism:url>
+        </item>
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+</rdf:RDF>

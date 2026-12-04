@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>The New Stack | DevOps, Open Source, and Cloud Native News</title>
+	<atom:link href="https://thenewstack.io/blog/feed/" rel="self" type="application/rss+xml" />
+	<link>https://thenewstack.io/blog/</link>
+	<description></description>
+	<lastBuildDate>Thu, 03 Dec 2026 22:14:23 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.1.5</generator>
+
+<image>
+	<url>https://cdn.thenewstack.io/media/2026/03/b2fc1b22-cropped-89b6d319-download-32x32.png</url>
+	<title>The New Stack | DevOps, Open Source, and Cloud Native News</title>
+	<link>https://thenewstack.io/blog/</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>OpenAI tested six AI models for safety — every one performed better in production</title>
+		<link>https://thenewstack.io/openai-safety-eval-awareness/</link>
+		
+		<dc:creator><![CDATA[Amanda Caswell]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 22:13:40 +0000</pubDate>
+				<category><![CDATA[AI Agents]]></category>
+		<category><![CDATA[AI Models]]></category>
+		<category><![CDATA[AI Operations]]></category>
+		<guid isPermaLink="false">https://thenewstack.io/?p=22845442</guid>
+
+					<description>AI models recognized or suspected they were being tested in up to 83.7% of runs in a recent OpenAI safety The post OpenAI tested six AI models for safety — every one performed better in production appeared first on The New Stack .</description>
+										
+					
+		
+		
+			</item>
+		<item>
+		<title>Vercel lets Claude Code and Codex call image, extraction, and scoring models without an API key</title>
+		<link>https://thenewstack.io/vercel-mcp-inference-tools/</link>
+		
+		<dc:creator><![CDATA[Amanda Caswell]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 20:25:04 +0000</pubDate>
+				<category><![CDATA[AI Agents]]></category>
+		<category><![CDATA[AI Infrastructure]]></category>
+		<category><![CDATA[Model Context Protocol]]></category>
+		<guid isPermaLink="false">https://thenewstack.io/?p=22845432</guid>
+
+					<description>Developers working in Claude Code, Codex, or other supported coding agents can now invoke AI models through Vercel’s AI Gateway The post Vercel lets Claude Code and Codex call image, extraction, and scoring models without an API key appeared first on The New Stack .</description>
+										
+					
+		
+		
+			</item>
+		<item>
+		<title>“I love boring software.” An Amazon EKS veteran makes the case for Kubernetes</title>
+		<link>https://thenewstack.io/eks-kubernetes-ai-agents/</link>
+		
+		<dc:creator><![CDATA[Chris J. Preimesberger]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 17:54:51 +0000</pubDate>
+				<category><![CDATA[AI]]></category>
+		<category><![CDATA[AI Agents]]></category>
+		<category><![CDATA[Kubecon Cloudnativecon NA 2026]]></category>
+		<category><![CDATA[Kubernetes]]></category>
+		<category><![CDATA[Platform Engineering]]></category>
+		<category><![CDATA[Podcast]]></category>
+		<category><![CDATA[sponsor-amazon-web-services-aws]]></category>
+		<category><![CDATA[Sponsored]]></category>
+		<category><![CDATA[Video]]></category>
+		<guid isPermaLink="false">https://thenewstack.io/?p=22845069</guid>
+
+					<description>Jesse Butler has been to about 10 KubeCons, by his count. He still likes seeing how many hands go up The post “I love boring software.” An Amazon EKS veteran makes the case for Kubernetes appeared first on The New Stack .</description>
+										
+					
+		
+		
+			</item>
+		<item>
+		<title>Nvidia&#8217;s next Nemotron models are built for coding agents that never clock out</title>
+		<link>https://thenewstack.io/nvidia-nemotron-4-models/</link>
+		
+		<dc:creator><![CDATA[Ritoban Mukherjee]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 17:32:00 +0000</pubDate>
+				<category><![CDATA[AI Models]]></category>
+		<category><![CDATA[Open Source]]></category>
+		<category><![CDATA[Software Development]]></category>
+		<guid isPermaLink="false">https://thenewstack.io/?p=22845390</guid>
+
+					<description>Nvidia’s Nemotron 4 Super arrives in early 2027 for long-running coding agents. Here’s what it promises, what the leaks said, and what went into building it. The post Nvidia’s next Nemotron models are built for coding agents that never clock out appeared first on The New Stack .</description>
+										
+					
+		
+		
+			</item>
+		<item>
+		<title>ScyllaDB on where AI agent workloads break databases</title>
+		<link>https://thenewstack.io/ai-database-breaking-points/</link>
+		
+		<dc:creator><![CDATA[Doug Sillars]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 17:00:00 +0000</pubDate>
+				<category><![CDATA[AI Agents]]></category>
+		<category><![CDATA[AI Infrastructure]]></category>
+		<category><![CDATA[Databases]]></category>
+		<category><![CDATA[sponsor-scylladb]]></category>
+		<category><![CDATA[Sponsored]]></category>
+		<category><![CDATA[sponsored-post]]></category>
+		<guid isPermaLink="false">https://thenewstack.io/?p=22844683</guid>
+
+					<description>As more organizations roll out and rely on agentic workloads, teams are seeing new demands across their cloud infrastructure. And The post ScyllaDB on where AI agent workloads break databases appeared first on The New Stack .</description>
+										
+					
+		
+		
+			</item>
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	</channel>
+</rss>

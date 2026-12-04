@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?><feed
+	xmlns="http://www.w3.org/2005/Atom"
+	xmlns:thr="http://purl.org/syndication/thread/1.0"
+	xml:lang="en-US"
+	>
+	<title type="text">The Verge</title>
+	<subtitle type="text">The Verge is about technology and how it makes us feel. Founded in 2011, we offer our audience everything from breaking news to reviews to award-winning features and investigations, on our site, in video, and in podcasts.</subtitle>
+
+	<updated>2026-12-04T00:10:18+00:00</updated>
+
+	<link rel="alternate" type="text/html" href="https://www.theverge.com" />
+	<id>https://www.theverge.com/rss/index.xml</id>
+	<link rel="self" type="application/atom+xml" href="https://www.theverge.com/rss/index.xml" />
+
+	<icon>https://platform.theverge.com/wp-content/uploads/sites/2/2025/01/verge-rss-large_80b47e.png?w=150&amp;h=150&amp;crop=1</icon>
+		<entry>
+			
+			<author>
+				<name>Andrew J. Hawkins</name>
+			</author>
+			
+			<title type="html"><![CDATA[Tesla shareholders lavish praise on Elon Musk and his robots — and avoid SpaceX merger talks]]></title>
+			<link rel="alternate" type="text/html" href="https://www.theverge.com/transportation/1049833/tesla-shareholder-meeting-spacex-merger-silence" />
+			<id>https://www.theverge.com/?p=1049833</id>
+			<updated>2026-12-03T19:10:18-05:00</updated>
+			<published>2026-12-03T19:06:25-05:00</published>
+			<category scheme="https://www.theverge.com" term="Autonomous Cars" /><category scheme="https://www.theverge.com" term="Business" /><category scheme="https://www.theverge.com" term="Electric Cars" /><category scheme="https://www.theverge.com" term="Elon Musk" /><category scheme="https://www.theverge.com" term="News" /><category scheme="https://www.theverge.com" term="Robot" /><category scheme="https://www.theverge.com" term="Tech" /><category scheme="https://www.theverge.com" term="Tesla" /><category scheme="https://www.theverge.com" term="Transportation" />
+							<summary type="html">At Tesla's annual meeting in Austin on Thursday, shareholders spent 90 minutes fawning over Elon Musk's sci-fi roadmap - robotaxis, humanoid armies, and an "abundant" future - while dutifully ignoring the $3.7 trillion elephant in the room: a potential merger with SpaceX. The…</summary>
+			
+							
+			
+					</entry>
+			<entry>
+			
+			<author>
+				<name>Elizabeth Lopatto</name>
+			</author>
+			
+			<title type="html"><![CDATA[Silicon Valley, is this your king?]]></title>
+			<link rel="alternate" type="text/html" href="https://www.theverge.com/ai-artificial-intelligence/1050049/jensen-huang-disastrous-performance-congress" />
+			<id>https://www.theverge.com/?p=1050049</id>
+			<updated>2026-12-03T18:34:16-05:00</updated>
+			<published>2026-12-03T18:15:00-05:00</published>
+			<category scheme="https://www.theverge.com" term="AI" /><category scheme="https://www.theverge.com" term="Analysis" /><category scheme="https://www.theverge.com" term="Nvidia" /><category scheme="https://www.theverge.com" term="Policy" /><category scheme="https://www.theverge.com" term="Politics" /><category scheme="https://www.theverge.com" term="Report" /><category scheme="https://www.theverge.com" term="Tech" />
+							<summary type="html">You know, I was told by a lot of AI-boosters that Jensen Huang was an indispensable genius, that Nvidia - no, the entire AI industry - couldn't possibly do without him, that he was ferociously competent and had negotiated supply chain deals no one else possibly could. And what…</summary>
+			
+							
+			
+					</entry>
+			<entry>
+			
+			<author>
+				<name>Yael Grauer</name>
+			</author>
+			
+			<title type="html"><![CDATA[Rumors of the encryption AI apocalypse keep coming]]></title>
+			<link rel="alternate" type="text/html" href="https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors" />
+			<id>https://www.theverge.com/?p=1049852</id>
+			<updated>2026-12-03T18:24:01-05:00</updated>
+			<published>2026-12-03T17:59:14-05:00</published>
+			<category scheme="https://www.theverge.com" term="AI" /><category scheme="https://www.theverge.com" term="Security" /><category scheme="https://www.theverge.com" term="Tech" />
+							<summary type="html">The warnings have become dire. "Do not ignore this. Do not underestimate it," Cloudflare CEO Matthew Prince wrote on X. "hearing … it's probably over for [Bitcoin]," read a popular X post. More advanced encryption standards are needed "as soon as possible," declared a group of…</summary>
+			
+							
+			
+					</entry>
+			<entry>
+			
+			<author>
+				<name>Emma Roth</name>
+			</author>
+			
+			<author>
+				<name>Stevie Bonifield</name>
+			</author>
+			
+			<title type="html"><![CDATA[9 big moments from Jensen Huang’s hearing]]></title>
+			<link rel="alternate" type="text/html" href="https://www.theverge.com/tech/1049951/jensen-huang-congress-testimony-biggest-moments" />
+			<id>https://www.theverge.com/?p=1049951</id>
+			<updated>2026-12-03T16:59:43-05:00</updated>
+			<published>2026-12-03T16:47:18-05:00</published>
+			<category scheme="https://www.theverge.com" term="News" /><category scheme="https://www.theverge.com" term="Nvidia" /><category scheme="https://www.theverge.com" term="Policy" /><category scheme="https://www.theverge.com" term="Politics" /><category scheme="https://www.theverge.com" term="Tech" />
+							<summary type="html">Nvidia CEO Jensen Huang just spent around three hours before the Senate Banking Committee, where lawmakers grilled him on national security concerns and AI chip smuggling to China. They also questioned him about his affairs with former Megaspeed executive and alleged Chinese…</summary>
+			
+							
+			
+					</entry>
+			<entry>
+			
+			<author>
+				<name>Lauren Feiner</name>
+			</author>
+			
+			<title type="html"><![CDATA[Congress to Jensen: Seriously?]]></title>
+			<link rel="alternate" type="text/html" href="https://www.theverge.com/policy/1049918/jensen-huang-nvidia-senate-banking-hearing" />
+			<id>https://www.theverge.com/?p=1049918</id>
+			<updated>2026-12-03T16:36:56-05:00</updated>
+			<published>2026-12-03T16:36:56-05:00</published>
+			<category scheme="https://www.theverge.com" term="Nvidia" /><category scheme="https://www.theverge.com" term="Policy" /><category scheme="https://www.theverge.com" term="Politics" /><category scheme="https://www.theverge.com" term="Report" /><category scheme="https://www.theverge.com" term="Tech" />
+							<summary type="html">In his first public hearing since his affair with a suspected Chinese spy came to light, Nvidia CEO Jensen Huang presented himself as a chastened man. For the last several years, he's led one of the most valuable companies in the world at the forefront of a rapidly developing…</summary>
+			
+							
+			
+					</entry>
+			
+			
+			
+			
+			
+	</feed>

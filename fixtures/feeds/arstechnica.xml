@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:slash="http://purl.org/rss/1.0/modules/slash/" xmlns:media="http://search.yahoo.com/mrss/" >
+    <channel>
+        <title>Ars Technica</title>
+        <atom:link href="https://arstechnica.com/feed/" rel="self" type="application/rss+xml" />
+        <link>https://arstechnica.com</link>
+        <description>Serving the Technologist since 1998. News, reviews, and analysis.</description>
+        <lastBuildDate>Thu, 03 Dec 2026 23:00:35 +0000</lastBuildDate>
+        <language>en-US</language>
+        <sy:updatePeriod>
+            hourly        </sy:updatePeriod>
+        <sy:updateFrequency>
+            1        </sy:updateFrequency>
+        
+<image>
+	<url>https://cdn.arstechnica.net/wp-content/uploads/2016/10/cropped-ars-logo-512_480-60x60.png</url>
+	<title>Ars Technica</title>
+	<link>https://arstechnica.com</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+            <item>
+                <title>The NSA&#039;s six steps to prepare for post-quantum cryptography</title>
+                <link>https://arstechnica.com/gadgets/2026/12/the-nsas-six-steps-to-prepare-for-post-quantum-cryptography/</link>
+                                    <comments>https://arstechnica.com/gadgets/2026/12/the-nsas-six-steps-to-prepare-for-post-quantum-cryptography/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Nick Indge]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 22:46:16 +0000</pubDate>
+                		<category><![CDATA[Security]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[cnsa]]></category>
+		<category><![CDATA[Executive Order 14412]]></category>
+		<category><![CDATA[National Security Agency]]></category>
+		<category><![CDATA[post quantum cryptography]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/gadgets/2026/12/the-nsas-six-steps-to-prepare-for-post-quantum-cryptography/</guid>
+
+                                    <description>Preparing for quantum-safe encryption means securing today's systems.</description>
+                                                                
+                                    
+                                    <slash:comments>17</slash:comments>
+                
+                
+                
+            </item>
+                    <item>
+                <title>Man dies after eating cheesesteak, deepening mystery of tick-linked allergy</title>
+                <link>https://arstechnica.com/health/2026/12/killed-by-a-cheesesteak-man-dies-from-mysterious-tick-linked-allergy/</link>
+                                    <comments>https://arstechnica.com/health/2026/12/killed-by-a-cheesesteak-man-dies-from-mysterious-tick-linked-allergy/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Beth Mole]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 22:27:30 +0000</pubDate>
+                		<category><![CDATA[Health]]></category>
+		<category><![CDATA[allergy]]></category>
+		<category><![CDATA[alpha-gal]]></category>
+		<category><![CDATA[anaphylaxis]]></category>
+		<category><![CDATA[case report]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/health/2026/12/killed-by-a-cheesesteak-man-dies-from-mysterious-tick-linked-allergy/</guid>
+
+                                    <description>Researcher still don't know why tick bites sometimes spark deadly allergic reactions.</description>
+                                                                
+                                    
+                                    <slash:comments>54</slash:comments>
+                
+                
+                
+            </item>
+                    <item>
+                <title>Amazon tightens safety rules after AI toys teach kids about knives and sex</title>
+                <link>https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/</link>
+                                    <comments>https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Kyle Orland]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 21:38:30 +0000</pubDate>
+                		<category><![CDATA[AI]]></category>
+		<category><![CDATA[Amazon]]></category>
+		<category><![CDATA[safety]]></category>
+		<category><![CDATA[Toys]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/</guid>
+
+                                    <description>Chatbot-powered toys need "pre-approval," content filtering before being sold.</description>
+                                                                
+                                    
+                                    <slash:comments>51</slash:comments>
+                
+                
+                
+            </item>
+                    <item>
+                <title>Two intact royal tombs discovered in Guatemalan jungle</title>
+                <link>https://arstechnica.com/science/2026/12/two-intact-royal-tombs-discovered-in-guatemalan-jungle/</link>
+                                    <comments>https://arstechnica.com/science/2026/12/two-intact-royal-tombs-discovered-in-guatemalan-jungle/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Jennifer Ouellette]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 20:35:00 +0000</pubDate>
+                		<category><![CDATA[Science]]></category>
+		<category><![CDATA[Archaeology]]></category>
+		<category><![CDATA[National Geographic]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/science/2026/12/two-intact-royal-tombs-discovered-in-guatemalan-jungle/</guid>
+
+                                    <description>The find could help resolve a longstanding debate about a crucial period in Maya history.</description>
+                                                                
+                                    
+                                    <slash:comments>26</slash:comments>
+                
+                
+                
+            </item>
+                    <item>
+                <title>The Apollo 11 memorabilia hiding in Rocky for 50 years</title>
+                <link>https://arstechnica.com/space/2026/12/the-apollo-11-memorabilia-hiding-in-rocky-for-50-years/</link>
+                                    <comments>https://arstechnica.com/space/2026/12/the-apollo-11-memorabilia-hiding-in-rocky-for-50-years/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Robert Pearlman]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 20:22:32 +0000</pubDate>
+                		<category><![CDATA[Space]]></category>
+		<category><![CDATA[1970s glassware]]></category>
+		<category><![CDATA[Apollo 11 drinkware]]></category>
+		<category><![CDATA[Apollo 11 glass]]></category>
+		<category><![CDATA[Apollo 11 mission patch]]></category>
+		<category><![CDATA[Apollo 11 promotional glass]]></category>
+		<category><![CDATA[Apollo 11 tumbler]]></category>
+		<category><![CDATA[Apollo Creed]]></category>
+		<category><![CDATA[Apollo missions collectibles]]></category>
+		<category><![CDATA[buzz aldrin]]></category>
+		<category><![CDATA[Libbey Glass]]></category>
+		<category><![CDATA[Libbey Inc.]]></category>
+		<category><![CDATA[Man on the Moon July 20 1969]]></category>
+		<category><![CDATA[Marathon Oil]]></category>
+		<category><![CDATA[michael collins]]></category>
+		<category><![CDATA[moon landing in Rocky]]></category>
+		<category><![CDATA[NASA wake-up calls]]></category>
+		<category><![CDATA[neil armstrong]]></category>
+		<category><![CDATA[Owens-Illinois]]></category>
+		<category><![CDATA[period-accurate props]]></category>
+		<category><![CDATA[prop]]></category>
+		<category><![CDATA[Rocky 50th anniversary]]></category>
+		<category><![CDATA[Rocky Balboa secretary desk]]></category>
+		<category><![CDATA[Rocky movie]]></category>
+		<category><![CDATA[Rocky prequel]]></category>
+		<category><![CDATA[set dressing]]></category>
+		<category><![CDATA[Shirley O'Hara]]></category>
+		<category><![CDATA[Space Hipsters]]></category>
+		<category><![CDATA[space memorabilia]]></category>
+		<category><![CDATA[space shuttle theme song]]></category>
+		<category><![CDATA[Steve Kristal]]></category>
+		<category><![CDATA[STS-41C]]></category>
+		<category><![CDATA[Sylvester Stallone]]></category>
+		<category><![CDATA[Tranquility Base]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/space/2026/12/the-apollo-11-memorabilia-hiding-in-rocky-for-50-years/</guid>
+
+                                    <description>Happy Rocky Day!</description>
+                                                                
+                                    
+                                    <slash:comments>22</slash:comments>
+                
+                
+                
+            </item>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+            </channel>
+</rss>

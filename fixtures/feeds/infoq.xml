@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+  <channel>
+    <title>InfoQ</title>
+    <link>https://www.infoq.com</link>
+    <description>InfoQ feed</description>
+    <item>
+      <title>Devframe: a Framework-Neutral Foundation for Pluggable DevTools</title>
+      <link>https://www.infoq.com/news/2026/12/devframe-dev-tools/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</link>
+      <description>Anthony Fu has introduced Devframe, a framework-neutral foundation for defining a devtool once and delivering it through adapters such as a CLI, Vite DevTools plugin, MCP server, or static report. Vite DevTools and Nuxt DevTools v4 build on it. RPC functions stay private to…</description>
+      <category>Developer Experience</category>
+      <category>Web Development</category>
+      <category>JavaScript</category>
+      <category>Development</category>
+      <category>news</category>
+      <pubDate>Thu, 03 Dec 2026 18:44:00 GMT</pubDate>
+      <guid>https://www.infoq.com/news/2026/12/devframe-dev-tools/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</guid>
+      <dc:creator>Daniel Curtis</dc:creator>
+      <dc:date>2026-12-03T18:44:00Z</dc:date>
+      <dc:identifier>/news/2026/12/devframe-dev-tools/en</dc:identifier>
+    </item>
+    <item>
+      <title>DigitalOcean MicroVMs Simplify Agentic Workflows with Isolated, Resumable Virtual Machines</title>
+      <link>https://www.infoq.com/news/2026/12/digitalocean-microvms/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</link>
+      <description>DigitalOcean MicroVMs, now generally available, provide fast, isolated, on-demand virtual machines designed for AI agents, coding platforms, and other workloads requiring secure compute environments that can be paused and resumed without incurring idle compute charges. By…</description>
+      <category>Virtual Machines</category>
+      <category>Digital Ocean</category>
+      <category>Agents</category>
+      <category>Large language models</category>
+      <category>AI Security</category>
+      <category>DevOps</category>
+      <category>Development</category>
+      <category>Architecture &amp; Design</category>
+      <category>AI, ML &amp; Data Engineering</category>
+      <category>news</category>
+      <pubDate>Thu, 03 Dec 2026 13:00:00 GMT</pubDate>
+      <guid>https://www.infoq.com/news/2026/12/digitalocean-microvms/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</guid>
+      <dc:creator>Sergio De Simone</dc:creator>
+      <dc:date>2026-12-03T13:00:00Z</dc:date>
+      <dc:identifier>/news/2026/12/digitalocean-microvms/en</dc:identifier>
+    </item>
+    <item>
+      <title>Looks Good to Me: Why Judging AI Output Takes Knowledge of Your Own</title>
+      <link>https://www.infoq.com/news/2026/12/judging-ai-output/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</link>
+      <description>Critical thinking about AI output depends on strong long-term memory links; offloading something to generative AI builds no links. Grokking, where an AI neural network trained well past memorization compresses data into a simple pattern that can analyze data not seen before,…</description>
+      <category>Deep Learning</category>
+      <category>learning</category>
+      <category>Creativity</category>
+      <category>GOTO Conference</category>
+      <category>Keynote</category>
+      <category>Large language models</category>
+      <category>Artificial Intelligence</category>
+      <category>Culture &amp; Methods</category>
+      <category>AI, ML &amp; Data Engineering</category>
+      <category>news</category>
+      <pubDate>Thu, 03 Dec 2026 11:38:00 GMT</pubDate>
+      <guid>https://www.infoq.com/news/2026/12/judging-ai-output/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</guid>
+      <dc:creator>Ben Linders</dc:creator>
+      <dc:date>2026-12-03T11:38:00Z</dc:date>
+      <dc:identifier>/news/2026/12/judging-ai-output/en</dc:identifier>
+    </item>
+    <item>
+      <title>Article: Beyond Pass Rate: Scoring AI Test Automation on Reliability, Perception, and Intent</title>
+      <link>https://www.infoq.com/articles/scoring-ai-test-automation/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</link>
+      <description>PRISM scores AI test automation across three dimensions - reliability (timing), perception (engaging the right control) and intent (verdict matching outcome) - not a single pass rate. In Q4 2026, all six AI systems met or beat Playwright on reliability, but none achieved…</description>
+      <category>AI Assisted Coding</category>
+      <category>Automated testing</category>
+      <category>Web Development</category>
+      <category>Test Automation</category>
+      <category>Development</category>
+      <category>AI, ML &amp; Data Engineering</category>
+      <category>article</category>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
+      <guid>https://www.infoq.com/articles/scoring-ai-test-automation/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</guid>
+      <dc:creator>Amanul Chowdhury</dc:creator>
+      <dc:date>2026-12-03T09:00:00Z</dc:date>
+      <dc:identifier>/articles/scoring-ai-test-automation/en</dc:identifier>
+    </item>
+    <item>
+      <title>AWS Context Goes Generally Available with Free Shared Graphs for Business Agents</title>
+      <link>https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</link>
+      <description>AWS has made AWS Context generally available, a service that builds a shared context graph of how an organization’s data, terms, and rules relate so agents can query that map instead of relying only on hand-written prompts and skills. According to AWS, creating and storing…</description>
+      <category>AWS</category>
+      <category>Agents</category>
+      <category>AI, ML &amp; Data Engineering</category>
+      <category>news</category>
+      <pubDate>Wed, 02 Dec 2026 18:14:00 GMT</pubDate>
+      <guid>https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</guid>
+      <dc:creator>Robert Krzaczyński</dc:creator>
+      <dc:date>2026-12-02T18:14:00Z</dc:date>
+      <dc:identifier>/news/2026/12/aws-context-ga/en</dc:identifier>
+    </item>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </channel>
+</rss>
