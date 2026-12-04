@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title><![CDATA[BBC News]]></title>
+        <description>BBC News - News Front Page</description>
+        <link>https://www.bbc.co.uk/news</link>
+        <image>
+            <url>https://news.bbcimg.co.uk/nol/shared/img/bbc_news_120x60.gif</url>
+            <title>BBC News</title>
+            <link>https://www.bbc.co.uk/news</link>
+        </image>
+        <generator>RSS for Node</generator>
+        <lastBuildDate>Fri, 04 Dec 2026 03:18:33 GMT</lastBuildDate>
+        <atom:link href="https://feeds.bbci.co.uk/news/rss.xml" rel="self" type="application/rss+xml"/>
+        <copyright><![CDATA[Copyright: (C) British Broadcasting Corporation, see https://www.bbc.co.uk/usingthebbc/terms-of-use/#15metadataandrssfeeds for terms and conditions of reuse.]]></copyright>
+        <language><![CDATA[en-gb]]></language>
+        <ttl>15</ttl>
+        <item>
+            <title><![CDATA[Jensen Huang says AI chips were smuggled into China in bruising Senate hearing]]></title>
+            <description>The Nvidia boss faced an intense grilling from US lawmakers over AI chip smuggling, his affair with an alleged Chinese spy and national security concerns.</description>
+            <link>https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo#1</guid>
+            <pubDate>Thu, 03 Dec 2026 23:02:31 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/91a8/live/fa37d260-ef3a-11f1-a094-5fdc692f3e33.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[What we learned from Jensen Huang's tense Senate hearing]]></title>
+            <description>During the hearing, senators pressed the Nvidia boss over reports of chip smuggling into China, his extramarital affairs and his reinstatement at the company.</description>
+            <link>https://www.bbc.co.uk/news/videos/cmwy0w15jwe9o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/news/videos/cmwy0w15jwe9o#1</guid>
+            <pubDate>Thu, 03 Dec 2026 22:57:43 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/88b4/live/7d6232d0-ef6c-11f1-99a1-253766e7ad8b.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Russell Brand lodges appeal after rape and sexual assault convictions]]></title>
+            <description>The disgraced comedian was convicted in November and is currently serving his sentence at HMP Littlehey.</description>
+            <link>https://www.bbc.co.uk/news/articles/c63egd49k3x5o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/news/articles/c63egd49k3x5o#1</guid>
+            <pubDate>Thu, 03 Dec 2026 22:10:56 GMT</pubDate>
+            <media:thumbnail width="240" height="134" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4aa4/live/c3507390-ef14-11f1-ac3d-8f9cc99cd63e.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Why are tech firms worried about our online security?]]></title>
+            <description>OpenAI, Anthropic, Microsoft and Google are among eight major tech firms calling for stronger encryption standards.</description>
+            <link>https://www.bbc.co.uk/news/videos/c9rkgrxn0623o?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/news/videos/c9rkgrxn0623o#1</guid>
+            <pubDate>Thu, 03 Dec 2026 15:30:34 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/128b/live/6f247f40-ef24-11f1-99a1-253766e7ad8b.jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[David Jason says online allegations of being sexual predator are 'nasty and false']]></title>
+            <description>The Only Fools and Horses star says he wants to "put the record straight" about online rumours, which are "all lies".</description>
+            <link>https://www.bbc.co.uk/news/articles/c6x28yxye5eno?at_medium=RSS&amp;at_campaign=rss</link>
+            <guid isPermaLink="false">https://www.bbc.co.uk/news/articles/c6x28yxye5eno#1</guid>
+            <pubDate>Thu, 03 Dec 2026 18:44:02 GMT</pubDate>
+            <media:thumbnail width="240" height="135" url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/29e4/live/7c8a9520-ef38-11f1-8877-c55f6d31b950.jpg"/>
+        </item>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </channel>
+</rss>

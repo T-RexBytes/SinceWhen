@@ -1,0 +1,302 @@
+{
+  "note": "Written by `python -m pipeline record` (TRD §15.2). Third-party content, recorded for offline tests only.",
+  "sources": {
+    "arstechnica": {
+      "feed_url": "https://arstechnica.com/feed/",
+      "feed_file": "feeds/arstechnica.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": []
+    },
+    "arxiv-ai": {
+      "feed_url": "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=15",
+      "feed_file": "feeds/arxiv-ai.xml",
+      "recorded_at": "2026-12-04T03:18:42.426069+00:00",
+      "articles": [
+        {
+          "url": "https://arxiv.org/abs/2612.04951v1",
+          "file": "articles/arxiv-ai-087bb5be0fec.html"
+        }
+      ]
+    },
+    "arxiv-cl": {
+      "feed_url": "https://export.arxiv.org/api/query?search_query=cat:cs.CL&sortBy=submittedDate&sortOrder=descending&max_results=15",
+      "feed_file": "feeds/arxiv-cl.xml",
+      "recorded_at": "2026-12-04T03:18:42.426069+00:00",
+      "articles": [
+        {
+          "url": "https://arxiv.org/abs/2612.05528v1",
+          "file": "articles/arxiv-cl-106e2945fd96.html"
+        }
+      ]
+    },
+    "aws-blog": {
+      "feed_url": "https://www.aboutamazon.com/rss/feed.rss",
+      "feed_file": "feeds/aws-blog.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://www.aboutamazon.com/news/aws/amazon-data-centers-locations-news",
+          "file": "articles/aws-blog-9a177c1266d5.html"
+        }
+      ]
+    },
+    "bbc": {
+      "feed_url": "https://feeds.bbci.co.uk/news/rss.xml",
+      "feed_file": "feeds/bbc.xml",
+      "recorded_at": "2026-12-04T03:18:42.426069+00:00",
+      "articles": [
+        {
+          "url": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss",
+          "file": "articles/bbc-45661b8941e1.html"
+        }
+      ]
+    },
+    "github-blog": {
+      "feed_url": "https://blog.github.com/feed/",
+      "feed_file": "feeds/github-blog.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+          "file": "articles/github-blog-a631707a165c.html"
+        }
+      ]
+    },
+    "google-blog": {
+      "feed_url": "https://blog.google/rss/",
+      "feed_file": "feeds/google-blog.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://blog.google/products-and-platforms/devices/googlebook/december-2026-update/",
+          "file": "articles/google-blog-57452890ed81.html"
+        }
+      ]
+    },
+    "guardian": {
+      "feed_url": "https://www.theguardian.com/international/rss",
+      "feed_file": "feeds/guardian.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://www.theguardian.com/environment/2026/dec/03/how-shower-heat-recovery-belfast-switzerland",
+          "file": "articles/guardian-55dbff913b8b.html"
+        }
+      ]
+    },
+    "hf-blog": {
+      "feed_url": "https://huggingface.co/blog/feed.xml",
+      "feed_file": "feeds/hf-blog.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://huggingface.co/blog/qwen4",
+          "file": "articles/hf-blog-5eca8860eaeb.html"
+        }
+      ]
+    },
+    "hn": {
+      "feed_url": "https://hacker-news.firebaseio.com/v0/topstories.json",
+      "feed_file": "feeds/hn.json",
+      "recorded_at": "2026-12-04T03:18:42.426069+00:00",
+      "articles": []
+    },
+    "ieeespectrum": {
+      "feed_url": "https://spectrum.ieee.org/feeds/feed.rss",
+      "feed_file": "feeds/ieeespectrum.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://spectrum.ieee.org/ieee-tryengineering-nslc-partnership",
+          "file": "articles/ieeespectrum-57511a015f6b.html"
+        }
+      ]
+    },
+    "indianexpress": {
+      "feed_url": "https://indianexpress.com/feed/",
+      "feed_file": "feeds/indianexpress.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://indianexpress.com/article/cities/mumbai/dadar-station-crowd-curbs-from-dec-5-for-mahaparinirvan-diwas-check-routes-10990675/",
+          "file": "articles/indianexpress-259d4068bae1.html"
+        }
+      ]
+    },
+    "infoq": {
+      "feed_url": "https://feed.infoq.com",
+      "feed_file": "feeds/infoq.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://www.infoq.com/news/2026/12/devframe-dev-tools/",
+          "file": "articles/infoq-6a92766b00b0.html"
+        }
+      ]
+    },
+    "microsoft-blog": {
+      "feed_url": "https://blogs.microsoft.com/feed/",
+      "feed_file": "feeds/microsoft-blog.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
+          "file": "articles/microsoft-blog-170626d554c3.html"
+        }
+      ]
+    },
+    "mistral-blog": {
+      "feed_url": "https://mistral.ai/news/rss",
+      "feed_file": "feeds/mistral-blog.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "file": "articles/mistral-blog-5594ecef1d45.html"
+        }
+      ]
+    },
+    "nature": {
+      "feed_url": "https://www.nature.com/nature.rss",
+      "feed_file": "feeds/nature.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://www.nature.com/articles/s41586-026-11476-6",
+          "file": "articles/nature-a4b94e73040d.html"
+        }
+      ]
+    },
+    "newscientist": {
+      "feed_url": "https://www.newscientist.com/feed/",
+      "feed_file": "feeds/newscientist.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://www.newscientist.com/article/2601615-oldest-evidence-of-humans-relocating-animals-found-on-remote-island/",
+          "file": "articles/newscientist-fcdba88f728e.html"
+        }
+      ]
+    },
+    "npr": {
+      "feed_url": "https://feeds.npr.org/1002/rss.xml",
+      "feed_file": "feeds/npr.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://www.npr.org/2026/12/03/nx-s1-6051056/supreme-court-vaccines-maine-childs",
+          "file": "articles/npr-f43581ba71d5.html"
+        }
+      ]
+    },
+    "nvidia-blog": {
+      "feed_url": "https://blogs.nvidia.com/feed/",
+      "feed_file": "feeds/nvidia-blog.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/",
+          "file": "articles/nvidia-blog-bf8ca1f193d0.html"
+        }
+      ]
+    },
+    "openai-blog": {
+      "feed_url": "https://openai.com/news/rss.xml",
+      "feed_file": "feeds/openai-blog.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://openai.com/index/how-we-measure-alignment",
+          "file": "articles/openai-blog-945434b71ed2.html"
+        }
+      ]
+    },
+    "quanta": {
+      "feed_url": "https://www.quantamagazine.org/quanta/feed/",
+      "feed_file": "feeds/quanta.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://www.quantamagazine.org/",
+          "file": "articles/quanta-b68e85223dd3.html"
+        }
+      ]
+    },
+    "sciam": {
+      "feed_url": "https://www.scientificamerican.com/platform/syndication/rss/",
+      "feed_file": "feeds/sciam.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://www.scientificamerican.com/article/tech-is-on-high-alert-over-encryption-threats-heres-what-you-need-to-know/",
+          "file": "articles/sciam-4cb5493e15f2.html"
+        }
+      ]
+    },
+    "techcrunch": {
+      "feed_url": "https://techcrunch.com/feed/",
+      "feed_file": "feeds/techcrunch.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://techcrunch.com/2026/12/03/t-rowe-price-raises-880m-for-late-stage-startups/",
+          "file": "articles/techcrunch-1810fbfb37b8.html"
+        }
+      ]
+    },
+    "thehindu": {
+      "feed_url": "https://www.thehindu.com/feeder/default.rss",
+      "feed_file": "feeds/thehindu.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://www.thehindu.com/news/international/clock-ticking-us-senators-see-path-to-deal-to-avoid-government-shutdown/article71775695.ece",
+          "file": "articles/thehindu-ec58564f0954.html"
+        }
+      ]
+    },
+    "thenewstack": {
+      "feed_url": "https://thenewstack.io/blog/feed/",
+      "feed_file": "feeds/thenewstack.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": []
+    },
+    "theregister": {
+      "feed_url": "https://api.theregister.com/api/v1/article?orderBy=published&site_id=2&remapper=rss&content=node",
+      "feed_file": "feeds/theregister.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": []
+    },
+    "theverge": {
+      "feed_url": "https://www.theverge.com/rss/index.xml",
+      "feed_file": "feeds/theverge.xml",
+      "recorded_at": "2026-12-04T03:08:34.503889+00:00",
+      "articles": [
+        {
+          "url": "https://www.theverge.com/transportation/1049833/tesla-shareholder-meeting-spacex-merger-silence",
+          "file": "articles/theverge-c51a92da80a9.html"
+        }
+      ]
+    }
+  },
+  "skipped": {
+    "afp": "SourceFetchError: no readable feed found from https://afp.com",
+    "anthropic-blog": "SourceFetchError: no readable feed found from https://anthropic.com/news",
+    "ap": "SourceFetchError: no readable feed found from https://apnews.com",
+    "axios": "SourceFetchError: no readable feed found from https://axios.com",
+    "cnbc": "SourceFetchError: no readable feed found from https://cnbc.com",
+    "deepmind-blog": "SourceFetchError: no readable feed found from https://deepmind.google",
+    "dw": "SourceFetchError: no readable feed found from https://dw.com",
+    "meta-ai-blog": "SourceFetchError: no readable feed found from https://ai.meta.com/blog",
+    "mint": "SourceFetchError: no readable feed found from https://livemint.com",
+    "mittr": "SourceFetchError: no readable feed found from https://technologyreview.com",
+    "politico": "SourceFetchError: no readable feed found from https://politico.com",
+    "r-localllama": "SourceFetchError: no readable feed found from https://www.reddit.com/r/LocalLLaMA",
+    "r-machinelearning": "SourceFetchError: no readable feed found from https://www.reddit.com/r/MachineLearning",
+    "r-opencode": "SourceFetchError: no readable feed found from https://www.reddit.com/r/opencode",
+    "reuters": "SourceFetchError: no readable feed found from https://reuters.com",
+    "science": "SourceFetchError: no readable feed found from https://science.org",
+    "venturebeat": "SourceFetchError: no readable feed found from https://venturebeat.com",
+    "wired": "SourceFetchError: no readable feed found from https://wired.com"
+  }
+}

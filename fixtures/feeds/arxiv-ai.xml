@@ -1,0 +1,184 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/2NVF4xv/pfQwsJCd/k4IihUY+4c</id>
+  <title>arXiv Query: search_query=cat:cs.AI&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-04T02:15:48Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:cs.AI&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>217005</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.04951v1</id>
+    <title>The Economics of LLM-Driven Program Search: What Model, Method, and Budget Achieve</title>
+    <updated>2026-12-03T04:18:09Z</updated>
+    <link href="https://arxiv.org/abs/2612.04951v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04951v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLM-driven program search has produced strong scientific and engineering results. Its outcome depends on three inputs, the model that proposes changes, the search method that selects parents, and the compute budget. Earlier works mostly vary one input at a time and use…</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T04:18:09Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name> Tuyen</name>
+      <arxiv:affiliation>Harry</arxiv:affiliation>
+    </author>
+    <author>
+      <name> Tran</name>
+    </author>
+    <author>
+      <name>Raffay Hamid</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.04946v1</id>
+    <title>Predict the Product, Not the Observation: Product-Level World Models for Coding Agents</title>
+    <updated>2026-12-03T04:12:17Z</updated>
+    <link href="https://arxiv.org/abs/2612.04946v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04946v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>World models predict how an environment changes in response to actions, helping LLM agents plan and learn. Existing agent world models mostly predict the next observation. For coding agents, however, observations often fail to reflect meaningful changes in program behavior: an…</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T04:12:17Z</published>
+    <arxiv:comment>16 pages, 9 figures, 4 tables. Code: https://github.com/SIMONLQY/PreVision. Dataset: https://huggingface.co/datasets/simonlqy/ProWM-Bench</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Qingyao Li</name>
+    </author>
+    <author>
+      <name>Xinyi Dai</name>
+    </author>
+    <author>
+      <name>Di Yin</name>
+    </author>
+    <author>
+      <name>Xing Sun</name>
+    </author>
+    <author>
+      <name>Weiwen Liu</name>
+    </author>
+    <author>
+      <name>Weinan Zhang</name>
+    </author>
+    <author>
+      <name>Yong Yu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.04943v1</id>
+    <title>GeoProblem Factory: A Visual Interaction System for Solvable and Controllable Geometric Problem Generation by Leveraging Symbolic Deduction Engine</title>
+    <updated>2026-12-03T04:05:21Z</updated>
+    <link href="https://arxiv.org/abs/2612.04943v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04943v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose a novel system, GeoProblem Factory, designed to effectively generate high-quality geometry problems for intelligent education. The system enables to efficiently produce batches of geometry problems for teachers and students, either to save time and manual effort or…</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T04:05:21Z</published>
+    <arxiv:comment>Accepted by AAAI 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Zhuoxuan Jiang</name>
+    </author>
+    <author>
+      <name>Yanpeng Li</name>
+    </author>
+    <author>
+      <name>Tianyang Zhang</name>
+    </author>
+    <author>
+      <name>Jing Chen</name>
+    </author>
+    <author>
+      <name>Yong Li</name>
+    </author>
+    <author>
+      <name>Mo Guang</name>
+    </author>
+    <author>
+      <name>Wen Si</name>
+    </author>
+    <author>
+      <name>Shaohua Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.04936v1</id>
+    <title>Copanion: Towards a Trustworthy Autonomous Research Agent</title>
+    <updated>2026-12-03T04:01:32Z</updated>
+    <link href="https://arxiv.org/abs/2612.04936v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04936v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development. However, current systems can stagnate in local exploration and produce hallucinated or insufficiently validated findings. Their…</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T04:01:32Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Xiaohe Bo</name>
+    </author>
+    <author>
+      <name>Ruifeng Hu</name>
+    </author>
+    <author>
+      <name>Jianxun Lian</name>
+    </author>
+    <author>
+      <name>Haotian Li</name>
+    </author>
+    <author>
+      <name>Ji Zhu</name>
+    </author>
+    <author>
+      <name>Hao Liao</name>
+    </author>
+    <author>
+      <name>Xu Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.04935v1</id>
+    <title>PingParty: Real-Time Coordination of Embodied Agent Teams</title>
+    <updated>2026-12-03T04:01:12Z</updated>
+    <link href="https://arxiv.org/abs/2612.04935v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04935v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Embodied foundation-model teams are mostly evaluated in worlds that pause while agents think, isolating paused task capability while hiding the physical cost of deliberation and communication. For real-time tasks, teams must act in small time frames while agents still share…</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T04:01:12Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yunwei Jiang</name>
+    </author>
+    <author>
+      <name>Fanrui Zhang</name>
+    </author>
+    <author>
+      <name>Kang He</name>
+    </author>
+    <author>
+      <name>Zizhen Li</name>
+    </author>
+    <author>
+      <name>Jianwen Sun</name>
+    </author>
+    <author>
+      <name>Yukang Feng</name>
+    </author>
+    <author>
+      <name>Yufei Zheng</name>
+    </author>
+    <author>
+      <name>Hongyi Xin</name>
+    </author>
+    <author>
+      <name>Kaipeng Zhang</name>
+    </author>
+  </entry>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</feed>

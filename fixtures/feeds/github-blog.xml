@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/">
+<channel>
+<title>The GitHub Blog</title>
+<atom:link href="https://blog.github.com/feed/" rel="self" type="application/rss+xml" />
+<link>https://blog.github.com/</link>
+<description>Updates, ideas, and inspiration from GitHub to help developers build and design software.</description>
+<lastBuildDate>Wed, 02 Dec 2026 18:30:34 +0000</lastBuildDate>
+<language>en-US</language>
+<sy:updatePeriod>hourly</sy:updatePeriod>
+<sy:updateFrequency>1</sy:updateFrequency>
+<item>
+<title>How do you build securely when AI is writing more of the code?</title>
+<link>https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/</link>
+<dc:creator><![CDATA[Pierre Tempel]]></dc:creator>
+<pubDate>Wed, 02 Dec 2026 18:30:34 +0000</pubDate>
+<category><![CDATA[Security]]></category>
+<category><![CDATA[Application security]]></category>
+<category><![CDATA[application security]]></category>
+<guid isPermaLink="false">https://github.blog/how-do-you-build-securely-when-ai-is-writing-more-of-the-code</guid>
+<description>AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work. The post How do you build securely when AI is writing more of the code? appeared first on The GitHub Blog .</description>
+
+</item>
+<item>
+<title>More agents, fewer blind spots: Inside GitHub Copilot code review</title>
+<link>https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/</link>
+<dc:creator><![CDATA[Alejandro Carderera de Diego]]></dc:creator>
+<dc:creator><![CDATA[Timothée Defoin]]></dc:creator>
+<pubDate>Mon, 30 Nov 2026 17:30:00 +0000</pubDate>
+<category><![CDATA[AI & ML]]></category>
+<category><![CDATA[GitHub Copilot]]></category>
+<category><![CDATA[GitHub Copilot code review]]></category>
+<guid isPermaLink="false">https://github.blog/more-agents-fewer-blind-spots-inside-github-copilot-code-review</guid>
+<description>How Copilot code review combines independent AI reviewers to find more bugs with less noise. The post More agents, fewer blind spots: Inside GitHub Copilot code review appeared first on The GitHub Blog .</description>
+
+</item>
+<item>
+<title>Private vulnerability reporting is reshaping open source security on GitHub</title>
+<link>https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/</link>
+<dc:creator><![CDATA[Jonathan Evans]]></dc:creator>
+<pubDate>Mon, 30 Nov 2026 16:00:00 +0000</pubDate>
+<category><![CDATA[Security]]></category>
+<category><![CDATA[Vulnerability research]]></category>
+<category><![CDATA[GitHub Security Lab]]></category>
+<category><![CDATA[open source security]]></category>
+<category><![CDATA[private vulnerability reporting]]></category>
+<category><![CDATA[repository security advisories]]></category>
+<category><![CDATA[security research]]></category>
+<category><![CDATA[supply chain security]]></category>
+<category><![CDATA[vulnerability disclosure]]></category>
+<guid isPermaLink="false">https://github.blog/private-vulnerability-reporting-is-reshaping-open-source-security-on-github</guid>
+<description>More repositories are opening a private channel for vulnerability reports—and researchers are using it at record scale. Here’s what the data tells us about adoption, response times, advisory metadata, and the work ahead. The post Private vulnerability reporting is reshaping…</description>
+
+</item>
+<item>
+<title>Art of play in the age of AI</title>
+<link>https://blog.github.com/news-insights/company-news/art-of-play-in-the-age-of-ai/</link>
+<dc:creator><![CDATA[Polly Davidson]]></dc:creator>
+<dc:creator><![CDATA[Cassidy Williams]]></dc:creator>
+<pubDate>Wed, 25 Nov 2026 16:00:00 +0000</pubDate>
+<category><![CDATA[News & insights]]></category>
+<category><![CDATA[Company news]]></category>
+<category><![CDATA[GitHub Shop]]></category>
+<guid isPermaLink="false">https://github.blog/art-of-play-in-the-age-of-ai</guid>
+<description>Now that code ships faster than ever, you have more time to spend on projects just for the fun of it. Here’s what we can learn through that process as developers. The post Art of play in the age of AI appeared first on The GitHub Blog .</description>
+
+</item>
+<item>
+<title>How to choose the next safe step in application modernization</title>
+<link>https://blog.github.com/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/</link>
+<dc:creator><![CDATA[Sam Quakenbush]]></dc:creator>
+<pubDate>Wed, 25 Nov 2026 15:00:00 +0000</pubDate>
+<category><![CDATA[AI & ML]]></category>
+<category><![CDATA[GitHub Copilot]]></category>
+<category><![CDATA[application modernization]]></category>
+<guid isPermaLink="false">https://github.blog/how-to-choose-the-next-safe-step-in-application-modernization</guid>
+<description>Learn how to assess a legacy application, choose a bounded modernization step, and reuse the method with a GitHub Copilot agent skill. The post How to choose the next safe step in application modernization appeared first on The GitHub Blog .</description>
+
+</item>
+
+
+
+
+
+</channel>
+</rss>

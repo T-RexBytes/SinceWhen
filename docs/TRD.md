@@ -609,7 +609,7 @@ A hand-written service worker caches the app shell on install, and caches each e
 - `--no-ai` → plain fallback everywhere (M1)
 - `--fixtures <dir>` → offline, reads recorded sources
 - `python -m pipeline replay --edition <key>` → rebuilds from saved checkpoints
-- `python -m pipeline record --sources <ids>` → records live feeds and articles into `fixtures/` (manual use only)
+- `python -m pipeline record --sources <ids>` → records live feeds and articles into `fixtures/` (manual use only); it uses `SafeFetcher` (robots.txt, rate limit, size cap), finds each feed from the homepage (or `--feed-url id=url`), keeps the newest `--max-items` entries and `--articles` pages per feed, strips scripts and credential-like URL parameters, refuses any file that still looks like a secret, and writes `fixtures/recorded.json` (source, URL, time, and skipped sources with reasons). `kind: page` sources are not recorded yet.
 
 ### 15.3 Fixtures
 - `fixtures/feeds/`, `fixtures/articles/`, `fixtures/ai/<job>/` (recorded or hand-written AI responses), `fixtures/editions/`, `fixtures/stores/empty/` (the empty stores a fresh `data` branch starts with, laid out as on that branch), `fixtures/schemas/` (one valid sample of every §4 shape, used by the schema round-trip tests).
