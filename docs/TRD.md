@@ -367,7 +367,7 @@ Request-limited Gemini pools take the few large extraction and writing calls. To
 | `judge_source` | `gemini/flash` → `gemini/flash-lite` (Steward uses morning leftovers) |
 
 - **Selection:** try the first available model whose call fits every applicable model, shared account and edition limit. When a chain is exhausted, follow the job's fallback and the quality ladder.
-- **Writer independence (FR-AI-02):** exclude both the provider recorded in the draft's `ai_provider` and the maker of its actual writer model. A7 carries the writer model slot in draft state so A8 can apply exclusions, including after a rewrite or resume. Apply both exclusions to every draft in a batch. If writer provenance is missing, use the no-independent-review fallback.
+- **Writer independence (FR-AI-02):** exclude both the provider recorded in the draft's `ai_provider` and the maker of its actual writer model. A7 carries the writer model slot in draft state so A8 can apply exclusions, including after a rewrite or resume. Apply both exclusions to every draft in a batch. If writer provenance is missing, A8 skips the review and logs it; the draft stays eligible to print because its rules already passed (`docs/blocks/a8-auditor.md`, AI second review).
 - **Retries:** 429 → honour `retry-after` up to 20 s once, else next provider; 5xx/timeout → 2 retries with exponential backoff (1 s, 4 s), then next provider; timeout per call 60 s.
 - **Pacing:** a token bucket per model keeps calls under its RPM and TPM.
 

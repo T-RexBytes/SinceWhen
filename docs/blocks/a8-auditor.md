@@ -27,7 +27,7 @@ Removing sentences can break limits (e.g. *what* drops under 60 words): that's a
 
 ## AI second review
 - **Rules first, always.** `review_story` is called only after every rule check has passed. A draft that fails a rule goes straight to the rewrite path with the rule reasons as `reviewer_notes`, and no review call is made (TRD §6.7 item 4). This is **not output-identical**: the rewrite lacks the notes a reviewer would have added, so the text can differ. The bar and layout are unchanged, and the eval harness (T-M2-18) checks text quality.
-- After rule checks pass, at quality levels 0–2: `review_story` with `exclude_providers = {story.ai_provider}` and `exclude_makers = {the writer model's maker}`: the reviewer is a different company from the writer (FR-AI-02). Missing writer provenance → no independent review is possible, so skip the review (rules already passed).
+- After rule checks pass, at quality levels 0–2: `review_story` with `exclude_providers = {story.ai_provider}` and `exclude_makers = {the writer model's maker}`: the reviewer is a different company from the writer (FR-AI-02). Missing writer provenance → no independent review is possible, so skip the review. The draft stays eligible to print (rules already passed), and the skip is logged with its reason.
 - **Batching** (`batching.review_story`, default off): review 3–4 rule-passing drafts per call (`review_drafts_per_call`), grouped so the reviewer's provider and maker differ from every writer in the batch. Turn it on only if the eval harness scores it at or above the baseline.
 - Level 3+: skipped (rules only).
 - AI unavailable → skipped (rules already passed).
