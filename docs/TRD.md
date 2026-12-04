@@ -558,6 +558,9 @@ A hand-written service worker caches the app shell on install, and caches each e
 - XML parsed only after `defusedxml` rejects DTDs and entity declarations.
 - Links kept only if `http(s)`; tracking parameters (`utm_*`, `fbclid`, `gclid`, …) removed.
 - robots.txt is fetched and cached per domain per run; disallowed article pages are never fetched (FR-LEG-06).
+  A missing robots.txt (404 and other 4xx except 401/403/429) allows everything; an unreachable or forbidden one disallows everything for that host. Rules follow RFC 9309 (wildcards, `$`, longest match, our product token before `*`).
+- Literal private, loopback and link-local IPs and local host names (`localhost`, `*.local`, `*.internal`, single-label names) are refused, also on redirects (SSRF guard). Names are not resolved by the fetcher.
+- Implemented in `pipeline/fetch.py` (`SafeFetcher`, `normalise_url`, `parse_feed`).
 - User agent: `SinceWhenBot/1.0 (+<site>/#/about)`.
 - All text is treated as plain text; the site inserts it with `textContent`, never `innerHTML`.
 

@@ -39,7 +39,7 @@ Subreddit feeds are RSS. Posts linking elsewhere use the linked URL; text posts 
 - `published_at` in UTC; items with no date use the feed's fetch time and are flagged `undated` in the log
 
 ## Safety (TRD §12)
-HTTPS only; ≤ 5 redirects, never to http; 5 MB cap; 300 items per feed; timeouts from `fetch.yaml`; per-domain rate limit; user agent `SinceWhenBot/1.0 (+<site>/#/about)`. Feeds don't need a robots check; article pages do (that's A4).
+HTTPS only; ≤ 5 redirects, never to http; 5 MB cap; 300 items per feed; timeouts from `fetch.yaml`; per-domain rate limit; user agent `SinceWhenBot/1.0 (+<site>/#/about)`. Feeds don't need a robots check; article pages do (that's A4). Refused as well: private or local hosts, URLs with credentials, a body over the cap (read is aborted mid-stream), and XML with a DTD, entity or external reference (`UnsafeXmlError`, logged as `unsafe_feed`). All in `pipeline/fetch.py`.
 
 ## Parallelism
 Up to 8 sources fetched at once, with the per-domain limit still applied. Total budget 8 minutes; sources not finished by then are counted as unreachable.
