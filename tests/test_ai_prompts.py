@@ -8,13 +8,16 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, model_validator
 
 from pipeline.ai import prompt_loader
 from pipeline.ai.base import (
     InvalidOutput,
     ProviderRequestError,
+    ProviderTimeout,
+    ProviderUnavailable,
     RateLimited,
+    ResponseTooLarge,
     Usage,
 )
 from pipeline.ai.output import (
@@ -26,6 +29,7 @@ from pipeline.ai.output import (
     make_decoder,
     run_prompt,
     sum_usage,
+    usages_of,
 )
 from pipeline.ai.prompt_loader import (
     PROMPTS_DIR,
@@ -472,7 +476,11 @@ def test_failed_call_usage_is_counted(prompt_dir: Path) -> None:
 
 @pytest.mark.parametrize(
     ("outcome", "exc"),
-    [(rate_limited(3), RateLimited), (unavailable(), Exception), (timeout(), Exception)],
+    [
+        (rate_limited(3), RateLimited),
+        (unavailable(), ProviderUnavailable),
+        (timeout(), ProviderTimeout),
+    ],
 )
 def test_other_errors_are_not_repaired(
     prompt_dir: Path, outcome: object, exc: type[Exception]
@@ -511,3 +519,80 @@ def test_sum_usage_empty_and_headers() -> None:
     total = sum_usage((Usage(1, 2, 3, {"retry-after": "1"}), Usage(4, 5, 6, {"retry-after": "9"})))
     assert (total.input_tokens, total.output_tokens, total.latency_ms) == (5, 7, 9)
     assert total.rate_limit_headers == {"retry-after": "9"}
+
+
+def test_response_too_large_is_not_repaired(prompt_dir: Path) -> None:
+    class Big:
+        name = "big"
+        n = 0
+
+        def complete(self, *args: object) -> object:
+            self.n += 1
+            raise ResponseTooLarge("too big")
+
+    provider = Big()
+    with pytest.raises(ResponseTooLarge):
+        run_prompt(
+            provider,  # type: ignore[arg-type]
+            "m",
+            load(prompt_dir),
+            VALUES,
+            wire_schema=WireNewFacts,
+            full_schema=FullNewFacts,
+        )
+    assert provider.n == 1
+
+
+def test_error_in_repair_call_carries_first_usage(prompt_dir: Path) -> None:
+    fake = FakeProvider()
+    fake.script(ok('{"y": "yes"}'), rate_limited(1))
+    with pytest.raises(RateLimited) as err:
+        run(fake, load(prompt_dir))
+    spent = usages_of(err.value)
+    assert len(spent) == 1
+    assert spent[0].input_tokens > 0
+    assert usages_of(ValueError("x")) == ()
+
+
+def test_error_on_first_call_carries_no_usage(prompt_dir: Path) -> None:
+    fake = FakeProvider()
+    fake.script(timeout())
+    with pytest.raises(ProviderTimeout) as err:
+        run(fake, load(prompt_dir))
+    assert usages_of(err.value) == ()
+
+
+def test_decode_value_error_is_not_reported_as_bad_json(prompt_dir: Path) -> None:
+    def boom(data: object) -> object:
+        raise ValueError("odd")
+
+    fake = FakeProvider()
+    fake.script(ok(GOOD), ok(GOOD))
+    with pytest.raises(ValueError, match="odd"):
+        run(fake, load(prompt_dir), decode=boom)
+
+
+class Echoing(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    y: bool
+
+    @model_validator(mode="after")
+    def _check(self) -> "Echoing":
+        raise ValueError("leaked S3CRET value")
+
+
+def test_repair_prompt_has_error_types_not_messages(prompt_dir: Path) -> None:
+    fake = FakeProvider()
+    fake.script(ok('{"y": true}'), ok('{"y": true}'))
+    with pytest.raises(InvalidOutput) as err:
+        run_prompt(
+            fake,
+            "m",
+            load(prompt_dir),
+            VALUES,
+            wire_schema=WireNewFacts,
+            full_schema=Echoing,
+        )
+    assert "value_error" in fake.calls[1].user
+    assert "leaked" not in fake.calls[1].user.split("Problem:")[1].split("Previous reply:")[0]
+    assert "leaked" not in err.value.message

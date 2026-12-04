@@ -26,6 +26,7 @@ from pydantic import ValidationError as PydanticValidationError
 
 from pipeline.ai.base import InvalidOutput, Provider, Usage, strip_fence
 from pipeline.ai.prompt_loader import Prompt
+from pipeline.errors import ProviderError
 
 __all__ = [
     "REPAIR_INSTRUCTION",
@@ -36,6 +37,7 @@ __all__ = [
     "make_decoder",
     "run_prompt",
     "sum_usage",
+    "usages_of",
 ]
 
 # Fixed text appended to the user prompt for the repair call.
@@ -139,9 +141,19 @@ class PromptRun[T: BaseModel]:
 
 
 def _paths(exc: PydanticValidationError) -> str:
+    # Paths and error types only: a custom validator's message could echo reply values.
     return "; ".join(
-        f"{'.'.join(str(p) for p in e['loc']) or '(root)'}: {e['msg']}" for e in exc.errors()
+        f"{'.'.join(str(p) for p in e['loc']) or '(root)'}: {e['type']}" for e in exc.errors()
     )
+
+
+def usages_of(exc: BaseException) -> tuple[Usage, ...]:
+    """Usage of provider calls already made when `run_prompt` raised a non-invalid
+    `ProviderError` (for example the first call, when the repair call was rate limited).
+    The failed call itself is not included. Empty for any other exception. The router
+    (T-M2-03) adds these to the ledger."""
+    found = getattr(exc, "usages", ())
+    return found if isinstance(found, tuple) else ()
 
 
 def run_prompt[W: BaseModel, F: BaseModel](
@@ -173,17 +185,22 @@ def run_prompt[W: BaseModel, F: BaseModel](
         except InvalidOutput as exc:
             usages.append(exc.usage)
             return None, exc.raw_text, exc.message
+        except ProviderError as exc:
+            # No repair; hand the router what was already spent (see `usages_of`).
+            exc.usages = tuple(usages)  # type: ignore[attr-defined]
+            raise
         usages.append(result.usage)
         try:
             data: object = json.loads(strip_fence(result.raw_text))
+        except ValueError:
+            return None, result.raw_text, "reply is not valid JSON"
+        try:
             full = decode(data) if decode is not None else data
             return full_schema.model_validate(full), result.raw_text, ""
         except DecodeError as exc:
             problem = f"reply does not fit the compact format: {exc}"
         except PydanticValidationError as exc:
             problem = f"decoded reply does not match the schema: {_paths(exc)}"
-        except ValueError:
-            problem = "reply is not valid JSON"
         return None, result.raw_text, problem
 
     output, raw, problem = attempt(rendered.user)
