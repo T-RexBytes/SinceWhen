@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>arXiv Query</title>
+  <id>http://arxiv.org/api/query</id>
+  <updated>2026-12-03T00:00:00-05:00</updated>
+  <entry>
+    <id>http://arxiv.org/abs/2612.00001v1</id>
+    <updated>2026-12-03T17:00:00Z</updated>
+    <published>2026-12-03T17:00:00Z</published>
+    <title>Scaling Laws for Tiny Models</title>
+    <summary>  We study how loss falls with
+      parameters in small models.  </summary>
+    <link href="http://arxiv.org/abs/2612.00001v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2612.00001v1" rel="related" type="application/pdf"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.00002v1</id>
+    <updated>2026-11-20T17:00:00Z</updated>
+    <published>2026-11-20T17:00:00Z</published>
+    <title>An Older Paper</title>
+    <summary>Too old for this edition.</summary>
+    <link href="http://arxiv.org/abs/2612.00002v1" rel="alternate" type="text/html"/>
+  </entry>
+</feed>

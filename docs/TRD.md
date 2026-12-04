@@ -208,6 +208,7 @@ Defined as Pydantic models in `pipeline/schemas/` and mirrored as TypeScript typ
 | `kept` | bool | |
 | `drop_reason` | str \| null | required if not kept; null if kept |
 | `section_hints` | list[SectionId] | from source |
+| `labels` | list[str] | the feed entry's own category/section labels (≤ 10, each ≤ 100 chars; `[]` if none); read by A2's label rule (§7.1) |
 
 ### 4.3 Fact
 | Field | Type | Rules |
@@ -366,7 +367,7 @@ All rules are pure functions in `pipeline/rules/`, with thresholds from `config/
 
 ### 7.1 Exclusions (`exclusions.py`)
 - URL path patterns: `/opinion/`, `/opinions/`, `/comment/`, `/commentisfree/`, `/analysis/`, `/editorial/`, `/sponsored/`, `/partner/`, `/live/`, `/podcast/`, `/video/`, `/quiz/` (extendable list in `config/exclusions.yaml`).
-- Feed category and section labels: opinion, analysis, comment, entertainment, lifestyle, sponsored, advertorial.
+- Feed category and section labels (`Item.labels`, set by A1): opinion, analysis, comment, entertainment, lifestyle, sponsored, advertorial, and their plurals (matched as whole words, so plurals are listed in `config/exclusions.yaml`).
 - Headline patterns: ends with `?`; listicle openers ("10 things…"); clickbait phrases list.
 - Any item matching → dropped with reason. Unsure (single weak signal) → `gate_unsure`.
 
@@ -375,6 +376,8 @@ All rules are pure functions in `pipeline/rules/`, with thresholds from `config/
 - **Republished copy:** wire credit in text (`(Reuters)`, `— AP`, `AFP`), or headline + excerpt similarity ≥ 0.92 with an earlier item → `republished_of` = earliest item; counts for the original.
 - `independent_count` = number of distinct owner groups among evidence items after merging.
 - `places_found` = distinct owner groups across discovery + evidence items.
+- **Wire credit lines** are an extendable list in `config/grouping.yaml` (`wire_credits`); besides `(Reuters)`, `— AP` and `AFP` it includes `(AP)`, `– AP` and `- AP`. More entries only make counting stricter.
+- **Copy of a discovery item** (clarification; keeps the bar strict): an evidence item that republishes a discovery item (e.g. a company blog post) counts for the discovery owner group in `places_found` only. It adds nothing to `independent_count` and does not count for its publisher either, since discovery sources never confirm (FR-SRC-02). A wire credit may name only an owner group with evidence sources (checked when `grouping.yaml` loads).
 
 ### 7.3 Grouping (`grouping.py`)
 - Embedding similarity on `headline + excerpt`, within a 48-hour window.
@@ -428,7 +431,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 | `sections.yaml` | ordered sections with titles and rule keywords (Tech vs Industry and the others, A6); `trending_size: 5`; `section_cap: 8`; `forming_cap: 5`; `important_top_n: 3`; scoring weights and `recency_hours: 24` (§7.7) |
 | `providers.yaml` | providers (base URL, secret names, reset tz); models (provider model name, limits); chains per job. Model names and limits are placeholders (`name: null`, zero limits: never called) until the owner measures them (RUNBOOK §3, T-M0-08) |
 | `budget.yaml` | step time budgets (§5.2) and margin; fallback start before cutoff (5 min); per-edition call and token caps; default per-job estimates (AR §7.1); ladder: safety factor, short-brief rank; A4 paragraph token budget |
-| `grouping.yaml` | similarity thresholds, time window, max cluster span (A3); republished-copy similarity (§7.2); Story Memory match (A5) |
+| `grouping.yaml` | similarity thresholds, time window, max cluster span (A3); republished-copy similarity and wire credit lines with their owner groups (§7.2; each owner group must be in `seed_sources.yaml`); Story Memory match (A5) |
 | `models.yaml` | local models (§1.1): embedding model, its pinned revision, vector size, batch size and rounding; spaCy model and version; entity labels; PyTorch threads and seed |
 | `exclusions.yaml` | URL patterns, labels, listicle patterns, clickbait phrases |
 | `banned_words.yaml` | headline banned list; vague openers (§7.8 rule 7) |
@@ -437,7 +440,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 | `seed_sources.yaml` | starting registry (PF §14) |
 | `stores.yaml` | store size bounds (§10.2): `registry_min_sources: 10`, `edition_max_bytes: 2000000` |
 | `steward.yaml` | Source Steward feed discovery and registry checks: `feed_paths` tried after the homepage's feed links (`/feed`, `/rss`, `/feeds/all`, `/.rss`), `recent_days: 7` and `min_recent_items: 1` for a working feed, `max_feed_candidates: 8`, `max_evidence_shrink: 0.2` (FR-STW-03) |
-| `fetch.yaml` | user agent, per-domain rate (default 1 request / 2 s), timeouts (10 s connect, 20 s read), max response 5 MB, max feed items 300, max redirects 5, parallel sources 8, tracking parameters |
+| `fetch.yaml` | user agent, per-domain rate (default 1 request / 2 s), timeouts (10 s connect, 20 s read per chunk, 45 s for a whole fetch), max response 5 MB, max feed items 300, max redirects 5, parallel sources 8, A1's window (2 h overlap, 24 h on a first run), api/page limits and the fail streak at which a source is no longer read (6), tracking parameters |
 
 ---
 
@@ -556,7 +559,7 @@ A hand-written service worker caches the app shell on install, and caches each e
 
 ## 12. Fetching and untrusted input
 - HTTPS only; redirects to non-HTTPS refused; at most 5 redirects.
-- Response cap 5 MB; feed items cap 300; timeouts from `fetch.yaml`.
+- Response cap 5 MB; feed items cap 300; timeouts from `fetch.yaml`: connect, read (per chunk) and `total_s`, a wall-clock limit on one whole fetch (all redirect hops and the body, rate-limit waits excluded) so a server that drips bytes cannot hold a connection open.
 - XML parsed only after `defusedxml` rejects DTDs and entity declarations.
 - Links kept only if `http(s)`; tracking parameters (`utm_*`, `fbclid`, `gclid`, …) removed.
 - robots.txt is fetched and cached per domain per run; disallowed article pages are never fetched (FR-LEG-06).
@@ -614,7 +617,7 @@ A hand-written service worker caches the app shell on install, and caches each e
 - `python -m pipeline record --sources <ids>` → records live feeds and articles into `fixtures/` (manual use only); it uses `SafeFetcher` (robots.txt, rate limit, size cap), finds each feed from the homepage (or `--feed-url id=url`), keeps the newest `--max-items` entries and `--articles` pages per feed, strips scripts and credential-like URL parameters, refuses any file that still looks like a secret, and writes `fixtures/recorded.json` (source, URL, time, and skipped sources with reasons). `kind: page` sources are not recorded yet.
 
 ### 15.3 Fixtures
-- `fixtures/feeds/`, `fixtures/articles/`, `fixtures/ai/<job>/` (recorded or hand-written AI responses), `fixtures/editions/`, `fixtures/stores/empty/` (the empty stores a fresh `data` branch starts with, laid out as on that branch), `fixtures/schemas/` (one valid sample of every §4 shape, used by the schema round-trip tests).
+- `fixtures/feeds/`, `fixtures/articles/`, `fixtures/ai/<job>/` (recorded or hand-written AI responses), `fixtures/editions/`, `fixtures/stores/empty/` (the empty stores a fresh `data` branch starts with, laid out as on that branch), `fixtures/schemas/` (one valid sample of every §4 shape, used by the schema round-trip tests), `fixtures/rules/` (rule cases, e.g. `exclusions.json`: one case per entry in `config/exclusions.yaml` plus near misses).
 - Dedicated bar fixtures: one per FR-BAR case (1 place; 2 places without evidence; same owner twice; wire copy; differing figures; single-source claim; hallucinated fact).
 
 ### 15.4 AI mocking

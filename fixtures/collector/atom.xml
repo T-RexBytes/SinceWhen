@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Specialist Example</title>
+  <id>https://specialist.example.org/</id>
+  <updated>2026-12-03T20:00:00Z</updated>
+  <entry>
+    <title>Chipmaker ships new accelerator</title>
+    <id>https://specialist.example.org/a1</id>
+    <link rel="alternate" href="https://specialist.example.org/news/accelerator"/>
+    <published>2026-12-03T18:00:00Z</published>
+    <updated>2026-12-03T19:00:00Z</updated>
+    <summary type="html">&lt;div&gt;The part is &lt;i&gt;faster&lt;/i&gt;.&lt;/div&gt;</summary>
+    <category term="hardware" label="Hardware"/>
+    <category term="analysis" label="Analysis"/>
+  </entry>
+  <entry>
+    <title>Regulator opens a consultation</title>
+    <id>https://specialist.example.org/a2</id>
+    <link rel="alternate" href="https://specialist.example.org/news/consultation"/>
+    <updated>2026-12-03T21:30:00+05:30</updated>
+    <summary>Comments close next month.</summary>
+  </entry>
+</feed>

@@ -19,15 +19,22 @@ url_path_patterns:
   - /video/
   - /quiz/
 
-# Feed category or section labels.
+# Feed category or section labels. Each matches as a whole word, ignoring case, so plurals
+# are listed separately.
 labels:
   - opinion
+  - opinions
   - analysis
+  - analyses
   - comment
+  - comments
   - entertainment
+  - entertainments
   - lifestyle
+  - lifestyles
   - sponsored
   - advertorial
+  - advertorials
 
 headline:
   # Listicle openers such as "10 things..." (Python regular expressions).

@@ -427,6 +427,14 @@ class MemoryMatch(StrictModel):
     min_shared_entities: PositiveInt
 
 
+class WireCreditConfig(StrictModel):
+    """A credit line that marks an item as a copy of a wire's story (TRD §7.2)."""
+
+    # Matched literally (case-sensitive), never inside a longer word.
+    text: Text
+    owner_group: Slug
+
+
 class GroupingConfig(StrictModel):
     same_story: Similarity
     uncertain_min: Similarity
@@ -434,12 +442,14 @@ class GroupingConfig(StrictModel):
     window_hours: PositiveInt
     max_span_hours: PositiveInt
     republished_similarity: Similarity
+    wire_credits: Annotated[list[WireCreditConfig], Field(min_length=1)]
     memory_match: MemoryMatch
 
     @model_validator(mode="after")
     def _ordered(self) -> Self:
         if not self.uncertain_min < self.same_story:
             raise ValueError("uncertain_min must be below same_story")
+        _require_unique((credit.text for credit in self.wire_credits), "wire_credits text")
         return self
 
 
@@ -594,6 +604,35 @@ class LimitsConfig(StrictModel):
 class Timeouts(StrictModel):
     connect_s: Annotated[float, Field(gt=0)]
     read_s: Annotated[float, Field(gt=0)]
+    # Wall-clock limit for one `fetch()` (redirects and body included). `read_s` only limits the
+    # wait for each chunk, so a server dripping bytes could otherwise hold a connection open.
+    total_s: Annotated[float, Field(gt=0)]
+
+    @model_validator(mode="after")
+    def _ordered(self) -> Self:
+        if self.total_s < self.read_s:
+            raise ValueError("total_s must not be less than read_s")
+        return self
+
+
+class CollectWindow(StrictModel):
+    """Which items A1 reads (docs/blocks/a1-collector.md "Window")."""
+
+    # Added before the previous edition's build start so nothing falls in a gap.
+    overlap_hours: Annotated[float, Field(ge=0)]
+    # Window length when there is no previous edition to measure from.
+    first_run_hours: Annotated[float, Field(gt=0)]
+
+
+class CollectLimits(StrictModel):
+    """How much A1 reads, and which sources it still reads."""
+
+    # A source whose fail streak has reached this is no longer read (the weekly Steward removes
+    # it at the same number, source-steward.md).
+    max_fail_streak: PositiveInt
+    hn_items_per_list: PositiveInt  # Hacker News: top stories and Show HN each
+    arxiv_max_results: PositiveInt  # newest papers per arXiv category
+    trending_max_repos: PositiveInt  # repositories read from the GitHub trending page
 
 
 class FetchConfig(StrictModel):
@@ -604,6 +643,8 @@ class FetchConfig(StrictModel):
     max_feed_items: PositiveInt
     max_redirects: NonNegativeInt
     max_parallel_sources: PositiveInt
+    window: CollectWindow
+    collect: CollectLimits
     # Query parameters removed from URLs; a trailing * matches any suffix (utm_*).
     tracking_params: list[Annotated[str, Field(pattern=r"^[a-z0-9_]+\*?$")]]
 
@@ -760,6 +801,23 @@ class Config(StrictModel):
                 f"the {len(self.seed_sources.sources)} sources in seed_sources.yaml, so the "
                 "first registry could never be written"
             )
+        # A wire credit makes a copy count for the wire, so it may only name an owner group
+        # with evidence sources: discovery owners never count as evidence (FR-SRC-02).
+        seed_owners = {source.owner_group for source in self.seed_sources.sources}
+        evidence_owners = {
+            source.owner_group for source in self.seed_sources.sources if source.role == "evidence"
+        }
+        for credit in self.grouping.wire_credits:
+            if credit.owner_group not in seed_owners:
+                raise ValueError(
+                    f"grouping.yaml wire_credits: owner_group {credit.owner_group!r} "
+                    f"({credit.text!r}) is not an owner group in seed_sources.yaml"
+                )
+            if credit.owner_group not in evidence_owners:
+                raise ValueError(
+                    f"grouping.yaml wire_credits: owner_group {credit.owner_group!r} "
+                    f"({credit.text!r}) has only discovery sources in seed_sources.yaml"
+                )
         return self
 
 

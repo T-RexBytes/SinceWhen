@@ -338,6 +338,18 @@ INVALID_CASES = [
     ),
     ("grouping.yaml", set_(("uncertain_min",), 0.9), ["uncertain_min must be below same_story"]),
     ("grouping.yaml", set_(("same_story",), 1.2), ["same_story", "less than or equal to 1"]),
+    ("grouping.yaml", set_(("wire_credits",), []), ["wire_credits", "at least 1 item"]),
+    (
+        "grouping.yaml",
+        append(("wire_credits",), {"text": "afp", "owner_group": "afp"}),
+        ["wire_credits text", "more than once"],
+    ),
+    (
+        "grouping.yaml",
+        set_(("wire_credits", 0, "owner_group"), "Thomson Reuters"),
+        ["wire_credits[0].owner_group"],
+    ),
+    ("grouping.yaml", set_(("wire_credits", 0, "text"), " "), ["wire_credits[0].text"]),
     (
         "grouping.yaml",
         set_(("memory_match", "min_shared_entities"), 0),
@@ -393,6 +405,13 @@ INVALID_CASES = [
     ("limits.yaml", set_(("bullets", "count"), "3"), ["bullets.count", "valid integer"]),
     ("fetch.yaml", set_(("user_agent",), "Mozilla/5.0"), ["user_agent"]),
     ("fetch.yaml", set_(("timeouts", "connect_s"), 0), ["timeouts.connect_s"]),
+    ("fetch.yaml", set_(("timeouts", "total_s"), 5), ["timeouts", "total_s must not be less"]),
+    ("fetch.yaml", set_(("timeouts", "total_s"), 0), ["timeouts.total_s"]),
+    ("fetch.yaml", del_(("timeouts", "total_s")), ["timeouts.total_s"]),
+    ("fetch.yaml", set_(("window", "first_run_hours"), 0), ["window.first_run_hours"]),
+    ("fetch.yaml", set_(("window", "overlap_hours"), -1), ["window.overlap_hours"]),
+    ("fetch.yaml", set_(("collect", "hn_items_per_list"), 0), ["collect.hn_items_per_list"]),
+    ("fetch.yaml", set_(("collect", "max_fail_streak"), 0), ["collect.max_fail_streak"]),
     ("fetch.yaml", set_(("tracking_params",), ["UTM_*"]), ["tracking_params[0]"]),
     ("fetch.yaml", append(("tracking_params",), "ref"), ["tracking_params", "more than once"]),
     ("steward.yaml", set_(("feed_paths",), []), ["feed_paths", "at least 1"]),
@@ -561,6 +580,16 @@ CROSS_FILE_CASES = [
         "stores.yaml",
         set_(("registry_min_sources",), 10_000),
         ["registry_min_sources (10000) exceeds", "seed_sources.yaml"],
+    ),
+    (
+        "grouping.yaml",
+        set_(("wire_credits", 2, "owner_group"), "agence-france-presse"),
+        ["owner_group 'agence-france-presse'", "not an owner group in seed_sources.yaml"],
+    ),
+    (
+        "grouping.yaml",
+        set_(("wire_credits", 2, "owner_group"), "google"),
+        ["owner_group 'google'", "has only discovery sources"],
     ),
 ]
 

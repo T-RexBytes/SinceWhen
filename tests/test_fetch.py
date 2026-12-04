@@ -18,6 +18,7 @@ from pipeline.config import FetchConfig, load_config
 from pipeline.errors import SourceFetchError
 from pipeline.fetch import (
     DomainRateLimiter,
+    FetchDeadlineError,
     HttpStatusError,
     RobotsDisallowedError,
     RobotsRules,
@@ -39,20 +40,42 @@ TRACKING = CONFIG.tracking_params
 type Handler = Callable[[httpx.Request], httpx.Response]
 
 
+class Stopwatch:
+    """A monotonic clock for the per-fetch deadline: it moves only when a test moves it."""
+
+    def __init__(self) -> None:
+        self.at = 1000.0
+
+    def __call__(self) -> float:
+        return self.at
+
+    def advance(self, seconds: float) -> None:
+        self.at += seconds
+
+
 class Sleeper:
     """Stands in for `time.sleep`: records the delay and moves the frozen clock."""
 
     def __init__(self, clock: FrozenClock) -> None:
         self.clock = clock
         self.delays: list[float] = []
+        self.watch: Stopwatch | None = None  # when set, a wait also moves this stopwatch
 
     def __call__(self, seconds: float) -> None:
         self.delays.append(seconds)
+        if self.watch is not None:
+            self.watch.advance(seconds * 100)
         self.clock.advance(timedelta(seconds=seconds))
 
 
 class Harness:
-    def __init__(self, handler: Handler, config: FetchConfig = CONFIG) -> None:
+    def __init__(
+        self,
+        handler: Handler,
+        config: FetchConfig = CONFIG,
+        *,
+        monotonic: Callable[[], float] | None = None,
+    ) -> None:
         self.requests: list[httpx.Request] = []
         self.clock = FrozenClock(START)
         self.sleeper = Sleeper(self.clock)
@@ -70,6 +93,7 @@ class Harness:
             ),
             client=httpx.Client(transport=httpx.MockTransport(record)),
             sleep=self.sleeper,
+            **({} if monotonic is None else {"monotonic": monotonic}),
         )
 
     @property
@@ -357,6 +381,82 @@ def test_from_context_and_close_leaves_injected_client_open() -> None:
     fetcher.close()
     assert not client.is_closed  # the caller owns an injected client
     client.close()
+
+
+# ---- The per-fetch deadline (a1-collector.md; read_s alone does not stop a slow drip) ----------
+
+
+def dripping(watch: Stopwatch, chunks: int, seconds_each: float) -> Iterator[bytes]:
+    """A body that keeps sending, one small chunk at a time, each taking `seconds_each`."""
+    for _ in range(chunks):
+        watch.advance(seconds_each)
+        yield b"<!-- drip -->"
+
+
+def test_a_server_that_drips_its_body_is_cut_off_at_the_total_deadline() -> None:
+    watch = Stopwatch()
+    # Every chunk arrives within read_s (20 s) so no per-chunk timeout fires, but 10 x 10 s
+    # is far beyond total_s.
+    h = Harness(lambda _r: httpx.Response(200, content=dripping(watch, 10, 10)), monotonic=watch)
+    assert 10 < CONFIG.timeouts.read_s <= CONFIG.timeouts.total_s
+    with pytest.raises(FetchDeadlineError, match="took longer than"):
+        h.fetcher.fetch("https://feeds.example.com/rss", respect_robots=False)
+    assert watch.at - 1000.0 < CONFIG.timeouts.total_s + 10 + 1e-9  # stopped, not drained
+
+
+def test_a_fetch_inside_the_deadline_succeeds() -> None:
+    watch = Stopwatch()
+    h = Harness(lambda _r: httpx.Response(200, content=dripping(watch, 3, 5)), monotonic=watch)
+    response = h.fetcher.fetch("https://feeds.example.com/rss", respect_robots=False)
+    assert response.content == b"<!-- drip -->" * 3
+
+
+def test_the_deadline_covers_every_redirect_hop_not_each_hop() -> None:
+    watch = Stopwatch()
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        watch.advance(CONFIG.timeouts.total_s / 3 + 1)  # each hop alone is quick enough
+        step = int(request.url.path.strip("/") or 0)
+        return httpx.Response(302, headers={"location": f"/{step + 1}"})
+
+    h = Harness(handler, monotonic=watch)
+    with pytest.raises(FetchDeadlineError):
+        h.fetcher.fetch("https://a.example/0", respect_robots=False)
+    assert len(h.requests) == 3  # a fourth hop never starts
+
+
+def test_the_deadline_is_a_source_fetch_error() -> None:
+    assert issubclass(FetchDeadlineError, SourceFetchError)
+
+
+def test_waiting_for_the_rate_limit_does_not_use_up_the_deadline() -> None:
+    watch = Stopwatch()
+    h = Harness(lambda _r: httpx.Response(200, content=b"ok"), monotonic=watch)
+    h.sleeper.watch = watch  # a politeness wait of 2 s now costs 200 s on the stopwatch
+    h.fetcher.fetch("https://feeds.example.com/a", respect_robots=False)
+    h.fetcher.fetch("https://feeds.example.com/b", respect_robots=False)
+    assert h.sleeper.delays == [2.0]
+    assert watch.at - 1000.0 >= 200
+    assert len(h.requests) == 2
+
+
+def test_each_request_gets_no_more_time_than_is_left() -> None:
+    watch = Stopwatch()
+    seen: list[httpx.Timeout] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(httpx.Timeout(**request.extensions["timeout"]))
+        if request.url.path == "/0":
+            watch.advance(40)  # the first hop leaves only total_s - 40 s
+            return httpx.Response(302, headers={"location": "/1"})
+        return httpx.Response(200, content=b"ok")
+
+    h = Harness(handler, monotonic=watch)
+    h.fetcher.fetch("https://a.example/0", respect_robots=False)
+    first, second = seen
+    assert first.read == CONFIG.timeouts.read_s
+    assert second.read == pytest.approx(CONFIG.timeouts.total_s - 40)
+    assert second.connect == pytest.approx(CONFIG.timeouts.total_s - 40)
 
 
 # ---- Hostile: HTTPS only, redirects, private targets -----------------------------------------
