@@ -7,11 +7,12 @@ quotes. The rules below decide the label. Independence comes only from `independ
 only from `numbers.py`, names only from `entities.py`.
 
 **Which statements count.** Only kept **evidence** items (discovery items are never fact sources,
-FR-SRC-02). An item's quotes are read together; the item *states the fact* when its quotes
-mention every entity of the fact (`EntityMatcher.mentions`, so aliases count) and, for every
-figure in the fact (its `number`, and every figure in its text), contain a figure that
+FR-SRC-02). Each quote is read on its own: an item *states the fact* when ONE of its quotes
+mentions every entity of the fact (`EntityMatcher.mentions`, so aliases count) and, for every
+figure in the fact (its `number`, and every figure in its text), contains a figure that
 `numbers.compare` calls `AGREE` ("each contain the fact", §7.6; "numbers included", FR-BAR-04).
-A fact no item states is discarded (`None`): nothing in the sources supports it as written.
+Entities in one quote and the figure in another do not add up. A fact no item states is
+discarded (`None`): nothing in the sources supports it as written.
 
 **Each item's figure** for the fact (in the unit of the fact's `number`; none without one):
 the agreeing figure if the item states the fact; otherwise its only figure in that unit (or
@@ -27,7 +28,11 @@ An item with figures in that unit that disagree with each other has an *unclear*
 2. `claim` whenever any of these holds (each only ever removes a Confirmed):
    - the fact is attributed (`attributed_to`, e.g. "the company said"): a statement from only
      one side stays a claim however many outlets repeat it (FR-BAR-06);
-   - the fact's number cannot be read by `numbers.py`;
+   - the fact has no entities (with nothing to match, any quote would "contain" it);
+   - the fact's number cannot be read by `numbers.py`; or the fact has no `number` but its
+     text or a matched evidence quote holds a number `numbers.py` does not read (a number word
+     such as "two million", or digits it cannot parse such as "1,5" or "GPT-5"), since such
+     figures could disagree unseen;
    - an item's figure differs from a stating item's, or an item's figure is unclear, but no
      independent pair of plain figures differs (e.g. two outlets of one owner group, or a copy of
      a discovery item);
@@ -38,11 +43,15 @@ An item with figures in that unit that disagree with each other has an *unclear*
      precision is not transitive).
 3. `confirmed` (FR-BAR-04) otherwise.
 
-`claimed_by` is `attributed_to` when given, else the outlet of the earliest stating item.
+`claimed_by` is `attributed_to` when given, else the outlet of the earliest stating item. A
+claim's `source_item_ids` are the stating items only: items whose figures conflict are left out
+(A7/A8 must not present a Claim as uncontested). Rules do not detect contradictions that are not
+figures ("Wednesday" against "Friday").
 Item lists in a `Fact` are ordered by publish time, then item ID, so the result does not depend
 on the order of the statements.
 """
 
+import re
 from collections.abc import Iterable, Mapping, Sequence
 from collections.abc import Set as AbstractSet
 from dataclasses import dataclass, field
@@ -144,13 +153,37 @@ def _order_key(item: Item) -> tuple[str, str]:
     return (item.published_at.isoformat(), item.id)
 
 
-def _sources(
-    candidate: FactCandidate,
-    rules: LabelRules,
-    main: Quantity | None,
-    required: Sequence[Quantity],
-) -> list[_Source]:
-    """Every kept evidence item that mentions all the fact's entities, earliest first."""
+_NUMBER_WORDS = (
+    "zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen"
+    "|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy"
+    "|eighty|ninety|hundreds?|thousands?|millions?|billions?|trillions?|dozens?|half"
+    "|lakhs?|crores?"
+)
+_NUMBER_WORD = re.compile(rf"\b(?:{_NUMBER_WORDS})\b", re.IGNORECASE)
+# A number word right after a digit or another scale word is part of a figure ("7 billion",
+# "1 lakh crore"), which `numbers.py` reads.
+_SCALE_BEFORE = re.compile(
+    r"(?:\d|\b(?:hundred|thousand|million|billion|trillion|lakh|lakhs))[\s-]*$", re.IGNORECASE
+)
+_DIGIT_TOKEN = re.compile(r"\S*\d\S*")
+_TOKEN_EDGES = "\"'()[]{}.,;:!?" + chr(0x201C) + chr(0x201D) + chr(0x2018) + chr(0x2019)
+
+
+def _has_unread_number(text: str) -> bool:
+    """Whether `text` holds a number `numbers.py` does not read: a number word ("two million",
+    "one"), or a token with digits that holds no figure it can parse ("1,5", "GPT-5")."""
+    for match in _NUMBER_WORD.finditer(text):
+        if not _SCALE_BEFORE.search(text[: match.start()]):
+            return True
+    for match in _DIGIT_TOKEN.finditer(text):
+        token = match.group().strip(_TOKEN_EDGES)
+        if any(ch.isdigit() for ch in token) and not find_quantities(token):
+            return True
+    return False
+
+
+def _evidence_quotes(candidate: FactCandidate) -> list[tuple[Item, list[str]]]:
+    """Kept evidence items with their quotes, earliest first; discovery items are ignored."""
     quotes: dict[str, list[str]] = {}
     items: dict[str, Item] = {}
     for statement in candidate.statements:
@@ -159,26 +192,45 @@ def _sources(
             if items.setdefault(item.id, item) != item:
                 raise ValueError(f"two different items have the ID {item.id}")
             quotes.setdefault(item.id, []).append(statement.quote)
+    return [(item, quotes[item.id]) for item in sorted(items.values(), key=_order_key)]
 
+
+def _sources(
+    candidate: FactCandidate,
+    rules: LabelRules,
+    evidence: Sequence[tuple[Item, list[str]]],
+    main: Quantity | None,
+    required: Sequence[Quantity],
+) -> list[_Source]:
+    """Every item with a quote that mentions all the fact's entities, earliest first.
+
+    Each quote is read on its own: an item states the fact only when ONE quote mentions every
+    entity and contains every required figure.
+    """
     sources: list[_Source] = []
-    for item in sorted(items.values(), key=_order_key):
-        text = "\n".join(quotes[item.id])
-        if not all(rules.matcher.mentions(text, name) for name in candidate.entities):
+    for item, quotes in evidence:
+        named = [q for q in quotes if all(rules.matcher.mentions(q, n) for n in candidate.entities)]
+        if not named:
             continue
-        figures = find_quantities(text)
-        states = all(any(_agrees(f, need) for f in figures) for need in required)
+        stating: list[list[Quantity]] = []
+        same_unit: list[Quantity] = []
+        for quote in named:
+            figures = find_quantities(quote)
+            if all(any(_agrees(f, need) for f in figures) for need in required):
+                stating.append(figures)
+            if main is not None:
+                same_unit.extend(f for f in figures if f.unit == main.unit)
         figure: Quantity | None = None
         unclear = False
         if main is not None:
-            same_unit = [f for f in figures if f.unit == main.unit]
-            agreeing = [f for f in same_unit if _agrees(f, main)]
-            if states and agreeing:
+            agreeing = [f for figures in stating for f in figures if _agrees(f, main)]
+            if agreeing:
                 figure = agreeing[0]
             elif same_unit and all(_agrees(a, b) for a, b in combinations(same_unit, 2)):
                 figure = same_unit[0]
             elif same_unit:
                 unclear = True
-        sources.append(_Source(item, states, figure, unclear))
+        sources.append(_Source(item, bool(stating), figure, unclear))
     return sources
 
 
@@ -225,7 +277,11 @@ def _fact(
 def label_fact(candidate: FactCandidate, rules: LabelRules) -> Fact | None:
     """The labelled fact (TRD §7.6), or `None` if no evidence item states it."""
     main, required, readable = _fact_figures(candidate)
-    sources = _sources(candidate, rules, main, required)
+    evidence = _evidence_quotes(candidate)
+    if candidate.number is None or not candidate.number.strip():
+        texts = [candidate.text, *(q for _, quotes in evidence for q in quotes)]
+        readable = not any(_has_unread_number(text) for text in texts)
+    sources = _sources(candidate, rules, evidence, main, required)
     stating = [s for s in sources if s.states]
     if not stating:
         return None
@@ -266,6 +322,7 @@ def label_fact(candidate: FactCandidate, rules: LabelRules) -> Fact | None:
     items = [s.item for s in stating]
     if (
         readable
+        and candidate.entities
         and not attributed_to
         and not contradicted
         and consistent
