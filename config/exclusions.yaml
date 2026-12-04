@@ -50,5 +50,8 @@ headline:
     - here's what
     - everything you need to know
 
-# Unsure items sent to the gate_unsure AI job per call (PROMPTS.md §1).
+# Unsure items sent to the gate_unsure AI job per call (PROMPTS.md §1: at most 25).
 unsure_batch_size: 25
+# Most unsure items sent to the gate per run (about four calls). Items over the cap are
+# dropped as unsure_over_cap (strict by default).
+max_unsure_per_run: 100

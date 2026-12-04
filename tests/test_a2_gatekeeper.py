@@ -19,7 +19,7 @@ from pipeline.agents.a2_gatekeeper import GateResult, gate, keep_unsure, run
 from pipeline.clock import FrozenClock
 from pipeline.config import load_config
 from pipeline.context import RunContext
-from pipeline.errors import ConfigError, ProviderError, QuotaExhausted
+from pipeline.errors import ConfigError, DeadlineReached, ProviderError, QuotaExhausted
 from pipeline.fetch import normalise_url
 from pipeline.local_models import MODEL_CACHE_ENV
 from pipeline.local_models.fakes import FakeEmbedder
@@ -239,7 +239,7 @@ def test_unsure_dropped_when_ai_is_unavailable(error: Exception) -> None:
     ctx = make_ctx()
     result = do_gate([unsure_item(1), unsure_item(2)], ctx=ctx, unsure_gate=broken)
     assert [i.drop_reason for i in result.items] == ["unsure_no_ai:headline_question"] * 2
-    assert result.ai_calls == 0
+    assert result.ai_calls == 1  # attempted, so counted
     assert "gate.ai_unavailable" in ctx.log_stream.getvalue()
 
 
@@ -301,12 +301,12 @@ def test_quota_running_out_mid_run_drops_only_the_rest() -> None:
 
     result = do_gate(items, unsure_gate=once)
     assert calls == [size, 5]
-    assert result.ai_calls == 1
+    assert result.ai_calls == 2
     assert sum(i.kept for i in result.items) == size
     assert result.drops() == {"unsure_no_ai:headline_question": 5}
 
 
-def test_no_time_left_drops_unsure_without_calling_ai() -> None:
+def test_an_expired_deadline_stops_a2_before_any_work() -> None:
     clock = FrozenClock(NOW)
     ctx = make_ctx(clock=clock).for_step("a2_gatekeeper", timedelta(minutes=3))
     clock.advance(timedelta(minutes=4))
@@ -316,9 +316,88 @@ def test_no_time_left_drops_unsure_without_calling_ai() -> None:
         calls.append(len(batch))
         return keep_unsure(ctx, batch)
 
-    result = do_gate([unsure_item(1)], ctx=ctx, unsure_gate=record)
+    # TRD §5: DeadlineReached ends the step and the Orchestrator moves on.
+    with pytest.raises(DeadlineReached):
+        do_gate([unsure_item(1)], ctx=ctx, unsure_gate=record)
     assert calls == []
-    assert result.items[0].drop_reason == "unsure_no_ai:headline_question"
+
+
+def test_the_deadline_applies_to_a_context_from_another_step() -> None:
+    clock = FrozenClock(NOW)
+    ctx = make_ctx(clock=clock)  # not yet an a2_gatekeeper step
+    clock.advance(timedelta(hours=3))  # past the edition cutoff
+    with pytest.raises(DeadlineReached):
+        do_gate([unsure_item(1)], ctx=ctx)
+    with pytest.raises(DeadlineReached):
+        run(ctx, [])
+
+
+def test_the_deadline_is_checked_before_each_batch() -> None:
+    clock = FrozenClock(NOW)
+    ctx = make_ctx(clock=clock).for_step("a2_gatekeeper", timedelta(minutes=3))
+    size = CONFIG.exclusions.unsure_batch_size
+    calls: list[int] = []
+
+    def slow(ctx: RunContext, batch: Sequence[Item]) -> Mapping[str, str]:
+        calls.append(len(batch))
+        clock.advance(timedelta(minutes=4))
+        return keep_unsure(ctx, batch)
+
+    with pytest.raises(DeadlineReached):
+        do_gate([unsure_item(n) for n in range(size + 1)], ctx=ctx, unsure_gate=slow)
+    assert calls == [size]
+
+
+def test_the_deadline_is_checked_before_copy_detection() -> None:
+    clock = FrozenClock(NOW)
+    ctx = make_ctx(clock=clock).for_step("a2_gatekeeper", timedelta(minutes=3))
+
+    def slow(ctx: RunContext, batch: Sequence[Item]) -> Mapping[str, str]:
+        clock.advance(timedelta(minutes=4))
+        return keep_unsure(ctx, batch)
+
+    with pytest.raises(DeadlineReached):
+        do_gate([unsure_item(1)], ctx=ctx, unsure_gate=slow)
+
+
+def test_the_deadline_is_checked_before_embedding() -> None:
+    clock = FrozenClock(NOW)
+    ctx = make_ctx(clock=clock).for_step("a2_gatekeeper", timedelta(minutes=3))
+
+    class SlowEmbedder(FakeEmbedder):
+        def embed(self, texts: Sequence[str]) -> Any:
+            raise AssertionError("must not embed after the deadline")
+
+    first = make_item("https://a.example.org/1", minutes=0)
+    second = make_item("https://a.example.org/2", source="hn", minutes=1)
+    clock.advance(timedelta(minutes=4))
+    sim = a2_gatekeeper._EmbeddingSimilarity([first, second], SlowEmbedder(), ctx)
+    with pytest.raises(DeadlineReached):
+        sim(first, second)
+
+
+def test_unsure_items_over_the_cap_are_dropped() -> None:
+    cap = CONFIG.exclusions.max_unsure_per_run
+    items = [unsure_item(n) for n in range(cap + 3)]
+    asked: list[str] = []
+
+    def record(ctx: RunContext, batch: Sequence[Item]) -> Mapping[str, str]:
+        asked.extend(i.id for i in batch)
+        return keep_unsure(ctx, batch)
+
+    result = do_gate(items, unsure_gate=record)
+    assert asked == [i.id for i in items[:cap]]
+    assert [i.kept for i in result.items] == [True] * cap + [False] * 3
+    assert {i.drop_reason for i in result.items[cap:]} == {"unsure_over_cap"}
+    assert result.drops() == {"unsure_over_cap": 3}
+    assert result.unsure == cap + 3
+    assert result.ai_calls == -(-cap // CONFIG.exclusions.unsure_batch_size)
+
+
+def test_the_cap_does_not_hide_the_no_ai_reason() -> None:
+    cap = CONFIG.exclusions.max_unsure_per_run
+    result = do_gate([unsure_item(n) for n in range(cap + 1)], ctx=make_ctx(no_ai=True))
+    assert result.drops() == {"unsure_no_ai:headline_question": cap + 1}
 
 
 def test_keep_unsure_says_news_for_every_item() -> None:
@@ -392,7 +471,33 @@ def test_a_copy_from_a_source_not_in_the_registry_never_wins() -> None:
         registry=smaller,
     )
     assert [(i.source_id, i.drop_reason) for i in only_gone.items] == [("down", "not_in_registry")]
-    assert only_gone.drops() == {"not_in_registry": 1, "duplicate_url": 1}
+    assert only_gone.drops() == {"not_in_registry": 2}
+
+
+def test_not_in_registry_wins_over_duplicate_url() -> None:
+    url = "https://www.example-news.com/tech/atlas-2"
+    smaller = REGISTRY.model_copy(
+        update={"sources": [s for s in REGISTRY.sources if s.id != "down"]}
+    )
+    gone = make_item(url, source="down", minutes=0)
+    live = make_item(url, source="specialist", minutes=60)
+    # The removed copy is from an unregistered source: `not_in_registry`, not `duplicate_url`.
+    result = do_gate([gone, live], registry=smaller)
+    assert result.drops() == {"not_in_registry": 1}
+    assert result.duplicates == 0
+    # A registered duplicate is still `duplicate_url`.
+    twin = make_item(url, source="hn", minutes=90)
+    assert do_gate([live, twin], registry=smaller).drops() == {"duplicate_url": 1}
+
+
+def test_an_item_from_an_unregistered_tabloid_is_dropped() -> None:
+    # FR-SRC-04: outlet types are enforced by the registry; A2 has no outlet rules.
+    tabloid = make_item(
+        "https://daily-gossip.example.com/shock-news", headline="Atlas 2 is out", source="down"
+    ).model_copy(update={"source_id": "daily-gossip-tabloid"})
+    result = do_gate([tabloid])
+    assert result.items[0].drop_reason == "not_in_registry"
+    assert not result.items[0].kept
 
 
 def test_duplicates_do_not_break_the_independence_functions() -> None:
