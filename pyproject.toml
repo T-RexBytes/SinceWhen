@@ -78,8 +78,9 @@ plugins = ["pydantic.mypy"]
 warn_unreachable = true
 
 [[tool.mypy.overrides]]
-# PyYAML ships no type hints and its stub package is not in TRD §1, so yaml is typed as Any.
-module = ["yaml", "yaml.*"]
+# These ship no type hints and their stub packages are not in TRD §1, so they are typed as Any
+# (PyYAML, feedparser, defusedxml). Their use stays inside narrow, tested wrappers.
+module = ["yaml", "yaml.*", "feedparser", "feedparser.*", "defusedxml", "defusedxml.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
