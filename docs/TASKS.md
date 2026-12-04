@@ -19,11 +19,11 @@ Exit check: CI passes on the skeleton; the `data` branch exists; secrets are set
 | | ID | Task | Block | Depends | Reqs | Done when |
 |---|---|---|---|---|---|---|
 | [ ] | T-M0-01 | **[Owner]** Create free accounts: Cloudflare, Google AI Studio, Groq; confirm admin access to `t-rexbytes/SinceWhen` | — | — | NFR-03 | Accounts exist, no card on any |
-| [x] `de10289` | T-M0-02 | Repository skeleton per AR §2 and TRD §2: folders, `pyproject.toml`, `uv` lock, `site/` Vite + TS project, `worker/trigger/`, `.env.example`, `LICENSE` (MIT), `AGENTS.md` at root | — | — | FR-LEG-05 | Tree matches TRD §2; `uv sync` and `npm ci` succeed |
-| [x] `26db64f` | T-M0-03 | Tooling: ruff, mypy strict, pytest + coverage, ESLint, Prettier, Stylelint with banned-style rules (TRD §11.5), Vitest, Playwright | — | T-M0-02 | FR-SITE-07 | All tools run locally on the skeleton |
-| [x] `ad38595` | T-M0-04 | `ci.yml` (TRD §9.5) with coverage gates | — | T-M0-03 | NFR-10 | CI green on push |
-| [x] `c76a6c5` | T-M0-05 | Config files with schemas and validation (TRD §8); `seed_sources.yaml` from `SOURCES.md` | — | T-M0-02 | NFR-09 | Invalid config fails with a clear message (test) |
-| [x] `99f2e40` | T-M0-06 | Create the `data` branch with empty, valid stores (TRD §4.7) | stores | T-M0-02 | — | Every store file validates |
+| [x] `1d7568b` | T-M0-02 | Repository skeleton per AR §2 and TRD §2: folders, `pyproject.toml`, `uv` lock, `site/` Vite + TS project, `worker/trigger/`, `.env.example`, `LICENSE` (MIT), `AGENTS.md` at root | — | — | FR-LEG-05 | Tree matches TRD §2; `uv sync` and `npm ci` succeed |
+| [x] `cd4fc96` | T-M0-03 | Tooling: ruff, mypy strict, pytest + coverage, ESLint, Prettier, Stylelint with banned-style rules (TRD §11.5), Vitest, Playwright | — | T-M0-02 | FR-SITE-07 | All tools run locally on the skeleton |
+| [x] `08a83bc` | T-M0-04 | `ci.yml` (TRD §9.5) with coverage gates | — | T-M0-03 | NFR-10 | CI green on push |
+| [x] `56dd7cd` | T-M0-05 | Config files with schemas and validation (TRD §8); `seed_sources.yaml` from `SOURCES.md` | — | T-M0-02 | NFR-09 | Invalid config fails with a clear message (test) |
+| [x] `8a7338b` | T-M0-06 | Create the `data` branch with empty, valid stores (TRD §4.7) | stores | T-M0-02 | — | Every store file validates |
 | [ ] | T-M0-07 | **[Owner]** Add secrets (TRD §14); create Cloudflare Pages project; enable GitHub Pages (Actions source); check subdomain (OPEN-02) | — | T-M0-01 | SEC-01..03 | `RUNBOOK.md` §2 checklist complete |
 | [ ] | T-M0-08 | **[Owner]** Measure free limits per provider/model and fill `providers.yaml` (`RUNBOOK.md` §3) | ai-layer | T-M0-07 | FR-AI-06 | `providers.yaml` validates with real numbers |
 
@@ -33,17 +33,17 @@ Exit check: a dry-run edition built from live sources passes schema validation, 
 
 | | ID | Task | Block | Depends | Reqs | Done when |
 |---|---|---|---|---|---|---|
-| [x] `76ae1ad` | T-M1-01 | Schemas (TRD §4) as Pydantic models + matching TS types | stores | T-M0-05 | — | Round-trip tests for every model |
-| [x] `be9469c` | T-M1-02 | `clock.py`, `context.py`, logging, error types (TRD §3) | orchestrator | T-M1-01 | — | Unit tests; frozen-clock test |
-| [x] `d2f4dbb` | T-M1-03 | Store access layer: validate-then-swap, `.lkg`, retention, recovery (TRD §10) | stores | T-M1-01 | FR-BAK-01, FR-BAK-04, FR-CON-04 | Corrupt-write and recovery tests pass |
-| [x] `8f15cc8` | T-M1-04 | Fetch layer: safe HTTP, robots.txt, defusedxml, URL normalisation (TRD §12) | a1-collector | T-M1-02 | FR-LEG-06, SEC-08 | Tests with hostile fixtures (DTD, oversize, http redirect) |
-| [x] `7554a74` | T-M1-05 | `record` CLI + first fixture set (feeds, articles) from the seed sources | a1-collector | T-M1-04 | NFR-10 | Fixtures committed; no secrets inside |
-| [x] `9ab9d0b` | T-M1-06 | **Steward setup mode**: build the first registry from `seed_sources.yaml`, discover and test feeds | source-steward | T-M1-04, T-M0-06 | FR-STW-01, FR-SRC-01/03/06 | Registry validates; each section has evidence sources |
-| [x] `f76cb26` | T-M1-07 | A1 Collector | a1-collector | T-M1-06 | FR-SRC-02 | Agent tests on fixtures |
-| [x] `1526cc3` | T-M1-08 | Rules: exclusions, independence (TRD §7.1–7.2) | a2-gatekeeper | T-M1-01 | FR-SRC-04/05 | ≥ 95% coverage; every exclusion fixture dropped |
+| [x] `8eb3ad1` | T-M1-01 | Schemas (TRD §4) as Pydantic models + matching TS types | stores | T-M0-05 | — | Round-trip tests for every model |
+| [x] `d854215` | T-M1-02 | `clock.py`, `context.py`, logging, error types (TRD §3) | orchestrator | T-M1-01 | — | Unit tests; frozen-clock test |
+| [x] `71c26a9` | T-M1-03 | Store access layer: validate-then-swap, `.lkg`, retention, recovery (TRD §10) | stores | T-M1-01 | FR-BAK-01, FR-BAK-04, FR-CON-04 | Corrupt-write and recovery tests pass |
+| [x] `20eb2e7` | T-M1-04 | Fetch layer: safe HTTP, robots.txt, defusedxml, URL normalisation (TRD §12) | a1-collector | T-M1-02 | FR-LEG-06, SEC-08 | Tests with hostile fixtures (DTD, oversize, http redirect) |
+| [x] `64a011d` | T-M1-05 | `record` CLI + first fixture set (feeds, articles) from the seed sources | a1-collector | T-M1-04 | NFR-10 | Fixtures committed; no secrets inside |
+| [x] `172dffc` | T-M1-06 | **Steward setup mode**: build the first registry from `seed_sources.yaml`, discover and test feeds | source-steward | T-M1-04, T-M0-06 | FR-STW-01, FR-SRC-01/03/06 | Registry validates; each section has evidence sources |
+| [x] `d061dca` | T-M1-07 | A1 Collector | a1-collector | T-M1-06 | FR-SRC-02 | Agent tests on fixtures |
+| [x] `053530a` | T-M1-08 | Rules: exclusions, independence (TRD §7.1–7.2) | a2-gatekeeper | T-M1-01 | FR-SRC-04/05 | ≥ 95% coverage; every exclusion fixture dropped |
 | [ ] | T-M1-09 | A2 Gatekeeper (rules only; AI job stubbed to "keep") | a2-gatekeeper | T-M1-07, T-M1-08 | FR-SRC-04/05 | Agent tests |
-| [x] `ea5da08` | T-M1-10 | Local models: embeddings + NER, with caching (TRD §1.1) | a3-grouper | T-M1-02 | — | Deterministic outputs on fixtures |
-| [x] `642b9e2` | T-M1-11 | Rules: grouping, entities, numbers (TRD §7.3–7.5) incl. property tests | a3-grouper, a4-verifier | T-M1-10 | FR-CNT-09 | ≥ 95% coverage; hypothesis tests pass |
+| [x] `5229bbd` | T-M1-10 | Local models: embeddings + NER, with caching (TRD §1.1) | a3-grouper | T-M1-02 | — | Deterministic outputs on fixtures |
+| [x] `d915707` | T-M1-11 | Rules: grouping, entities, numbers (TRD §7.3–7.5) incl. property tests | a3-grouper, a4-verifier | T-M1-10 | FR-CNT-09 | ≥ 95% coverage; hypothesis tests pass |
 | [ ] | T-M1-12 | A3 Grouper (rules only; uncertain band → separate stories) | a3-grouper | T-M1-11 | FR-CNT-09 | Duplicate-event fixtures → one story |
 | [ ] | T-M1-13 | Rules: facts and labels (TRD §7.6) | a4-verifier | T-M1-11 | FR-BAR-04/05/06 | Every bar fixture labelled correctly |
 | [ ] | T-M1-14 | A4 Verifier: the bar + article text + rule-based fact matching (AI extraction stubbed) | a4-verifier | T-M1-12, T-M1-13 | FR-BAR-01/02/03/07, FR-SRC-09 | All FR-BAR fixtures route correctly with AI off |
@@ -80,7 +80,7 @@ Exit check: every Theme.md layout in both themes; accessibility checks pass; bud
 
 | | ID | Task | Block | Depends | Reqs | Done when |
 |---|---|---|---|---|---|---|
-| [x] `309f3ec` | T-M3-01 | Fonts subset + self-hosted; tokens.css; base styles (TH §2–5) | reader-site | T-M0-03 | FR-SITE-04/07 | Stylelint passes; fonts ≤ 200 KB |
+| [x] `37065e7` | T-M3-01 | Fonts subset + self-hosted; tokens.css; base styles (TH §2–5) | reader-site | T-M0-03 | FR-SITE-04/07 | Stylelint passes; fonts ≤ 200 KB |
 | [ ] | T-M3-02 | Router, data loading, server-time gating, relative paths (TRD §11.1–11.3) | reader-site | T-M3-01 | FR-SCH-01, FR-PUB-01 | Vitest gating tests; sub-path e2e test |
 | [ ] | T-M3-03 | Masthead, nav (sticky), footer | reader-site | T-M3-02 | FR-SITE-02, FR-PUB-05 | Layout tests at 375/768/1280 |
 | [ ] | T-M3-04 | Story card + Trending + sections (full-row lead, two columns) + Forming | reader-site | T-M3-03 | FR-SITE-02/03, FR-SEC-04/06 | Layout tests both themes |
