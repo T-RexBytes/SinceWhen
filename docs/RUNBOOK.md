@@ -81,10 +81,12 @@ For each provider and each model listed in `config/providers.yaml`:
 1. Open the provider's console limits page (AI Studio → rate limits; Groq console → Settings → Limits; OpenRouter → docs and credits page; Cloudflare → Workers AI).
 2. Each model has its **own pool**. Record its **requests per minute and per day** (`rpm`, `rpd`) and its **tokens per minute and per day** (`tpm`, `tpd`). Workers AI counts **neurons per day** (`npd`, about 10,000 on the free plan). Use `null` for a limit the provider does not set, but every model needs at least one daily limit.
 3. Set `limit_kind`: `requests` if the requests-per-day limit runs out first (Gemini), `tokens` if the token or neuron limit does (Groq, Workers AI).
-4. Record the **reset**: `resets_at` is a clock time and an IANA zone. Gemini resets at midnight `America/Los_Angeles`, which is 13:30 IST (12:30 IST in US summer time), between the two editions. Groq and Workers AI reset at 00:00 UTC (05:30 IST), so both editions of a day share one pool and `edition_share` stays at 0.5.
+4. Record the **reset**: `resets_at` is a clock time and an IANA zone. Gemini resets at midnight `America/Los_Angeles`, which is 13:30 IST (12:30 IST in US summer time), between the two editions: the evening edition starts on a fresh pool, but the next morning's edition draws on the same one. Groq and Workers AI reset at 00:00 UTC (05:30 IST), before the morning build. Every pool therefore serves two editions, so `edition_share` is 0.5 for every provider (config rejects more).
 5. Record each model's `name` and its `maker` (the company that made it, not the host). The reviewer is always a different company from the writer.
 6. For OpenRouter, pick `:free` models only (the file will not load otherwise) and confirm the account's real daily allowance.
-7. Enter them in `providers.yaml` and commit.
+7. Enter them in `providers.yaml` and commit. `tests/test_capacity.py` then checks that every job still fits; if it fails, fix the chains or the limits, do not loosen the test.
+
+Last measured by the owner on 2026-12-05. When limits change, recheck these console pages: AI Studio "Rate limit" page (Gemini) and Groq console Settings → Limits.
 
 The Quota Ledger corrects itself from the providers' rate-limit headers, but starting values matter for the first editions.
 

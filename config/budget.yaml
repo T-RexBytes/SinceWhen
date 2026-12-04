@@ -41,6 +41,11 @@ job_estimates:
   review_story: {calls: 34, tokens: 68000}
   rewrites: {calls: 6, tokens: 20000}
 
+# The weekly Source Steward's `judge_source` use (Sunday 09:00 IST, after the morning edition).
+# It draws on the same daily Gemini pool as Saturday evening and Sunday morning, so the capacity
+# check proves the pool still has room for it after both editions.
+steward_weekly: {calls: 40, tokens: 60000}
+
 # Quality ladder (PF §5.2, TRD §6.6): pick the lowest level whose estimate fits
 # remaining capacity x safety_factor. Level 2 gives a short brief to stories ranked
 # short_brief_from_rank and below in their section (ranks 6-8).

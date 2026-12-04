@@ -25,7 +25,7 @@ Exit check: CI passes on the skeleton; the `data` branch exists; secrets are set
 | [x] `56dd7cd` | T-M0-05 | Config files with schemas and validation (TRD §8); `seed_sources.yaml` from `SOURCES.md` | — | T-M0-02 | NFR-09 | Invalid config fails with a clear message (test) |
 | [x] `8a7338b` | T-M0-06 | Create the `data` branch with empty, valid stores (TRD §4.7) | stores | T-M0-02 | — | Every store file validates |
 | [x] `owner` | T-M0-07 | **[Owner]** Create the `production` environment (only `main` may use it) and add the secrets to it (TRD §14, §9.1; includes `OPENROUTER_API_KEY`); create Cloudflare Pages project; enable GitHub Pages (Actions source); check subdomain (OPEN-02) | — | T-M0-01 | SEC-01..03 | `RUNBOOK.md` §2 checklist complete |
-| [ ] | T-M0-08 | **[Owner]** Measure free limits per provider and per model pool (rpm, rpd, tpm, tpd, neurons/day, `limit_kind`, `resets_at`, `maker`; OpenRouter `:free` models only) and fill `providers.yaml` (`RUNBOOK.md` §3) | ai-layer | T-M0-07 | FR-AI-06 | `providers.yaml` validates with real numbers |
+| [x] `owner` | T-M0-08 | **[Owner]** Measure free limits per provider and per model pool (rpm, rpd, tpm, tpd, neurons/day, `limit_kind`, `resets_at`, `maker`; OpenRouter `:free` models only) and fill `providers.yaml` (`RUNBOOK.md` §3) | ai-layer | T-M0-07 | FR-AI-06 | `providers.yaml` validates with real numbers (limits measured by the owner 2026-12-05; capacity check in `tests/test_capacity.py`) |
 
 ## M1 — Pipeline without AI
 

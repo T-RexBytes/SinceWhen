@@ -16,7 +16,7 @@ Write each story's headline, 3 bullets, brief and source lines, using only its e
 - Out: stories with a **draft** (`headline`, `bullets`, `brief`, `sources[].why`), `ai_provider`, `written_by = ai`
 
 ## Order
-Trending → each section in order by rank → Forming. The best quota goes to the most important stories.
+Trending → each section in order by rank → Forming. The best quota goes to the most important stories. **This order is a requirement:** the top Gemini model (3.8 Flash) has only about 8 calls per edition (`docs/blocks/ai-layer.md`, "Routing at measured limits"), so A7 must write in importance order and never in arrival or ID order, so those calls reach the first stories.
 
 ## Per story
 1. **What to write** (by quality level, PF §5.2). Only stories that will be shown are written, so Forming means the top 5 Forming stories. The Forming column is the same as the ladder in PF §5.2: **full write at level 0** (FR-CNT-01 and FR-CNT-05 give every story a full brief), **card only from level 1** (a degradation sanctioned by FR-AI-03):

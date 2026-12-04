@@ -12,7 +12,7 @@ that the step time budgets fit the build window).
 
 import re
 from collections.abc import Iterable
-from datetime import date, datetime, time
+from datetime import time
 from pathlib import Path
 from typing import Annotated, Literal, Self
 from urllib.parse import urlsplit
@@ -289,9 +289,19 @@ class Provider(StrictModel):
     # The first secret is the API token; others are extra values such as an account ID.
     secrets: Annotated[list[SecretName], Field(min_length=1)]
     resets_at: ResetsAt
-    # The fraction of each model's daily pool one edition may use (TRD §6.5). A pool both
-    # editions share may give each at most half (checked against schedule.yaml).
+    # The fraction of each model's daily pool one edition may use (TRD §6.5). Every pool
+    # resets once a day, so it always serves two consecutive editions; each may use at most half.
     edition_share: Annotated[float, Field(gt=0, le=1)] = 0.5
+
+    @model_validator(mode="after")
+    def _share_is_at_most_half(self) -> Self:
+        if self.edition_share > 0.5:
+            raise ValueError(
+                f"edition_share {self.edition_share} is above 0.5: a daily pool resets once a "
+                "day, so it always serves two consecutive editions and each may use at most half "
+                "(TRD §6.5)"
+            )
+        return self
 
     @model_validator(mode="after")
     def _placeholders_are_secrets(self) -> Self:
@@ -359,22 +369,6 @@ class Chains(StrictModel):
     write_story: Chain
     review_story: Chain
     judge_source: Chain
-
-
-def editions_share_pool(resets_at: ResetsAt, editions: Editions) -> bool:
-    """True if both editions of a day draw from the same daily pool (TRD §6.5).
-
-    They get separate pools only when the reset falls after the morning cutoff and no later
-    than the evening build start, in IST. A zone with daylight saving moves the reset in IST,
-    so a winter and a summer day are both checked.
-    """
-    ist = ZoneInfo(IST_ZONE_NAME)
-    for month in (1, 7):
-        reset = datetime.combine(date(2026, month, 15), resets_at.time, ZoneInfo(resets_at.tz))
-        at = reset.astimezone(ist).time()
-        if not editions.morning.cutoff < at <= editions.evening.start:
-            return True
-    return False
 
 
 class ProvidersConfig(StrictModel):
@@ -537,6 +531,9 @@ class BudgetConfig(StrictModel):
     edition_caps: EditionCaps
     job_estimates: JobEstimates
     ladder: Ladder
+    # The weekly Source Steward's `judge_source` use (TRD §6.4). It runs Sunday after the
+    # morning edition, on the same daily Gemini pool, so the capacity check leaves room for it.
+    steward_weekly: JobEstimate
     paragraph_token_budget: PositiveInt
     # Most facts A4 keeps from one `extract_facts` call (A4 truncates the output to this many,
     # and the prompt asks for no more). It is also what makes the upper bound of a story's
@@ -997,16 +994,6 @@ class Config(StrictModel):
                 f"the {len(self.seed_sources.sources)} sources in seed_sources.yaml, so the "
                 "first registry could never be written"
             )
-        # A daily pool both editions draw from may give each at most half (TRD §6.5).
-        for name, provider in self.providers.providers.items():
-            if provider.edition_share > 0.5 and editions_share_pool(
-                provider.resets_at, self.schedule.editions
-            ):
-                raise ValueError(
-                    f"providers.yaml providers.{name}.edition_share {provider.edition_share} is "
-                    "above 0.5, but its daily reset does not fall between the morning cutoff and "
-                    "the evening build start in schedule.yaml, so both editions share one pool"
-                )
         # A wire credit makes a copy count for the wire, so it may only name an owner group
         # with evidence sources: discovery owners never count as evidence (FR-SRC-02).
         seed_owners = {source.owner_group for source in self.seed_sources.sources}

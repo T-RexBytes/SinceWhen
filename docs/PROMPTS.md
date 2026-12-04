@@ -12,14 +12,14 @@ The prompts for all 8 AI jobs. Each becomes `pipeline/ai/prompts/<job>.md` in th
 
 | Job | Block | Temperature | Max output tokens | Chain (`providers.yaml`; AR §6.2) |
 |---|---|---|---|---|
-| `gate_unsure` | A2 | 0.0 | 400 | Groq gpt-oss-20b → Groq Qwen → Workers AI |
-| `group_confirm` | A3 | 0.0 | 400 | Groq gpt-oss-20b → Groq Qwen → Workers AI |
-| `extract_facts` | A4 | 0.1 | 1,500 | Gemini Flash-Lite → Gemini Flash → Groq gpt-oss-120b → OpenRouter `:free` |
-| `new_facts` | A5 | 0.0 | 500 | Groq gpt-oss-120b → Groq Qwen → Workers AI |
-| `section_tiebreak` | A6 | 0.0 | 100 | Groq gpt-oss-20b → Groq Qwen → Workers AI |
-| `write_story` | A7 | 0.4 | 1,400 | Gemini Flash → Gemini Flash-Lite → Groq gpt-oss-120b → OpenRouter `:free` |
-| `review_story` | A8 | 0.0 | 600 | Groq gpt-oss-120b → Groq Qwen → Workers AI → OpenRouter `:free` → Gemini Flash-Lite (never the writer's provider or maker) |
-| `judge_source` | Steward | 0.1 | 500 | Gemini Flash → Gemini Flash-Lite |
+| `gate_unsure` | A2 | 0.0 | 400 | Groq gpt-oss-20b → Gemini Gemma → Groq Qwen → Workers AI |
+| `group_confirm` | A3 | 0.0 | 400 | Groq gpt-oss-20b → Gemini Gemma → Groq Qwen → Workers AI |
+| `extract_facts` | A4 | 0.1 | 1,500 | Gemini 3.1 Flash-Lite → Gemini 3.5 Flash-Lite → Groq gpt-oss-120b → OpenRouter `:free` |
+| `new_facts` | A5 | 0.0 | 500 | Groq gpt-oss-120b → Groq Qwen → Gemini Gemma → Workers AI |
+| `section_tiebreak` | A6 | 0.0 | 100 | Groq gpt-oss-20b → Gemini Gemma → Groq Qwen → Workers AI |
+| `write_story` | A7 | 0.4 | 1,400 | Gemini 3.8 Flash → 3.5 Flash-Lite → 3.1 Flash-Lite → Groq gpt-oss-120b → OpenRouter `:free` |
+| `review_story` | A8 | 0.0 | 600 | Groq gpt-oss-120b → Groq Qwen → Workers AI → OpenRouter `:free` → Gemini 3.1 Flash-Lite (never the writer's provider or maker) |
+| `judge_source` | Steward | 0.1 | 500 | Gemini Gemma → Gemini 3.1 Flash-Lite → Gemini 3.5 Flash-Lite |
 
 Few, large calls (`extract_facts`, `write_story`) go to request-limited Gemini pools. Many small calls go to token-limited Groq pools, with Workers AI as backup (TRD §6.4). The reviewer is always from a different company from the writer.
 

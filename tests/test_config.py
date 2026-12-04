@@ -131,7 +131,8 @@ def test_provider_resets_and_edition_shares() -> None:
     providers = load_config().providers.providers
     gemini = providers["gemini"]
     assert (str(gemini.resets_at.time)[:5], gemini.resets_at.tz) == ("00:00", "America/Los_Angeles")
-    assert gemini.edition_share == 1.0  # resets between the editions: a fresh pool each
+    # Its reset falls between the editions, but each pool still serves two of them.
+    assert gemini.edition_share == 0.5
     for name in ("groq", "workers_ai", "openrouter"):
         assert (providers[name].resets_at.tz, providers[name].edition_share) == ("UTC", 0.5)
 
@@ -161,7 +162,9 @@ def test_independence_compares_provider_and_maker() -> None:
 
 
 def test_unknown_maker_is_not_independent() -> None:
-    providers = load_config().providers
+    real = load_config().providers
+    unknown = real.models["workers_ai/main"].model_copy(update={"name": None, "maker": None})
+    providers = real.model_copy(update={"models": real.models | {"workers_ai/main": unknown}})
     assert providers.models["workers_ai/main"].maker is None
     # An unchosen reviewer, or an unchosen writer, can never be shown to be independent.
     assert not providers.independent("gemini/flash", "workers_ai/main")
@@ -336,6 +339,14 @@ def _openrouter_model(name: str) -> Callable[[dict[str, Any]], None]:
     return apply
 
 
+def _workers_ai_named_without_maker(data: dict[str, Any]) -> None:
+    data["models"]["workers_ai/main"]["maker"] = None
+
+
+def _requests_model_without_rpd(data: dict[str, Any]) -> None:
+    data["models"]["gemini/flash"]["limits"] |= {"rpd": None, "tpd": 1000}
+
+
 def _review_only_by_openai_makers(data: dict[str, Any]) -> None:
     # Two providers, but both reviewers are made by the company that made the writer.
     data["models"]["openrouter/main"]["maker"] = "openai"
@@ -464,13 +475,13 @@ INVALID_CASES = [
     ),
     (
         "providers.yaml",
-        set_(("models", "workers_ai/main", "name"), "@cf/meta/llama-3.1-8b-instruct"),
+        _workers_ai_named_without_maker,
         ["models.workers_ai/main", "maker must be set once name is set"],
     ),
     ("providers.yaml", set_(("models", "gemini/flash", "maker"), "Google"), ["gemini/flash.maker"]),
     (
         "providers.yaml",
-        set_(("models", "gemini/flash", "limits", "rpd"), None),
+        _requests_model_without_rpd,
         ["models.gemini/flash", "limit_kind 'requests' needs limits.rpd"],
     ),
     (
@@ -505,6 +516,17 @@ INVALID_CASES = [
     ),
     ("providers.yaml", set_(("providers", "groq", "edition_share"), 0), ["groq.edition_share"]),
     ("providers.yaml", set_(("providers", "groq", "edition_share"), 1.5), ["groq.edition_share"]),
+    # Every daily pool serves two consecutive editions, even Gemini's (reset between editions).
+    (
+        "providers.yaml",
+        set_(("providers", "gemini", "edition_share"), 1.0),
+        ["providers.gemini", "edition_share 1.0 is above 0.5", "two consecutive editions"],
+    ),
+    (
+        "providers.yaml",
+        set_(("providers", "groq", "edition_share"), 0.6),
+        ["providers.groq", "edition_share 0.6 is above 0.5"],
+    ),
     (
         "providers.yaml",
         set_(("providers", "groq", "reset_tz"), "UTC"),
@@ -835,23 +857,6 @@ CROSS_FILE_CASES = [
         "stores.yaml",
         set_(("registry_min_sources",), 10_000),
         ["registry_min_sources (10000) exceeds", "seed_sources.yaml"],
-    ),
-    (
-        "providers.yaml",
-        set_(("providers", "groq", "edition_share"), 0.6),
-        ["providers.groq.edition_share 0.6 is above 0.5", "both editions share one pool"],
-    ),
-    (
-        "providers.yaml",
-        set_(("providers", "gemini", "resets_at", "tz"), "UTC"),
-        ["providers.gemini.edition_share 1.0"],
-    ),
-    (
-        # 03:00 London is 08:30 IST in winter (between the editions) but 07:30 IST in summer
-        # (before the morning cutoff), so both editions can share one pool.
-        "providers.yaml",
-        set_(("providers", "gemini", "resets_at"), {"time": "03:00", "tz": "Europe/London"}),
-        ["providers.gemini.edition_share 1.0"],
     ),
     (
         "grouping.yaml",
