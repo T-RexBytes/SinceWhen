@@ -421,7 +421,7 @@ A summary for orientation. The exact fields, types and rules are in TRD §4, whi
 `id, name, homepage, feed_url, kind (rss|api|page), role (discovery|evidence), category, sections[], owner_group, tier (1|2, null for discovery), paywalled, language (en), reason_accepted, added_at, health {last_ok, fail_streak, items_7d, corroboration_rate}`
 
 **Item** (A1–A3; checkpoints only)
-`id, source_id, role, url, headline, excerpt, published_at, owner_group, republished_of, kept, drop_reason, section_hints[]`
+`id, source_id, role, url, headline, excerpt, published_at, owner_group, republished_of, kept, drop_reason, section_hints[], labels[]`
 
 **Story** (A4–A8, editions; Story Memory keeps every field except `brief`)
 `id, section, status (new|update), important, first_seen, updated, item_ids[], independent_count, places_found, verified, bar (print|forming), facts[] {id, text, entities[], value, unit, label (confirmed|figures_differ|claim), claimed_by, values[] {value, unit, source_item_id}, source_item_ids[]}, timeline[] {at, text}, headline, bullets[3], brief {what, why, numbers[], confirmed[], claimed[]} or null, sources[] {outlet, url, title, published_at, why, item_id}, written_by (ai|plain), ai_provider, rank_score, previous_edition`

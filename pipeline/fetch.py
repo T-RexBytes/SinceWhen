@@ -10,7 +10,10 @@ Everything the pipeline reads from the internet goes through here (docs/blocks/a
 - **Size cap.** The body is streamed and the read is aborted the moment it passes
   `max_response_bytes` (decoded bytes, so a compression bomb is stopped too). `Content-Length`
   is only a shortcut, never trusted.
-- **Timeouts** from `fetch.yaml`; a non-2xx status is an error.
+- **Timeouts** from `fetch.yaml`: connect and read (per chunk), and `total_s`, a wall-clock
+  limit for one whole `fetch()` (every redirect hop and the body, not the rate-limit wait). The
+  read timeout alone would let a server that drips a byte at a time hold a connection for
+  ever. A non-2xx status is an error.
 - **Per-domain rate limit**: at least `per_domain_interval_s` between requests to one host,
   across threads. Time and sleeping are injected, so tests run instantly.
 - **robots.txt** (`respect_robots=True`, the default) is fetched once per host per run, cached,
@@ -49,6 +52,7 @@ from pipeline.log import Logger
 __all__ = [
     "DomainRateLimiter",
     "FeedEntry",
+    "FetchDeadlineError",
     "FetchResponse",
     "HttpStatusError",
     "ParsedFeed",
@@ -72,6 +76,10 @@ class UnsafeXmlError(SourceFetchError):
 
     The collector logs this as `unsafe_feed` (a1-collector.md, Failure handling).
     """
+
+
+class FetchDeadlineError(SourceFetchError):
+    """One fetch took longer than `timeouts.total_s` (a slow or dripping server)."""
 
 
 class HttpStatusError(SourceFetchError):
@@ -280,6 +288,8 @@ class FeedEntry:
     link: str | None
     summary: str
     published_at: datetime | None
+    # The entry's own category/section labels (`<category>`, `dc:subject`, Atom `category`).
+    labels: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -315,6 +325,16 @@ def _entry_time(entry: feedparser.FeedParserDict) -> datetime | None:
     return None
 
 
+def _entry_labels(entry: feedparser.FeedParserDict) -> tuple[str, ...]:
+    labels: list[str] = []
+    for tag in entry.get("tags") or []:
+        for key in ("term", "label"):
+            value = dict.get(tag, key)
+            if isinstance(value, str) and value.strip() and value.strip() not in labels:
+                labels.append(value.strip())
+    return tuple(labels)
+
+
 def parse_feed(content: bytes, *, max_items: int, tracking_params: list[str]) -> ParsedFeed:
     """Parse an RSS/Atom document that has passed `check_xml_safe`, keeping `max_items` entries.
 
@@ -338,6 +358,7 @@ def parse_feed(content: bytes, *, max_items: int, tracking_params: list[str]) ->
                 link=link,
                 summary=str(entry.get("summary", "")),
                 published_at=_entry_time(entry),
+                labels=_entry_labels(entry),
             )
         )
     return ParsedFeed(entries=entries, dropped=max(0, len(raw_entries) - max_items))
@@ -388,9 +409,11 @@ class SafeFetcher:
         log: Logger,
         client: httpx.Client | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        monotonic: Callable[[], float] = time.monotonic,
     ) -> None:
         self._config = config
         self._log = log
+        self._monotonic = monotonic
         self._token = robots_token(config.user_agent)
         self._limiter = DomainRateLimiter(config.per_domain_interval_s, clock, sleep)
         self._owns_client = client is None
@@ -405,8 +428,16 @@ class SafeFetcher:
         *,
         client: httpx.Client | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        monotonic: Callable[[], float] = time.monotonic,
     ) -> Self:
-        return cls(ctx.config.fetch, clock=ctx.clock, log=ctx.log, client=client, sleep=sleep)
+        return cls(
+            ctx.config.fetch,
+            clock=ctx.clock,
+            log=ctx.log,
+            client=client,
+            sleep=sleep,
+            monotonic=monotonic,
+        )
 
     @staticmethod
     def _make_client(config: FetchConfig) -> httpx.Client:
@@ -438,15 +469,20 @@ class SafeFetcher:
         """GET `url` and return the capped body of the final 2xx response.
 
         With `respect_robots` (article pages), every hop must be allowed by its host's
-        robots.txt, else `RobotsDisallowedError`. Any other problem is a `SourceFetchError`.
+        robots.txt, else `RobotsDisallowedError`. The whole call (all hops and the body) must end
+        within `timeouts.total_s`, else `FetchDeadlineError`. Any other problem is a
+        `SourceFetchError`.
         """
         current = url
+        deadline = self._monotonic() + self._config.timeouts.total_s
         for hop in range(self._config.max_redirects + 1):
             parts = _require_safe_url(current)
             if respect_robots and not self._robots_for(parts).allows(current):
                 raise RobotsDisallowedError(f"robots.txt disallows {current}")
+            waiting_from = self._monotonic()
             self._limiter.wait(parts.netloc.lower())
-            target = self._request(current, hop)
+            deadline += self._monotonic() - waiting_from  # our own politeness is not the server's
+            target = self._request(current, hop, deadline)
             if isinstance(target, FetchResponse):
                 return target
             current = target
@@ -463,11 +499,28 @@ class SafeFetcher:
 
     # -- internals --
 
-    def _request(self, url: str, hop: int) -> "FetchResponse | str":
+    def _remaining(self, url: str, deadline: float) -> float:
+        remaining = deadline - self._monotonic()
+        if remaining <= 0:
+            raise FetchDeadlineError(
+                f"fetching {url} took longer than {self._config.timeouts.total_s:g} s"
+            )
+        return remaining
+
+    def _request(self, url: str, hop: int, deadline: float) -> "FetchResponse | str":
         """One request: the response, or the absolute URL to redirect to."""
         headers = {"User-Agent": self._config.user_agent, "Accept": _ACCEPT}
+        # No single wait may outlast what is left of the whole fetch's time.
+        remaining = self._remaining(url, deadline)
+        timeouts = self._config.timeouts
+        timeout = httpx.Timeout(
+            connect=min(timeouts.connect_s, remaining),
+            read=min(timeouts.read_s, remaining),
+            write=min(timeouts.read_s, remaining),
+            pool=min(timeouts.connect_s, remaining),
+        )
         try:
-            with self._client.stream("GET", url, headers=headers) as response:
+            with self._client.stream("GET", url, headers=headers, timeout=timeout) as response:
                 if response.status_code in _REDIRECT_STATUSES:
                     return self._redirect_target(url, response)
                 if not response.is_success:
@@ -478,7 +531,7 @@ class SafeFetcher:
                 return FetchResponse(
                     url=url,
                     status=response.status_code,
-                    content=self._read_capped(url, response.iter_bytes()),
+                    content=self._read_capped(url, response.iter_bytes(), deadline),
                     content_type=response.headers.get("content-type"),
                     redirects=hop,
                 )
@@ -495,13 +548,14 @@ class SafeFetcher:
             raise SourceFetchError(f"refused redirect to non-HTTPS URL {target!r} from {url}")
         return target
 
-    def _read_capped(self, url: str, chunks: Iterator[bytes]) -> bytes:
+    def _read_capped(self, url: str, chunks: Iterator[bytes], deadline: float) -> bytes:
         cap = self._config.max_response_bytes
         body = bytearray()
         for chunk in chunks:
             body += chunk
             if len(body) > cap:
                 raise SourceFetchError(f"response from {url} is over the {cap}-byte cap")
+            self._remaining(url, deadline)
         return bytes(body)
 
     def _robots_for(self, parts: SplitResult) -> RobotsRules:

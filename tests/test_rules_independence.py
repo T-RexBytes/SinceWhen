@@ -93,6 +93,7 @@ def make(
             "kept": kept,
             "drop_reason": None if kept else "label:opinion",
             "section_hints": [],
+            "labels": [],
         }
     )
 
