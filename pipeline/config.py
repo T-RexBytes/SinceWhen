@@ -504,6 +504,10 @@ class ExclusionsConfig(StrictModel):
     url_path_patterns: Annotated[list[UrlPathPattern], Field(min_length=1)]
     labels: Annotated[list[Text], Field(min_length=1)]
     headline: HeadlineExclusions
+    # Unsure items per `gate_unsure` AI call (PROMPTS.md §1).
+    unsure_batch_size: Annotated[int, Field(ge=1, le=25)]
+    # Most unsure items sent to the gate per run; the rest are dropped (`unsure_over_cap`).
+    max_unsure_per_run: PositiveInt
 
     @model_validator(mode="after")
     def _unique(self) -> Self:
@@ -738,9 +742,20 @@ class SeedSource(StrictModel):
     paywalled: bool
     language: Literal["en"]
     notes: Annotated[str, Field(min_length=1, max_length=200)] | None = None
+    # A feed address checked by hand: the Steward tries it first, before any discovery.
+    feed_hint: HttpsUrl | None = None
+    # False keeps a source in this file but out of the registry (not deletion), with the reason.
+    enabled: bool = True
+    disabled_reason: Annotated[str, Field(min_length=1, max_length=200)] | None = None
 
     @model_validator(mode="after")
     def _role_rules(self) -> Self:
+        if self.enabled and self.disabled_reason is not None:
+            raise ValueError("disabled_reason is only for a source with enabled: false")
+        if not self.enabled and self.disabled_reason is None:
+            raise ValueError("a source with enabled: false needs a disabled_reason")
+        if self.feed_hint is not None and self.kind != "rss":
+            raise ValueError("feed_hint is only for kind rss")
         if self.category in DISCOVERY_ONLY_CATEGORIES and self.role != "discovery":
             raise ValueError(
                 f"category {self.category!r} must have role discovery (FR-SRC-03, FR-SRC-04)"
@@ -762,7 +777,7 @@ class SeedSourcesConfig(StrictModel):
             owners = {
                 source.owner_group
                 for source in self.sources
-                if source.role == "evidence" and section in source.sections
+                if source.enabled and source.role == "evidence" and section in source.sections
             }
             if len(owners) < MIN_EVIDENCE_OWNER_GROUPS:
                 raise ValueError(

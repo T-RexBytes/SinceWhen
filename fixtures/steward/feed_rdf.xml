@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns="http://purl.org/rss/1.0/"
+         xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel rdf:about="https://news.example.com/">
+    <title>Example Daily (RDF)</title>
+    <link>https://news.example.com/</link>
+    <description>Fixture RDF feed with recent items (clock is 2026-12-04)</description>
+  </channel>
+  <item rdf:about="https://news.example.com/a/1">
+    <title>Rates held</title>
+    <link>https://news.example.com/a/1</link>
+    <description>The bank kept its rate unchanged.</description>
+    <dc:date>2026-12-03T09:00:00Z</dc:date>
+  </item>
+  <item rdf:about="https://news.example.com/a/2">
+    <title>Bridge opens</title>
+    <link>https://news.example.com/a/2</link>
+    <description>A bridge opened.</description>
+    <dc:date>2026-12-02T15:30:00Z</dc:date>
+  </item>
+</rdf:RDF>

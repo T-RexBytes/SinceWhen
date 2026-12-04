@@ -54,7 +54,7 @@ Up to 8 sources fetched at once, with the per-domain limit still applied. Total 
 | Timeout, HTTP error, parse error | `SourceFetchError` → skip source, `sources_unreachable += 1`, and one entry in the Run Log's `errors` (`CollectResult.run_errors`: `block` a1_collector, `type` the exception class, `msg` `source <id>: <reason>`), which the Steward reads for its fail streak |
 | Unsafe XML | Rejected, status `unsafe_feed` (error type `UnsafeXmlError`) |
 | Step budget used up | Source not read, status `budget` (error type `DeadlineReached`) |
-| Duplicate URL across sources | Kept (Item IDs are equal: the ID is derived from the URL alone); A2 removes duplicates |
+| Duplicate URL across sources | Kept (Item IDs are equal: the ID is derived from the URL alone); A2 keeps the earliest copy and removes the others (a2-gatekeeper.md step 2, TRD §7.1) |
 
 ## Logging
 `collect.start {sources, window_start, window_end}`, `collect.source {id, items, ms, status, undated, dropped}` (a failed source also carries the reason in `msg`; level `warn`), `collect.end {sources_ok, sources_unreachable, sources_skipped, items}`.

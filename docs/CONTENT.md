@@ -255,3 +255,14 @@ Every story says whether its text was written by AI and checked, or taken direct
 
 **THE CODE**
 Since When's code was written with AI assistance under the direction of its owner, Sourish Panda.
+
+---
+
+## 7. Site address (closes OPEN-02)
+
+| Host | Address |
+|---|---|
+| Main site: Cloudflare Pages project `since-when` | `https://since-when.pages.dev` |
+| Mirror: GitHub Pages (Actions source) | `https://t-rexbytes.github.io/SinceWhen/` |
+
+Both serve the same site. The fetcher's contact URL (`config/fetch.yaml`) points at the main site's About page.
