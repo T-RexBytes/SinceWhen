@@ -18,13 +18,13 @@ Exit check: CI passes on the skeleton; the `data` branch exists; secrets are set
 
 | | ID | Task | Block | Depends | Reqs | Done when |
 |---|---|---|---|---|---|---|
-| [ ] | T-M0-01 | **[Owner]** Create free accounts: Cloudflare, Google AI Studio, Groq, OpenRouter (free models only, no credits); confirm admin access to `t-rexbytes/SinceWhen` | — | — | NFR-03 | Accounts exist, no card on any |
+| [x] `owner` | T-M0-01 | **[Owner]** Create free accounts: Cloudflare, Google AI Studio, Groq, OpenRouter (free models only, no credits); confirm admin access to `t-rexbytes/SinceWhen` | — | — | NFR-03 | Accounts exist, no card on any |
 | [x] `1d7568b` | T-M0-02 | Repository skeleton per AR §2 and TRD §2: folders, `pyproject.toml`, `uv` lock, `site/` Vite + TS project, `worker/trigger/`, `.env.example`, `LICENSE` (MIT), `AGENTS.md` at root | — | — | FR-LEG-05 | Tree matches TRD §2; `uv sync` and `npm ci` succeed |
 | [x] `cd4fc96` | T-M0-03 | Tooling: ruff, mypy strict, pytest + coverage, ESLint, Prettier, Stylelint with banned-style rules (TRD §11.5), Vitest, Playwright | — | T-M0-02 | FR-SITE-07 | All tools run locally on the skeleton |
 | [x] `08a83bc` | T-M0-04 | `ci.yml` (TRD §9.5) with coverage gates | — | T-M0-03 | NFR-10 | CI green on push |
 | [x] `56dd7cd` | T-M0-05 | Config files with schemas and validation (TRD §8); `seed_sources.yaml` from `SOURCES.md` | — | T-M0-02 | NFR-09 | Invalid config fails with a clear message (test) |
 | [x] `8a7338b` | T-M0-06 | Create the `data` branch with empty, valid stores (TRD §4.7) | stores | T-M0-02 | — | Every store file validates |
-| [ ] | T-M0-07 | **[Owner]** Create the `production` environment (only `main` may use it) and add the secrets to it (TRD §14, §9.1; includes `OPENROUTER_API_KEY`); create Cloudflare Pages project; enable GitHub Pages (Actions source); check subdomain (OPEN-02) | — | T-M0-01 | SEC-01..03 | `RUNBOOK.md` §2 checklist complete |
+| [x] `owner` | T-M0-07 | **[Owner]** Create the `production` environment (only `main` may use it) and add the secrets to it (TRD §14, §9.1; includes `OPENROUTER_API_KEY`); create Cloudflare Pages project; enable GitHub Pages (Actions source); check subdomain (OPEN-02) | — | T-M0-01 | SEC-01..03 | `RUNBOOK.md` §2 checklist complete |
 | [ ] | T-M0-08 | **[Owner]** Measure free limits per provider and per model pool (rpm, rpd, tpm, tpd, neurons/day, `limit_kind`, `resets_at`, `maker`; OpenRouter `:free` models only) and fill `providers.yaml` (`RUNBOOK.md` §3) | ai-layer | T-M0-07 | FR-AI-06 | `providers.yaml` validates with real numbers |
 
 ## M1 — Pipeline without AI
@@ -47,6 +47,7 @@ Exit check: a dry-run edition built from live sources passes schema validation, 
 | [ ] | T-M1-12 | A3 Grouper (rules only; uncertain band → separate stories) | a3-grouper | T-M1-11 | FR-CNT-09 | Duplicate-event fixtures → one story |
 | [ ] | T-M1-13 | Rules: facts and labels (TRD §7.6) | a4-verifier | T-M1-11 | FR-BAR-04/05/06 | Every bar fixture labelled correctly |
 | [ ] | T-M1-14 | A4 Verifier: the bar + article text + rule-based fact matching (AI extraction stubbed) | a4-verifier | T-M1-12, T-M1-13 | FR-BAR-01/02/03/07, FR-SRC-09 | All FR-BAR fixtures route correctly with AI off |
+| [ ] | T-M1-14a | Dry run against live sources: per section, how many stories pass the bar (Print) versus stay Forming, to check early that every edition will be full enough | a4-verifier | T-M1-14 | FR-BAR-01/02/03, FR-SEC-01 | A report per section of Print and Forming counts from a live dry run; sections that stay thin are listed |
 | [ ] | T-M1-15 | Rules: scoring; A6 Editor (sections, Trending, caps, no padding) | a6-editor | T-M1-14 | FR-SEC-01..05 | Layout tests incl. "no story twice" |
 | [ ] | T-M1-16 | Plain fallback writer: headline + bullets from evidence text; headline + text-limit rules (TRD §7.8–7.9) | a8-auditor | T-M1-15 | FR-CNT-01/02/03/04 | Every fallback headline passes all 7 checks |
 | [ ] | T-M1-17 | A9 Assembler + edition validation | a9-assembler | T-M1-16 | FR-SEC-01/02, FR-PUB-05 | Fixture edition validates |
@@ -54,6 +55,7 @@ Exit check: a dry-run edition built from live sources passes schema validation, 
 | [ ] | T-M1-19 | Publisher: archive, index, `release_at`, deploy to a **test** location (dry run) | publisher | T-M1-18 | FR-PUB-01 | Dry-run deploy works |
 | [ ] | T-M1-20 | `build.yml` (manual dispatch only for now): `environment: production`, inputs passed through `env:` and regex-validated, `contents: write` only where needed and listed in `ALLOWED_WRITE` (TRD §9.1) | scheduler | T-M1-19 | — | A manual run builds a dry-run edition from live sources |
 | [ ] | T-M1-21 | Pipeline test: full offline build from fixtures, asserting every FR-BAR and FR-CNT rule | orchestrator | T-M1-20 | NFR-10 | Test passes in CI |
+| [ ] | T-M1-22 | Steward: 429 retry once politely (honouring `Retry-After`); a discovered feed on a different registrable domain from the homepage goes to review, not auto-accept. (`feed_hint`, RDF feeds and `enabled: false` seeds are already done: `config/seed_sources.yaml`, `parse_feed`) | source-steward | T-M1-06 | FR-STW-01, FR-SRC-06 | Fixture tests: 429 then 200 is read after one wait; 429 twice fails the source; a cross-domain feed is held for review |
 
 ## M2 — AI writing
 

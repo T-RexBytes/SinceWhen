@@ -252,7 +252,7 @@ Accounts; reader-chosen topics or sources; email, bot or push delivery; scraping
 | ID | Item | Owner |
 |---|---|---|
 | OPEN-01 | Contact method for removal requests (FR-LEG-04) | Owner |
-| OPEN-02 | Free subdomain availability for "Since When" on both hosts | Owner, at M0 |
+| OPEN-02 | ~~Free subdomain availability for "Since When" on both hosts~~ **Resolved 2026-12-04:** `https://since-when.pages.dev` (Cloudflare Pages project `since-when`) and `https://t-rexbytes.github.io/SinceWhen/` (GitHub Pages mirror); see `CONTENT.md` §7 | Owner, at M0 |
 
 ---
 
