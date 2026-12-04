@@ -41,8 +41,17 @@ def tag_republished(
     )
 
 
+# Owner groups of the evidence sources in the registry in use (the seed list here).
+_SEED = yaml.safe_load((CONFIG_DIR / "seed_sources.yaml").read_text(encoding="utf-8"))
+SEED_EVIDENCE_OWNERS = frozenset(
+    s["owner_group"] for s in _SEED["sources"] if s["role"] == "evidence"
+)
+
+
 def independent_count(items: Sequence[Item], lookup: Mapping[str, Item] | None = None) -> int:
-    return independence.independent_count(items, wire_credits=CREDITS, lookup=lookup)
+    return independence.independent_count(
+        items, wire_credits=CREDITS, evidence_owners=SEED_EVIDENCE_OWNERS, lookup=lookup
+    )
 
 
 def places_found(items: Sequence[Item], lookup: Mapping[str, Item] | None = None) -> int:
@@ -54,7 +63,9 @@ def place_groups(items: Sequence[Item]) -> frozenset[str]:
 
 
 def evidence_groups(items: Sequence[Item]) -> frozenset[str]:
-    return independence.evidence_groups(items, wire_credits=CREDITS)
+    return independence.evidence_groups(
+        items, wire_credits=CREDITS, evidence_owners=SEED_EVIDENCE_OWNERS
+    )
 
 
 def make(
@@ -241,6 +252,11 @@ def test_wire_story_and_three_copies_are_one_place() -> None:
     [
         ("LONDON (Reuters) - Prices rose.", "thomson-reuters"),
         ("Congress voted on Tuesday. \u2014 AP", "associated-press"),
+        ("WASHINGTON (AP) \u2014 Congress voted.", "associated-press"),
+        ("Congress voted on Tuesday. \u2013 AP", "associated-press"),
+        ("Congress voted on Tuesday. - AP", "associated-press"),
+        ("Snap-AP pairs", None),
+        ("Results - APAC region", None),
         ("Talks resumed, AFP reported.", "afp"),
         ("Plain report with no credit.", None),
         ("Reuters reported that prices rose.", None),
@@ -277,7 +293,7 @@ def test_wire_credit_groups_exist_in_the_seed_registry() -> None:
 
 def test_wire_credits_are_the_trd_list() -> None:
     texts = [credit.text for credit in GROUPING.wire_credits]
-    assert texts == ["(Reuters)", "\u2014 AP", "AFP"]
+    assert texts == ["(Reuters)", "(AP)", "\u2014 AP", "\u2013 AP", "- AP", "AFP"]
 
 
 def test_compiled_credits_match_literally() -> None:
@@ -446,6 +462,33 @@ def test_missing_original_fails_loudly() -> None:
         independent_count([copy])
 
 
+def test_dropped_original_fails_loudly() -> None:
+    original = make("orig", "bbc", kept=False)
+    copy = make("copy", "npr", minutes=5, republished_of=original.id)
+    with pytest.raises(ValueError, match="dropped"):
+        places_found([original, copy])
+    with pytest.raises(ValueError, match="dropped"):
+        independent_count([copy], lookup={original.id: original})
+
+
+def test_a_wire_no_longer_evidence_contributes_nothing() -> None:
+    """A wire demoted to discovery after the config loaded: its credits add no evidence."""
+    copy = make("copy", "cnbc", excerpt="(Reuters) - Prices rose.")
+    own = make("own", "bbc", minutes=1)
+    demoted = SEED_EVIDENCE_OWNERS - {"thomson-reuters"}
+    groups = independence.evidence_groups(
+        [copy, own], wire_credits=CREDITS, evidence_owners=demoted
+    )
+    assert groups == frozenset({"bbc"})
+    assert (
+        independence.independent_count([copy], wire_credits=CREDITS, evidence_owners=demoted) == 0
+    )
+    # Still a place (the copy counts for the wire, never for its publisher).
+    assert place_groups([copy]) == frozenset({"thomson-reuters"})
+    # With the wire still evidence, the same copy counts for it.
+    assert evidence_groups([copy, own]) == frozenset({"bbc", "thomson-reuters"})
+
+
 def test_cycle_fails_loudly() -> None:
     a = make("a", "bbc", republished_of=item_id("b"))
     b = make("b", "npr", republished_of=item_id("a"))
@@ -571,6 +614,13 @@ def test_tagging_never_adds_a_place(items: list[Item]) -> None:
     """A copy moves to its original's owner group, which is already a place."""
     tagged = tag_republished(items, similarity=by_text, threshold=THRESHOLD)
     assert place_groups(tagged) <= place_groups(items)
+
+
+@settings(max_examples=500)
+@given(items=item_lists())
+def test_tagging_never_adds_an_evidence_group(items: list[Item]) -> None:
+    tagged = tag_republished(items, similarity=by_text, threshold=THRESHOLD)
+    assert evidence_groups(tagged) <= evidence_groups(items)
 
 
 @settings(max_examples=200)

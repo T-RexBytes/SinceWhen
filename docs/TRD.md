@@ -375,6 +375,7 @@ All rules are pure functions in `pipeline/rules/`, with thresholds from `config/
 - **Republished copy:** wire credit in text (`(Reuters)`, `— AP`, `AFP`), or headline + excerpt similarity ≥ 0.92 with an earlier item → `republished_of` = earliest item; counts for the original.
 - `independent_count` = number of distinct owner groups among evidence items after merging.
 - `places_found` = distinct owner groups across discovery + evidence items.
+- **Wire credit lines** are an extendable list in `config/grouping.yaml` (`wire_credits`); besides `(Reuters)`, `— AP` and `AFP` it includes `(AP)`, `– AP` and `- AP`. More entries only make counting stricter.
 - **Copy of a discovery item** (clarification; keeps the bar strict): an evidence item that republishes a discovery item (e.g. a company blog post) counts for the discovery owner group in `places_found` only. It adds nothing to `independent_count` and does not count for its publisher either, since discovery sources never confirm (FR-SRC-02). A wire credit may name only an owner group with evidence sources (checked when `grouping.yaml` loads).
 
 ### 7.3 Grouping (`grouping.py`)

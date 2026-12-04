@@ -32,6 +32,7 @@ Dropped items (`kept = False`) never count and are never originals.
 
 import re
 from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Set as AbstractSet
 from dataclasses import dataclass
 
 from pipeline.config import WireCreditConfig
@@ -146,14 +147,16 @@ def counted_group(
     item: Item,
     known: Mapping[str, Item],
     wire_credits: Sequence[WireCredit],
-) -> tuple[str, bool]:
-    """The owner group an item counts for, and whether it may count as evidence (TRD §7.2).
+) -> tuple[str, bool, bool]:
+    """The owner group an item counts for, whether it may count as evidence, and whether the
+    group comes from a wire credit line (TRD §7.2).
 
     A copy counts for its original's owner group (following `republished_of` to the root);
     an unlinked wire copy counts for the credited wire; anything else for its own group.
     Only an evidence item whose originals are all evidence may count as evidence: a copy of a
     discovery item counts for the discovery owner group as a place and never as evidence
-    (discovery sources never confirm, FR-SRC-02).
+    (discovery sources never confirm, FR-SRC-02). A dropped original is an error: dropped
+    items are never originals.
     """
     node = item
     visited = {node.id}
@@ -167,28 +170,41 @@ def counted_group(
             )
         if original.id in visited:
             raise ValueError(f"republished_of forms a cycle at item {original.id}")
+        if not original.kept:
+            raise ValueError(
+                f"item {node.id} is a copy of {original.id}, which was dropped; "
+                "dropped items are never originals"
+            )
         visited.add(original.id)
         evidence = evidence and original.role == "evidence"
         node = original
     credited = wire_credit_group(node, wire_credits)
-    # Wire credits name evidence owner groups only (checked when the config loads).
-    return (credited if credited is not None else node.owner_group), evidence
+    if credited is not None:
+        return credited, evidence, True
+    return node.owner_group, evidence, False
 
 
 def _counted(
     items: Sequence[Item],
     lookup: Mapping[str, Item] | None,
     wire_credits: Sequence[WireCredit],
-    evidence_only: bool,
+    evidence_owners: AbstractSet[str] | None,
 ) -> frozenset[str]:
+    """Counted groups; with `evidence_owners`, only those that count as evidence."""
     _check_unique_ids(items)
     known: dict[str, Item] = dict(lookup or {})
     known.update((item.id, item) for item in items)
     groups: set[str] = set()
     for item in items:
         if item.kept:
-            group, evidence = counted_group(item, known, wire_credits)
-            if evidence or not evidence_only:
+            group, evidence, credited = counted_group(item, known, wire_credits)
+            # For evidence, a wire credit counts only if the wire is an evidence owner group in
+            # the registry in use now (config load checks only the seed list; a wire demoted
+            # to discovery later must contribute nothing).
+            counts_as_evidence = evidence and (
+                not credited or (evidence_owners is not None and group in evidence_owners)
+            )
+            if evidence_owners is None or counts_as_evidence:
                 groups.add(group)
     return frozenset(groups)
 
@@ -200,17 +216,21 @@ def place_groups(
     lookup: Mapping[str, Item] | None = None,
 ) -> frozenset[str]:
     """The owner groups the kept items count for, discovery and evidence."""
-    return _counted(items, lookup, wire_credits, evidence_only=False)
+    return _counted(items, lookup, wire_credits, None)
 
 
 def evidence_groups(
     items: Sequence[Item],
     *,
     wire_credits: Sequence[WireCredit],
+    evidence_owners: AbstractSet[str],
     lookup: Mapping[str, Item] | None = None,
 ) -> frozenset[str]:
-    """The owner groups the kept evidence items count for."""
-    return _counted(items, lookup, wire_credits, evidence_only=True)
+    """The owner groups the kept evidence items count for.
+
+    `evidence_owners` = owner groups of the evidence sources in the registry in use.
+    """
+    return _counted(items, lookup, wire_credits, evidence_owners)
 
 
 def places_found(
@@ -232,12 +252,19 @@ def independent_count(
     items: Sequence[Item],
     *,
     wire_credits: Sequence[WireCredit],
+    evidence_owners: AbstractSet[str],
     lookup: Mapping[str, Item] | None = None,
 ) -> int:
     """Distinct owner groups among evidence items, copies counted for their originals
     (TRD §7.2).
 
     For a fact, pass the items stating it: the fact is backed by this many independent
-    evidence sources (TRD §7.6). Discovery items never count.
+    evidence sources (TRD §7.6). Discovery items never count. `evidence_owners` = owner
+    groups of the evidence sources in the registry in use; a wire credit naming any other
+    group adds nothing.
     """
-    return len(evidence_groups(items, wire_credits=wire_credits, lookup=lookup))
+    return len(
+        evidence_groups(
+            items, wire_credits=wire_credits, evidence_owners=evidence_owners, lookup=lookup
+        )
+    )
