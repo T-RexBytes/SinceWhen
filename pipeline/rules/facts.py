@@ -170,13 +170,16 @@ _NUMBER_WORDS = "|".join(
         rf"(?:four|six|seven|ten|eleven|{_TEENS}|{_SCALES}|zero)ths?",
         rf"{_TENS}ieths?",
         # Multipliers and fractions ("doubling", "triples", "quadrupled", "tenfold", "halved").
-        r"doubl\w*|tripl\w*|quadrupl\w*|quintupl\w*|sextupl\w*|\w+fold|twice|thrice",
+        r"doubl\w*|tripl\w*|quadrupl\w*|quintupl\w*|sextupl\w*|septupl\w*|octupl\w*|\w+fold",
+        r"twice|thrice",
         r"half|halv\w*",
     )
 )
 _NUMBER_WORD = re.compile(rf"\b(?:{_NUMBER_WORDS})\b", re.IGNORECASE)
-# A number word right after a digit or another scale word is part of a figure ("7 billion",
-# "1 lakh crore"), which `numbers.py` reads.
+# Only a scale word right after a digit or another scale word is part of a figure ("7 billion",
+# "1 lakh crore"), which `numbers.py` reads. Any other number word after a digit is unread:
+# "Atlas 2 doubled" still keeps a Claim.
+_SCALE_WORD = re.compile(_SCALES, re.IGNORECASE)
 _SCALE_BEFORE = re.compile(
     r"(?:\d|\b(?:hundred|thousand|million|billion|trillion|lakh|lakhs))[\s-]*$", re.IGNORECASE
 )
@@ -188,7 +191,8 @@ def _has_unread_number(text: str) -> bool:
     """Whether `text` holds a number `numbers.py` does not read: a number word ("two million",
     "one"), or a token with digits that holds no figure it can parse ("1,5", "GPT-5")."""
     for match in _NUMBER_WORD.finditer(text):
-        if not _SCALE_BEFORE.search(text[: match.start()]):
+        is_scale = _SCALE_WORD.fullmatch(match.group()) is not None
+        if not (is_scale and _SCALE_BEFORE.search(text[: match.start()])):
             return True
     for match in _DIGIT_TOKEN.finditer(text):
         token = match.group().strip(_TOKEN_EDGES)
