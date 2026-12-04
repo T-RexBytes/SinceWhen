@@ -334,6 +334,14 @@ def test_rounding_that_is_not_transitive_never_confirms() -> None:
         ("Acme released Atlas 2, thrice of them", "claim"),
         ("Acme released Atlas 2, eighty of them", "claim"),
         ("Acme released Atlas 2, nineteen of them", "claim"),
+        # A number word right after a digit is unread unless it is a scale word.
+        ("Acme released Atlas 2 doubled in speed", "claim"),
+        ("Acme released Atlas 2 tripled in speed", "claim"),
+        ("Acme released Atlas 2 hundredth in line", "claim"),
+        ("Acme released Atlas 2 twentieth in line", "claim"),
+        ("Acme released Atlas 2 five times faster", "claim"),
+        ("Acme released Atlas 2, septuple of them", "claim"),
+        ("Acme released Atlas 2, octuple of them", "claim"),
     ],
 )
 def test_unread_numbers_in_quotes_block_confirmation(quote: str, label: str) -> None:
