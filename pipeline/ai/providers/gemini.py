@@ -11,9 +11,15 @@ from typing import Any
 import httpx
 from pydantic import BaseModel
 
-from pipeline.ai.base import InvalidOutput, ProviderResult, Usage, parse_model_reply
+from pipeline.ai.base import (
+    InvalidOutput,
+    ProviderRequestError,
+    ProviderResult,
+    Usage,
+    int_or_zero,
+    parse_model_reply,
+)
 from pipeline.ai.providers._http import post_json
-from pipeline.ai.providers._openai_compat import int_or_zero
 
 __all__ = ["GeminiClient"]
 
@@ -97,7 +103,9 @@ class GeminiClient:
                 if isinstance(p, dict) and isinstance(p.get("text"), str) and not p.get("thought")
             ]
         except (KeyError, IndexError, TypeError):
-            raise InvalidOutput(f"{self.name}: no candidate in reply", "", usage) from None
+            # Blocked (promptFeedback / finishReason SAFETY) or no candidates: the same input
+            # would be blocked again, so this is not repairable.
+            raise ProviderRequestError(f"{self.name}: reply blocked or has no candidates") from None
         text = "".join(texts)
         if not text.strip():
             raise InvalidOutput(f"{self.name}: reply has no text", "", usage)

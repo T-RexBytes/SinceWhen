@@ -27,7 +27,9 @@ __all__ = [
     "ProviderTimeout",
     "ProviderUnavailable",
     "RateLimited",
+    "ResponseTooLarge",
     "Usage",
+    "int_or_zero",
     "keep_rate_limit_headers",
     "parse_model_reply",
 ]
@@ -76,13 +78,24 @@ class Provider(Protocol):
 class RateLimited(ProviderError):  # noqa: N818 (TRD §3.3 style)
     """HTTP 429. `retry_after` is the provider's `retry-after` in seconds, if it sent one."""
 
-    def __init__(self, message: str, retry_after: float | None = None) -> None:
+    def __init__(
+        self,
+        message: str,
+        retry_after: float | None = None,
+        headers: Mapping[str, str] | None = None,
+    ) -> None:
         super().__init__(message)
         self.retry_after = retry_after
+        # Lower-cased `retry-after` / `x-ratelimit-*` headers of the 429 reply (quota, reset).
+        self.headers: Mapping[str, str] = headers if headers is not None else _EMPTY
 
 
 class ProviderUnavailable(ProviderError):  # noqa: N818 (TRD §3.3 style)
     """HTTP 5xx or a connection failure: retry, then the next provider."""
+
+
+class ResponseTooLarge(ProviderUnavailable):
+    """The reply body passed the size cap. Not repairable: a repeat would be as large."""
 
 
 class ProviderTimeout(ProviderError):  # noqa: N818 (TRD §3.3 style)
@@ -109,6 +122,11 @@ class InvalidOutput(ProviderError):  # noqa: N818 (TRD §3.3 style)
         self.message = message
         self.raw_text = raw_text
         self.usage = usage if usage is not None else Usage()
+
+
+def int_or_zero(value: object) -> int:
+    """A positive int from a provider's usage field; 0 for anything else."""
+    return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else 0
 
 
 def keep_rate_limit_headers(headers: Mapping[str, str]) -> Mapping[str, str]:

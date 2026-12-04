@@ -15,6 +15,7 @@ from pipeline.ai.base import (
     ProviderTimeout,
     ProviderUnavailable,
     RateLimited,
+    ResponseTooLarge,
     Usage,
     keep_rate_limit_headers,
     parse_model_reply,
@@ -100,7 +101,12 @@ def make_gemini(handler: Handler, **kw: Any) -> tuple[GeminiClient, list[httpx.R
 
 def make_workers(handler: Handler, **kw: Any) -> tuple[WorkersAiClient, list[httpx.Request]]:
     client, seen = http(handler)
-    return WorkersAiClient(api_token=KEY, account_id="acct123", client=client, **kw), seen
+    return WorkersAiClient(
+        api_token=KEY,
+        base_url="https://api.cloudflare.com/client/v4/accounts/acct123/ai",
+        client=client,
+        **kw,
+    ), seen
 
 
 Maker = Callable[..., tuple[Any, list[httpx.Request]]]
@@ -163,6 +169,21 @@ def test_429_maps_to_rate_limited(
     with pytest.raises(RateLimited) as caught:
         call(provider)
     assert caught.value.retry_after == expected
+    assert dict(caught.value.headers) == {k.lower(): v for k, v in headers.items()}
+
+
+def test_rate_limited_keeps_only_quota_headers() -> None:
+    provider, _ = make_groq(
+        json_response(
+            {},
+            429,
+            {"retry-after": "5", "x-ratelimit-reset-tokens": "1s", "set-cookie": "a=b"},
+        )
+    )
+    with pytest.raises(RateLimited) as caught:
+        call(provider)
+    assert dict(caught.value.headers) == {"retry-after": "5", "x-ratelimit-reset-tokens": "1s"}
+    assert dict(RateLimited("x").headers) == {}
 
 
 @EACH
@@ -212,7 +233,13 @@ def test_connection_failure_maps_to_unavailable(which: str) -> None:
 def test_envelope_garbage_is_invalid_output(which: str, body: bytes) -> None:
     make, _ = MAKERS[which]
     provider, _ = make(lambda _r: httpx.Response(200, content=body))
-    with pytest.raises(InvalidOutput):
+    # Gemini without candidates is "blocked or empty", which is not repairable.
+    expected = (
+        ProviderRequestError
+        if which == "gemini" and body != b"<html>nope</html>"
+        else InvalidOutput
+    )
+    with pytest.raises(expected):
         call(provider)
 
 
@@ -241,7 +268,19 @@ def test_schema_invalid_json(which: str) -> None:
 def test_oversize_body_is_rejected(which: str) -> None:
     make, reply = MAKERS[which]
     provider, _ = make(json_response(reply("x" * 5000)), max_response_bytes=1000)
-    with pytest.raises(InvalidOutput, match="larger than 1000"):
+    with pytest.raises(ResponseTooLarge, match="larger than 1000") as caught:
+        call(provider)
+    assert isinstance(caught.value, ProviderUnavailable)
+    assert not isinstance(caught.value, InvalidOutput)  # the repair step must not retry it
+
+
+@EACH
+def test_oversize_content_length_is_rejected_early(which: str) -> None:
+    make, reply = MAKERS[which]
+    provider, _ = make(
+        json_response(reply(), headers={"content-length": "999999"}), max_response_bytes=1000
+    )
+    with pytest.raises(ResponseTooLarge):
         call(provider)
 
 
@@ -349,12 +388,21 @@ def test_gemma_folds_system_into_user_and_skips_json_mode() -> None:
     [
         {"candidates": []},
         {"promptFeedback": {"blockReason": "SAFETY"}},
-        {"candidates": [{"content": {"parts": [{"text": " "}]}}]},
+        {"candidates": [{"finishReason": "SAFETY"}]},
     ],
 )
-def test_gemini_reply_without_text(payload: dict[str, Any]) -> None:
+def test_gemini_blocked_reply_is_not_repairable(payload: dict[str, Any]) -> None:
     provider, _ = make_gemini(json_response(payload))
-    with pytest.raises(InvalidOutput):
+    with pytest.raises(ProviderRequestError, match="blocked") as caught:
+        call(provider)
+    assert not isinstance(caught.value, InvalidOutput)
+
+
+def test_gemini_empty_text_is_invalid_output() -> None:
+    provider, _ = make_gemini(
+        json_response({"candidates": [{"content": {"parts": [{"text": " "}]}}]})
+    )
+    with pytest.raises(InvalidOutput, match="no text"):
         call(provider)
 
 
@@ -411,10 +459,38 @@ def test_header_filter_and_retry_after() -> None:
     kept = keep_rate_limit_headers({"Retry-After": "3", "X-RateLimit-A": "1", "Authorization": "x"})
     assert dict(kept) == {"retry-after": "3", "x-ratelimit-a": "1"}
     assert retry_after_seconds("-4") is None
+    for bad in ("inf", "-inf", "nan", "-5", "", "soon", None):
+        assert retry_after_seconds(bad) is None
+    assert retry_after_seconds("99999999999") == 3600.0
+    assert retry_after_seconds("3600") == 3600.0
     assert retry_after_seconds(" 4 ") == 4.0
 
 
 # ---- config and factory ----------------------------------------------------------------------
+
+
+def test_factory_passes_configured_native_base_urls() -> None:
+    config = load_config().providers
+    assert config.providers["gemini"].base_url == "https://generativelanguage.googleapis.com/v1beta"
+    assert config.providers["workers_ai"].base_url == (
+        "https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai"
+    )
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json=gemini_reply())
+
+    env = {"GEMINI_API_KEY": KEY}
+    built = build_providers(config, env, httpx.Client(transport=httpx.MockTransport(handler)))
+    built.get("gemini").complete("gemini-x", "s", "u", Verdict, 0.0, 10)
+    assert seen[0].url.host == "generativelanguage.googleapis.com"
+    seen.clear()
+    full = {"GEMINI_API_KEY": KEY, "CF_AI_TOKEN": KEY, "CF_ACCOUNT_ID": "acct9"}
+    workers = build_providers(config, full, httpx.Client(transport=httpx.MockTransport(handler)))
+    with pytest.raises(InvalidOutput):  # the Gemini-shaped reply is not a Workers AI envelope
+        workers.get("workers_ai").complete("@cf/m", "s", "u", Verdict, 0.0, 10)
+    assert seen[0].url.path == "/client/v4/accounts/acct9/ai/run/@cf/m"
 
 
 def test_providers_config_has_timeout_default_and_body_cap() -> None:

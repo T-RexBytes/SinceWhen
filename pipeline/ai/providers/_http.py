@@ -4,6 +4,7 @@ Provider replies are untrusted input: the body is read in chunks and refused pas
 """
 
 import json
+import math
 import time
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -17,8 +18,11 @@ from pipeline.ai.base import (
     ProviderTimeout,
     ProviderUnavailable,
     RateLimited,
+    ResponseTooLarge,
     keep_rate_limit_headers,
 )
+
+MAX_RETRY_AFTER_S = 3600.0
 
 __all__ = ["HttpReply", "post_json", "retry_after_seconds"]
 
@@ -31,14 +35,16 @@ class HttpReply:
 
 
 def retry_after_seconds(value: str | None) -> float | None:
-    """`retry-after` as seconds; None if absent or not a non-negative number."""
+    """`retry-after` as seconds; None if absent, not finite, negative; capped at 3600."""
     if value is None:
         return None
     try:
         seconds = float(value.strip())
     except ValueError:
         return None
-    return seconds if seconds >= 0 else None
+    if not math.isfinite(seconds) or seconds < 0:
+        return None
+    return min(seconds, MAX_RETRY_AFTER_S)
 
 
 def post_json(
@@ -50,7 +56,10 @@ def post_json(
     timeout_s: float,
     max_bytes: int,
 ) -> HttpReply:
-    """POST `body` as JSON once. Returns the decoded JSON body or raises a typed error."""
+    """POST `body` as JSON once. Returns the decoded JSON body or raises a typed error.
+
+    `timeout_s` is httpx's per-phase timeout (connect, write, each read), not total wall time.
+    """
     started = time.monotonic()
     chunks: list[bytes] = []
     size = 0
@@ -64,15 +73,19 @@ def post_json(
                 raise RateLimited(
                     f"{provider}: rate limited (HTTP 429)",
                     retry_after_seconds(reply_headers.get("retry-after")),
+                    keep_rate_limit_headers(reply_headers),
                 )
             if status >= 500:
                 raise ProviderUnavailable(f"{provider}: server error (HTTP {status})")
             if status >= 400:
                 raise ProviderRequestError(f"{provider}: request refused (HTTP {status})")
+            declared = reply_headers.get("content-length", "")
+            if declared.isdigit() and int(declared) > max_bytes:
+                raise ResponseTooLarge(f"{provider}: reply larger than {max_bytes} bytes")
             for chunk in response.iter_bytes():
                 size += len(chunk)
                 if size > max_bytes:
-                    raise InvalidOutput(f"{provider}: reply larger than {max_bytes} bytes")
+                    raise ResponseTooLarge(f"{provider}: reply larger than {max_bytes} bytes")
                 chunks.append(chunk)
     except httpx.TimeoutException:
         raise ProviderTimeout(f"{provider}: call timed out after {timeout_s:g}s") from None

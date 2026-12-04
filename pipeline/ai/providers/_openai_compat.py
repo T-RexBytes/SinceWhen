@@ -8,14 +8,10 @@ from typing import Any
 import httpx
 from pydantic import BaseModel
 
-from pipeline.ai.base import InvalidOutput, ProviderResult, Usage, parse_model_reply
+from pipeline.ai.base import InvalidOutput, ProviderResult, Usage, int_or_zero, parse_model_reply
 from pipeline.ai.providers._http import post_json
 
-__all__ = ["OpenAICompatClient", "int_or_zero"]
-
-
-def int_or_zero(value: object) -> int:
-    return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else 0
+__all__ = ["OpenAICompatClient"]
 
 
 class OpenAICompatClient:

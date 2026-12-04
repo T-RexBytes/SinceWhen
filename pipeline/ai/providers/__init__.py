@@ -1,5 +1,6 @@
 """One client per free AI provider (TRD §6.1), and the factory that builds them from config."""
 
+import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 
@@ -28,8 +29,14 @@ class ProviderSet:
         raise ProviderNotConfigured(self.unavailable.get(name, f"{name}: unknown provider"))
 
 
+def _fill(base_url: str, env: Mapping[str, str]) -> str:
+    """Fill `{SECRET_NAME}` placeholders from the environment (config checks the names)."""
+    return re.sub(r"\{([^}]*)\}", lambda m: env[m.group(1)], base_url)
+
+
 def _gemini(cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client) -> Provider:
     return GeminiClient(
+        base_url=cfg.base_url,
         api_key=env[cfg.secrets[0]],
         client=http,
         timeout_s=cfg.timeout_s,
@@ -49,8 +56,8 @@ def _groq(cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client) -> Pr
 
 def _workers_ai(cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client) -> Provider:
     return WorkersAiClient(
+        base_url=_fill(cfg.base_url, env),
         api_token=env[cfg.secrets[0]],
-        account_id=env[cfg.secrets[1]],
         client=http,
         timeout_s=cfg.timeout_s,
         max_response_bytes=cfg.max_response_bytes,

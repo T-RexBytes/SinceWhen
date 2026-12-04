@@ -1,4 +1,6 @@
-"""Cloudflare Workers AI client (TRD §6.1): `ai/run/{model}` with a messages body.
+"""Cloudflare Workers AI client (TRD §6.1): `{base_url}/run/{model}` with a messages body.
+
+`base_url` is `.../accounts/<account id>/ai`, with the account id already filled in by the factory.
 
 Envelope: `{"success", "result": {"response": str | object, "usage": {...}}, "errors": [...]}`.
 In JSON mode `response` may already be a parsed object, so both forms are handled.
@@ -10,13 +12,10 @@ from typing import Any
 import httpx
 from pydantic import BaseModel
 
-from pipeline.ai.base import InvalidOutput, ProviderResult, Usage, parse_model_reply
+from pipeline.ai.base import InvalidOutput, ProviderResult, Usage, int_or_zero, parse_model_reply
 from pipeline.ai.providers._http import post_json
-from pipeline.ai.providers._openai_compat import int_or_zero
 
 __all__ = ["WorkersAiClient"]
-
-DEFAULT_BASE_URL = "https://api.cloudflare.com/client/v4"
 
 
 class WorkersAiClient:
@@ -26,15 +25,13 @@ class WorkersAiClient:
         self,
         *,
         api_token: str,
-        account_id: str,
         client: httpx.Client,
-        base_url: str = DEFAULT_BASE_URL,
+        base_url: str,
         timeout_s: float = 60.0,
         max_response_bytes: int = 1_000_000,
     ) -> None:
         self._base = base_url.rstrip("/")
         self._token = api_token
-        self._account = account_id
         self._client = client
         self._timeout_s = timeout_s
         self._max_bytes = max_response_bytes
@@ -63,7 +60,7 @@ class WorkersAiClient:
         reply = post_json(
             self._client,
             self.name,
-            f"{self._base}/accounts/{self._account}/ai/run/{model}",
+            f"{self._base}/run/{model}",
             {"Authorization": f"Bearer {self._token}"},
             body,
             self._timeout_s,

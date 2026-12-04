@@ -8,8 +8,11 @@
 # model names must end in ":free" (checked when this file loads).
 #
 # `secrets` are the NAMES of GitHub Actions secrets or environment variables (TRD §14),
-# never their values. `{NAME}` in a base_url is filled from that secret at run time.
-# Base URLs are the providers' OpenAI-compatible endpoints; check them at setup.
+# never their values.
+# `{NAME}` in a base_url is filled from that secret at run time.
+# Base URLs: Gemini and Workers AI use their native APIs (the client adds `/models/{model}:generateContent`
+# or `/run/{model}`); Groq and OpenRouter use their OpenAI-compatible
+# endpoints (the client adds `/chat/completions`). Check them at setup.
 #
 # `resets_at`: the clock time and IANA zone at which the provider's daily limits reset.
 #   Gemini resets at midnight America/Los_Angeles (13:30 IST; 12:30 IST in US summer time).
@@ -24,7 +27,7 @@
 
 providers:
   gemini:
-    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    base_url: https://generativelanguage.googleapis.com/v1beta
     secrets: [GEMINI_API_KEY]
     resets_at: {time: "00:00", tz: America/Los_Angeles}
     edition_share: 0.5
@@ -38,7 +41,7 @@ providers:
     timeout_s: 60
     max_response_bytes: 1000000
   workers_ai:
-    base_url: https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai/v1
+    base_url: https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai
     secrets: [CF_AI_TOKEN, CF_ACCOUNT_ID]
     resets_at: {time: "00:00", tz: UTC}
     edition_share: 0.5
