@@ -43,6 +43,24 @@ result = ctx.ai.run(job="write_story", vars={...}, exclude_providers={"gemini"} 
 - **Output handling** (`pipeline/ai/output.py`, TRD §6.3): `run_prompt(provider, model, prompt, values, wire_schema=..., full_schema=..., decode=...)` calls once; on `InvalidOutput` (or a reply that fails `decode` or the full schema) it makes exactly ONE repair call to the same provider and model: the same system and user text plus a fixed instruction (`REPAIR_INSTRUCTION`) holding the field-path error and the previous reply (first 4,000 characters). Still invalid raises `InvalidOutput` with the usage of both calls added up. Every other `ProviderError` propagates with no repair. `PromptRun.usages` has one `Usage` per call: record all of them in the ledger (repair calls count against quota). When a call raises a non-invalid `ProviderError` after an earlier call was spent (for example the repair call is rate limited), `usages_of(exc)` returns the usage already spent (the failed call itself is not included); the router adds it to the ledger. The repair prompt carries field paths and pydantic error types only, never validator messages.
 - **Decoder:** `make_decoder(keymap)` maps short keys to full ones: `{"y": "has_new_facts", "n": K("new_fact_ids", fill=[]), "x": K("problems", sub={...}, fill=[])}`. A dotted full name nests (`brief.what`), `sub` decodes an object or each object of a list, an omitted key gets `fill` (null by default), an unknown short key raises `DecodeError`. Per-job maps come with the prompts (T-M2-05).
 
+### Router (T-M2-03)
+- **API** (`pipeline/ai/router.py`): `Router(config.providers, provider_set, jobs, *, gate, clock, monotonic, sleep, log)`; `router.run(job, vars, *, exclude_providers=None, exclude_makers=None) -> RunOutcome(output, job, provider, slot, model, maker, usages, calls)` (`.usage` sums `usages`). `output` is the decoded, validated full form. A7 keeps `slot` and `maker` for A8's exclusions. `jobs` is a plain mapping job -> `JobSpec(prompt, wire_schema, full_schema, decode)`; tests fill it with test specs, the eight real specs come with the prompts (T-M2-05). `AiRouter` in `pipeline/context.py` has `run(...)` and `set_step_deadline(deadline)`; the orchestrator calls the latter with `ctx.step_deadline` at the start of each step.
+- **Selection:** walk the chain from config. A slot is skipped, with no call, when its model is not chosen, its provider has no client (missing key), its provider or its maker is excluded (FR-AI-02: both, so a model by the writer's maker on another host is skipped), or the quota gate says no. Each skip is logged (`ai.skip`).
+- **QuotaGate** (`pipeline/ai/gate.py`; the Quota Ledger, T-M2-04, implements it): `allows(slot, est_input_tokens, est_output_tokens) -> bool` before a slot is tried (estimates: prompt characters / 4, and the prompt's `max_output_tokens`), and `record(slot, usage, *, kind)` after EVERY provider call, `kind` one of `call` (first call), `retry` (repeat after 429/5xx/timeout) or `repair` (the one repair call). A failed call is recorded too, with zero tokens (a 429 carries its rate-limit headers in `usage`). `UnlimitedGate` and `InMemoryGate` are for tests and dry runs.
+- **Pacing** (`pipeline/ai/pacing.py`): a token bucket per slot for requests (rpm) and tokens (tpm), full at start, refilled continuously; a null limit means no bucket. Every provider call, retries and repairs included, waits for room first; the estimate is corrected when the real usage is known. The clock and sleeper are injected.
+- **Retries:**
+
+| Failure | Router action |
+|---|---|
+| 429 | wait `retry-after` once if it is at most 20 s, then retry; a second 429, a longer or missing `retry-after`: next slot |
+| 5xx, connection failure, timeout | retry after 1 s, then after 4 s; then next slot |
+| request error (4xx), not configured, reply too large | next slot, no retry |
+| invalid output | one repair call (T-M2-02); still invalid: next slot |
+| any wait that would reach the step deadline | no wait: next slot |
+
+- **Exhaustion:** nothing left raises `DeadlineReached` if the step deadline cut anything short, else `ProviderError` if a call failed, else `QuotaExhausted` (every slot was skipped: model not chosen, no key, excluded, quota). The message lists `slot: reason` for each slot, never keys, replies or prompt text. A step deadline already passed raises `DeadlineReached` before any call.
+- **Logs:** one `ai.attempt` line per attempt (job, slot, attempt, outcome, latency_ms, input and output tokens, provider calls) plus `ai.skip` and `ai.exhausted`; no prompt or reply text.
+
 Exact models, makers and limits are set in `config/providers.yaml` at setup (the strongest available on each free tier).
 
 ## Job-to-pool routing (default chains, `providers.yaml`)
