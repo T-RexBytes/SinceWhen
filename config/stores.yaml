@@ -1,0 +1,10 @@
+# Size bounds a store file must meet before a write is swapped in, and on every read
+# (TRD §10.2, FR-BAK-01). A file outside them is treated as corrupt (TRD §10.4).
+# Retention (7 days) is `retention_days` in schedule.yaml.
+
+# The Source Registry must hold at least this many sources; a smaller one is rejected and
+# the current registry stays in use.
+registry_min_sources: 10
+
+# An edition file (archive/editions/<key>.json) may be at most this many bytes (2 MB).
+edition_max_bytes: 2000000
