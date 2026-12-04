@@ -6,7 +6,7 @@
 | **Implements** | FR-STW-01, FR-STW-02, FR-STW-03, FR-SRC-01, FR-SRC-03, FR-SRC-06, FR-SRC-07 |
 | **Refs** | PF §7, §13.5 · AR §9 · TRD §4.1, §9.3 · `SOURCES.md` · `PROMPTS.md` §8 |
 | **Code** | `pipeline/steward/steward.py` |
-| **Tasks** | T-M1-06, T-M5-04 |
+| **Tasks** | T-M1-06, T-M1-22, T-M5-04 |
 
 ## Purpose
 Keep the Source Registry healthy without anyone curating it by hand.

@@ -563,6 +563,7 @@ Artifacts are kept for 1 day. That's enough for any resume within the same editi
 
 - The `production` environment allows only `main` to use its secrets (TRD §9.1).
 - Secrets are never logged and never reach the site.
+- `main` is protected by a ruleset: pull requests only, with `ci` and `secret-scan` required and the branch up to date. `secret-scan.yml` runs gitleaks (pinned, checksum-verified) over the history plus `.github/scripts/check_workflows.py` (TRD §9.5).
 - Workflows triggered by pull requests from forks get no secrets. The build workflow never runs on pull requests.
 - Checkpoint artifacts are downloadable by any signed-in GitHub user, so they hold no secrets, prompts or full article text (§5.2).
 - All feed and page content is treated as **untrusted input**: HTTPS only, size caps, XML entity declarations rejected, links limited to http(s), all text HTML-escaped when shown.

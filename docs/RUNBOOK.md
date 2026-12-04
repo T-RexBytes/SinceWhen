@@ -27,10 +27,11 @@ Use **one account per service**. Never create extra accounts to get more free qu
 Work through in order. Each line is a box to tick.
 
 ### 2.1 Repository
-- [ ] Repository is **public** (Actions is only free on standard runners in public repos)
+- [x] Repository is **public** (Actions is only free on standard runners in public repos)
 - [ ] Settings → Actions → General: allow GitHub Actions; workflow permissions *Read and write*
+- [x] Settings → Rules: `main` is protected by a ruleset: changes only through pull requests, required checks `ci` and `secret-scan`, branch up to date before merge
 - [x] Settings → Pages: Source = *GitHub Actions* (mirror host): `https://t-rexbytes.github.io/SinceWhen/`
-- [ ] Create the `data` branch (an agent does this in T-M0-06): an orphan branch holding exactly the files in `fixtures/stores/empty/`. The registry is not there yet; the Steward's setup run (§2.5) writes it
+- [x] Create the `data` branch (done in T-M0-06): an orphan branch holding exactly the files in `fixtures/stores/empty/`. The registry is not there yet; the Steward's setup run (§2.5) writes it
 
 ### 2.2 Cloudflare
 - [x] Create a Pages project (direct upload). Done: project `since-when`, `https://since-when.pages.dev`, recorded in `CONTENT.md` §7 (closes OPEN-02)
