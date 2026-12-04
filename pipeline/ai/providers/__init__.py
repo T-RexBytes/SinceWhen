@@ -9,6 +9,7 @@ import httpx
 from pipeline.ai.base import Provider, ProviderNotConfigured
 from pipeline.ai.providers.gemini import GeminiClient
 from pipeline.ai.providers.groq import GroqClient
+from pipeline.ai.providers.openrouter import OpenRouterClient
 from pipeline.ai.providers.workers_ai import WorkersAiClient
 from pipeline.config import Provider as ProviderConfig
 from pipeline.config import ProvidersConfig
@@ -54,6 +55,16 @@ def _groq(cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client) -> Pr
     )
 
 
+def _openrouter(cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client) -> Provider:
+    return OpenRouterClient(
+        base_url=cfg.base_url,
+        api_key=env[cfg.secrets[0]],
+        client=http,
+        timeout_s=cfg.timeout_s,
+        max_response_bytes=cfg.max_response_bytes,
+    )
+
+
 def _workers_ai(cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client) -> Provider:
     return WorkersAiClient(
         base_url=_fill(cfg.base_url, env),
@@ -64,10 +75,10 @@ def _workers_ai(cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client)
     )
 
 
-# OpenRouter is added by T-M2-14.
 _BUILDERS: dict[str, Callable[[ProviderConfig, Mapping[str, str], httpx.Client], Provider]] = {
     "gemini": _gemini,
     "groq": _groq,
+    "openrouter": _openrouter,
     "workers_ai": _workers_ai,
 }
 

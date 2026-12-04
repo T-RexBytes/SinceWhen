@@ -34,6 +34,7 @@ from pipeline.ai.providers.fake import (
 )
 from pipeline.ai.providers.gemini import GeminiClient
 from pipeline.ai.providers.groq import GroqClient
+from pipeline.ai.providers.openrouter import OpenRouterClient
 from pipeline.ai.providers.workers_ai import WorkersAiClient
 from pipeline.config import ConfigError, load_config
 
@@ -509,7 +510,7 @@ def test_factory_builds_available_and_names_missing_variables() -> None:
     assert "GROQ_API_KEY" in built.unavailable["groq"]
     assert "CF_ACCOUNT_ID" in built.unavailable["workers_ai"]
     assert KEY not in "".join(built.unavailable.values())
-    assert "no client implemented" in built.unavailable["openrouter"]
+    assert "OPENROUTER_API_KEY" in built.unavailable["openrouter"]
     assert built.get("gemini").name == "gemini"
     with pytest.raises(ProviderNotConfigured, match="GROQ_API_KEY"):
         built.get("groq")
@@ -519,9 +520,16 @@ def test_factory_builds_available_and_names_missing_variables() -> None:
 
 def test_factory_builds_every_client_with_all_secrets() -> None:
     config = load_config().providers
-    env = {"GEMINI_API_KEY": KEY, "GROQ_API_KEY": KEY, "CF_AI_TOKEN": KEY, "CF_ACCOUNT_ID": "a"}
+    env = {
+        "GEMINI_API_KEY": KEY,
+        "GROQ_API_KEY": KEY,
+        "OPENROUTER_API_KEY": KEY,
+        "CF_AI_TOKEN": KEY,
+        "CF_ACCOUNT_ID": "a",
+    }
     built = build_providers(config, env, http(json_response({}))[0])
-    assert set(built.providers) == {"gemini", "groq", "workers_ai"}
+    assert set(built.providers) == {"gemini", "groq", "openrouter", "workers_ai"}
+    assert isinstance(built.providers["openrouter"], OpenRouterClient)
     assert isinstance(built.providers["groq"], GroqClient)
 
 
