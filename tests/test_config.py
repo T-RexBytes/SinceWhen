@@ -105,6 +105,8 @@ def test_budget_caps_match_design() -> None:
     assert not switches.tiebreak_and_new_facts
     assert not switches.short_writer_context
     assert not budget.near_duplicate_paragraphs.enabled
+    assert budget.paragraph_dedupe.enabled  # on by default; the eval harness must confirm it
+    assert budget.max_facts_per_story == 12
     assert budget.active_caps == budget.edition_caps
 
 
@@ -136,10 +138,15 @@ def test_provider_resets_and_edition_shares() -> None:
 
 def test_every_writer_has_an_independent_reviewer() -> None:
     providers = load_config().providers
+    checked = 0
     for writer in providers.chains.write_story:
+        if providers.models[writer].maker is None:
+            continue  # not chosen yet: never called
         reviewers = [r for r in providers.chains.review_story if providers.independent(writer, r)]
         assert reviewers, writer
         assert all(r.split("/")[0] != writer.split("/")[0] for r in reviewers)
+        checked += 1
+    assert checked >= 3
 
 
 def test_independence_compares_provider_and_maker() -> None:
@@ -151,6 +158,15 @@ def test_independence_compares_provider_and_maker() -> None:
     swapped = providers.model_copy(update={"models": providers.models | {"openrouter/main": named}})
     assert not swapped.independent("groq/gpt-oss-120b", "openrouter/main")
     assert swapped.independent("gemini/flash", "openrouter/main")
+
+
+def test_unknown_maker_is_not_independent() -> None:
+    providers = load_config().providers
+    assert providers.models["workers_ai/main"].maker is None
+    # An unchosen reviewer, or an unchosen writer, can never be shown to be independent.
+    assert not providers.independent("gemini/flash", "workers_ai/main")
+    assert not providers.independent("workers_ai/main", "gemini/flash")
+    assert not providers.independent("openrouter/main", "workers_ai/main")
 
 
 def test_unset_models_are_listed() -> None:
@@ -491,6 +507,9 @@ INVALID_CASES = [
         ["near_duplicate_paragraphs.similarity"],
     ),
     ("budget.yaml", set_(("max_facts_per_story",), 0), ["max_facts_per_story"]),
+    ("budget.yaml", set_(("max_facts_per_story",), 26), ["max_facts_per_story"]),
+    ("budget.yaml", del_(("paragraph_dedupe",)), ["paragraph_dedupe", "Field required"]),
+    ("budget.yaml", set_(("paragraph_dedupe", "enabled"), "yes"), ["paragraph_dedupe.enabled"]),
     ("budget.yaml", set_(("ladder", "safety_factor"), 1.5), ["ladder.safety_factor"]),
     (
         "budget.yaml",

@@ -26,16 +26,17 @@ For each candidate:
 5. **Print** if `places_found ≥ 2` **and** `verified`; else **Forming**.
 
 ## Part 2: facts (only for stories that will be shown)
-The bar (Part 1) is decided for every candidate. AI work is done only for stories that will actually be shown, which is exact: a story that cannot place is never shown, so skipping its extraction changes nothing (TRD §6.7). This answers whether **Forming** stories are extracted: yes, but only the ones that make the Forming cap.
+The bar (Part 1) is decided for every candidate. AI work is done only for stories that will actually be shown. This is exact (TRD §6.7 item 5): a story that cannot place in any section is never shown, so skipping its extraction changes nothing. This answers whether **Forming** stories are extracted: yes, but only the ones that make the Forming cap.
 
 0. **Select** (before any fetch or AI call):
    - **Unchanged repeat:** a returning story whose source-article set and article-text hashes equal the stored edition's reuses the stored facts: no `extract_facts` call (and A5 makes no `new_facts` call). The hashes come from the stored edition; missing or different hashes take the normal path.
-   - **Score bounds:** `confirmed_facts` is the only AI-dependent score input (TRD §7.7). For each story compute the score with `confirmed_facts = 0` (lower bound) and with `confirmed_facts = max_facts_per_story` (upper bound, `budget.yaml`). Extract only for a story whose upper bound can still reach a shown slot under the Trending cap, the section caps and the Forming cap, taking ties and Trending removal into account (when unsure, extract). A story with fewer than 2 independent owner groups cannot have Confirmed facts, so its bounds are equal.
+   - **Score bounds:** `confirmed_facts` is the only AI-dependent score input (TRD §7.7), and A4 truncates the `extract_facts` output to `max_facts_per_story` (`budget.yaml`, most important first), which is what makes the bound sound. For each story compute the score with `confirmed_facts = 0` (lower bound) and with `confirmed_facts = max_facts_per_story` (upper bound). **Update stories:** facts already stored or reused count toward the bound, so the upper bound is the stored count plus `max_facts_per_story`, and a reused repeat has exactly its stored count. Extract only for a story whose upper bound can still reach a shown slot under the Trending cap, the section caps and the Forming cap, taking ties and Trending removal into account (when unsure, extract). A story with no stored facts and fewer than 2 independent owner groups cannot have Confirmed facts, so its bounds are equal.
+   - **Unresolved section ties:** the section is AI-dependent when the rules leave a tie that only `section_tiebreak` resolves. For such a story compute the bounds across **every candidate section** and extract if the story could place in **any** of them; skip only if its upper bound cannot reach a shown slot in all of them.
    - **Forming:** a Forming story always has fewer than 2 independent owner groups, so its score is fixed. Rank Forming stories first, then extract for the top `forming_cap` only.
 1. **Article text:** for each evidence item (one per owner group, preferring tier 1, then earliest), fetch the page if robots.txt allows; extract main text with trafilatura. Paywalled or blocked → use headline + excerpt only (FR-SRC-09).
-2. **Relevant paragraphs:** split into paragraphs; rank by embedding similarity to the event hint; **remove identical or normalised-identical paragraphs across the sources** (wire copies, press releases), keeping a provenance list of every source that had each; keep the top paragraphs up to ~2,500 tokens total (`paragraph_token_budget`). Near-duplicates by local embeddings are removed too only if `near_duplicate_paragraphs.enabled` (default off; turned on only after the eval harness shows no change).
-3. **Extract:** `extract_facts` AI job. AI unavailable → no extracted facts (story still printable; A8 uses plain fallback).
-4. **Match back (FR-BAR-07):** each `stated_by.quote` must appear in that source's text (whitespace- and quote-normalised). A quote from a de-duplicated paragraph is matched against **every** source in its provenance list, so labels and independence are the same as without de-duplication. Unmatched quotes are removed; a fact with no matched quote is discarded. Entities and numbers in the fact text must appear in at least one matched quote.
+2. **Relevant paragraphs:** split into paragraphs; rank by embedding similarity to the event hint; **if `paragraph_dedupe.enabled` (default on), remove identical or normalised-identical paragraphs across the sources** (wire copies, press releases), keeping a provenance list of every source that had each; keep the top paragraphs up to ~2,500 tokens total (`paragraph_token_budget`). Near-duplicates by local embeddings are removed too only if `near_duplicate_paragraphs.enabled` (default off; turned on only after the eval harness shows no loss of text quality).
+3. **Extract:** `extract_facts` AI job; **truncate the result to `max_facts_per_story`** facts (the prompt asks for no more; extra facts are dropped, least important last). AI unavailable → no extracted facts (story still printable; A8 uses plain fallback).
+4. **Match back (FR-BAR-07):** each `stated_by.quote` must appear in that source's text (whitespace- and quote-normalised). A quote from a de-duplicated paragraph is matched against **every** source in its provenance list. The labelling rules are unchanged, but this can credit more sources to a fact than the un-deduplicated run did, because the freed paragraph budget changes what the model sees (so deduplication is evaluated, not exact: TRD §6.7 item 3). Unmatched quotes are removed; a fact with no matched quote is discarded. Entities and numbers in the fact text must appear in at least one matched quote.
 5. **Normalise numbers** with `rules/numbers.py`.
 6. **Label (TRD §7.6):**
    - **confirmed:** matched quotes from ≥ 2 distinct evidence owner groups, numbers equal
@@ -63,13 +64,15 @@ The bar (Part 1) is decided for every candidate. AI work is done only for storie
 | AI-invented fact with no matching quote | Discarded |
 | Paywalled source: fact only behind paywall | Not confirmed from it |
 | robots.txt disallows | Page not fetched |
-| Same paragraph in 3 sources | Sent once; the fact is matched to all 3; labels equal the un-deduplicated result |
+| Same paragraph in 3 sources | Sent once (dedupe on); the fact is matched to all 3; Print/Forming decisions and independence rules unchanged |
+| Fact list longer than `max_facts_per_story` | Truncated to the cap before match-back |
+| Update story with stored facts; section tie that could go either way | Upper bound includes the stored facts; bounds are computed in every candidate section |
 | Story whose best possible score cannot reach a shown slot | No `extract_facts` call; layout identical to extracting for every story |
 | Forming story outside the top 5 | No `extract_facts` call |
 | Unchanged repeat (same articles and hashes) | Stored facts reused; no call |
 
 ## Done when
-Every fixture above passes with AI **on and off**, and the Print/Forming decisions are identical at every quality level. The layout and published text are identical with the exact savings on and off (TRD §6.7).
+Every fixture above passes with AI **on and off**, and the Print/Forming decisions are identical at every quality level. The layout is identical with the savings on and off, and the published text is identical with the exact savings (TRD §6.7 items 1, 2, 5, 6) on and off. Paragraph dedupe (item 3) keeps the bar and layout identical, and the eval harness (T-M2-18) checks its effect on text quality.
 
 ## Don't
 - Let AI output influence Print/Forming

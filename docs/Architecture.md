@@ -297,7 +297,7 @@ When every pool in a chain is out, the quality ladder steps down (§5.4). Exact 
 
 ### 7.1 Estimated AI use per edition (worst case: 40 printed + 5 Forming)
 
-These figures assume the **exact savings** of §7.4, which are always on. They never change the output.
+These figures assume the savings of §7.4. Four of them are exact; two (paragraph dedupe and rules before review) keep the bar and layout identical but are checked for text quality by the eval harness.
 
 | Job | Calls | Tokens (approx.) | How it's kept small |
 |---|---|---|---|
@@ -309,7 +309,7 @@ These figures assume the **exact savings** of §7.4, which are always on. They n
 | A7 writing | ~40 | ~150k | One call per story returns headline, bullets, brief, source lines together |
 | A8 second review | ~34 | ~68k | Only drafts that already passed the rule checks; sends the draft + only the facts it cites |
 | Rewrites | ~6 | ~20k | About 15% of stories |
-| **Total (exact savings)** | **~130** | **~380k** | Caps in `budget.yaml`: 130 calls / 380k tokens |
+| **Total (savings of §7.4)** | **~130** | **~380k** | Caps in `budget.yaml`: 130 calls / 380k tokens |
 | **Total (with the batching switches, §7.5)** | **~90** | **~250k** | Off by default |
 
 That's about 260 calls and 760,000 tokens a day for two editions, spread over four providers and several model pools. Few, large calls (A4, A7) go to Gemini's request-limited pools; the many small ones go to Groq's token-limited pools (§6.2). Real numbers are measured during the first week and the budget is tuned in `budget.yaml`.
@@ -327,13 +327,13 @@ These run **on the GitHub runner itself**, so they cost nothing and have no limi
 - **Number normalisation:** `1.2 billion` = `1,200,000,000` = `$1.2bn`, so the Verifier and Auditor compare real values, not text.
 - **Full article text** (extracted from each evidence page): facts are checked against what the article actually says, not just its excerpt.
 
-### 7.4 Exact savings: output provably identical, always on
-Each of these skips AI work whose answer is already known, so the edition is the same with or without it. Rules (TRD §6.7) decide.
+### 7.4 Savings
+Items 1, 2, 5 and 6 are **exact**: they skip AI work whose answer is already known, so the output is provably identical, and they are always on. Items 3 and 4 are **evaluated**: bar and layout identical, text quality checked by the eval harness (§7.5). Rules (TRD §6.7) decide.
 1. **Skip unchanged repeats (A4/A5).** If a returning story's source articles and their text hashes are unchanged since the stored edition, it is a repeat: reuse the stored facts and make no `extract_facts` or `new_facts` call.
 2. **Rule check before `new_facts` (A5).** If every candidate fact already matches a stored fact by the same rule that filters the AI answer, the answer is "no new facts" and no call is made.
-3. **Paragraph dedupe before `extract_facts` (A4).** Identical or normalised-identical paragraphs across a story's sources (wire copies, press releases) are sent once, with a provenance list of every source that had each one. Facts are matched back to all of those sources by the rules, so labels and independence are unchanged. Near-duplicates found with local embeddings are an optional, config-gated extension, off by default, adopted only after the eval harness shows no change.
-4. **Rules before AI review (A8).** The Auditor's rule checks run before `review_story`. A draft that fails them goes straight to rewrite with the reason, and no review call is made.
-5. **Select, then enrich (A4/A6).** `confirmed_facts` is the only AI-dependent score input. Before extraction, A4 computes each story's score with `confirmed_facts = 0` (lower bound) and with the configured maximum (upper bound), and extracts only for stories whose upper bound can still reach a shown slot (Trending, section caps, Forming cap). A story that cannot place is never shown, so skipping it changes nothing. A story with fewer than 2 independent owner groups cannot have Confirmed facts, so its bounds are equal. This covers **Forming** too: a Forming story always has fewer than 2 independent owner groups, so its score is fixed, the top 5 are chosen first and only those are enriched.
+3. **Paragraph dedupe before `extract_facts` (A4).** Identical or normalised-identical paragraphs across a story's sources (wire copies, press releases) are sent once, with a provenance list of every source that had each one. Facts are matched back to all of those sources by the rules, so the bar, labelling rules and independence counting are unchanged. It is not output-identical (the freed paragraph budget changes the model's input, and match-back can credit more sources), so it sits behind a switch, `paragraph_dedupe.enabled`, **default on**, that the eval harness must validate. Near-duplicates found with local embeddings are a separate config-gated extension, off by default, adopted only after the eval harness shows no loss of text quality.
+4. **Rules before AI review (A8).** The Auditor's rule checks run before `review_story`. A draft that fails them goes straight to rewrite with the rule reason, and no review call is made. Not output-identical: that rewrite lacks the reviewer's notes. Bar and layout are unchanged; text quality is checked by the eval harness.
+5. **Select, then enrich (A4/A6).** `confirmed_facts` is the only AI-dependent score input. A4 truncates extraction output to `max_facts_per_story`. Before extraction it computes each story's score with `confirmed_facts = 0` (lower bound) and with the configured maximum (upper bound; for an update story, the facts already stored count too), across every candidate section when only `section_tiebreak` can settle the section, and extracts only for stories whose upper bound can still reach a shown slot (Trending, section caps, Forming cap). A story that cannot place is never shown, so skipping it changes nothing. A story with no stored facts and fewer than 2 independent owner groups cannot have Confirmed facts, so its bounds are equal. This covers **Forming** too: a Forming story always has fewer than 2 independent owner groups, so its score is fixed, the top 5 are chosen first and only those are enriched.
 6. **Compact outputs (all jobs).** Short JSON keys, fact IDs instead of repeated text, and never echoing inputs (`PROMPTS.md` §0.4).
 
 ### 7.5 Batching switches (off by default)
@@ -383,7 +383,7 @@ Every agent: reads its input checkpoint → does its job → writes its output c
   3. Verified = at least 1 evidence outlet.
   4. Fail either → Forming candidate.
 - **Select first:** the bar is decided for every candidate, then A4 skips extraction for unchanged repeats and for stories whose best possible score cannot reach a shown slot (§7.4 items 1 and 5). Forming stories are included: the top 5 Forming (by their fixed score) are extracted, the rest are not.
-- **For each story selected:** download full article text for the evidence items (trafilatura, robots.txt respected; paywalled → visible text only) → pick the most relevant paragraphs with local embeddings → remove identical paragraphs, keeping where each came from → AI extracts facts and figures into a schema → **every extracted fact is checked against the article text of every source that had the paragraph** (entity and normalised-number match) → anything unmatched is discarded.
+- **For each story selected:** download full article text for the evidence items (trafilatura, robots.txt respected; paywalled → visible text only) → pick the most relevant paragraphs with local embeddings → remove identical paragraphs, keeping where each came from (`paragraph_dedupe`, default on) → AI extracts facts and figures into a schema → **every extracted fact is checked against the article text of every source that had the paragraph** (entity and normalised-number match) → anything unmatched is discarded.
 - **Labels (rules):** confirmed = 2 independent evidence sources agree; figures differ = they disagree (all values kept with source); claim = one side.
 - **Output:** `print[]` and `forming[]` with labelled facts → checkpoint `a4`.
 

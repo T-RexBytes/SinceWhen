@@ -21,13 +21,13 @@ margin_min: 5
 # assembly starts (AR §5.3).
 fallback_before_cutoff_min: 5
 
-# Most AI use one edition may plan for (AR §7.1). These caps assume the exact savings of
-# TRD §6.7, which are always on.
+# Most AI use one edition may plan for (AR §7.1). These caps assume the savings of
+# TRD §6.7 (all on by default).
 edition_caps:
   max_calls: 130
   max_tokens: 380000
 
-# Default AI use per job for one edition with the exact savings, up to 40 printed + 5 Forming
+# Default AI use per job for one edition with the savings of TRD §6.7, up to 40 printed + 5 Forming
 # stories (AR §7.1). Used to choose the quality level until the last 7 Run Logs give real
 # averages (TRD §6.6). `rewrites` are extra write_story calls (about 15% of stories).
 # The total must fit edition_caps.
@@ -52,12 +52,20 @@ ladder:
 # after identical paragraphs are removed (TRD §6.7 item 3).
 paragraph_token_budget: 2500
 
-# A4 Verifier: most facts one extract_facts call may return. It is also the upper bound of a
-# story's confirmed_facts when A4 decides which stories can still be shown (TRD §6.7 item 5).
+# A4 Verifier: most facts kept from one extract_facts call. A4 truncates the output to this
+# many (most important first) and the prompt asks for no more. It is what makes the upper
+# bound of a story's confirmed_facts sound when A4 decides which stories can still be shown
+# (TRD §6.7 item 5). At most 25, so the answer fits the job's output token limit.
 max_facts_per_story: 12
 
+# A4 Verifier: send each identical or normalised-identical paragraph once, keeping every
+# source that had it (TRD §6.7 item 3). On by default. It keeps the bar and layout identical
+# but changes the model's input, so the eval harness (T-M2-18) must confirm text quality.
+paragraph_dedupe:
+  enabled: true
+
 # A4 Verifier: also drop near-duplicate paragraphs found with local embeddings (TRD §6.7
-# item 3). Optional and off: turned on only after the eval harness shows no change in output.
+# item 3). Optional and off: turned on only after the eval harness shows no loss of text quality.
 near_duplicate_paragraphs:
   enabled: false
   similarity: 0.95
