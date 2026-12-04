@@ -1,0 +1,92 @@
+[
+  {
+    "n": "r1",
+    "source_id": "outlet-a",
+    "role": "evidence",
+    "owner_group": "owner-a",
+    "headline": "OpenAI releases GPT-5 with a larger context window",
+    "excerpt": "The company said GPT-5 is available to ChatGPT subscribers from Tuesday.",
+    "hours": 0,
+    "url": "https://outlet-a.example.com/r1"
+  },
+  {
+    "n": "r2",
+    "source_id": "outlet-b",
+    "role": "evidence",
+    "owner_group": "owner-b",
+    "headline": "OpenAI launches GPT-5 with a larger context window",
+    "excerpt": "The company said GPT-5 is available to ChatGPT subscribers from Tuesday.",
+    "hours": 1,
+    "url": "https://outlet-b.example.com/r2"
+  },
+  {
+    "n": "r3",
+    "source_id": "outlet-c",
+    "role": "evidence",
+    "owner_group": "owner-c",
+    "headline": "OpenAI releases GPT-5 with larger context window",
+    "excerpt": "GPT-5 is available to ChatGPT subscribers from Tuesday, the company said.",
+    "hours": 2.5,
+    "url": "https://outlet-c.example.com/r3"
+  },
+  {
+    "n": "r4",
+    "source_id": "outlet-d",
+    "role": "evidence",
+    "owner_group": "owner-d",
+    "headline": "OpenAI unveils GPT-5 with a larger context window",
+    "excerpt": "The company said GPT-5 is available to ChatGPT subscribers from Tuesday.",
+    "hours": 4,
+    "url": "https://outlet-d.example.com/r4"
+  },
+  {
+    "n": "r5",
+    "source_id": "outlet-e",
+    "role": "discovery",
+    "owner_group": "owner-e",
+    "headline": "OpenAI releases GPT-5 with a larger context window",
+    "excerpt": "GPT-5 is available to ChatGPT subscribers from Tuesday, the company said.",
+    "hours": 6,
+    "url": "https://outlet-e.example.com/r5"
+  },
+  {
+    "n": "l1",
+    "source_id": "outlet-a",
+    "role": "evidence",
+    "owner_group": "owner-a",
+    "headline": "Authors sue OpenAI over GPT-5 training data",
+    "excerpt": "The Authors Guild filed the lawsuit in a New York court on Wednesday.",
+    "hours": 5,
+    "url": "https://outlet-a.example.com/l1"
+  },
+  {
+    "n": "l2",
+    "source_id": "outlet-b",
+    "role": "evidence",
+    "owner_group": "owner-b",
+    "headline": "Authors Guild sues OpenAI over GPT-5 training data",
+    "excerpt": "The Authors Guild filed the lawsuit in a New York court on Wednesday.",
+    "hours": 5.5,
+    "url": "https://outlet-b.example.com/l2"
+  },
+  {
+    "n": "u1",
+    "source_id": "outlet-c",
+    "role": "evidence",
+    "owner_group": "owner-c",
+    "headline": "Monsoon rains reach Kerala earlier than usual",
+    "excerpt": "The weather office said the monsoon arrived three days ahead of schedule.",
+    "hours": 3,
+    "url": "https://outlet-c.example.com/u1"
+  },
+  {
+    "n": "late",
+    "source_id": "outlet-d",
+    "role": "evidence",
+    "owner_group": "owner-d",
+    "headline": "OpenAI releases GPT-5 with a larger context window",
+    "excerpt": "The company said GPT-5 is available to ChatGPT subscribers from Tuesday.",
+    "hours": 60,
+    "url": "https://outlet-d.example.com/late"
+  }
+]
