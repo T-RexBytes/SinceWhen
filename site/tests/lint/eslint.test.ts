@@ -3,8 +3,8 @@
 import { ESLint } from "eslint";
 import { beforeAll, describe, expect, it } from "vitest";
 
-// A real file inside the TypeScript project, so typed linting resolves the snippet.
-const FILE = "tests/lint/fixtures/sample.ts";
+// Lint the snippets as reader code at a path that the TypeScript project knows.
+const FILE = "src/main.ts";
 
 let eslint: ESLint;
 
@@ -37,6 +37,7 @@ describe("HTML sinks (SEC-07)", () => {
     ["innerHTML assignment", `${EL}el.innerHTML = "x";\nexport {};`],
     ["outerHTML assignment", `${EL}el.outerHTML = "x";\nexport {};`],
     ["computed innerHTML", `${EL}el["innerHTML"] = "x";\nexport {};`],
+    ["computed outerHTML", `${EL}el["outerHTML"] = "x";\nexport {};`],
     ["innerHTML append", `${EL}el.innerHTML += "x";\nexport {};`],
     ["insertAdjacentHTML", `${EL}el.insertAdjacentHTML("beforeend", "x");\nexport {};`],
   ])("bans %s", async (_name, code) => {
@@ -51,6 +52,73 @@ describe("HTML sinks (SEC-07)", () => {
   });
 });
 
+describe("additional HTML sinks (SEC-07)", () => {
+  it.each(["setHTMLUnsafe", "parseHTMLUnsafe", "createContextualFragment"])(
+    "bans calls and member access for %s",
+    async (method) => {
+      await expectRule(`${method}("x");`, "no-restricted-syntax", "textContent");
+      await expectRule(`${EL}el.${method};`, "no-restricted-syntax", "textContent");
+      await expectRule(`${EL}el["${method}"]("x");`, "no-restricted-syntax", "textContent");
+    },
+  );
+
+  it.each([
+    ["DOMParser constructor", "export const parser = new DOMParser();"],
+    ["DOMParser reference", "export const parser = DOMParser;"],
+    ["DOMParser member reference", "export const parser = window.DOMParser;"],
+    ["DOMParser type reference", "export type Parser = DOMParser;"],
+    ["srcdoc read", "export const value = window.document.body.srcdoc;"],
+    ["computed srcdoc assignment", `${EL}el["srcdoc"] = "x";`],
+  ])("bans %s", async (_name, code) => {
+    await expectRule(code, "no-restricted-syntax", "textContent");
+  });
+});
+
+describe("attributes and URLs (SEC-07)", () => {
+  it.each(["href", "src", "srcdoc", "action", "formaction", "ONclick"])(
+    'bans setAttribute("%s", ...)',
+    async (attribute) => {
+      await expectRule(
+        `${EL}el.setAttribute("${attribute}", "x");`,
+        "no-restricted-syntax",
+        "textContent",
+      );
+    },
+  );
+
+  it("bans restricted attribute names in the second argument of setAttributeNS", async () => {
+    await expectRule(
+      `${EL}el["setAttributeNS"](null, "HREF", "x");`,
+      "no-restricted-syntax",
+      "textContent",
+    );
+    await expectRule(
+      `${EL}el.setAttributeNS("http://www.w3.org/1999/xlink", "onclick", "x");`,
+      "no-restricted-syntax",
+      "textContent",
+    );
+  });
+
+  it("allows setAttributeNS with a safe attribute name", async () => {
+    const hits = await lintTs(`${EL}el.setAttributeNS(null, "title", "x");
+export {};`);
+    expect(hits.filter((h) => h.ruleId === "no-restricted-syntax")).toEqual([]);
+  });
+
+  it.each([
+    'document.createElement("a").href = "x";',
+    'document.createElement("link")["href"] = "x";',
+    'document.createElement("audio").src = "x";',
+    'document.createElement("form").action = "x";',
+  ])("bans %s", async (code) => {
+    await expectRule(
+      code,
+      "no-restricted-syntax",
+      "use the safe URL helper (to be added in T-M3-05)",
+    );
+  });
+});
+
 describe("dynamic code", () => {
   it.each([
     ["eval", 'export const x: unknown = eval("1");'],
@@ -59,6 +127,28 @@ describe("dynamic code", () => {
   ])("bans %s", async (_name, code) => {
     await expectRule(code, "no-restricted-syntax", "SEC-07");
   });
+
+  it.each([
+    'setTimeout("x", 1);',
+    "setTimeout(`x`, 1);",
+    'window.setInterval("x", 1);',
+    'window["setInterval"](`x`, 1);',
+  ])("bans %s", async (code) => {
+    await expectRule(code, "no-restricted-syntax", "pass a function");
+  });
+});
+
+describe("unsafe element creation (SEC-07)", () => {
+  it.each(["script", "iframe", "object", "EMBED"])(
+    'bans document.createElement("%s")',
+    async (tag) => {
+      await expectRule(
+        `document.body.append(document.createElement("${tag}"));`,
+        "no-restricted-syntax",
+        "SEC-07",
+      );
+    },
+  );
 });
 
 describe("images, icons and media (Theme.md §1.2)", () => {
@@ -82,6 +172,17 @@ describe("allowed code", () => {
       "el.textContent = s;",
       "document.body.append(el);",
       "export {};",
+    ].join("\n");
+    expect(await lintTs(code)).toEqual([]);
+  });
+
+  it("allows ordinary attributes, URL reads and timer functions", async () => {
+    const code = [
+      'const el = document.createElement("a");',
+      'el.setAttribute("title", "Since When");',
+      "const href = el.href;",
+      "setTimeout(() => { el.textContent = href; }, 1);",
+      "window.setInterval(() => { el.textContent = href; }, 1);",
     ].join("\n");
     expect(await lintTs(code)).toEqual([]);
   });
