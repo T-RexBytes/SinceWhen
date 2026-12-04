@@ -29,11 +29,15 @@ from pydantic import (
     model_validator,
 )
 
+# Defined with the other typed errors (TRD §3.3); re-exported so `pipeline.config.ConfigError`
+# keeps working.
+from pipeline.errors import ConfigError as ConfigError
+
 CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
 
-
-class ConfigError(Exception):
-    """A config file is missing, unreadable or invalid; the run stops (TRD §3.3, §8)."""
+# The one time zone of the schedule, edition keys and `release_at` (TRD §3.2). A contract, not
+# a tunable: `pipeline.clock.IST` is built from it.
+IST_ZONE_NAME = "Asia/Kolkata"
 
 
 # ---- Shared types -------------------------------------------------------------------------
@@ -176,6 +180,13 @@ class ScheduleConfig(StrictModel):
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
+        # TRD §3.2: editions are keyed, cut off and released in IST (`release_at` is written
+        # with +05:30), so the schedule's times can only be IST times.
+        if self.timezone != IST_ZONE_NAME:
+            raise ValueError(
+                f"timezone must be {IST_ZONE_NAME!r} (TRD §3.2: edition times are IST), "
+                f"got {self.timezone!r}"
+            )
         for kind in ("morning", "evening"):
             times: EditionTimes = getattr(self.editions, kind)
             watchdog = _minutes(times.release) + self.watchdog_offset_min

@@ -33,7 +33,7 @@ Exit check: a dry-run edition built from live sources passes schema validation, 
 
 | | ID | Task | Block | Depends | Reqs | Done when |
 |---|---|---|---|---|---|---|
-| [ ] | T-M1-01 | Schemas (TRD §4) as Pydantic models + matching TS types | stores | T-M0-05 | — | Round-trip tests for every model |
+| [x] `76ae1ad` | T-M1-01 | Schemas (TRD §4) as Pydantic models + matching TS types | stores | T-M0-05 | — | Round-trip tests for every model |
 | [ ] | T-M1-02 | `clock.py`, `context.py`, logging, error types (TRD §3) | orchestrator | T-M1-01 | — | Unit tests; frozen-clock test |
 | [ ] | T-M1-03 | Store access layer: validate-then-swap, `.lkg`, retention, recovery (TRD §10) | stores | T-M1-01 | FR-BAK-01, FR-BAK-04, FR-CON-04 | Corrupt-write and recovery tests pass |
 | [ ] | T-M1-04 | Fetch layer: safe HTTP, robots.txt, defusedxml, URL normalisation (TRD §12) | a1-collector | T-M1-02 | FR-LEG-06, SEC-08 | Tests with hostile fixtures (DTD, oversize, http redirect) |
@@ -80,7 +80,7 @@ Exit check: every Theme.md layout in both themes; accessibility checks pass; bud
 
 | | ID | Task | Block | Depends | Reqs | Done when |
 |---|---|---|---|---|---|---|
-| [ ] | T-M3-01 | Fonts subset + self-hosted; tokens.css; base styles (TH §2–5) | reader-site | T-M0-03 | FR-SITE-04/07 | Stylelint passes; fonts ≤ 200 KB |
+| [x] `309f3ec` | T-M3-01 | Fonts subset + self-hosted; tokens.css; base styles (TH §2–5) | reader-site | T-M0-03 | FR-SITE-04/07 | Stylelint passes; fonts ≤ 200 KB |
 | [ ] | T-M3-02 | Router, data loading, server-time gating, relative paths (TRD §11.1–11.3) | reader-site | T-M3-01 | FR-SCH-01, FR-PUB-01 | Vitest gating tests; sub-path e2e test |
 | [ ] | T-M3-03 | Masthead, nav (sticky), footer | reader-site | T-M3-02 | FR-SITE-02, FR-PUB-05 | Layout tests at 375/768/1280 |
 | [ ] | T-M3-04 | Story card + Trending + sections (full-row lead, two columns) + Forming | reader-site | T-M3-03 | FR-SITE-02/03, FR-SEC-04/06 | Layout tests both themes |
