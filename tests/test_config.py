@@ -338,6 +338,18 @@ INVALID_CASES = [
     ),
     ("grouping.yaml", set_(("uncertain_min",), 0.9), ["uncertain_min must be below same_story"]),
     ("grouping.yaml", set_(("same_story",), 1.2), ["same_story", "less than or equal to 1"]),
+    ("grouping.yaml", set_(("wire_credits",), []), ["wire_credits", "at least 1 item"]),
+    (
+        "grouping.yaml",
+        append(("wire_credits",), {"text": "afp", "owner_group": "afp"}),
+        ["wire_credits text", "more than once"],
+    ),
+    (
+        "grouping.yaml",
+        set_(("wire_credits", 0, "owner_group"), "Thomson Reuters"),
+        ["wire_credits[0].owner_group"],
+    ),
+    ("grouping.yaml", set_(("wire_credits", 0, "text"), " "), ["wire_credits[0].text"]),
     (
         "grouping.yaml",
         set_(("memory_match", "min_shared_entities"), 0),
@@ -561,6 +573,16 @@ CROSS_FILE_CASES = [
         "stores.yaml",
         set_(("registry_min_sources",), 10_000),
         ["registry_min_sources (10000) exceeds", "seed_sources.yaml"],
+    ),
+    (
+        "grouping.yaml",
+        set_(("wire_credits", 2, "owner_group"), "agence-france-presse"),
+        ["owner_group 'agence-france-presse'", "not an owner group in seed_sources.yaml"],
+    ),
+    (
+        "grouping.yaml",
+        set_(("wire_credits", 2, "owner_group"), "google"),
+        ["owner_group 'google'", "has only discovery sources"],
     ),
 ]
 
