@@ -536,6 +536,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 - **Triggers:** push and pull request.
 - Jobs: Python lint + types + tests (with coverage gate, §15.5); site lint + type check + unit tests + build + Playwright (end-to-end, accessibility, layout) against fixture editions; Worker type check.
 - **No secrets** available to pull-request runs.
+- `secret-scan.yml` (the leak guard, also on push and pull request, no secrets) runs gitleaks over the full history, using a pinned release verified against its SHA-256, and `.github/scripts/check_workflows.py` (workflow rules: explicit permissions, no `pull_request_target`, SHA-pinned actions, no secrets or event data in shell commands). `ci` and `secret-scan` are the required checks on `main` (ruleset: pull requests only, branch up to date).
 
 ### 9.6 `site.yml`
 - **Trigger:** push to `main` touching `site/**`.

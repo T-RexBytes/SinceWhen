@@ -41,11 +41,11 @@ Exit check: a dry-run edition built from live sources passes schema validation, 
 | [x] `172dffc` | T-M1-06 | **Steward setup mode**: build the first registry from `seed_sources.yaml`, discover and test feeds | source-steward | T-M1-04, T-M0-06 | FR-STW-01, FR-SRC-01/03/06 | Registry validates; each section has evidence sources |
 | [x] `d061dca` | T-M1-07 | A1 Collector | a1-collector | T-M1-06 | FR-SRC-02 | Agent tests on fixtures |
 | [x] `053530a` | T-M1-08 | Rules: exclusions, independence (TRD §7.1–7.2) | a2-gatekeeper | T-M1-01 | FR-SRC-04/05 | ≥ 95% coverage; every exclusion fixture dropped |
-| [ ] | T-M1-09 | A2 Gatekeeper (rules only; AI job stubbed to "keep") | a2-gatekeeper | T-M1-07, T-M1-08 | FR-SRC-04/05 | Agent tests |
+| [x] `4e406d5` | T-M1-09 | A2 Gatekeeper (rules only; AI job stubbed to "keep") | a2-gatekeeper | T-M1-07, T-M1-08 | FR-SRC-04/05 | Agent tests |
 | [x] `5229bbd` | T-M1-10 | Local models: embeddings + NER, with caching (TRD §1.1) | a3-grouper | T-M1-02 | — | Deterministic outputs on fixtures |
 | [x] `d915707` | T-M1-11 | Rules: grouping, entities, numbers (TRD §7.3–7.5) incl. property tests | a3-grouper, a4-verifier | T-M1-10 | FR-CNT-09 | ≥ 95% coverage; hypothesis tests pass |
-| [ ] | T-M1-12 | A3 Grouper (rules only; uncertain band → separate stories) | a3-grouper | T-M1-11 | FR-CNT-09 | Duplicate-event fixtures → one story |
-| [ ] | T-M1-13 | Rules: facts and labels (TRD §7.6) | a4-verifier | T-M1-11 | FR-BAR-04/05/06 | Every bar fixture labelled correctly |
+| [x] `0c34703` | T-M1-12 | A3 Grouper (rules only; uncertain band → separate stories) | a3-grouper | T-M1-11 | FR-CNT-09 | Duplicate-event fixtures → one story |
+| [x] `cda4bf1` | T-M1-13 | Rules: facts and labels (TRD §7.6) | a4-verifier | T-M1-11 | FR-BAR-04/05/06 | Every bar fixture labelled correctly |
 | [ ] | T-M1-14 | A4 Verifier: the bar + article text + rule-based fact matching (AI extraction stubbed) | a4-verifier | T-M1-12, T-M1-13 | FR-BAR-01/02/03/07, FR-SRC-09 | All FR-BAR fixtures route correctly with AI off |
 | [ ] | T-M1-14a | Dry run against live sources: per section, how many stories pass the bar (Print) versus stay Forming, to check early that every edition will be full enough | a4-verifier | T-M1-14 | FR-BAR-01/02/03, FR-SEC-01 | A report per section of Print and Forming counts from a live dry run; sections that stay thin are listed |
 | [ ] | T-M1-15 | Rules: scoring; A6 Editor (sections, Trending, caps, no padding) | a6-editor | T-M1-14 | FR-SEC-01..05 | Layout tests incl. "no story twice" |
@@ -90,7 +90,7 @@ Exit check: every Theme.md layout in both themes; accessibility checks pass; bud
 | | ID | Task | Block | Depends | Reqs | Done when |
 |---|---|---|---|---|---|---|
 | [x] `37065e7` | T-M3-01 | Fonts subset + self-hosted; tokens.css; base styles (TH §2–5) | reader-site | T-M0-03 | FR-SITE-04/07 | Stylelint passes; fonts ≤ 200 KB |
-| [ ] | T-M3-02 | Router, data loading, server-time gating, relative paths (TRD §11.1–11.3) | reader-site | T-M3-01 | FR-SCH-01, FR-PUB-01 | Vitest gating tests; sub-path e2e test |
+| [x] `5875ff4` | T-M3-02 | Router, data loading, server-time gating, relative paths (TRD §11.1–11.3) | reader-site | T-M3-01 | FR-SCH-01, FR-PUB-01 | Vitest gating tests; sub-path e2e test |
 | [ ] | T-M3-03 | Masthead, nav (sticky), footer | reader-site | T-M3-02 | FR-SITE-02, FR-PUB-05 | Layout tests at 375/768/1280 |
 | [ ] | T-M3-04 | Story card + Trending + sections (full-row lead, two columns) + Forming | reader-site | T-M3-03 | FR-SITE-02/03, FR-SEC-04/06 | Layout tests both themes |
 | [ ] | T-M3-05 | Story page incl. numbers table, timeline, sources, disclosure, Copy link | reader-site | T-M3-04 | FR-SITE-03/08, FR-CNT-08 | Layout + interaction tests |
