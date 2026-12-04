@@ -56,8 +56,12 @@ export function createRefresher(load: () => Promise<Loaded>, onChange: () => voi
       failures += 1;
       delay = retryDelay(failures);
     }
-    onChange();
-    schedule(delay);
+    try {
+      onChange();
+    } finally {
+      // A paint error must not stop future refreshes.
+      schedule(delay);
+    }
   }
 
   return { refresh, current: () => loaded };

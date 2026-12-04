@@ -78,6 +78,14 @@ describe("release timer", () => {
     await vi.advanceTimersByTimeAsync(1);
     expect(load).toHaveBeenCalledTimes(2);
   });
+  it("still schedules the next refresh when painting throws", async () => {
+    const load = vi.fn(() => Promise.resolve(loadedWith("2099-01-01T08:00:00+05:30")));
+    const r = createRefresher(load, () => {
+      throw new Error("paint failed");
+    });
+    await expect(r.refresh()).rejects.toThrow("paint failed");
+    expect(vi.getTimerCount()).toBe(1);
+  });
 });
 
 describe("failed loads", () => {
