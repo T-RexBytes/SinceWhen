@@ -43,6 +43,7 @@ FIXTURES = ROOT / "fixtures" / "steward"
 EMPTY_STORES = ROOT / "fixtures" / "stores" / "empty"
 START = datetime(2026, 12, 4, 1, 0, tzinfo=UTC)
 CONFIG = load_config()
+ENABLED = [s for s in CONFIG.seed_sources.sources if s.enabled]
 
 type Handler = Callable[[httpx.Request], httpx.Response]
 
@@ -123,6 +124,8 @@ def seed(
     sections: tuple[str, ...] = ("world",),
     owner: str | None = None,
     confirm: bool = False,
+    hint: str | None = None,
+    enabled: bool = True,
 ) -> SeedSource:
     return SeedSource.model_validate(
         {
@@ -139,6 +142,9 @@ def seed(
             "tier": 1 if role == "evidence" else None,
             "paywalled": False,
             "language": "en",
+            "feed_hint": hint,
+            "enabled": enabled,
+            "disabled_reason": None if enabled else "Test: switched off.",
         }
     )
 
@@ -266,6 +272,73 @@ def test_feed_from_a_homepage_link_is_recorded(tmp_path: Path) -> None:
     assert outcome.feed is not None
     assert outcome.feed.url == "https://news.example.com/feed.xml"
     assert outcome.tried == ("https://news.example.com/feed.xml",)
+
+
+def test_feed_hint_is_tried_first_and_discovery_is_skipped(tmp_path: Path) -> None:
+    handler = routes({"feeds.example.org/all.xml": lambda: feed("feed_good.xml")})
+
+    outcome, fetching = one(handler, tmp_path, seed(hint="https://feeds.example.org/all.xml"))
+
+    assert outcome.status == "ok"
+    assert outcome.feed is not None
+    assert outcome.feed.url == "https://feeds.example.org/all.xml"
+    assert outcome.tried == ("https://feeds.example.org/all.xml",)
+    assert not any("news.example.com" in url for url in fetching.urls)
+
+
+def test_feed_hint_in_rdf_format_is_accepted(tmp_path: Path) -> None:
+    handler = routes({"rss.example.org/rdf": lambda: feed("feed_rdf.xml")})
+
+    outcome, _ = one(handler, tmp_path, seed(hint="https://rss.example.org/rdf"))
+
+    assert outcome.status == "ok"
+    assert outcome.feed is not None
+    assert (outcome.feed.items, outcome.feed.recent) == (2, 2)
+
+
+def test_discovery_recognises_an_rdf_alternate(tmp_path: Path) -> None:
+    page = b'<link rel="alternate" type="application/rdf+xml" href="/rdf">'
+    handler = routes(
+        {
+            "news.example.com/": lambda: httpx.Response(200, content=page),
+            "news.example.com/rdf": lambda: feed("feed_rdf.xml"),
+        }
+    )
+    outcome, _ = one(handler, tmp_path)
+    assert outcome.feed is not None
+    assert outcome.feed.recent == 2
+
+
+def test_a_dead_feed_hint_falls_back_to_discovery(tmp_path: Path) -> None:
+    handler = routes(
+        {
+            "news.example.com/": lambda: html("homepage_alternates.html"),
+            "news.example.com/feed.xml": lambda: feed("feed_good.xml"),
+        }
+    )
+
+    outcome, _ = one(handler, tmp_path, seed(hint="https://feeds.example.org/moved.xml"))
+
+    assert outcome.feed is not None
+    assert outcome.feed.url == "https://news.example.com/feed.xml"
+    assert outcome.tried == (
+        "https://feeds.example.org/moved.xml",
+        "https://news.example.com/feed.xml",
+    )
+    assert any("feeds.example.org/moved.xml" in problem for problem in outcome.problems)
+
+
+def test_a_disabled_seed_is_not_fetched_or_recorded(tmp_path: Path) -> None:
+    handler = routes({"news.example.com/feed": lambda: feed("feed_good.xml")})
+    seeds = [seed("daily"), seed("blocked", homepage="https://blocked.example.com", enabled=False)]
+
+    result, fetching, _ = setup(config_with(seeds), handler, tmp_path / "data")
+
+    assert [o.seed.id for o in result.outcomes] == ["daily"]
+    assert [s.id for s in result.registry.sources] == ["daily"]
+    assert not any("blocked.example.com" in url for url in fetching.urls)
+    (event,) = fetching.events("steward.source_disabled")
+    assert event["data"] == {"id": "blocked", "reason": "Test: switched off."}
 
 
 def test_next_homepage_link_is_tried_when_the_first_is_dead(tmp_path: Path) -> None:
@@ -489,7 +562,7 @@ def test_setup_builds_a_valid_registry_from_the_seed_list(tmp_path: Path) -> Non
     assert result.failed == []
     written = store.read()
     assert written == result.registry
-    seeds = CONFIG.seed_sources.sources
+    seeds = ENABLED
     assert [s.id for s in written.sources] == [s.id for s in seeds]
     # FR-STW-01: every section has evidence from at least three owner groups.
     assert all(n >= 3 for n in result.evidence_by_section.values())
@@ -521,11 +594,11 @@ def test_owner_groups_marked_confirm_are_logged_not_guessed(tmp_path: Path) -> N
     result, fetching, _ = setup(CONFIG, good_site(), tmp_path / "data")
 
     warned = {e["data"]["id"] for e in fetching.events("steward.owner_unconfirmed")}
-    pending = {s.id for s in CONFIG.seed_sources.sources if s.confirm_owner}
+    pending = {s.id for s in ENABLED if s.confirm_owner}
     assert warned == pending
     assert pending  # the seed list has some
     by_id = {s.id: s for s in result.registry.sources}
-    for seed_ in CONFIG.seed_sources.sources:
+    for seed_ in ENABLED:
         assert by_id[seed_.id].owner_group == seed_.owner_group
 
 
@@ -599,7 +672,7 @@ def test_an_unreadable_registry_does_not_block_setup(tmp_path: Path) -> None:
     result, fetching, store = setup(CONFIG, good_site(), data)
 
     assert result.accepted
-    assert len(store.read().sources) == len(CONFIG.seed_sources.sources)
+    assert len(store.read().sources) == len(ENABLED)
     assert fetching.events("steward.registry_unreadable")
 
 
@@ -680,8 +753,8 @@ def test_a_section_with_fewer_than_three_owner_groups_is_rejected(good_registry:
 
 def test_shrinking_the_evidence_by_more_than_the_limit_is_rejected(good_registry: Registry) -> None:
     evidence = [s for s in good_registry.sources if s.role == "evidence"]
-    # Sources whose loss leaves every section with at least three owner groups.
-    spare = [s for s in evidence if len(s.sections) == 1 and s.sections[0] == "research"]
+    # Single-section sources: losing one cannot touch the other sections.
+    spare = [s for s in evidence if len(s.sections) == 1]
     limit = CONFIG.steward.max_evidence_shrink
     allowed = int(len(evidence) * limit)
     assert len(spare) + 3 > allowed  # the fixture list is big enough for this test
@@ -750,7 +823,7 @@ def test_cli_setup_writes_the_registry(
     assert "evidence owner groups, world:" in out.out
     assert '"event":"steward.end"' in out.err
     registry = Registry.model_validate_json((data / "registry" / "sources.json").read_text("utf-8"))
-    assert len(registry.sources) == len(CONFIG.seed_sources.sources)
+    assert len(registry.sources) == len(ENABLED)
 
 
 def test_cli_setup_exits_1_and_writes_nothing_when_rejected(

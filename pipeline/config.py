@@ -12,7 +12,7 @@ that the step time budgets fit the build window).
 
 import re
 from collections.abc import Iterable
-from datetime import time
+from datetime import date, datetime, time
 from pathlib import Path
 from typing import Annotated, Literal, Self
 from urllib.parse import urlsplit
@@ -258,17 +258,40 @@ class SectionsConfig(StrictModel):
 
 # ---- providers.yaml (AR §6, TRD §6) ----------------------------------------------------------
 
-ProviderName = Literal["gemini", "groq", "github_models", "workers_ai"]
+ProviderName = Literal["gemini", "groq", "workers_ai", "openrouter"]
 # Secret *names* only (TRD §14). The pattern also rejects a pasted key value.
 SecretName = Annotated[str, Field(pattern=r"^[A-Z][A-Z0-9_]*$")]
 ModelKey = Annotated[str, Field(pattern=r"^[a-z_]+/[A-Za-z0-9._-]+$")]
+
+# Providers whose model names must carry a suffix that marks a free model (TRD §6.1). A contract,
+# not a tunable: OpenRouter also serves paid models, and only `:free` ones may ever be called.
+FREE_MODEL_SUFFIX: dict[str, str] = {"openrouter": ":free"}
+
+
+def _is_free_model(name: str, suffix: str) -> bool:
+    """A free model id is a model name followed by the suffix (the bare suffix is no model)."""
+    return name.endswith(suffix) and len(name) > len(suffix)
+
+
+def _provider_of(model_key: str) -> str:
+    return model_key.split("/", 1)[0]
+
+
+class ResetsAt(StrictModel):
+    """When a provider's daily limits reset: a clock time in an IANA zone (TRD §6.5)."""
+
+    time: ClockTime
+    tz: TimeZoneName
 
 
 class Provider(StrictModel):
     base_url: HttpsUrl
     # The first secret is the API token; others are extra values such as an account ID.
     secrets: Annotated[list[SecretName], Field(min_length=1)]
-    reset_tz: TimeZoneName = "UTC"
+    resets_at: ResetsAt
+    # The fraction of each model's daily pool one edition may use (TRD §6.5). A pool both
+    # editions share may give each at most half (checked against schedule.yaml).
+    edition_share: Annotated[float, Field(gt=0, le=1)] = 0.5
 
     @model_validator(mode="after")
     def _placeholders_are_secrets(self) -> Self:
@@ -282,17 +305,44 @@ class Provider(StrictModel):
 
 
 class ModelLimits(StrictModel):
-    rpm: NonNegativeInt
-    rpd: NonNegativeInt
-    tpm: NonNegativeInt
-    tpd: NonNegativeInt
+    """Per-model limits; null means the provider sets no limit of that kind (TRD §6.5)."""
+
+    rpm: NonNegativeInt | None
+    rpd: NonNegativeInt | None
+    tpm: NonNegativeInt | None
+    tpd: NonNegativeInt | None
+    # Neurons per day (Cloudflare Workers AI counts use in neurons, not tokens).
+    npd: NonNegativeInt | None = None
+
+    @model_validator(mode="after")
+    def _has_a_daily_limit(self) -> Self:
+        # FR-AI-06: every pool is bounded per day, so the ledger can keep under it.
+        if self.rpd is None and self.tpd is None and self.npd is None:
+            raise ValueError("at least one daily limit (rpd, tpd or npd) must be set (FR-AI-06)")
+        return self
 
 
 class AiModel(StrictModel):
     # The provider's model name; null until chosen at setup (RUNBOOK §3). A model without a
     # name is never called.
     name: Text | None
+    # The company that made the model (not the host): writer independence compares it
+    # (FR-AI-02, TRD §6.4). Null only while the model is not chosen.
+    maker: Slug | None
+    # The daily limit that runs out first: `requests` pools take few, large calls; `tokens`
+    # pools (tokens or neurons) take many small ones (TRD §6.4).
+    limit_kind: Literal["requests", "tokens"]
     limits: ModelLimits
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        if self.name is not None and self.maker is None:
+            raise ValueError("maker must be set once name is set (FR-AI-02)")
+        if self.limit_kind == "requests" and self.limits.rpd is None:
+            raise ValueError("limit_kind 'requests' needs limits.rpd")
+        if self.limit_kind == "tokens" and self.limits.tpd is None and self.limits.npd is None:
+            raise ValueError("limit_kind 'tokens' needs limits.tpd or limits.npd")
+        return self
 
 
 Chain = Annotated[list[ModelKey], Field(min_length=1)]
@@ -311,6 +361,22 @@ class Chains(StrictModel):
     judge_source: Chain
 
 
+def editions_share_pool(resets_at: ResetsAt, editions: Editions) -> bool:
+    """True if both editions of a day draw from the same daily pool (TRD §6.5).
+
+    They get separate pools only when the reset falls after the morning cutoff and no later
+    than the evening build start, in IST. A zone with daylight saving moves the reset in IST,
+    so a winter and a summer day are both checked.
+    """
+    ist = ZoneInfo(IST_ZONE_NAME)
+    for month in (1, 7):
+        reset = datetime.combine(date(2026, month, 15), resets_at.time, ZoneInfo(resets_at.tz))
+        at = reset.astimezone(ist).time()
+        if not editions.morning.cutoff < at <= editions.evening.start:
+            return True
+    return False
+
+
 class ProvidersConfig(StrictModel):
     providers: dict[ProviderName, Provider]
     models: dict[ModelKey, AiModel]
@@ -318,10 +384,16 @@ class ProvidersConfig(StrictModel):
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
-        for key in self.models:
-            provider = key.split("/", 1)[0]
+        for key, model in self.models.items():
+            provider = _provider_of(key)
             if provider not in self.providers:
                 raise ValueError(f"models.{key}: provider {provider!r} is not defined in providers")
+            suffix = FREE_MODEL_SUFFIX.get(provider)
+            if suffix and model.name is not None and not _is_free_model(model.name, suffix):
+                raise ValueError(
+                    f"models.{key}: {provider} model names must end in {suffix!r} "
+                    f"(free models only), got {model.name!r}"
+                )
         for job, chain in self.chains:
             for key in chain:
                 if key not in self.models:
@@ -330,9 +402,35 @@ class ProvidersConfig(StrictModel):
                 raise ValueError(f"chains.{job}: a model appears more than once")
         # FR-AI-02: the reviewer is never the writer's provider, so the review chain needs at
         # least two providers to always have one left.
-        if len({key.split("/", 1)[0] for key in self.chains.review_story}) < 2:
+        if len({_provider_of(key) for key in self.chains.review_story}) < 2:
             raise ValueError("chains.review_story must include at least two providers (FR-AI-02)")
+        # ...and never a model by the writer's maker: every possible writer must leave at
+        # least one reviewer from a different company (TRD §6.4). A writer with no maker is
+        # not chosen yet (a named model must have one), so it is never called and not checked.
+        for writer in self.chains.write_story:
+            if self.models[writer].maker is None:
+                continue
+            if not any(self.independent(writer, r) for r in self.chains.review_story):
+                raise ValueError(
+                    f"chains.review_story has no model independent of writer {writer!r} "
+                    "(a different provider and a different maker, FR-AI-02)"
+                )
         return self
+
+    def independent(self, writer: str, reviewer: str) -> bool:
+        """True if `reviewer` may review a draft by `writer`: other provider, other maker.
+
+        Conservative: if either maker is unknown (null), independence cannot be shown, so False.
+        """
+        if _provider_of(writer) == _provider_of(reviewer):
+            return False
+        writer_maker = self.models[writer].maker
+        reviewer_maker = self.models[reviewer].maker
+        return (
+            writer_maker is not None
+            and reviewer_maker is not None
+            and writer_maker != reviewer_maker
+        )
 
     @property
     def unconfigured_models(self) -> list[str]:
@@ -366,6 +464,9 @@ class EditionCaps(StrictModel):
     max_calls: PositiveInt
     max_tokens: PositiveInt
 
+    def within(self, other: Self) -> bool:
+        return self.max_calls <= other.max_calls and self.max_tokens <= other.max_tokens
+
 
 class JobEstimate(StrictModel):
     calls: NonNegativeInt
@@ -391,6 +492,44 @@ class Ladder(StrictModel):
     short_brief_from_rank: PositiveInt
 
 
+class ParagraphDedupe(StrictModel):
+    """A4 removal of identical or normalised-identical paragraphs before `extract_facts`
+    (TRD §6.7 item 3).
+
+    On by default. It keeps the bar and layout identical but changes what the model sees, so
+    the M2 eval harness (T-M2-18) must confirm text quality; turn it off if it does not.
+    """
+
+    enabled: bool
+
+
+class NearDuplicateParagraphs(StrictModel):
+    """Optional A4 dedupe of near-identical paragraphs by local embeddings (TRD §6.7 item 3).
+
+    Off by default: adopted only after the eval harness shows no loss of text quality.
+    """
+
+    enabled: bool
+    similarity: Annotated[float, Field(gt=0.5, le=1)]
+
+
+class Batching(StrictModel):
+    """Batching switches (TRD §6.8). Off by default; each is turned on only after the eval
+    harness scores it at or above the baseline."""
+
+    review_story: bool
+    review_drafts_per_call: Annotated[int, Field(ge=3, le=4)]
+    tiebreak_and_new_facts: bool
+    short_writer_context: bool
+    writer_context_tokens: PositiveInt
+    # The caps that replace `edition_caps` when all three switches are on.
+    edition_caps: EditionCaps
+
+    @property
+    def all_on(self) -> bool:
+        return self.review_story and self.tiebreak_and_new_facts and self.short_writer_context
+
+
 class BudgetConfig(StrictModel):
     steps_min: StepBudgets
     margin_min: NonNegativeInt
@@ -399,6 +538,29 @@ class BudgetConfig(StrictModel):
     job_estimates: JobEstimates
     ladder: Ladder
     paragraph_token_budget: PositiveInt
+    # Most facts A4 keeps from one `extract_facts` call (A4 truncates the output to this many,
+    # and the prompt asks for no more). It is also what makes the upper bound of a story's
+    # `confirmed_facts` sound when A4 selects which stories can still be shown (TRD §6.7
+    # item 5). The cap keeps the answer inside the job's 1,500 output tokens (PROMPTS.md).
+    max_facts_per_story: Annotated[int, Field(ge=1, le=25)]
+    paragraph_dedupe: ParagraphDedupe
+    near_duplicate_paragraphs: NearDuplicateParagraphs
+    batching: Batching
+
+    @property
+    def active_caps(self) -> EditionCaps:
+        """The per-edition caps in force: the batched caps only when every switch is on."""
+        return self.batching.edition_caps if self.batching.all_on else self.edition_caps
+
+    @model_validator(mode="after")
+    def _batching_fits(self) -> Self:
+        if not self.batching.edition_caps.within(self.edition_caps):
+            raise ValueError("batching.edition_caps must not exceed edition_caps")
+        if self.batching.writer_context_tokens > self.paragraph_token_budget:
+            raise ValueError(
+                "batching.writer_context_tokens must not exceed paragraph_token_budget"
+            )
+        return self
 
     @model_validator(mode="after")
     def _estimates_fit_caps(self) -> Self:
@@ -504,6 +666,10 @@ class ExclusionsConfig(StrictModel):
     url_path_patterns: Annotated[list[UrlPathPattern], Field(min_length=1)]
     labels: Annotated[list[Text], Field(min_length=1)]
     headline: HeadlineExclusions
+    # Unsure items per `gate_unsure` AI call (PROMPTS.md §1).
+    unsure_batch_size: Annotated[int, Field(ge=1, le=25)]
+    # Most unsure items sent to the gate per run; the rest are dropped (`unsure_over_cap`).
+    max_unsure_per_run: PositiveInt
 
     @model_validator(mode="after")
     def _unique(self) -> Self:
@@ -738,9 +904,20 @@ class SeedSource(StrictModel):
     paywalled: bool
     language: Literal["en"]
     notes: Annotated[str, Field(min_length=1, max_length=200)] | None = None
+    # A feed address checked by hand: the Steward tries it first, before any discovery.
+    feed_hint: HttpsUrl | None = None
+    # False keeps a source in this file but out of the registry (not deletion), with the reason.
+    enabled: bool = True
+    disabled_reason: Annotated[str, Field(min_length=1, max_length=200)] | None = None
 
     @model_validator(mode="after")
     def _role_rules(self) -> Self:
+        if self.enabled and self.disabled_reason is not None:
+            raise ValueError("disabled_reason is only for a source with enabled: false")
+        if not self.enabled and self.disabled_reason is None:
+            raise ValueError("a source with enabled: false needs a disabled_reason")
+        if self.feed_hint is not None and self.kind != "rss":
+            raise ValueError("feed_hint is only for kind rss")
         if self.category in DISCOVERY_ONLY_CATEGORIES and self.role != "discovery":
             raise ValueError(
                 f"category {self.category!r} must have role discovery (FR-SRC-03, FR-SRC-04)"
@@ -762,7 +939,7 @@ class SeedSourcesConfig(StrictModel):
             owners = {
                 source.owner_group
                 for source in self.sources
-                if source.role == "evidence" and section in source.sections
+                if source.enabled and source.role == "evidence" and section in source.sections
             }
             if len(owners) < MIN_EVIDENCE_OWNER_GROUPS:
                 raise ValueError(
@@ -820,6 +997,16 @@ class Config(StrictModel):
                 f"the {len(self.seed_sources.sources)} sources in seed_sources.yaml, so the "
                 "first registry could never be written"
             )
+        # A daily pool both editions draw from may give each at most half (TRD §6.5).
+        for name, provider in self.providers.providers.items():
+            if provider.edition_share > 0.5 and editions_share_pool(
+                provider.resets_at, self.schedule.editions
+            ):
+                raise ValueError(
+                    f"providers.yaml providers.{name}.edition_share {provider.edition_share} is "
+                    "above 0.5, but its daily reset does not fall between the morning cutoff and "
+                    "the evening build start in schedule.yaml, so both editions share one pool"
+                )
         # A wire credit makes a copy count for the wire, so it may only name an owner group
         # with evidence sources: discovery owners never count as evidence (FR-SRC-02).
         seed_owners = {source.owner_group for source in self.seed_sources.sources}
