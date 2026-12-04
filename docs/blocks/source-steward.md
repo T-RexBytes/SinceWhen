@@ -13,15 +13,16 @@ Keep the Source Registry healthy without anyone curating it by hand.
 
 ## CLI
 ```
-python -m pipeline steward --mode setup    # first registry from seed_sources.yaml
-python -m pipeline steward --mode weekly   # Sundays 9:00 AM IST
+python -m pipeline steward --mode setup [--data-dir data]   # first registry from seed_sources.yaml
+python -m pipeline steward --mode weekly                    # Sundays 9:00 AM IST (T-M5-04)
 ```
+`--data-dir` is the folder holding the stores (the `data` branch checkout), default `./data`. Setup prints a summary (sources written, failed sources with reasons, evidence owner groups per section) and exits 0 only if the registry was written. Tunable values (feed addresses to try, what counts as recent, the shrink limit) are in `config/steward.yaml`.
 
 ## Setup mode
 1. Load `config/seed_sources.yaml` (from `SOURCES.md`).
-2. For each source: fetch the homepage; find the feed (`<link rel="alternate" type="application/rss+xml|atom+xml">`, then `/feed`, `/rss`, `/feeds/all`); fetch and parse it; record `feed_url` or mark `failed`.
-3. Confirm owner groups marked *confirm* (about/legal pages + `judge_source`); unresolved → keep the outlet name as its own owner group and log a warning.
-4. Validate (below) and write the registry (validate-then-swap).
+2. For each `rss` source: fetch the homepage (and `extra_homepages`; robots.txt is respected for pages); find the feed (`<link rel="alternate" type="application/rss+xml|atom+xml">`, then `/feed`, `/rss`, `/feeds/all` under the homepage's own path and at the site root); fetch and parse each candidate through `pipeline/fetch.py` (a DTD or entity is rejected). A feed **works** if at least `min_recent_items` of its items are dated within `recent_days`. Record the first working one as `feed_url`, with `health.items_7d` and `last_ok`; otherwise mark the source **failed**: `feed_url` null, `health.fail_streak` 1, the reasons in `reason_accepted` and the Run Log. A failed source stays in the registry (the weekly Steward retries or removes it) but never counts as evidence. Failures are recorded, never fatal. `api` and `page` sources have no feed: only their homepage is checked.
+3. Confirm owner groups marked *confirm* (about/legal pages + `judge_source`); unresolved → keep the outlet name as its own owner group and log a warning. **Setup runs without AI** (`judge_source` is M2, T-M2-*): every *confirm* group stays unresolved and is logged as `steward.owner_unconfirmed`.
+4. Validate (below) and write the registry (validate-then-swap). Setup is the first writer of `registry/sources.json`: it works when the file does not exist yet (a fresh `data` branch) because it only writes; a normal build still treats a missing registry as corrupt (`recover_all`, TRD §10.4). If a registry already exists, the shrink rule below applies to it.
 
 ## Weekly mode
 1. **Health:** from the last 7 days of Run Logs, per source: fetch failures, items collected, **corroboration rate** (share of its stories also reported by another evidence owner group).
@@ -39,16 +40,17 @@ python -m pipeline steward --mode weekly   # Sundays 9:00 AM IST
 
 ## Registry validation (FR-STW-03)
 Reject the new registry (keep the current one) if:
-- schema fails
-- any section has evidence from fewer than 3 owner groups
-- the evidence count shrinks by more than 20% in one run
+- schema fails (one role per source, evidence tier, English only, company blogs never evidence: FR-SRC-01/03/06)
+- any section has working evidence from fewer than 3 owner groups (a *working* source has `fail_streak` 0 and, for `rss`, a `feed_url`)
+- the working evidence count shrinks by more than 20% (`max_evidence_shrink`) in one run
 - a `company_blog` source has role evidence
 
 ## Logging
 `steward.end {added, removed, demoted, rejected_candidates, registry_accepted}`.
 
 ## Tests
-- Feed discovery on fixture homepages
+- Feed discovery on fixture homepages (`fixtures/steward/`): alternate links, common paths, dead, quiet and DTD feeds
+- Setup on a data folder with no registry; a rejected registry leaves the current one
 - Health thresholds
 - Candidate vetting pass/fail fixtures
 - Each rejection rule

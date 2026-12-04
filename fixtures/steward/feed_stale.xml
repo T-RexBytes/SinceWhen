@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Quiet Weekly</title>
+    <link>https://quiet.example.com/</link>
+    <description>Fixture feed with no recent items (clock is 2026-12-04)</description>
+    <item>
+      <title>Last season</title>
+      <link>https://quiet.example.com/a/1</link>
+      <description>Nothing new since.</description>
+      <pubDate>Thu, 01 Oct 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Undated</title>
+      <link>https://quiet.example.com/a/2</link>
+      <description>No date at all.</description>
+    </item>
+  </channel>
+</rss>
