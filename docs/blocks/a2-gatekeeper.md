@@ -20,7 +20,7 @@ Keep only legitimate, news-type items, and tag them for independence counting.
 2. **Duplicates:** same normalised URL → keep the earliest, drop others `duplicate_url`.
 3. **Exclusion rules** (`config/exclusions.yaml`):
    - URL path patterns (`/opinion/`, `/analysis/`, `/sponsored/`, …) → drop with the matched reason
-   - Feed category / section labels (opinion, analysis, comment, entertainment, lifestyle, sponsored, advertorial) → drop
+   - Feed category / section labels, read from `Item.labels` (set by A1) (opinion, analysis, comment, entertainment, lifestyle, sponsored, advertorial) → drop
    - Headline patterns: ends with `?`; listicle opener; clickbait phrase → drop
    - **Strong signal** (URL pattern or label) → drop immediately
    - **Weak signal** (headline pattern only, or an ambiguous label) → unsure

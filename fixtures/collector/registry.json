@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "wire",
+      "name": "Wire Example",
+      "homepage": "https://wire.example.com",
+      "feed_url": "https://wire.example.com/rss.xml",
+      "kind": "rss",
+      "role": "evidence",
+      "category": "wire",
+      "sections": [
+        "world",
+        "tech"
+      ],
+      "owner_group": "wire-co",
+      "tier": 1,
+      "paywalled": false,
+      "language": "en",
+      "reason_accepted": "Fixture source for the A1 Collector tests.",
+      "added_at": "2026-11-29T03:30:00+00:00",
+      "health": {
+        "last_ok": "2026-12-03T12:00:00+00:00",
+        "fail_streak": 0,
+        "items_7d": 0,
+        "corroboration_rate": 0.0
+      }
+    },
+    {
+      "id": "specialist",
+      "name": "Specialist Example",
+      "homepage": "https://specialist.example.org",
+      "feed_url": "https://specialist.example.org/atom.xml",
+      "kind": "rss",
+      "role": "evidence",
+      "category": "tech_press",
+      "sections": [
+        "tech",
+        "research"
+      ],
+      "owner_group": "specialist-org",
+      "tier": 2,
+      "paywalled": false,
+      "language": "en",
+      "reason_accepted": "Fixture source for the A1 Collector tests.",
+      "added_at": "2026-11-29T03:30:00+00:00",
+      "health": {
+        "last_ok": "2026-12-03T12:00:00+00:00",
+        "fail_streak": 0,
+        "items_7d": 0,
+        "corroboration_rate": 0.0
+      }
+    },
+    {
+      "id": "down",
+      "name": "Down Example",
+      "homepage": "https://down.example.net",
+      "feed_url": "https://down.example.net/rss",
+      "kind": "rss",
+      "role": "evidence",
+      "category": "general",
+      "sections": [
+        "world"
+      ],
+      "owner_group": "down-co",
+      "tier": 1,
+      "paywalled": false,
+      "language": "en",
+      "reason_accepted": "Fixture source for the A1 Collector tests.",
+      "added_at": "2026-11-29T03:30:00+00:00",
+      "health": {
+        "last_ok": "2026-12-03T12:00:00+00:00",
+        "fail_streak": 0,
+        "items_7d": 0,
+        "corroboration_rate": 0.0
+      }
+    },
+    {
+      "id": "nofeed",
+      "name": "No Feed Example",
+      "homepage": "https://nofeed.example.net",
+      "feed_url": null,
+      "kind": "rss",
+      "role": "evidence",
+      "category": "business",
+      "sections": [
+        "industry_policy"
+      ],
+      "owner_group": "nofeed-co",
+      "tier": 2,
+      "paywalled": false,
+      "language": "en",
+      "reason_accepted": "Fixture source for the A1 Collector tests.",
+      "added_at": "2026-11-29T03:30:00+00:00",
+      "health": {
+        "last_ok": null,
+        "fail_streak": 1,
+        "items_7d": 0,
+        "corroboration_rate": 0.0
+      }
+    },
+    {
+      "id": "tired",
+      "name": "Tired Example",
+      "homepage": "https://tired.example.net",
+      "feed_url": "https://tired.example.net/rss",
+      "kind": "rss",
+      "role": "evidence",
+      "category": "general",
+      "sections": [
+        "world"
+      ],
+      "owner_group": "tired-co",
+      "tier": 2,
+      "paywalled": false,
+      "language": "en",
+      "reason_accepted": "Fixture source for the A1 Collector tests.",
+      "added_at": "2026-11-29T03:30:00+00:00",
+      "health": {
+        "last_ok": null,
+        "fail_streak": 6,
+        "items_7d": 0,
+        "corroboration_rate": 0.0
+      }
+    },
+    {
+      "id": "poisoned",
+      "name": "Poisoned Example",
+      "homepage": "https://poisoned.example.net",
+      "feed_url": "https://poisoned.example.net/rss",
+      "kind": "rss",
+      "role": "evidence",
+      "category": "general",
+      "sections": [
+        "world"
+      ],
+      "owner_group": "poisoned-co",
+      "tier": 2,
+      "paywalled": false,
+      "language": "en",
+      "reason_accepted": "Fixture source for the A1 Collector tests.",
+      "added_at": "2026-11-29T03:30:00+00:00",
+      "health": {
+        "last_ok": "2026-12-03T12:00:00+00:00",
+        "fail_streak": 0,
+        "items_7d": 0,
+        "corroboration_rate": 0.0
+      }
+    },
+    {
+      "id": "r-example",
+      "name": "r/example",
+      "homepage": "https://www.reddit.com/r/example",
+      "feed_url": "https://www.reddit.com/r/example/.rss",
+      "kind": "rss",
+      "role": "discovery",
+      "category": "community",
+      "sections": [
+        "tools_agents"
+      ],
+      "owner_group": "reddit",
+      "tier": null,
+      "paywalled": false,
+      "language": "en",
+      "reason_accepted": "Fixture source for the A1 Collector tests.",
+      "added_at": "2026-11-29T03:30:00+00:00",
+      "health": {
+        "last_ok": "2026-12-03T12:00:00+00:00",
+        "fail_streak": 0,
+        "items_7d": 0,
+        "corroboration_rate": 0.0
+      }
+    },
+    {
+      "id": "hn",
+      "name": "Hacker News",
+      "homepage": "https://news.ycombinator.com",
+      "feed_url": null,
+      "kind": "api",
+      "role": "discovery",
+      "category": "community",
+      "sections": [
+        "tools_agents",
+        "tech",
+        "research"
+      ],
+      "owner_group": "y-combinator",
+      "tier": null,
+      "paywalled": false,
+      "language": "en",
+      "reason_accepted": "Fixture source for the A1 Collector tests.",
+      "added_at": "2026-11-29T03:30:00+00:00",
+      "health": {
+        "last_ok": null,
+        "fail_streak": 2,
+        "items_7d": 0,
+        "corroboration_rate": 0.0
+      }
+    },
+    {
+      "id": "arxiv-ai",
+      "name": "arXiv cs.AI",
+      "homepage": "https://arxiv.org/list/cs.AI/recent",
+      "feed_url": null,
+      "kind": "api",
+      "role": "discovery",
+      "category": "preprint",
+      "sections": [
+        "research"
+      ],
+      "owner_group": "arxiv",
+      "tier": null,
+      "paywalled": false,
+      "language": "en",
+      "reason_accepted": "Fixture source for the A1 Collector tests.",
+      "added_at": "2026-11-29T03:30:00+00:00",
+      "health": {
+        "last_ok": "2026-12-03T12:00:00+00:00",
+        "fail_streak": 0,
+        "items_7d": 0,
+        "corroboration_rate": 0.0
+      }
+    },
+    {
+      "id": "gh-trending",
+      "name": "GitHub trending",
+      "homepage": "https://github.com/trending",
+      "feed_url": null,
+      "kind": "page",
+      "role": "discovery",
+      "category": "community",
+      "sections": [
+        "tools_agents"
+      ],
+      "owner_group": "microsoft",
+      "tier": null,
+      "paywalled": false,
+      "language": "en",
+      "reason_accepted": "Fixture source for the A1 Collector tests.",
+      "added_at": "2026-11-29T03:30:00+00:00",
+      "health": {
+        "last_ok": "2026-12-03T12:00:00+00:00",
+        "fail_streak": 0,
+        "items_7d": 0,
+        "corroboration_rate": 0.0
+      }
+    }
+  ]
+}

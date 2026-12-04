@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Wire Example</title>
+    <link>https://wire.example.com/</link>
+    <description>Test feed</description>
+    <item>
+      <title>Acme releases Atlas 2 language model</title>
+      <link>https://WIRE.example.com/tech/atlas-2?utm_source=rss&amp;id=7#top</link>
+      <pubDate>Thu, 03 Dec 2026 13:10:00 GMT</pubDate>
+      <description>&lt;p&gt;Acme on &lt;b&gt;Wednesday&lt;/b&gt; released Atlas 2.&amp;nbsp;It has 400&amp;amp;B parameters.&lt;/p&gt;&lt;script&gt;alert(1)&lt;/script&gt;</description>
+      <category>Technology</category>
+      <category>AI</category>
+    </item>
+    <item>
+      <title>Acme releases Atlas 2 (updated)</title>
+      <link>https://wire.example.com/tech/atlas-2?id=7&amp;fbclid=abc</link>
+      <pubDate>Thu, 03 Dec 2026 13:20:00 GMT</pubDate>
+      <description>Same story, second listing.</description>
+    </item>
+    <item>
+      <title>Older story outside the window</title>
+      <link>https://wire.example.com/world/older</link>
+      <pubDate>Wed, 02 Dec 2026 10:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Story dated in the future</title>
+      <link>https://wire.example.com/world/future</link>
+      <pubDate>Sat, 05 Dec 2026 10:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Exactly at the window start</title>
+      <link>https://wire.example.com/world/edge-start</link>
+      <pubDate>Thu, 03 Dec 2026 01:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>One second before the window start</title>
+      <link>https://wire.example.com/world/edge-before</link>
+      <pubDate>Thu, 03 Dec 2026 00:59:59 GMT</pubDate>
+    </item>
+    <item>
+      <title>Exactly at the window end</title>
+      <link>https://wire.example.com/world/edge-end</link>
+      <pubDate>Fri, 04 Dec 2026 01:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>One second after the window end</title>
+      <link>https://wire.example.com/world/edge-after</link>
+      <pubDate>Fri, 04 Dec 2026 01:00:01 GMT</pubDate>
+    </item>
+    <item>
+      <title>Story with no date at all</title>
+      <link>https://wire.example.com/world/undated</link>
+    </item>
+    <item>
+      <title>Story with a malformed date</title>
+      <link>https://wire.example.com/world/bad-date</link>
+      <pubDate>sometime yesterday-ish</pubDate>
+    </item>
+    <item>
+      <title>Why the model race is overrated</title>
+      <link>https://wire.example.com/opinion/model-race</link>
+      <pubDate>Thu, 03 Dec 2026 15:00:00 GMT</pubDate>
+      <category>Opinion</category>
+    </item>
+    <item>
+      <title>Entry with no link</title>
+      <pubDate>Thu, 03 Dec 2026 15:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Entry with a javascript link</title>
+      <link>javascript:alert(1)</link>
+      <pubDate>Thu, 03 Dec 2026 15:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>   </title>
+      <link>https://wire.example.com/world/blank-title</link>
+      <pubDate>Thu, 03 Dec 2026 15:50:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

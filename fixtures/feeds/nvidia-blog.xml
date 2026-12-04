@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	xmlns:media="http://search.yahoo.com/mrss/">
+
+<channel>
+	<title>NVIDIA Blog</title>
+	<atom:link href="https://blogs.nvidia.com/feed/" rel="self" type="application/rss+xml" />
+	<link>https://blogs.nvidia.com/</link>
+	<description></description>
+	<lastBuildDate>Thu, 03 Dec 2026 23:53:06 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.1.5</generator>
+	<item>
+		<title>NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’</title>
+		<link>https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/</link>
+		
+		<dc:creator><![CDATA[NVIDIA Writers]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 23:53:06 +0000</pubDate>
+				<category><![CDATA[AI Infrastructure]]></category>
+		<category><![CDATA[AI Factory]]></category>
+		<category><![CDATA[GPU]]></category>
+		<category><![CDATA[GPU Computing]]></category>
+		<category><![CDATA[GTC 2026]]></category>
+		<category><![CDATA[NVIDIA Blackwell]]></category>
+		<guid isPermaLink="false">https://blogs.nvidia.com/?p=100466</guid>
+
+					<description>When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs, GPUs and LPUs to DPUs, NICs and switches — he sees one thing. “I see a single unit of computing,” he said Thursday in a…</description>
+										
+					
+		
+		
+				
+	</item>
+		<item>
+		<title>Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid</title>
+		<link>https://blogs.nvidia.com/blog/grid-data-centers/</link>
+		
+		<dc:creator><![CDATA[NVIDIA Writers]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 23:41:53 +0000</pubDate>
+				<category><![CDATA[Corporate]]></category>
+		<category><![CDATA[AI Factory]]></category>
+		<category><![CDATA[Energy]]></category>
+		<category><![CDATA[Events]]></category>
+		<category><![CDATA[GTC 2026]]></category>
+		<guid isPermaLink="false">https://blogs.nvidia.com/?p=100483</guid>
+
+					<description>The grid is built for rush hour. Traditional data centers work like a light switch, said Warren Barkley, vice president of super intelligence (SI) factories at NVIDIA: on or off. The next generation can work more like a dimmer, easing demand when the grid is under strain and…</description>
+										
+					
+		
+		
+				
+	</item>
+		<item>
+		<title>NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline</title>
+		<link>https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/</link>
+		
+		<dc:creator><![CDATA[Matthew Leib]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 17:43:50 +0000</pubDate>
+				<category><![CDATA[AI Infrastructure]]></category>
+		<category><![CDATA[GTC 2026]]></category>
+		<category><![CDATA[Quantum Computing]]></category>
+		<guid isPermaLink="false">https://blogs.nvidia.com/?p=100440</guid>
+
+					<description>Accelerated computing is helping close the gap between today’s quantum processors and machines that can solve some of science’s hardest problems. At NVIDIA GTC Washington, D.C. on Wednesday, Sam Stanwyck, director of quantum product at NVIDIA, outlined progress on two fronts:…</description>
+										
+					
+		
+		
+				
+	</item>
+		<item>
+		<title>NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench</title>
+		<link>https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare/</link>
+		
+		<dc:creator><![CDATA[Isha Salian]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 16:00:33 +0000</pubDate>
+				<category><![CDATA[AI]]></category>
+		<category><![CDATA[Agentic AI]]></category>
+		<category><![CDATA[AI for Good]]></category>
+		<category><![CDATA[GTC 2026]]></category>
+		<category><![CDATA[Healthcare and Life Sciences]]></category>
+		<category><![CDATA[Science]]></category>
+		<guid isPermaLink="false">https://blogs.nvidia.com/?p=100431</guid>
+
+					<description>At a time when the world is expected to face a shortage of 11 million healthcare workers by 2030, super intelligence can help deliver more care and more breakthroughs for every patient, NVIDIA’s Rory Kelleher said in a healthcare spotlight session Wednesday at NVIDIA GTC…</description>
+										
+					
+		
+		<enclosure url="https://blogs.nvidia.com/wp-content/uploads/2026/12/UT_Virtual-Nurses.mp4" length="12887138" type="video/mp4" />
+
+				
+	</item>
+		<item>
+		<title>&#8216;What Matters Is Doing It&#8217;: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year</title>
+		<link>https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/</link>
+		
+		<dc:creator><![CDATA[Brian Caulfield]]></dc:creator>
+		<pubDate>Wed, 02 Dec 2026 21:58:18 +0000</pubDate>
+				<category><![CDATA[Research]]></category>
+		<category><![CDATA[Supercomputing]]></category>
+		<category><![CDATA[Agentic AI]]></category>
+		<category><![CDATA[Events]]></category>
+		<category><![CDATA[GTC 2026]]></category>
+		<category><![CDATA[Open Source]]></category>
+		<category><![CDATA[Quantum Computing]]></category>
+		<guid isPermaLink="false">https://blogs.nvidia.com/?p=100397</guid>
+
+					<description>In just one year, the U.S. Department of Energy (DOE)’s Genesis Mission has gone from executive order to hundreds of projects ranging from fusion energy to critical materials. Darío Gil, under secretary for science at the U.S. DOE, and Ian Buck, vice president of hyperscale and…</description>
+										
+					
+		
+		
+				
+	</item>
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	</channel>
+</rss>

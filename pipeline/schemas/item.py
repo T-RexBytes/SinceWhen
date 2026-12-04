@@ -31,6 +31,9 @@ class Item(Contract):
     kept: bool
     drop_reason: Text | None
     section_hints: list[SectionId]
+    # The feed's own category and section labels for this entry ("Opinion", "Analysis", ...), as
+    # read by A1 (≤ 10, each ≤ 100 chars). A2's exclusion rules need them (TRD §7.1).
+    labels: Annotated[list[Annotated[Text, Field(max_length=100)]], Field(max_length=10)]
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:

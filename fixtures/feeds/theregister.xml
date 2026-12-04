@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:lab="https://labradorcms.com/ns/rss">
+<channel>
+    <title>www.theregister.com - Articles</title>
+    <link>https://www.theregister.com</link>
+    <description>Articles from www.theregister.com</description>
+
+    <item>
+        <guid isPermaLink="true">https://www.theregister.com/a/5314471</guid>
+        <link>https://www.theregister.com/ai-and-ml/2026/12/04/chinese-open-weight-models-now-about-six-months-behind-the-leaders/5314471</link>
+        <pubDate>Fri, 04 Dec 2026 02:33:01 +0000</pubDate>
+        <title>Chinese open-weight models now about six months behind the leaders</title>
+        <description>Frontier labs' lead over open alternatives is shrinking</description>
+        <category>ai and ml</category>
+                
+                <dc:creator><![CDATA[ Thomas Claburn ]]></dc:creator>
+                <enclosure url="https://image.theregister.com/?imageId=5314483&amp;width=800" type="image/jpeg" />
+                <media:thumbnail url="https://image.theregister.com/?imageId=5314483&amp;width=800" />
+            </item>
+    <item>
+        <guid isPermaLink="true">https://www.theregister.com/a/5314475</guid>
+        <link>https://www.theregister.com/ai-and-ml/2026/12/04/australian-university-and-ad-agency-create-a-font-ai-cant-read/5314475</link>
+        <pubDate>Fri, 04 Dec 2026 00:15:44 +0000</pubDate>
+        <title>Australian university and ad agency create a font AI can’t read</title>
+        <description>Needs a Chrome extension to replace characters with random codes while preserving readabiilty for meatbags</description>
+        <category>ai and ml</category>
+                <dc:modified>Fri, 04 Dec 2026 00:29:44 +0000</dc:modified>
+                
+                <dc:creator><![CDATA[ Simon Sharwood ]]></dc:creator>
+                <enclosure url="https://image.theregister.com/?imageId=5314480&amp;width=800" type="image/jpeg" />
+                <media:thumbnail url="https://image.theregister.com/?imageId=5314480&amp;width=800" />
+            </item>
+    <item>
+        <guid isPermaLink="true">https://www.theregister.com/a/5314456</guid>
+        <link>https://www.theregister.com/ai-and-ml/2026/12/03/upgrading-encryption-is-y2k-without-a-deadline-but-even-more-painful/5314456</link>
+        <pubDate>Thu, 03 Dec 2026 22:51:23 +0000</pubDate>
+        <title>Upgrading encryption is Y2K without a deadline – but even more painful</title>
+        <description>No organization can live like this, making AI regulation imperative</description>
+        <category>ai and ml</category>
+                <lab:kicker><![CDATA[ OPINION ]]></lab:kicker>
+                <dc:modified>Thu, 03 Dec 2026 23:10:36 +0000</dc:modified>
+                
+                <dc:creator><![CDATA[ Simon Sharwood ]]></dc:creator>
+                <enclosure url="https://image.theregister.com/?imageId=1684142&amp;width=800" type="image/jpeg" />
+                <media:thumbnail url="https://image.theregister.com/?imageId=1684142&amp;width=800" />
+            </item>
+    <item>
+        <guid isPermaLink="true">https://www.theregister.com/a/5314426</guid>
+        <link>https://www.theregister.com/devops/2026/12/03/block-exec-vetted-tech-fellows-by-giving-them-a-bunch-of-ai-tokens-and-telling-them-to-go-to-town/5314426</link>
+        <pubDate>Thu, 03 Dec 2026 21:55:37 +0000</pubDate>
+        <title>Block exec vetted tech fellows by giving them a bunch of AI tokens and telling them to go to town</title>
+        <description>Ex-Block VP tells AWS re:Invent why she ditched résumés and conventional coding tests</description>
+        <category>devops</category>
+                <dc:modified>Thu, 03 Dec 2026 22:10:00 +0000</dc:modified>
+                
+                <dc:creator><![CDATA[ Joab Jackson ]]></dc:creator>
+                <enclosure url="https://image.theregister.com/?imageId=5314430&amp;width=800" type="image/jpeg" />
+                <media:thumbnail url="https://image.theregister.com/?imageId=5314430&amp;width=800" />
+            </item>
+    <item>
+        <guid isPermaLink="true">https://www.theregister.com/a/5314408</guid>
+        <link>https://www.theregister.com/systems/2026/12/03/cpu-collab-releases-sovereign-server-for-european-ai/5314408</link>
+        <pubDate>Thu, 03 Dec 2026 20:27:32 +0000</pubDate>
+        <title>CPU collab releases sovereign server for European AI</title>
+        <description>Systems powered by French CPUs and Dutch AI accelerators</description>
+        <category>systems</category>
+                
+                <dc:creator><![CDATA[ Tobias Mann ]]></dc:creator>
+                <enclosure url="https://image.theregister.com/?imageId=5237766&amp;width=800" type="image/jpeg" />
+                <media:thumbnail url="https://image.theregister.com/?imageId=5237766&amp;width=800" />
+            </item>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+</channel>
+</rss>

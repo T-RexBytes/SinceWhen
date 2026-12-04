@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:npr="https://www.npr.org/rss/" xmlns:nprml="https://api.npr.org/nprml" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+  <channel>
+    <title>NPR Topics: Home Page Top Stories</title>
+    <link>https://www.npr.org/templates/story/story.php?storyId=1002</link>
+    <description>Top stories in the U.S. and world news, politics, health, science, business, music, arts and culture. Nonprofit journalism with a mission. This is NPR.</description>
+    <language>en</language>
+    <copyright>Copyright 2024 NPR - For Personal Use Only</copyright>
+    <generator>Story API Shim 1.2.24</generator>
+    <lastBuildDate>Thu, 03 Dec 2026 22:01:17 -0500</lastBuildDate>
+    <image>
+      <url>https://media.npr.org/images/podcasts/primary/npr_generic_image_300.jpg?s=200</url>
+      <title>NPR Topics: Home Page Top Stories</title>
+      <link>https://www.npr.org/</link>
+    </image>
+    <item>
+      <title>Supreme Court rules against parent challenging state vaccine laws on religious grounds</title>
+      <description>The court denied a request from a Maine parent for his son to be exempted from state-mandated vaccines.</description>
+      <pubDate>Thu, 03 Dec 2026 16:55:01 -0500</pubDate>
+      <link>https://www.npr.org/2026/12/03/nx-s1-6051056/supreme-court-vaccines-maine-childs</link>
+      <guid>https://www.npr.org/2026/12/03/nx-s1-6051056/supreme-court-vaccines-maine-childs</guid>
+      
+      <dc:creator>Nina Totenberg</dc:creator>
+    </item>
+    <item>
+      <title>What we learned from Nvidia CEO Jensen Huang&apos;s Senate testimony</title>
+      <description>Huang acknowledged for the first time that Nvidia's advanced AI chips were smuggled to China. His testimony shed new light on his affair with a woman who is allegedly tied to Chinese intelligence.</description>
+      <pubDate>Thu, 03 Dec 2026 14:17:02 -0500</pubDate>
+      <link>https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony</link>
+      <guid>https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony</guid>
+      
+      <dc:creator>Shannon Bond</dc:creator>
+    </item>
+    <item>
+      <title>Under scrutiny, Smithsonian announces new director of African American museum</title>
+      <description>The Smithsonian has announced that acting director Shanita Brackett is the National Museum of African American History and Culture's third director.</description>
+      <pubDate>Thu, 03 Dec 2026 12:48:17 -0500</pubDate>
+      <link>https://www.npr.org/2026/12/03/nx-s1-6063558/smithsonian-african-american-museum</link>
+      <guid>https://www.npr.org/2026/12/03/nx-s1-6063558/smithsonian-african-american-museum</guid>
+      
+      <dc:creator>Jennifer Vanasco</dc:creator>
+    </item>
+    <item>
+      <title>Adrienne Kennedy, a trailblazing playwright, has died at 95</title>
+      <description>Kennedy was the critically revered author of two dozen plays, including Funnyhouse of a Negro. She wrote with a lyrical quality that dove deep into the subconscious underpinnings of race and gender.</description>
+      <pubDate>Thu, 03 Dec 2026 11:20:55 -0500</pubDate>
+      <link>https://www.npr.org/2026/12/03/1186267326/adrienne-kennedy-obit</link>
+      <guid>https://www.npr.org/2026/12/03/1186267326/adrienne-kennedy-obit</guid>
+      
+      <dc:creator>Adwoa Gyimah-Brempong</dc:creator>
+    </item>
+    <item>
+      <title>There&apos;s a better way to FaceTime with your grandkids</title>
+      <description>Video chatting with little kids can be chaotic for everyone involved. Here's how to make it a more pleasant and meaningful experience.</description>
+      <pubDate>Thu, 03 Dec 2026 10:28:16 -0500</pubDate>
+      <link>https://www.npr.org/2026/12/03/g-s1-156611/theres-a-better-way-to-facetime-with-your-grandkids</link>
+      <guid>https://www.npr.org/2026/12/03/g-s1-156611/theres-a-better-way-to-facetime-with-your-grandkids</guid>
+      
+      <dc:creator>Malaka Gharib</dc:creator>
+    </item>
+    
+    
+    
+    
+    
+  </channel>
+</rss>

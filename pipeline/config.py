@@ -608,6 +608,35 @@ class LimitsConfig(StrictModel):
 class Timeouts(StrictModel):
     connect_s: Annotated[float, Field(gt=0)]
     read_s: Annotated[float, Field(gt=0)]
+    # Wall-clock limit for one `fetch()` (redirects and body included). `read_s` only limits the
+    # wait for each chunk, so a server dripping bytes could otherwise hold a connection open.
+    total_s: Annotated[float, Field(gt=0)]
+
+    @model_validator(mode="after")
+    def _ordered(self) -> Self:
+        if self.total_s < self.read_s:
+            raise ValueError("total_s must not be less than read_s")
+        return self
+
+
+class CollectWindow(StrictModel):
+    """Which items A1 reads (docs/blocks/a1-collector.md "Window")."""
+
+    # Added before the previous edition's build start so nothing falls in a gap.
+    overlap_hours: Annotated[float, Field(ge=0)]
+    # Window length when there is no previous edition to measure from.
+    first_run_hours: Annotated[float, Field(gt=0)]
+
+
+class CollectLimits(StrictModel):
+    """How much A1 reads, and which sources it still reads."""
+
+    # A source whose fail streak has reached this is no longer read (the weekly Steward removes
+    # it at the same number, source-steward.md).
+    max_fail_streak: PositiveInt
+    hn_items_per_list: PositiveInt  # Hacker News: top stories and Show HN each
+    arxiv_max_results: PositiveInt  # newest papers per arXiv category
+    trending_max_repos: PositiveInt  # repositories read from the GitHub trending page
 
 
 class FetchConfig(StrictModel):
@@ -618,6 +647,8 @@ class FetchConfig(StrictModel):
     max_feed_items: PositiveInt
     max_redirects: NonNegativeInt
     max_parallel_sources: PositiveInt
+    window: CollectWindow
+    collect: CollectLimits
     # Query parameters removed from URLs; a trailing * matches any suffix (utm_*).
     tracking_params: list[Annotated[str, Field(pattern=r"^[a-z0-9_]+\*?$")]]
 

@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/GvzvacTJUl/ERwu4O+785AkPp5w</id>
+  <title>arXiv Query: search_query=cat:cs.CL&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-12-04T03:02:37Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:cs.CL&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>127104</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.05528v1</id>
+    <title>Do Fandoms Have a Voice? Tracing Stylistic Conventions Across Fan Communities and Genre Norms</title>
+    <updated>2026-12-03T11:46:51Z</updated>
+    <link href="https://arxiv.org/abs/2612.05528v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.05528v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we employ stylistic and semantic analyses on a corpus of fanfiction to understand the differences in authorial voice across fan communities and genre norms. We compare the writing style of a random sample of fanfiction against five specific fan communities. This…</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T11:46:51Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Marc Barcelos</name>
+    </author>
+    <author>
+      <name>Mia Jacobsen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.05509v1</id>
+    <title>PharmkGPT A KG Enhanced RAG Framework for Reliable Biomedical Question Answering in Alzheimer's and Delirium</title>
+    <updated>2026-12-03T11:30:53Z</updated>
+    <link href="https://arxiv.org/abs/2612.05509v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.05509v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models (LLMs) show promise for biomedical discovery but can generate plausible yet factually incorrect outputs, limiting their use in evidence-intensive biomedical research. Here, we develop PharmkGPT, a knowledge graph (KG)-enhanced retrieval-augmented…</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T11:30:53Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Zhangming Niu</name>
+    </author>
+    <author>
+      <name>Li Fu</name>
+    </author>
+    <author>
+      <name>Xianglu Xiao</name>
+    </author>
+    <author>
+      <name>Wenfan Wu</name>
+    </author>
+    <author>
+      <name>Shenglong Deng</name>
+    </author>
+    <author>
+      <name>Ruixue Ai</name>
+    </author>
+    <author>
+      <name>Xiaofeng Wang</name>
+    </author>
+    <author>
+      <name>Xinyue Zhang</name>
+    </author>
+    <author>
+      <name>Jieen Deng</name>
+    </author>
+    <author>
+      <name>Nan Yang</name>
+    </author>
+    <author>
+      <name>Yingying Fang</name>
+    </author>
+    <author>
+      <name>Lingkang Kong</name>
+    </author>
+    <author>
+      <name>Yehani Wedatilake</name>
+    </author>
+    <author>
+      <name>Geir Selbaek</name>
+    </author>
+    <author>
+      <name>Leiv Otto Watne</name>
+    </author>
+    <author>
+      <name>David C. Rubinsztein</name>
+    </author>
+    <author>
+      <name>Evandro Fei Fang</name>
+    </author>
+    <author>
+      <name>Guang Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.05507v1</id>
+    <title>VAI-1.3: Sovereign Vietnamese LLMs through Frontier-Scale Post-Training</title>
+    <updated>2026-12-03T11:28:02Z</updated>
+    <link href="https://arxiv.org/abs/2612.05507v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.05507v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Developing sovereign large language models for low-resource languages requires strengthening language-specific knowledge without eroding the reasoning, coding, multilingual, and agentic abilities of frontier-scale pretrained models. We present VAI-1.3, a sovereign Vietnamese…</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T11:28:02Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Manh Quy Nguyen</name>
+    </author>
+    <author>
+      <name>Ngoc Dung Nguyen</name>
+    </author>
+    <author>
+      <name>Dinh Hoan Trinh</name>
+    </author>
+    <author>
+      <name>Manh Quan Tran</name>
+    </author>
+    <author>
+      <name>Hoang Hung Nguyen</name>
+    </author>
+    <author>
+      <name>Xuan Duy Ta</name>
+    </author>
+    <author>
+      <name>Quang Huy Phung</name>
+    </author>
+    <author>
+      <name>Hoang Hiep Lai</name>
+    </author>
+    <author>
+      <name>Minh Duc Truong</name>
+    </author>
+    <author>
+      <name>Ngoc Mai Thieu</name>
+    </author>
+    <author>
+      <name>Ha Dinh</name>
+    </author>
+    <author>
+      <name>Duy Tung Doan</name>
+    </author>
+    <author>
+      <name>Xuan Tuyen Dinh</name>
+    </author>
+    <author>
+      <name>Tien Dung Vu</name>
+    </author>
+    <author>
+      <name>Evan Acharya</name>
+    </author>
+    <author>
+      <name>Van Le</name>
+    </author>
+    <author>
+      <name>Rakesh Paul</name>
+    </author>
+    <author>
+      <name>Quan Tran Minh</name>
+    </author>
+    <author>
+      <name>Que Nguyen</name>
+    </author>
+    <author>
+      <name>Vu Tong</name>
+    </author>
+    <author>
+      <name>Thanh Do</name>
+    </author>
+    <author>
+      <name>Utkarsh Vaidya</name>
+    </author>
+    <author>
+      <name>Ha Nguyen</name>
+    </author>
+    <author>
+      <name>Raunak Kalani</name>
+    </author>
+    <author>
+      <name>Thuc Vu</name>
+    </author>
+    <author>
+      <name>Ngoc Hoang Nguyen</name>
+    </author>
+    <author>
+      <name>Viet Hoang Nguyen</name>
+    </author>
+    <author>
+      <name>Huyen Do</name>
+    </author>
+    <author>
+      <name>Shyamala Prayaga</name>
+    </author>
+    <author>
+      <name>Khac-Hoai Nam Bui</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.05505v1</id>
+    <title>Language Model Circuits Use Fewer Neurons at Higher Learning Rates</title>
+    <updated>2026-12-03T11:27:18Z</updated>
+    <link href="https://arxiv.org/abs/2612.05505v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.05505v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Circuit sizes are often compared across models of different scales and families. These models also differ in how they were trained, and it is not known how much the training recipe alone changes a circuit's measured size. We train 35 Llama-style models at three sizes, from 90M…</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T11:27:18Z</published>
+    <arxiv:comment>26 pages, 3 figures. Code and scores: https://github.com/marcoshernanz/circuits-fewer-neurons</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Marcos Hernanz</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.05492v1</id>
+    <title>Learning to Understand In-Group Language through Simulation</title>
+    <updated>2026-12-03T11:16:26Z</updated>
+    <link href="https://arxiv.org/abs/2612.05492v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.05492v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Community-specific (or in-group) language remains challenging for large language models (LLMs) to understand, as annotated data is scarce and such expressions are underrepresented in both models' training data and the broader population of language. This narrows the utility of…</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T11:16:26Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Ne Luo</name>
+    </author>
+    <author>
+      <name>Lea Frermann</name>
+    </author>
+    <author>
+      <name>Feng Liu</name>
+    </author>
+    <author>
+      <name>Christine de Kock</name>
+    </author>
+  </entry>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</feed>
