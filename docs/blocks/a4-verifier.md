@@ -36,6 +36,7 @@ For each candidate:
    - **figures_differ:** ≥ 2 evidence owner groups, same entities and unit, unequal numbers → keep every value with its source
    - **claim:** otherwise; `claimed_by` = `attributed_to` if given, else the outlet
    - Rules: `rules/facts.py` (`label_fact`), with the strict readings listed in TRD §7.6; fixtures: `fixtures/rules/facts.json`.
+   - **For A7/A8:** a `claim`'s `source_item_ids` list only the items that state it; items whose figures conflict with it are left out, so a Claim must never be written as uncontested or as confirmed. Non-numeric contradictions ("Wednesday" against "Friday") are not detected by rules.
 7. Discovery items are never used as fact sources.
 
 ## Config

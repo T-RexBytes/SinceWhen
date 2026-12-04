@@ -127,6 +127,9 @@ def test_fixtures_cover_every_label_and_edge_case() -> None:
         "same_owner_group",
         "wire_copy",
         "discovery_only",
+        "no_entities",
+        "unread_number",
+        "same_quote",
     }
     assert required <= tags
     for case in CASES:
@@ -153,6 +156,7 @@ def test_fixture_invariants(case: dict[str, Any]) -> None:
         assert fact.claimed_by is None
     if fact.label == "confirmed":
         assert not (candidate.attributed_to or "").strip()
+        assert candidate.entities
     Fact.model_validate_json(fact.model_dump_json())
 
 
@@ -302,3 +306,24 @@ def test_rounding_that_is_not_transitive_never_confirms() -> None:
     assert fact is not None
     assert fact.label == "claim"
     assert fact.claimed_by == "Wired"
+
+
+@pytest.mark.parametrize(
+    ("quote", "label"),
+    [
+        ("Acme released Atlas 2 worth 1 lakh crore rupees", "confirmed"),
+        ("Acme released Atlas 2 for 8-10 million users", "confirmed"),
+        ("Acme released Atlas 2, one of many models", "claim"),
+        ("Acme released Atlas 2 to millions of users", "claim"),
+        ("Acme released Atlas 2 with GPT-5 support", "claim"),
+    ],
+)
+def test_unread_numbers_in_quotes_block_confirmation(quote: str, label: str) -> None:
+    """Figures `numbers.py` reads are fine; number words and unparsed digits keep a Claim."""
+    candidate, rules = build(
+        _case("an unlinked wire copy counts for the wire, independent of another outlet")
+    )
+    first, second = candidate.statements
+    fact = label_fact(_with(candidate, statements=(first, Statement(second.item, quote))), rules)
+    assert fact is not None
+    assert fact.label == label

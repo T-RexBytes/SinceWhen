@@ -663,6 +663,123 @@
       "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": 500.0, "unit": "jobs", "values": []}
     },
     {
+      "name": "a fact without entities is never confirmed, even by unrelated quotes",
+      "tags": ["claim", "no_entities"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Something happened",
+        "entities": [],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme released Atlas on Wednesday"},
+          {"item": "bbc-1", "quote": "The weather was mild in London"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "a fact without entities is never confirmed, even with an equal figure",
+      "tags": ["claim", "no_entities"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Prices fell 5%",
+        "entities": [],
+        "number": "5%",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Prices fell 5%"},
+          {"item": "bbc-1", "quote": "stocks fell 5%"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": 5.0, "unit": "%", "values": []}
+    },
+    {
+      "name": "number words the rules cannot read never confirm a fact without a number",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas has two million users",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas has two million users"},
+          {"item": "bbc-1", "quote": "Atlas has three million users"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "digits the rules cannot parse in a quote never confirm a fact without a number",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "dw-1", "source": "dw", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Acme cut its prices",
+        "entities": ["Acme"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme cut its prices by 1,5 percent"},
+          {"item": "dw-1", "quote": "Acme cut its prices by 2,5 percent"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "dw-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "entities and figure must be in the same quote",
+      "tags": ["claim", "same_quote"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Acme will cut 500 jobs",
+        "entities": ["Acme"],
+        "number": "500 jobs",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme will cut jobs"},
+          {"item": "reuters-1", "quote": "500 jobs will go at the plant"},
+          {"item": "bbc-1", "quote": "Acme will cut 500 jobs"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "BBC News", "source_items": ["bbc-1"], "value": 500.0, "unit": "jobs", "values": []}
+    },
+    {
+      "name": "entities and figure split across quotes in every source: discarded",
+      "tags": ["discarded", "same_quote"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Acme will cut 500 jobs",
+        "entities": ["Acme"],
+        "number": "500 jobs",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme will cut jobs"},
+          {"item": "reuters-1", "quote": "500 jobs will go at the plant"},
+          {"item": "bbc-1", "quote": "Acme is restructuring"},
+          {"item": "bbc-1", "quote": "the plan cuts 500 jobs"}
+        ]
+      },
+      "expect": "discarded"
+    },
+    {
       "name": "a dropped item is never a source",
       "tags": ["claim"],
       "items": [
