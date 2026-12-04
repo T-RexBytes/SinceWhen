@@ -41,6 +41,24 @@ jobs:
       - name: Install dependencies
         run: uv sync
 
+      # The embedding model is cached by its name and pinned revision (config/models.yaml), so
+      # it is downloaded only when that file changes. The spaCy model is a locked dependency:
+      # uv sync installs it, and the uv cache above keeps its wheel.
+      - name: Restore the local model cache
+        id: models
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/models
+          key: local-models-${{ hashFiles('config/models.yaml') }}
+
+      # The only step that uses the network for models. pytest never downloads (tests/conftest.py).
+      - name: Download the local models
+        if: steps.models.outputs.cache-hit != 'true'
+        run: uv run python -m pipeline.local_models download
+
+      - name: Check the local models load offline
+        run: uv run python -m pipeline.local_models check
+
       - name: Format check (ruff)
         run: uv run ruff format --check .
 
@@ -52,6 +70,9 @@ jobs:
 
       - name: Tests with coverage (pytest)
         run: uv run pytest --cov --cov-report=term --cov-report=json
+        env:
+          # A missing local model fails the run instead of skipping its tests.
+          SINCEWHEN_REQUIRE_MODELS: "1"
 
       - name: Coverage gates (TRD §15.5)
         run: uv run python tests/coverage_gates.py coverage.json
