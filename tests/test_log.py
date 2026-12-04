@@ -242,6 +242,7 @@ def test_very_short_secret_values_are_ignored() -> None:
         "github_pat_" + "b" * 40,
         "AIza" + "c" * 35,
         "gsk_" + "d" * 40,
+        "sk-or-v1-" + "e" * 64,
     ],
 )
 def test_credential_shaped_strings_are_redacted(secret: str) -> None:
@@ -315,6 +316,7 @@ def test_secret_names_cover_trd_section_14() -> None:
     assert set(SECRET_NAMES) >= {
         "GEMINI_API_KEY",
         "GROQ_API_KEY",
+        "OPENROUTER_API_KEY",
         "CF_API_TOKEN",
         "CF_AI_TOKEN",
         "CF_ACCOUNT_ID",
