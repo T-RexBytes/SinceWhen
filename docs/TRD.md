@@ -417,6 +417,7 @@ All rules are pure functions in `pipeline/rules/`, with thresholds from `config/
 - Feed category and section labels (`Item.labels`, set by A1): opinion, analysis, comment, entertainment, lifestyle, sponsored, advertorial, and their plurals (matched as whole words, so plurals are listed in `config/exclusions.yaml`).
 - Headline patterns: ends with `?`; listicle openers ("10 things…"); clickbait phrases list.
 - Any item matching → dropped with reason. Unsure (single weak signal) → `gate_unsure`.
+- **Duplicate URLs** (clarification): the Item ID is derived from the normalised URL (§3.5), so the same URL from two sources gives two Items with one ID. A2 keeps the **earliest** copy (ties: lowest `source_id`; a copy whose source is no longer in the registry never wins) and *removes* the others from its output, counting them as `duplicate_url` in the Run Log drops, so no ID appears twice downstream (§7.2, A3). It does not prefer the evidence copy.
 
 ### 7.2 Independence (`independence.py`)
 - `owner_group` from the registry merges same-owner outlets.
@@ -485,11 +486,11 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 | `budget.yaml` | step timings and margin (§5.2); fallback start; exact and batching edition caps; per-job estimates; ladder settings; paragraph and fact caps; paragraph-dedupe, near-duplicate and batching switches (§6.6–6.8) |
 | `grouping.yaml` | similarity thresholds, time window, max cluster span (A3); republished-copy similarity and wire credit lines with their owner groups (§7.2; each owner group must be in `seed_sources.yaml`); Story Memory match (A5) |
 | `models.yaml` | local models (§1.1): embedding model, its pinned revision, vector size, batch size and rounding; spaCy model and version; entity labels; PyTorch threads and seed |
-| `exclusions.yaml` | URL patterns, labels, listicle patterns, clickbait phrases |
+| `exclusions.yaml` | URL patterns, labels, listicle patterns, clickbait phrases; `unsure_batch_size: 25` (items per `gate_unsure` call, at most 25); `max_unsure_per_run: 100` (unsure items sent per run, the rest dropped as `unsure_over_cap`) |
 | `banned_words.yaml` | headline banned list; vague openers (§7.8 rule 7) |
 | `aliases.yaml` | entity alias map; stop words for capitalised-token entities (§7.5) |
 | `limits.yaml` | text limits (PRD §7) |
-| `seed_sources.yaml` | starting registry (PF §14) |
+| `seed_sources.yaml` | starting registry (PF §14); optional per seed: `feed_hint` (a hand-checked feed address the Steward tries first), `enabled: false` with `disabled_reason` (kept in the file, left out of the registry) |
 | `stores.yaml` | store size bounds (§10.2): `registry_min_sources: 10`, `edition_max_bytes: 2000000` |
 | `steward.yaml` | Source Steward feed discovery and registry checks: `feed_paths` tried after the homepage's feed links (`/feed`, `/rss`, `/feeds/all`, `/.rss`), `recent_days: 7` and `min_recent_items: 1` for a working feed, `max_feed_candidates: 8`, `max_evidence_shrink: 0.2` (FR-STW-03) |
 | `fetch.yaml` | user agent, per-domain rate (default 1 request / 2 s), timeouts (10 s connect, 20 s read per chunk, 45 s for a whole fetch), max response 5 MB, max feed items 300, max redirects 5, parallel sources 8, A1's window (2 h overlap, 24 h on a first run), api/page limits and the fail streak at which a source is no longer read (6), tracking parameters |
@@ -644,7 +645,7 @@ A hand-written service worker caches the app shell on install, and caches each e
 
 | ID | Check |
 |---|---|
-| SEC-01 | Workflow secrets belong to the `production` environment restricted to `main` (`GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `CF_API_TOKEN`, `CF_AI_TOKEN`, `CF_ACCOUNT_ID`). The trigger uses the Worker secret `GH_DISPATCH_TOKEN`. GitHub supplies `GITHUB_TOKEN` for workflow operations |
+| SEC-01 | Workflow secrets exist only in the GitHub environment `production`, restricted to `main` (`GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `CF_API_TOKEN`, `CF_AI_TOKEN`, `CF_ACCOUNT_ID`), never at repository level. The trigger uses the Worker secret `GH_DISPATCH_TOKEN`. GitHub supplies `GITHUB_TOKEN` for workflow operations |
 | SEC-02 | `GH_DISPATCH_TOKEN` is fine-grained: this repo only, *Actions: write* only |
 | SEC-03 | `CF_API_TOKEN` allows Pages deploys only; `CF_AI_TOKEN` allows Workers AI only |
 | SEC-04 | Workflows use least-privilege `permissions:`; third-party actions pinned to a full commit SHA |
