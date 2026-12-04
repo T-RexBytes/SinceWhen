@@ -12,7 +12,9 @@ import threading
 from collections.abc import Callable
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from functools import partial
 from pathlib import Path
+from typing import Any
 
 import httpx
 import pytest
@@ -80,7 +82,7 @@ def default_routes() -> dict[str, Callable[[], httpx.Response]]:
     }
     for number in (101, 102, 103, 104):
         name = f"hn/item-{number}.json"
-        routes[f"{HN}/item/{number}.json"] = lambda name=name: fixture(name, "application/json")
+        routes[f"{HN}/item/{number}.json"] = partial(fixture, name, "application/json")
     return routes
 
 
@@ -140,15 +142,13 @@ class World:
     def collect(self, registry: Registry = REGISTRY) -> CollectResult:
         return collect(self.ctx, registry, fetcher=self.fetcher)
 
-    def events(self) -> list[dict[str, object]]:
+    def events(self) -> list[dict[str, Any]]:
         return [json.loads(line) for line in self.log_stream.getvalue().splitlines()]
 
-    def source_lines(self) -> dict[str, dict[str, object]]:
+    def source_lines(self) -> dict[str, dict[str, Any]]:
         """The `collect.source` log data, by source ID."""
         return {
-            str(e["data"]["id"]): e["data"]  # type: ignore[index]
-            for e in self.events()
-            if e["event"] == "collect.source"
+            str(e["data"]["id"]): e["data"] for e in self.events() if e["event"] == "collect.source"
         }
 
 
@@ -435,9 +435,7 @@ def test_first_run_window_is_the_last_24_hours(tmp_path: Path) -> None:
     assert collection_window(ctx) == (NOW - timedelta(hours=24), NOW)
 
 
-def make_log(
-    key: str, started_at: datetime, staged_at: datetime | None = None, **overrides: object
-) -> RunLog:
+def make_log(key: str, started_at: datetime, staged_at: datetime | None = None) -> RunLog:
     return RunLog(
         schema_version=1,
         edition=key,
@@ -446,7 +444,6 @@ def make_log(
         steps=[],
         quality_level=None,
         errors=[],
-        **overrides,  # type: ignore[arg-type]
     )
 
 
@@ -882,7 +879,7 @@ def test_a_step_context_is_made_when_the_orchestrator_passes_the_run_context(
     world = World(tmp_path)
     assert world.ctx.block is None
     world.collect(only("wire"))
-    assert {e["block"] for e in world.events() if e["event"].startswith("collect.")} == {  # type: ignore[union-attr]
+    assert {e["block"] for e in world.events() if e["event"].startswith("collect.")} == {
         "a1_collector"
     }
 
