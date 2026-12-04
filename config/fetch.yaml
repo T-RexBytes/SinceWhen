@@ -31,5 +31,14 @@ collect:
   arxiv_max_results: 100   # newest papers per arXiv category
   trending_max_repos: 25   # repositories read from the GitHub trending page
 
+# What `python -m pipeline record` may write into fixtures/: excerpts only (copyright).
+# The ceilings (10 items, 300 / 400 characters, 2 paragraphs) are enforced by the schema.
+record:
+  max_items: 5               # entries kept per feed
+  summary_chars: 280         # description/summary text per entry, cut at a word with "…"
+  article_paragraphs: 2      # body paragraphs kept per article page
+  article_chars: 400         # characters of paragraph text kept per article page
+  min_paragraph_chars: 40    # a <p> shorter than this is not body text
+
 # Query parameters removed when normalising URLs; a trailing * matches any suffix.
 tracking_params: [utm_*, fbclid, gclid, ref]

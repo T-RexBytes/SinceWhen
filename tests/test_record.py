@@ -4,8 +4,11 @@ No network: `httpx.MockTransport` stands in for the sites. A second group of tes
 file under `fixtures/` for secret-like content (AGENTS.md §3.7).
 """
 
+import html
 import io
 import json
+import re
+import time
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -15,12 +18,13 @@ import pytest
 
 from pipeline.__main__ import main
 from pipeline.clock import FrozenClock
-from pipeline.config import SeedSource, load_config
-from pipeline.fetch import SafeFetcher
+from pipeline.config import RecordLimits, SeedSource, load_config
+from pipeline.fetch import SafeFetcher, parse_feed
 from pipeline.log import SECRET_NAMES, Logger
 from pipeline.record import (
     MANIFEST_NAME,
     RecordReport,
+    excerpt_recorded_file,
     find_secret_like,
     record_sources,
     sanitise_feed,
@@ -101,7 +105,7 @@ def record(tmp_path: Path, sources: list[SeedSource], **kwargs: object) -> Recor
 
 
 def test_record_writes_feed_article_and_manifest(tmp_path: Path) -> None:
-    report = record(tmp_path, [source()], max_items=3, articles_per_feed=1)
+    report = record(tmp_path, [source()], limits=RecordLimits(max_items=3), articles_per_feed=1)
     assert report.recorded == ["guardian"]
     feed = (tmp_path / "feeds" / "guardian.xml").read_text(encoding="utf-8")
     assert feed.count("<item>") == 3  # trimmed to max_items
@@ -110,7 +114,8 @@ def test_record_writes_feed_article_and_manifest(tmp_path: Path) -> None:
     articles = list((tmp_path / "articles").glob("guardian-*.html"))
     assert len(articles) == 1  # a1 is allowed; robots forbids /a2 only
     html = articles[0].read_text(encoding="utf-8")
-    assert "Real text." in html
+    assert "Real text." not in html  # shorter than 40 characters: not body text
+    assert "<title>Story</title>" in html
     for gone in ("<script", "<style", "csrf", "onload", "<form", "SECRETVALUE99", "AIza"):
         assert gone not in html
     manifest = json.loads((tmp_path / MANIFEST_NAME).read_text(encoding="utf-8"))
@@ -182,7 +187,7 @@ def test_hacker_news_listing_is_trimmed(tmp_path: Path) -> None:
             now=NOW,
             log=Logger(FrozenClock(NOW), stream=io.StringIO()),
             tracking_params=[],
-            max_items=5,
+            limits=RecordLimits(max_items=5),
         )
     assert json.loads((tmp_path / "feeds" / "hn.json").read_text()) == [0, 1, 2, 3, 4]
 
@@ -206,17 +211,6 @@ def test_secret_like_feed_is_refused(tmp_path: Path) -> None:
         )
     assert "looks like it holds" in report.skipped["npr"]
     assert not (tmp_path / "feeds").exists()
-
-
-def test_html_is_cut_at_a_tag_edge() -> None:
-    html = sanitise_html(("<p>" + "word " * 500 + "</p>").encode(), max_bytes=100)
-    assert len(html.encode()) < 200
-    assert html.rstrip().endswith("</body></html>")
-
-
-def test_feed_with_latin1_bytes_is_decoded() -> None:
-    raw = '<?xml version="1.0" encoding="latin-1"?><rss><item><title>caf\xe9</title></item></rss>'
-    assert "café" in sanitise_feed(raw.encode("latin-1"), max_items=5)
 
 
 def test_main_runs_record_with_the_cli(
@@ -294,3 +288,221 @@ def test_recorded_manifest_matches_the_files() -> None:
         for article in entry["articles"]:
             assert (FIXTURES / article["file"]).is_file()
             assert article["url"].startswith("https://")
+
+
+# ---- Excerpts only (copyright) ---------------------------------------------------------------
+
+LIMITS = RecordLimits()
+BODY = "The quick brown fox jumps over the lazy dog. " * 40
+
+
+def feed_of(*items: str, head: str = "") -> bytes:
+    body = "".join(items)
+    return (
+        f'<?xml version="1.0"?><rss version="2.0"><channel><title>T</title>{head}{body}'
+        "</channel></rss>"
+    ).encode()
+
+
+def test_feed_with_latin1_bytes_is_decoded() -> None:
+    raw = '<?xml version="1.0" encoding="latin-1"?><rss><item><title>caf\xe9</title></item></rss>'
+    assert "café" in sanitise_feed(raw.encode("latin-1"), limits=LIMITS)
+
+
+def test_rss_entries_are_excerpted() -> None:
+    item = (
+        "<item><title>A &amp; B</title><link>https://n.example/a</link><guid>g1</guid>"
+        "<pubDate>Thu, 03 Dec 2026 10:00:00 GMT</pubDate><dc:creator>Ann</dc:creator>"
+        "<category>ai</category>"
+        f"<description><![CDATA[<p>Lead &amp; <b>bold</b> {BODY}</p>]]></description>"
+        f"<content:encoded><![CDATA[<p>{BODY}</p>]]></content:encoded>"
+        '<media:thumbnail url="https://n.example/t.jpg"/>'
+        f"<media:group><media:description>{BODY}</media:description></media:group></item>"
+    )
+    head = (
+        '<channel xmlns:content="http://purl.org/rss/1.0/modules/content/" '
+        'xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">'
+    )
+    raw = (
+        feed_of(*[item] * 8)
+        .replace(b"<channel>", head.encode())
+        .replace(b"</channel>", b"</channel>")
+    )
+    out = sanitise_feed(raw, limits=LIMITS)
+    assert out.count("<item>") == LIMITS.max_items
+    assert "content:encoded" not in out
+    assert "media:group" not in out
+    assert len(out) < LIMITS.max_items * 900  # one description each, no bodies
+    assert "<media:thumbnail" in out  # a self-closing media tag has no text body
+    for kept in ("<title>A &amp; B</title>", "<guid>g1</guid>", "<dc:creator>Ann</dc:creator>"):
+        assert kept in out
+    description = re.search(r"<description>(.*?)</description>", out)
+    assert description is not None
+    assert len(html.unescape(description.group(1))) <= LIMITS.summary_chars
+    assert description.group(1).startswith("Lead &amp; bold The quick")
+    assert description.group(1).endswith("…")
+    assert "<" not in description.group(1)
+    assert parse_feed(out.encode(), max_items=99, tracking_params=[]).entries
+
+
+def test_atom_content_is_removed_and_summary_trimmed() -> None:
+    entry = (
+        "<entry><id>i1</id><title>T</title><link href='https://n.example/a'/>"
+        f"<updated>2026-12-03T10:00:00Z</updated><summary type='html'>&lt;p&gt;{BODY}&lt;/p&gt;"
+        f"</summary><content type='html'>&lt;p&gt;{BODY}&lt;/p&gt;</content>"
+        "<content src='https://n.example/x'/><author><name>Ann</name></author></entry>"
+    )
+    raw = f'<feed xmlns="http://www.w3.org/2005/Atom">{entry * 7}</feed>'.encode()
+    out = sanitise_feed(raw, limits=LIMITS)
+    assert out.count("<entry>") == LIMITS.max_items
+    assert "<content" not in out
+    assert "<name>Ann</name>" in out
+    parsed = parse_feed(out.encode(), max_items=99, tracking_params=[])
+    assert len(parsed.entries) == LIMITS.max_items
+    assert all(len(e.summary) <= LIMITS.summary_chars for e in parsed.entries)
+
+
+def test_rdf_feed_keeps_items_and_parses() -> None:
+    item = (
+        '<item rdf:about="https://n.example/{n}"><title>T{n}</title><link>https://n.example/{n}'
+        f"</link><description>{BODY}</description></item>"
+    )
+    items = "".join(item.format(n=n) for n in range(9))
+    raw = (
+        '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" '
+        'xmlns="http://purl.org/rss/1.0/"><channel rdf:about="https://n.example/">'
+        f"<title>N</title></channel>{items}</rdf:RDF>"
+    ).encode()
+    out = sanitise_feed(raw, limits=LIMITS)
+    assert out.count("<item ") == LIMITS.max_items
+    assert len(parse_feed(out.encode(), max_items=99, tracking_params=[]).entries) == 5
+
+
+def test_feed_excerpt_blanks_secrets_and_survives_odd_markup() -> None:
+    raw = feed_of(
+        "<item><title>x</title><link>https://n.example/a?token=abcdef123456</link>"
+        "<description><![CDATA[a < b > c &amp;lt; <script>x</script>]]></description></item>",
+        "<item><title>unterminated",
+        head="<!-- c --><?pi x?>",
+    )
+    out = sanitise_feed(raw, limits=LIMITS)
+    assert "abcdef123456" not in out
+    assert sanitise_feed(out.encode(), limits=LIMITS) == out
+
+
+def test_feed_scanner_is_linear() -> None:
+    hostile = "<item><a " * 20000 + "<description>" * 20000 + '<x a="' * 20000
+    start = time.perf_counter()
+    sanitise_feed(feed_of(hostile), limits=LIMITS)
+    assert time.perf_counter() - start < 5
+
+
+def test_html_is_reduced_to_a_minimal_document() -> None:
+    page = (
+        "<html><head><title>The &amp; Title</title><script>var a = 1;</script></head><body>"
+        "<nav><p>Navigation paragraph that is long enough to count as text.</p></nav>"
+        '<h1 class="x">Headline</h1><h1>Second</h1><p>Too short.</p>'
+        f"<p>{BODY}</p><p>Another paragraph that is long enough to be a real paragraph, but "
+        "the budget is gone.</p><footer><p>Footer paragraph long enough to count as text, too."
+        "</p></footer></body></html>"
+    )
+    out = sanitise_html(page.encode(), limits=LIMITS)
+    assert out.startswith('<!doctype html><html><head><meta charset="utf-8"><title>The &amp; Title')
+    assert "<h1>Headline</h1>" in out
+    assert "Second" not in out
+    paragraphs = re.findall(r"<p>(.*?)</p>", out)
+    assert len(paragraphs) == 1  # the 400 characters are spent on the first
+    assert 300 <= len(paragraphs[0]) <= 400
+    assert paragraphs[0].endswith("…")
+    for gone in ("Navigation", "Too short", "Footer", "script", "class"):
+        assert gone not in out
+    assert len(out.encode()) < 2048
+
+
+def test_html_takes_two_short_paragraphs_and_stays_text_only() -> None:
+    page = (
+        "<title>T</title><p>First paragraph, long enough to be body text for the page.</p>"
+        "<p>Second <b>paragraph</b> &lt;script&gt; is also long enough to be kept as text.</p>"
+        "<p>Third paragraph that is long enough but is one too many for the excerpt.</p>"
+    )
+    out = sanitise_html(page.encode(), limits=LIMITS)
+    assert len(re.findall(r"<p>", out)) == 2
+    assert "&lt;script&gt;" in out
+    assert "<script" not in out
+    assert "Third" not in out
+    assert "<h1>" not in out
+
+
+def test_html_scanner_is_linear() -> None:
+    start = time.perf_counter()
+    sanitise_html(("<p>" * 30000 + "<a " * 30000 + "<!--" * 30000).encode(), limits=LIMITS)
+    assert time.perf_counter() - start < 5
+
+
+@pytest.mark.parametrize(
+    ("kind", "content"),
+    [
+        ("feed", feed_of(f"<item><title>t</title><description>{BODY}</description></item>")),
+        ("html", f"<title>t</title><h1>h</h1><p>{BODY}</p><p>{BODY}</p>".encode()),
+    ],
+)
+def test_excerpt_recorded_file_is_idempotent(kind: str, content: bytes) -> None:
+    once = excerpt_recorded_file(kind, content)  # type: ignore[arg-type]
+    assert excerpt_recorded_file(kind, once.encode()) == once  # type: ignore[arg-type]
+    assert excerpt_recorded_file(kind, content) == once  # type: ignore[arg-type]
+
+
+def test_defaults_match_config_and_are_conservative() -> None:
+    assert CONFIG.fetch.record == RecordLimits()
+    assert (LIMITS.max_items, LIMITS.summary_chars) == (5, 280)
+    assert (LIMITS.article_paragraphs, LIMITS.article_chars) == (2, 400)
+    with pytest.raises(ValueError, match="RecordLimits"):
+        RecordLimits(max_items=11)
+    with pytest.raises(ValueError, match="RecordLimits"):
+        RecordLimits(summary_chars=301)
+    with pytest.raises(ValueError, match="RecordLimits"):
+        RecordLimits(article_chars=401)
+    with pytest.raises(ValueError, match="RecordLimits"):
+        RecordLimits(article_paragraphs=3)
+
+
+# ---- Regression guard: the published fixtures hold excerpts only -------------------------------
+
+MAX_HTML_BYTES = 2048
+MAX_PARAGRAPH_CHARS = 400
+MAX_DESCRIPTION_CHARS = 300
+
+
+def recorded_feed_files() -> list[Path]:
+    manifest = json.loads((FIXTURES / MANIFEST_NAME).read_text(encoding="utf-8"))
+    names = {entry["feed_file"] for entry in manifest["sources"].values()}
+    return [FIXTURES / name for name in sorted(names) if name.endswith(".xml")]
+
+
+@pytest.mark.parametrize(
+    "path", sorted((FIXTURES / "articles").glob("*.html")), ids=lambda p: p.name
+)
+def test_recorded_articles_are_excerpts(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    assert len(text.encode()) <= MAX_HTML_BYTES
+    paragraphs = re.findall(r"<p>(.*?)</p>", text)
+    assert len(paragraphs) <= 2
+    assert sum(len(p) for p in paragraphs) <= MAX_PARAGRAPH_CHARS
+    assert excerpt_recorded_file("html", text.encode()) == text  # nothing more would be kept
+
+
+@pytest.mark.parametrize("path", recorded_feed_files(), ids=lambda p: p.name)
+def test_recorded_feeds_are_excerpts(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    assert len(re.findall(r"<(?:item|entry)[\s>]", text)) <= LIMITS.max_items
+    assert "content:encoded" not in text
+    assert not re.search(r"<(?:\w+:)?content[\s>/]", text.replace("<media:content", ""))
+    for body in re.findall(r"<(?:description|summary)\b[^>]*>([^<]*)<", text):
+        assert len(body) <= MAX_DESCRIPTION_CHARS
+    assert excerpt_recorded_file("feed", text.encode()) == text
+    assert parse_feed(text.encode(), max_items=99, tracking_params=[]).entries
+
+
+def test_guard_covers_the_recorded_fixtures() -> None:
+    assert len(recorded_feed_files()) >= 20
+    assert len(list((FIXTURES / "articles").glob("*.html"))) >= 20

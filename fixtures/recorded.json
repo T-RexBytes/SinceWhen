@@ -1,5 +1,5 @@
 {
-  "note": "Written by `python -m pipeline record` (TRD §15.2). Third-party content, recorded for offline tests only.",
+  "note": "Written by `python -m pipeline record` (TRD §15.2). Short excerpts of third-party content (copyright), recorded for offline tests only.",
   "sources": {
     "arstechnica": {
       "feed_url": "https://arstechnica.com/feed/",

@@ -639,6 +639,20 @@ class CollectLimits(StrictModel):
     trending_max_repos: PositiveInt  # repositories read from the GitHub trending page
 
 
+class RecordLimits(StrictModel):
+    """How much of a third party's text `python -m pipeline record` may write (TRD §15.2).
+
+    Excerpts only (copyright): the ceilings below are checked here, so no setting, flag or call
+    can make the recorder store more. The field defaults equal `config/fetch.yaml`.
+    """
+
+    max_items: Annotated[int, Field(ge=1, le=10)] = 5  # entries kept per feed
+    summary_chars: Annotated[int, Field(ge=40, le=300)] = 280  # description/summary text
+    article_paragraphs: Annotated[int, Field(ge=0, le=2)] = 2  # body paragraphs per page
+    article_chars: Annotated[int, Field(ge=0, le=400)] = 400  # characters of paragraph text
+    min_paragraph_chars: Annotated[int, Field(ge=40, le=400)] = 40  # shorter <p> are not body
+
+
 class FetchConfig(StrictModel):
     user_agent: Annotated[str, Field(pattern=r"^SinceWhenBot/\S+ \(\+https://\S+\)$")]
     per_domain_interval_s: Annotated[float, Field(gt=0)]
@@ -649,6 +663,7 @@ class FetchConfig(StrictModel):
     max_parallel_sources: PositiveInt
     window: CollectWindow
     collect: CollectLimits
+    record: RecordLimits
     # Query parameters removed from URLs; a trailing * matches any suffix (utm_*).
     tracking_params: list[Annotated[str, Field(pattern=r"^[a-z0-9_]+\*?$")]]
 
