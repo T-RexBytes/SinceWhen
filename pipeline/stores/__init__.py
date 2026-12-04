@@ -6,9 +6,9 @@ validates and recovers a corrupt store (FR-BAK-04); `Stores.prune(now)` applies 
 `recover_all()` at build start and `Stores.prune(clock.now())` before the commit.
 """
 
+from pipeline.errors import StoreCorrupt, ValidationError
 from pipeline.stores.access import Stores
 from pipeline.stores.archive import ArchiveStore
-from pipeline.stores.errors import StoreCorrupt, ValidationError
 from pipeline.stores.files import Recovery, SnapshotSource, StoreFile, retention_cutoff
 from pipeline.stores.ledger_store import LedgerStore
 from pipeline.stores.logs import LogStore

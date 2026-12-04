@@ -7,9 +7,9 @@ Stores that cannot be recovered are all reported in one `StoreCorrupt`, so the b
 at start with the full picture.
 """
 
+from pipeline.errors import StoreCorrupt
 from pipeline.schemas import Contract
 from pipeline.stores.access import Stores
-from pipeline.stores.errors import StoreCorrupt
 from pipeline.stores.files import Recovery, StoreFile
 
 

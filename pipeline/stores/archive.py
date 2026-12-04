@@ -9,8 +9,8 @@ import logging
 from datetime import datetime
 from pathlib import Path
 
+from pipeline.errors import StoreCorrupt
 from pipeline.schemas import ArchiveIndex, Edition
-from pipeline.stores.errors import StoreCorrupt
 from pipeline.stores.files import SnapshotSource, StoreFile, retention_cutoff, stored_keys
 
 log = logging.getLogger(__name__)

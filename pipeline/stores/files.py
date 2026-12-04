@@ -29,8 +29,8 @@ from typing import Literal
 import pydantic
 from pydantic_core import PydanticSerializationError
 
+from pipeline.errors import StoreCorrupt, ValidationError
 from pipeline.schemas import Contract
-from pipeline.stores.errors import StoreCorrupt, ValidationError
 
 log = logging.getLogger(__name__)
 
