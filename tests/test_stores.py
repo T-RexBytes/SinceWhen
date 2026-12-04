@@ -11,7 +11,7 @@ import shutil
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
@@ -39,7 +39,6 @@ from pipeline.stores import (
     recover_all,
     retention_cutoff,
 )
-from pipeline.stores import files as files_module
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMAS = ROOT / "fixtures" / "schemas"
@@ -162,7 +161,9 @@ def test_first_write_has_no_lkg_and_second_keeps_the_previous_copy(stores: Store
     [
         pytest.param(lambda: _registry(9), id="registry below min_sources"),
         pytest.param(
-            lambda: Registry.model_construct(schema_version=2, sources=_registry(10).sources),
+            lambda: Registry.model_construct(
+                schema_version=cast(Any, 2), sources=_registry(10).sources
+            ),
             id="wrong schema_version",
         ),
         pytest.param(
@@ -171,9 +172,11 @@ def test_first_write_has_no_lkg_and_second_keeps_the_previous_copy(stores: Store
             ),
             id="duplicate source id",
         ),
-        pytest.param(lambda: Registry.model_construct(schema_version=1), id="missing key"),
         pytest.param(
-            lambda: Registry.model_construct(schema_version=1, sources=[object()]),
+            lambda: Registry.model_construct(schema_version=1, **cast(Any, {})), id="missing key"
+        ),
+        pytest.param(
+            lambda: Registry.model_construct(schema_version=1, sources=cast(Any, [object()])),
             id="unserialisable",
         ),
     ],
@@ -255,7 +258,7 @@ def _crash_on_replace(monkeypatch: pytest.MonkeyPatch, call: int) -> None:
             raise OSError("simulated crash")
         real(src, dst)
 
-    monkeypatch.setattr(files_module.os, "replace", replace)
+    monkeypatch.setattr("os.replace", replace)
 
 
 def test_crash_before_the_swap_leaves_the_current_copy(
@@ -401,7 +404,7 @@ def test_a_bad_snapshot_falls_through_to_the_rebuild(tmp_path: Path) -> None:
 
 
 def test_an_invalid_rebuild_is_rejected(tmp_path: Path) -> None:
-    bad = StoryMemory.model_construct(schema_version=1, stories="nope")
+    bad = StoryMemory.model_construct(schema_version=1, stories=cast(Any, "nope"))
     store = _memory_with_only(tmp_path, rebuild=lambda: bad)
     with pytest.raises(StoreCorrupt, match="write rejected"):
         store.read()
