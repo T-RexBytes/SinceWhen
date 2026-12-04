@@ -36,17 +36,24 @@ from pipeline.ai.base import (
 )
 from pipeline.ai.gate import CallKind, QuotaGate, UnlimitedGate
 from pipeline.ai.output import run_prompt, sum_usage
-from pipeline.ai.pacing import Pacer
+from pipeline.ai.pacing import Entry, Pacer
 from pipeline.ai.prompt_loader import Prompt
 from pipeline.ai.providers import ProviderSet
 from pipeline.clock import Clock, SystemClock
 from pipeline.config import AiModel, ProvidersConfig
-from pipeline.errors import DeadlineReached, ProviderError, QuotaExhausted
+from pipeline.errors import (
+    DeadlineReached,
+    NoIndependentReviewer,
+    ProviderError,
+    QuotaExhausted,
+)
 from pipeline.log import Logger
 
 __all__ = [
     "BACKOFF_S",
     "MAX_RETRY_AFTER_S",
+    "MAX_TOTAL_WAIT_S",
+    "MAX_WAIT_S",
     "JobSpec",
     "Router",
     "RunOutcome",
@@ -56,6 +63,10 @@ __all__ = [
 MAX_RETRY_AFTER_S = 20.0
 # TRD §6.4: 5xx and timeouts get two retries, after 1 s and then 4 s.
 BACKOFF_S: tuple[float, ...] = (1.0, 4.0)
+# Without a deadline no single wait passes MAX_WAIT_S and one `run()` waits MAX_TOTAL_WAIT_S
+# at most, so nothing waits unbounded.
+MAX_WAIT_S = 30.0
+MAX_TOTAL_WAIT_S = 60.0
 
 
 @dataclass(frozen=True)
@@ -90,7 +101,20 @@ class RunOutcome:
 
 
 class _Cut(Exception):  # noqa: N818
-    """A wait would cross the step deadline (internal)."""
+    """A wait is not allowed (internal): it would cross the step deadline (`deadline`) or pass
+    the default caps used when there is no deadline."""
+
+    def __init__(self, *, deadline: bool) -> None:
+        super().__init__()
+        self.deadline = deadline
+
+
+@dataclass
+class _Run:
+    """State of one `run()` call: its deadline and how long it has waited."""
+
+    deadline: datetime | None
+    waited: float = 0.0
 
 
 class _SlotFailed(Exception):  # noqa: N818
@@ -105,9 +129,12 @@ class _SlotFailed(Exception):  # noqa: N818
 class _Metered:
     """The provider as the prompt layer sees it: paces each call, then tells the gate."""
 
-    def __init__(self, router: "Router", slot: str, inner: Provider, attempt: int) -> None:
+    def __init__(
+        self, router: "Router", run: _Run, slot: str, inner: Provider, attempt: int
+    ) -> None:
         self.name = inner.name
         self._router = router
+        self._run = run
         self._slot = slot
         self._inner = inner
         self._attempt = attempt
@@ -124,7 +151,7 @@ class _Metered:
     ) -> ProviderResult[T]:
         kind: CallKind = "repair" if self.spent else ("retry" if self._attempt else "call")
         estimate = (len(system) + len(user)) // 4 + 1 + max_output_tokens
-        self._router._pace(self._slot, estimate)
+        entry = self._router._pace(self._run, self._slot, estimate)
         used = Usage()
         try:
             result = self._inner.complete(
@@ -141,7 +168,7 @@ class _Metered:
             return result
         finally:
             self.spent.append(used)
-            self._router._settle(self._slot, estimate, used, kind)
+            self._router._settle(self._slot, entry, used, kind)
 
 
 class Router:
@@ -171,13 +198,7 @@ class Router:
         self._log = log
         self._backoff = backoff_s
         self._max_retry_after = max_retry_after_s
-        self._deadline: datetime | None = None
         self._pacers: dict[str, Pacer] = {}
-
-    def set_step_deadline(self, deadline: datetime | None) -> None:
-        """The orchestrator sets `ctx.step_deadline` here at the start of each step. No wait
-        ever crosses it; None means no deadline."""
-        self._deadline = deadline
 
     # ---- public API ---------------------------------------------------------------------
 
@@ -186,6 +207,7 @@ class Router:
         job: str,
         vars: Mapping[str, str],
         *,
+        deadline: datetime | None = None,
         exclude_providers: Collection[str] | None = None,
         exclude_makers: Collection[str] | None = None,
     ) -> RunOutcome:
@@ -193,18 +215,23 @@ class Router:
         if spec is None or job not in type(self._config.chains).model_fields:
             raise ProviderError(f"no AI job named {job!r}")
         chain: list[str] = getattr(self._config.chains, job)
-        no_providers = frozenset(exclude_providers or ())
-        no_makers = frozenset(exclude_makers or ())
+        no_providers = frozenset(_norm(n) for n in exclude_providers or ())
+        no_makers = frozenset(_norm(n) for n in exclude_makers or ())
+        state = _Run(deadline)
         rendered = spec.prompt.render(vars)
         est_in = (len(rendered.system) + len(rendered.user)) // 4 + 1
         est_out = spec.prompt.max_output_tokens
         skips: list[str] = []
-        failed = cut = False
+        failed = cut = other = excluded = False
         for slot in chain:
-            self._check_deadline()
+            self._check_deadline(state)
             model = self._config.models[slot]
             reason = self._skip_reason(slot, model, no_providers, no_makers, est_in, est_out)
             if reason is not None:
+                if reason.endswith("excluded"):
+                    excluded = True
+                else:
+                    other = True
                 skips.append(f"{slot}: {reason}")
                 self._log_line("ai.skip", job, slot, reason)
                 continue
@@ -212,7 +239,7 @@ class Router:
             assert model.maker is not None
             provider = self._providers.providers[slot.split("/", 1)[0]]
             try:
-                return self._serve(job, slot, model, provider, spec, vars)
+                return self._serve(state, job, slot, model, provider, spec, vars)
             except _SlotFailed as exc:
                 failed = failed or not exc.cut
                 cut = cut or exc.cut
@@ -223,6 +250,10 @@ class Router:
             raise DeadlineReached(summary)
         if failed:
             raise ProviderError(summary)
+        if excluded and not other:
+            # Every slot was skipped for a provider or maker exclusion (FR-AI-02): A8 logs
+            # "no independent reviewer" separately from a plain quota shortage.
+            raise NoIndependentReviewer(summary)
         raise QuotaExhausted(summary)
 
     # ---- selection ----------------------------------------------------------------------
@@ -241,9 +272,9 @@ class Router:
             return "model not chosen"
         if provider not in self._providers.providers:
             return "provider unavailable"
-        if provider in no_providers:
+        if provider.casefold() in no_providers:
             return "provider excluded"
-        if model.maker in no_makers:
+        if model.maker.casefold() in no_makers:
             return "maker excluded"
         if not self._gate.allows(slot, est_in, est_out):
             return "quota"
@@ -253,6 +284,7 @@ class Router:
 
     def _serve(
         self,
+        state: _Run,
         job: str,
         slot: str,
         model: AiModel,
@@ -267,7 +299,7 @@ class Router:
         attempt = 0
         calls = 0
         while True:
-            metered = _Metered(self, slot, provider, attempt)
+            metered = _Metered(self, state, slot, provider, attempt)
             started = self._mono()
             outcome = "ok"
             delay = 0.0
@@ -281,9 +313,9 @@ class Router:
                     full_schema=spec.full_schema,
                     decode=spec.decode,
                 )
-            except _Cut:
+            except _Cut as cut:
                 self._log_attempt(job, slot, attempt, "deadline", started, metered)
-                raise _SlotFailed("step deadline", cut=True) from None
+                raise _SlotFailed(_cut_reason(cut), cut=cut.deadline) from None
             except InvalidOutput:
                 self._log_attempt(job, slot, attempt, "invalid_output", started, metered)
                 raise _SlotFailed("invalid output after repair") from None
@@ -324,25 +356,28 @@ class Router:
             calls += len(metered.spent)
             self._log_attempt(job, slot, attempt, outcome, started, metered)
             try:
-                self._wait(delay)
-            except _Cut:
-                raise _SlotFailed(f"{outcome}, step deadline", cut=True) from None
+                self._wait(state, delay)
+            except _Cut as cut:
+                raise _SlotFailed(f"{outcome}, {_cut_reason(cut)}", cut=cut.deadline) from None
             attempt += 1
 
     # ---- time -----------------------------------------------------------------------------
 
-    def _check_deadline(self) -> None:
-        if self._deadline is not None and self._clock.now() >= self._deadline:
-            raise DeadlineReached(f"step deadline {self._deadline.isoformat()} reached")
+    def _check_deadline(self, state: _Run) -> None:
+        if state.deadline is not None and self._clock.now() >= state.deadline:
+            raise DeadlineReached(f"step deadline {state.deadline.isoformat()} reached")
 
-    def _wait(self, seconds: float) -> None:
-        """Sleep, unless the sleep would reach the step deadline."""
+    def _wait(self, state: _Run, seconds: float) -> None:
+        """Sleep, unless the sleep would reach the deadline (or, with no deadline, pass the
+        default caps)."""
         if seconds <= 0:
             return
-        if self._deadline is not None:
-            left = (self._deadline - self._clock.now()).total_seconds()
-            if seconds >= left:
-                raise _Cut
+        if state.deadline is not None:
+            if seconds >= (state.deadline - self._clock.now()).total_seconds():
+                raise _Cut(deadline=True)
+        elif seconds > MAX_WAIT_S or state.waited + seconds > MAX_TOTAL_WAIT_S:
+            raise _Cut(deadline=False)
+        state.waited += seconds
         self._sleep(seconds)
 
     def _pacer(self, slot: str) -> Pacer:
@@ -352,13 +387,13 @@ class Router:
             pacer = self._pacers[slot] = Pacer(limits.rpm, limits.tpm, self._mono)
         return pacer
 
-    def _pace(self, slot: str, tokens: int) -> None:
+    def _pace(self, state: _Run, slot: str, tokens: int) -> Entry:
         pacer = self._pacer(slot)
-        self._wait(pacer.wait_for(tokens))
-        pacer.take(tokens)
+        self._wait(state, pacer.wait_for(tokens))
+        return pacer.take(tokens)
 
-    def _settle(self, slot: str, estimated: int, used: Usage, kind: CallKind) -> None:
-        self._pacer(slot).settle(estimated, used.input_tokens + used.output_tokens)
+    def _settle(self, slot: str, entry: Entry, used: Usage, kind: CallKind) -> None:
+        self._pacer(slot).settle(entry, used.input_tokens + used.output_tokens)
         self._gate.record(slot, used, kind=kind)
 
     # ---- logging (no keys, no prompt or reply text) ---------------------------------------
@@ -383,4 +418,13 @@ class Router:
             input_tokens=used.input_tokens,
             output_tokens=used.output_tokens,
             provider_calls=len(metered.spent),
+            repaired=len(metered.spent) > 1,
         )
+
+
+def _norm(name: str) -> str:
+    return name.strip().casefold()
+
+
+def _cut_reason(cut: _Cut) -> str:
+    return "step deadline" if cut.deadline else "wait limit"

@@ -13,6 +13,7 @@ from pathlib import Path
 import feedparser
 import httpx
 import pytest
+from ai_stubs import NullRouter
 
 from pipeline.clock import FrozenClock
 from pipeline.config import FetchConfig, load_config
@@ -372,7 +373,7 @@ def test_from_context_and_close_leaves_injected_client_open() -> None:
         "2026-12-04-morning",
         config=load_config(),
         stores=object(),
-        ai=object(),  # type: ignore[arg-type]
+        ai=NullRouter(),
         clock=clock,
         environ={},
         log_stream=io.StringIO(),

@@ -23,6 +23,7 @@ the orchestrator handles every schema failure the same way.
 __all__ = [
     "ConfigError",
     "DeadlineReached",
+    "NoIndependentReviewer",
     "ProviderError",
     "QuotaExhausted",
     "SinceWhenError",
@@ -46,6 +47,12 @@ class ProviderError(SinceWhenError):
 
 class QuotaExhausted(SinceWhenError):  # noqa: N818 (TRD §3.3 name)
     """The Quota Ledger says there is no capacity: next provider, then the quality ladder."""
+
+
+class NoIndependentReviewer(QuotaExhausted):
+    """Every model left in the chain was skipped for a provider or maker exclusion (FR-AI-02):
+    no independent reviewer exists. A `QuotaExhausted`, so existing handlers still work; A8
+    logs it as "no independent reviewer"."""
 
 
 class ValidationError(SinceWhenError):

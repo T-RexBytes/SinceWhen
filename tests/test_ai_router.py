@@ -5,7 +5,7 @@ FakeProvider only, a fake clock (no real sleeping), no network.
 
 import io
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Collection, Mapping
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -22,6 +22,7 @@ from pipeline.ai.base import (
 from pipeline.ai.base import RateLimited as RateLimitedError
 from pipeline.ai.gate import InMemoryGate, UnlimitedGate
 from pipeline.ai.output import K, make_decoder
+from pipeline.ai.pacing import Pacer
 from pipeline.ai.prompt_loader import Prompt
 from pipeline.ai.providers import ProviderSet
 from pipeline.ai.providers.fake import (
@@ -35,7 +36,7 @@ from pipeline.ai.providers.fake import (
 )
 from pipeline.ai.router import JobSpec, Router, RunOutcome
 from pipeline.config import ProvidersConfig, load_config
-from pipeline.errors import DeadlineReached, ProviderError, QuotaExhausted
+from pipeline.errors import DeadlineReached, NoIndependentReviewer, ProviderError, QuotaExhausted
 from pipeline.log import Logger
 
 CONFIG = load_config().providers
@@ -101,6 +102,8 @@ class ModelFake(FakeProvider):
         super().__init__(name, maker="x")
         self.fail: dict[str, list[Exception]] = {}
         self.models: list[str] = []
+        self.clock: Time | None = None
+        self.at: list[float] = []  # fake monotonic time of each call
 
     def complete[T: BaseModel](
         self,
@@ -112,6 +115,8 @@ class ModelFake(FakeProvider):
         max_output_tokens: int,
     ) -> ProviderResult[T]:
         self.models.append(model)
+        if self.clock is not None:
+            self.at.append(self.clock.elapsed)
         queue = self.fail.get(model)
         if queue:
             raise queue.pop(0)
@@ -124,6 +129,29 @@ def fakes(config: ProvidersConfig = CONFIG) -> dict[str, ModelFake]:
     return {name: ModelFake(name) for name in config.providers}
 
 
+class _TestRouter(Router):
+    """A Router whose `run` uses `default_deadline` unless a call passes its own."""
+
+    default_deadline: datetime | None = None
+
+    def run(
+        self,
+        job: str,
+        vars: Mapping[str, str],
+        *,
+        deadline: datetime | None = None,
+        exclude_providers: Collection[str] | None = None,
+        exclude_makers: Collection[str] | None = None,
+    ) -> RunOutcome:
+        return super().run(
+            job,
+            vars,
+            deadline=deadline or self.default_deadline,
+            exclude_providers=exclude_providers,
+            exclude_makers=exclude_makers,
+        )
+
+
 def build(
     *,
     config: ProvidersConfig = CONFIG,
@@ -133,11 +161,11 @@ def build(
     deadline_s: float | None = None,
     log: Logger | None = None,
     unavailable_names: tuple[str, ...] = (),
-) -> tuple[Router, dict[str, ModelFake], Time]:
+) -> tuple[_TestRouter, dict[str, ModelFake], Time]:
     clock = time or Time()
     fake = providers if providers is not None else fakes(config)
     present = {n: p for n, p in fake.items() if n not in unavailable_names}
-    router = Router(
+    router = _TestRouter(
         config,
         ProviderSet(present, {n: f"{n}: missing" for n in unavailable_names}),
         dict.fromkeys(JOBS, SPEC),
@@ -148,7 +176,9 @@ def build(
         log=log,
     )
     if deadline_s is not None:
-        router.set_step_deadline(clock.now() + timedelta(seconds=deadline_s))
+        router.default_deadline = clock.now() + timedelta(seconds=deadline_s)
+    for provider in fake.values():
+        provider.clock = clock
     return router, fake, clock
 
 
@@ -291,12 +321,46 @@ def test_review_never_runs_on_the_writers_provider_or_maker(writer: str) -> None
 
 
 def test_only_same_maker_slots_left_is_exhaustion_not_a_violation() -> None:
-    fake = fakes()
-    router, _, _ = build(providers=fake, unavailable_names=("workers_ai", "openrouter", "gemini"))
+    router, fake, _ = build()
+    everyone = {"openai", "alibaba", "meta", "nvidia", "google"}
+    with pytest.raises(NoIndependentReviewer) as info:
+        router.run("review_story", VARS, exclude_makers=everyone)
+    assert isinstance(info.value, QuotaExhausted)
+    assert "maker excluded" in str(info.value)
+    assert not any(f.models for f in fake.values())
+
+
+def test_no_independent_reviewer_needs_every_skip_to_be_an_exclusion() -> None:
+    # Providers without a key are skipped for availability: a plain QuotaExhausted.
+    router, _, _ = build(unavailable_names=("workers_ai", "openrouter", "gemini"))
     with pytest.raises(QuotaExhausted) as info:
         router.run("review_story", VARS, exclude_makers={"openai", "alibaba"})
-    assert "maker excluded" in str(info.value)
+    assert not isinstance(info.value, NoIndependentReviewer)
+    # A quota denial is not an exclusion either.
+    gate = InMemoryGate(denied={"openrouter/main"})
+    router, _, _ = build(gate=gate)
+    with pytest.raises(QuotaExhausted) as info:
+        router.run("review_story", VARS, exclude_providers={"groq", "workers_ai", "gemini"})
+    assert not isinstance(info.value, NoIndependentReviewer)
+    # A failed call makes it a provider error.
+    router, fake, _ = build()
+    fake["openrouter"].fail[CONFIG.models["openrouter/main"].name or ""] = [
+        ProviderRequestError("x")
+    ]
+    with pytest.raises(ProviderError) as failure:
+        router.run("review_story", VARS, exclude_providers={"groq", "workers_ai", "gemini"})
+    assert not isinstance(failure.value, QuotaExhausted)
+
+
+def test_exclusions_ignore_case_and_spaces() -> None:
+    router, fake, _ = build()
+    out = router.run("review_story", VARS, exclude_providers={"  GROQ "})
+    assert out.slot == "workers_ai/main"
     assert not fake["groq"].models
+    out = router.run("review_story", VARS, exclude_makers={" OpenAI", "Alibaba  "})
+    assert out.maker not in {"openai", "alibaba"}
+    with pytest.raises(NoIndependentReviewer):
+        router.run("judge_source", VARS, exclude_providers={"GeMiNi\t"})
 
 
 def test_whole_chain_excluded_is_quota_exhausted() -> None:
@@ -469,17 +533,36 @@ def test_unlimited_gate_allows_everything() -> None:
     gate.record("any/slot", Usage(1, 1), kind="call")
 
 
-# --- pacing ---
+# --- pacing: a sliding 60-second window per slot ---
+
+FAR = 3600  # a deadline far away, so only pacing decides the waits
 
 
-def test_rpm_pacing_waits_for_the_next_free_request() -> None:
-    config = with_models(CONFIG, gemini__flash={"limits": {"rpm": 2, "tpm": None}})
-    router, _, time = build(config=config)
-    for _ in range(3):
+def test_rpm_five_never_sends_a_sixth_call_within_60_seconds() -> None:
+    config = with_models(CONFIG, gemini__flash={"limits": {"rpm": 5, "tpm": None}})
+    router, fake, time = build(config=config, deadline_s=FAR)
+    for _ in range(12):
         assert router.run("write_story", VARS).slot == "gemini/flash"
-    assert time.sleeps == [pytest.approx(30.0)]  # two in the burst, the third after 60/2 s
-    assert router.run("write_story", VARS).slot == "gemini/flash"
-    assert time.sleeps[1] == pytest.approx(30.0)
+    at = fake["gemini"].at
+    assert at[:5] == [0.0] * 5
+    assert at[5] == 60.0  # the 6th waits until the 1st is 60 s old
+    assert time.sleeps[0] == 60.0
+    assert all(at[i + 5] - at[i] >= 60.0 for i in range(len(at) - 5))
+    # In every 60 s window there are exactly at most 5 calls.
+    for start in at:
+        assert sum(1 for t in at if start <= t < start + 60.0) <= 5
+
+
+def test_rpm_waits_for_the_oldest_call_only() -> None:
+    config = with_models(CONFIG, gemini__flash={"limits": {"rpm": 2, "tpm": None}})
+    router, _, time = build(config=config, deadline_s=FAR)
+    router.run("write_story", VARS)  # t = 0
+    time.elapsed = 20.0
+    router.run("write_story", VARS)  # t = 20
+    router.run("write_story", VARS)  # must wait until the t = 0 call is 60 s old
+    assert time.sleeps == [40.0]
+    router.run("write_story", VARS)  # t = 60: the t = 20 call leaves at 80
+    assert time.sleeps == [40.0, 20.0]
 
 
 def test_pacing_is_per_slot() -> None:
@@ -490,15 +573,39 @@ def test_pacing_is_per_slot() -> None:
     assert time.sleeps == []
 
 
-def test_tpm_pacing_waits_for_tokens() -> None:
-    config = with_models(CONFIG, gemini__flash={"limits": {"rpm": None, "tpm": 2000}})
-    router, _, time = build(config=config)
-    big = {"known": "x" * 4000}  # about 1,000 input tokens plus 100 reserved for output
-    for _ in range(3):
-        router.run("write_story", big)
-    assert len(time.sleeps) >= 1
-    # three calls of about 1,000 tokens against 2,000 a minute: at least ~30 s of waiting
-    assert sum(time.sleeps) >= 25
+def _big_call_tokens() -> tuple[int, int]:
+    """(estimate, actual) tokens of one call with the `big` vars below."""
+    rendered = PROMPT.render(BIG)
+    text = len(rendered.system) + len(rendered.user)
+    return text // 4 + 1 + PROMPT.max_output_tokens, text // 4 + len(REPLY) // 4
+
+
+BIG = {"known": "x" * 4000}
+
+
+def test_tpm_waits_until_enough_tokens_leave_the_window() -> None:
+    estimate, actual = _big_call_tokens()
+    # Room for two calls' real usage, and the third's estimate only if the first has left.
+    tpm = 2 * actual + estimate - 1
+    config = with_models(CONFIG, gemini__flash={"limits": {"rpm": None, "tpm": tpm}})
+    router, _, time = build(config=config, deadline_s=FAR)
+    router.run("write_story", BIG)  # t = 0
+    time.elapsed = 25.0
+    router.run("write_story", BIG)  # t = 25: actual + estimate still fits
+    assert time.sleeps == []
+    router.run("write_story", BIG)  # needs the t = 0 call out of the window
+    assert time.sleeps == [35.0]
+
+
+def test_tpm_charges_actual_tokens_not_the_estimate() -> None:
+    estimate, actual = _big_call_tokens()
+    assert actual < estimate
+    # Fits two calls only when real usage (not the estimate) is charged for the first.
+    config = with_models(CONFIG, gemini__flash={"limits": {"rpm": None, "tpm": actual + estimate}})
+    router, _, time = build(config=config, deadline_s=FAR)
+    router.run("write_story", BIG)
+    router.run("write_story", BIG)
+    assert time.sleeps == []
 
 
 def test_no_pacing_without_limits() -> None:
@@ -511,14 +618,41 @@ def test_no_pacing_without_limits() -> None:
 
 def test_retry_calls_are_paced_too() -> None:
     config = with_models(CONFIG, gemini__flash={"limits": {"rpm": 1, "tpm": None}})
-    router, fake, time = build(config=config)
+    router, fake, time = build(config=config, deadline_s=FAR)
     fake["gemini"].script(unavailable(), ok(REPLY))
     router.run("write_story", VARS)
-    # backoff 1 s, then the second request must wait for the 1-per-minute bucket: 59 s more.
-    assert time.sleeps == [1.0, pytest.approx(59.0)]
+    # backoff 1 s, then the second request waits until the first is 60 s old: 59 s more.
+    assert time.sleeps == [1.0, 59.0]
 
 
-# --- the step deadline ---
+def test_pacer_unit_arithmetic() -> None:
+    now = [0.0]
+    pacer = Pacer(2, 100, lambda: now[0])
+    assert pacer.wait_for(60) == 0.0
+    first = pacer.take(60)
+    pacer.settle(first, 90)  # an overshoot is charged as it was
+    assert pacer.wait_for(10) == 0.0
+    assert pacer.wait_for(11) == 60.0
+    now[0] = 10.0
+    pacer.take(5)
+    assert pacer.wait_for(1) == 50.0  # two requests in the window: the first leaves at 60
+    now[0] = 60.0
+    assert pacer.wait_for(96) == 10.0  # only the t = 10 call (5 tokens) remains until 70
+    assert pacer.wait_for(95) == 0.0
+    pacer.settle(first, 0)  # 0 = not reported: nothing changes
+
+
+def test_pacer_estimate_above_tpm_is_served_when_the_window_is_empty() -> None:
+    now = [0.0]
+    pacer = Pacer(None, 100, lambda: now[0])
+    assert pacer.wait_for(500) == 0.0
+    pacer.take(500)
+    assert pacer.wait_for(500) == 60.0
+    assert Pacer(None, None, lambda: 0.0).wait_for(10**9) == 0.0
+    assert Pacer(0, 0, lambda: 0.0).wait_for(10**9) == 0.0
+
+
+# --- the deadline and the default wait caps ---
 
 
 def test_a_wait_that_would_cross_the_deadline_moves_to_the_next_slot() -> None:
@@ -560,20 +694,51 @@ def test_pacing_wait_past_the_deadline_skips_the_slot() -> None:
     assert time.sleeps == []
 
 
-def test_deadline_already_reached_raises_before_any_call() -> None:
-    router, fake, time = build(deadline_s=5)
-    time.elapsed = 5.0
+@pytest.mark.parametrize("elapsed", [5.0, 9.0])
+def test_a_past_deadline_raises_before_any_call(elapsed: float) -> None:
+    router, fake, time = build()
+    time.elapsed = elapsed
     with pytest.raises(DeadlineReached):
-        router.run("write_story", VARS)
+        router.run("write_story", VARS, deadline=time.start + timedelta(seconds=5))
     assert not fake["gemini"].models
 
 
-def test_no_deadline_means_waits_are_not_cut() -> None:
+def test_the_deadline_is_per_call_and_leaks_nowhere() -> None:
+    router = Router(
+        CONFIG, ProviderSet(fakes()), dict.fromkeys(JOBS, SPEC), clock=_WallClock(Time())
+    )
+    past = datetime(2020, 1, 1, tzinfo=UTC)
+    with pytest.raises(DeadlineReached):
+        router.run("write_story", VARS, deadline=past)
+    assert router.run("write_story", VARS).slot == "gemini/flash"  # no stale deadline
+
+
+def test_without_a_deadline_one_wait_is_capped_at_30_seconds() -> None:
+    config = with_models(CONFIG, gemini__flash={"limits": {"rpm": 1, "tpm": None}})
+    router, fake, time = build(config=config)
+    assert router.run("write_story", VARS).slot == "gemini/flash"
+    # The second call would wait 60 s for the request window: over the cap, so the next slot.
+    assert router.run("write_story", VARS).slot == "gemini/flash-lite"
+    assert time.sleeps == []
     router, fake, time = build()
-    router.set_step_deadline(None)
+    fake["gemini"].script(rate_limited(20.0), ok(REPLY))
+    assert router.run("write_story", VARS).slot == "gemini/flash"  # 20 s is under the cap
+    assert time.sleeps == [20.0]
+
+
+def test_without_a_deadline_one_run_waits_60_seconds_in_total() -> None:
+    router, fake, time = build()
+    fake["gemini"].script(*[rate_limited(20.0)] * 6)
+    fake["groq"].script(rate_limited(20.0))
+    fake["openrouter"].script(rate_limited(20.0))
+    with pytest.raises(ProviderError) as info:
+        router.run("write_story", VARS)
+    assert not isinstance(info.value, DeadlineReached)
+    assert time.sleeps == [20.0, 20.0, 20.0]  # the fourth 20 s would make 80 s
+    assert "wait limit" in str(info.value)
+    # A new run starts with a fresh allowance.
     fake["gemini"].script(rate_limited(20.0), ok(REPLY))
     assert router.run("write_story", VARS).slot == "gemini/flash"
-    assert time.sleeps == [20.0]
 
 
 # --- exhaustion and logs ---
@@ -609,6 +774,7 @@ def test_log_lines_have_the_fields_and_no_prompt_or_reply_text() -> None:
     assert [a["outcome"] for a in attempts] == ["unavailable", "ok"]
     for a in attempts:
         assert {"job", "slot", "attempt", "latency_ms", "input_tokens", "output_tokens"} <= set(a)
+        assert a["repaired"] is False
         assert a["job"] == "write_story"
         assert a["slot"] == "gemini/flash-lite"
     assert SECRET_TEXT not in text
@@ -624,3 +790,14 @@ def test_exhaustion_is_logged() -> None:
     with pytest.raises(QuotaExhausted):
         router.run("judge_source", VARS)
     assert any(json.loads(x)["event"] == "ai.exhausted" for x in stream.getvalue().splitlines())
+
+
+def test_attempt_line_shows_a_repair() -> None:
+    stream = io.StringIO()
+    time = Time()
+    router, fake, _ = build(time=time, log=Logger(_WallClock(time), stream=stream))
+    fake["gemini"].script(invalid_json(), ok(REPLY))
+    router.run("write_story", VARS)
+    (line,) = [json.loads(x) for x in stream.getvalue().splitlines()]
+    assert line["data"]["repaired"] is True
+    assert line["data"]["provider_calls"] == 2

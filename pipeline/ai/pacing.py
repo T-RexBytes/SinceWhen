@@ -1,70 +1,74 @@
-"""Pacing: a token bucket per model slot under its RPM and TPM (TRD §6.4).
+"""Pacing: a sliding 60-second window per model slot under its RPM and TPM (TRD §6.4).
 
-Pure arithmetic over an injected monotonic clock. The router does the sleeping, so tests run
-with a fake clock and never wait. A bucket starts full (a burst of up to one minute's limit is
-allowed) and refills continuously at `limit / 60` per second. A null (or zero) limit means no
-bucket for that dimension.
+Providers count requests and tokens over the last minute, so the pacer does too: a call is
+allowed only if the requests in the last 60 s are below `rpm` AND the tokens in the last 60 s
+plus the call's estimate are within `tpm`; otherwise it waits until enough of the oldest
+entries are 60 s old. A null (or zero) limit means no limit of that kind. Pure arithmetic over
+an injected monotonic clock: the router does the sleeping, so tests never wait.
 """
 
+from collections import deque
 from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Final
 
-__all__ = ["Pacer", "TokenBucket"]
+__all__ = ["WINDOW_S", "Entry", "Pacer"]
+
+WINDOW_S: Final = 60.0
+# An entry exactly WINDOW_S old is out of the window (floating-point slack).
+_EPS: Final = 1e-9
 
 
-class TokenBucket:
-    def __init__(self, per_minute: int, monotonic: Callable[[], float]) -> None:
-        if per_minute <= 0:
-            raise ValueError("per_minute must be positive")
-        self.capacity = float(per_minute)
-        self._rate = per_minute / 60.0
-        self._mono = monotonic
-        self._level = self.capacity
-        self._last = monotonic()
+@dataclass
+class Entry:
+    """One call in the window: when it started and the tokens charged for it."""
 
-    def _refill(self) -> None:
-        now = self._mono()
-        self._level = min(self.capacity, self._level + (now - self._last) * self._rate)
-        self._last = now
-
-    def wait_for(self, amount: float) -> float:
-        """Seconds to wait before `amount` can be taken (an amount above the capacity is
-        treated as the capacity, so it can always be served eventually)."""
-        self._refill()
-        need = min(amount, self.capacity)
-        return max(0.0, (need - self._level) / self._rate)
-
-    def take(self, amount: float) -> None:
-        self._refill()
-        self._level -= min(amount, self.capacity)
-
-    def give_back(self, amount: float) -> None:
-        self._refill()
-        self._level = min(self.capacity, self._level + amount)
+    at: float
+    tokens: int
 
 
 class Pacer:
-    """The request and token buckets of one model slot."""
-
     def __init__(self, rpm: int | None, tpm: int | None, monotonic: Callable[[], float]) -> None:
-        self._requests = TokenBucket(rpm, monotonic) if rpm else None
-        self._tokens = TokenBucket(tpm, monotonic) if tpm else None
+        self._rpm = rpm or None
+        self._tpm = tpm or None
+        self._mono = monotonic
+        self._entries: deque[Entry] = deque()
+
+    def _prune(self, now: float) -> None:
+        while self._entries and now - self._entries[0].at >= WINDOW_S - _EPS:
+            self._entries.popleft()
 
     def wait_for(self, tokens: int) -> float:
-        waits = [0.0]
-        if self._requests is not None:
-            waits.append(self._requests.wait_for(1))
-        if self._tokens is not None:
-            waits.append(self._tokens.wait_for(tokens))
-        return max(waits)
+        """Seconds until a call of about `tokens` fits (0 if it fits now). An estimate above
+        the whole `tpm` is treated as `tpm`, so it is served once the window is empty."""
+        now = self._mono()
+        self._prune(now)
+        if self._rpm is None and self._tpm is None:
+            return 0.0
+        need = min(tokens, self._tpm) if self._tpm is not None else 0
+        entries = list(self._entries)
+        used = sum(e.tokens for e in entries)
+        for dropped in range(len(entries) + 1):
+            count = len(entries) - dropped
+            fits_requests = self._rpm is None or count < self._rpm
+            fits_tokens = self._tpm is None or used + need <= self._tpm
+            if fits_requests and fits_tokens:
+                return 0.0 if dropped == 0 else entries[dropped - 1].at + WINDOW_S - now
+            if dropped < len(entries):
+                used -= entries[dropped].tokens
+        return 0.0  # unreachable: an empty window always fits
 
-    def take(self, tokens: int) -> None:
-        if self._requests is not None:
-            self._requests.take(1)
-        if self._tokens is not None:
-            self._tokens.take(tokens)
+    def take(self, tokens: int) -> Entry:
+        """Charge a call that starts now."""
+        now = self._mono()
+        self._prune(now)
+        entry = Entry(now, tokens)
+        self._entries.append(entry)
+        return entry
 
-    def settle(self, estimated: int, actual: int) -> None:
-        """Correct the token bucket once the real usage is known (0 = not reported: keep the
-        estimate)."""
-        if self._tokens is not None and 0 < actual < estimated:
-            self._tokens.give_back(estimated - actual)
+    @staticmethod
+    def settle(entry: Entry, actual: int) -> None:
+        """Charge the real tokens instead of the estimate (0 = not reported: keep the
+        estimate), so an overshoot counts."""
+        if actual > 0:
+            entry.tokens = actual

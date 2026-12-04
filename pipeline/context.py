@@ -44,15 +44,13 @@ class AiRouter(Protocol):
         job: str,
         vars: Mapping[str, str],
         *,
+        deadline: datetime | None = None,
         exclude_providers: Collection[str] | None = None,
         exclude_makers: Collection[str] | None = None,
     ) -> RunOutcome:
         """Run `job` on the first model of its chain that is allowed and works (FR-AI-01).
-        Raises `QuotaExhausted`, `ProviderError` or `DeadlineReached` when none can."""
-        ...
-
-    def set_step_deadline(self, deadline: datetime | None) -> None:
-        """Called at the start of each step with `ctx.step_deadline`."""
+        Blocks pass `ctx.step_deadline` as `deadline`. Raises `QuotaExhausted` (or its subclass
+        `NoIndependentReviewer`), `ProviderError` or `DeadlineReached` when none can."""
         ...
 
 
