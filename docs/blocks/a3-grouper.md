@@ -14,6 +14,7 @@ One event = one story. Turn kept items into candidate stories.
 ## Input → output
 - In: kept items from A2
 - Out: `list[Candidate]` = `{candidate_id, item_ids[], event_hint}`
+- `candidate_id` is derived from the member item ids, so it changes when a late item joins a story; later steps must not treat it as stable across runs.
 
 ## Steps
 1. **Embed** `headline + " " + excerpt` for each item with the local embedding model (cached on the runner).

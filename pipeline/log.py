@@ -51,8 +51,8 @@ __all__ = [
 Level = Literal["debug", "info", "warn", "error"]
 LEVELS: Final[dict[Level, int]] = {"debug": 10, "info": 20, "warn": 30, "error": 40}
 
-# Secret names the pipeline may see (TRD §14, SEC-01) plus the workflow's built-in token used
-# for GitHub Models. Providers' own `secrets` lists are added at run start.
+# Secret names the pipeline may see (TRD §14, SEC-01) plus the workflow's built-in token (used for
+# the GitHub API, e.g. checkpoints). Providers' own `secrets` lists are added at run start.
 SECRET_NAMES: Final = (
     "GEMINI_API_KEY",
     "GROQ_API_KEY",

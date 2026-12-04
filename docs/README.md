@@ -117,7 +117,7 @@ flowchart TD
 | ID | Item |
 |---|---|
 | OPEN-01 | Contact method for removal requests (before launch) |
-| OPEN-02 | Free subdomain availability on both hosts (at M0) |
+| OPEN-02 | ~~Free subdomain availability on both hosts~~ Resolved 2026-12-04: `since-when.pages.dev` and `t-rexbytes.github.io/SinceWhen` (`CONTENT.md` §7) |
 
 ## Parked for later updates
 - Whether official primary sources count as verification for Tools & Agents and Research

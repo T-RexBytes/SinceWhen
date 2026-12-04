@@ -10,3 +10,22 @@ declare module "node:fs" {
 declare module "node:zlib" {
   export function brotliDecompressSync(data: Uint8Array): Uint8Array;
 }
+
+declare module "node:http" {
+  export interface IncomingMessage {
+    url?: string;
+  }
+  export interface ServerResponse {
+    writeHead(status: number, headers?: Record<string, string>): void;
+    end(body?: string | Uint8Array): void;
+  }
+  export interface Server {
+    listen(port: number, host: string, callback: () => void): void;
+    address(): { port: number } | string | null;
+    close(): void;
+    closeAllConnections?(): void;
+  }
+  export function createServer(
+    handler: (req: IncomingMessage, res: ServerResponse) => void,
+  ): Server;
+}
