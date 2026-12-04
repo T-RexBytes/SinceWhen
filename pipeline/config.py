@@ -292,6 +292,10 @@ class Provider(StrictModel):
     # The fraction of each model's daily pool one edition may use (TRD §6.5). Every pool
     # resets once a day, so it always serves two consecutive editions; each may use at most half.
     edition_share: Annotated[float, Field(gt=0, le=1)] = 0.5
+    # Per-call timeout in seconds (TRD §6.4) and the largest reply body a client reads, in bytes:
+    # provider replies are untrusted input (TRD §12).
+    timeout_s: Annotated[float, Field(gt=0)] = 60.0
+    max_response_bytes: PositiveInt = 1_000_000
 
     @model_validator(mode="after")
     def _share_is_at_most_half(self) -> Self:

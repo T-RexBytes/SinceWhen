@@ -26,6 +26,16 @@ result = ctx.ai.run(job="write_story", vars={...}, exclude_providers={"gemini"} 
 | OpenRouter | `providers/openrouter.py` | `OPENROUTER_API_KEY` | OpenAI-compatible, `https://openrouter.ai/api/v1`. **`:free` models only** (config rejects any other model id). About 20 requests/minute and 50/day (1,000/day only if the account has bought $10+ of credits). Backup writer or reviewer from a different company |
 | Fake | `providers/fake.py` | — | Tests only; simulates 429, 5xx, timeout, invalid JSON |
 
+### Client notes (T-M2-01)
+- **One attempt per `complete()`** (`pipeline/ai/base.py`): no retries, backoff or pacing (router, T-M2-03). Clients take an injected `httpx.Client` and their secrets at construction; `pipeline/ai/providers/__init__.py` `build_providers(config, env, http)` builds them and returns a `ProviderSet` (`providers`, `unavailable` with the missing variable NAME, `get(name)` raising `ProviderNotConfigured`).
+- **Results:** `ProviderResult(output, raw_text, usage, provider, model)`; `Usage(input_tokens, output_tokens, latency_ms, rate_limit_headers)` keeps only lower-cased `retry-after` and `x-ratelimit-*` headers.
+- **Errors** (all `ProviderError`): `RateLimited(retry_after)` for 429, `ProviderUnavailable` for 5xx or a connection failure, `ProviderTimeout`, `ProviderRequestError` for other 4xx (not retryable), `InvalidOutput(message, raw_text, usage)` for a bad envelope, bad JSON or a schema failure (message holds field paths only, never reply values). Messages never carry keys, auth headers, URLs or prompts. `parse_model_reply` strips an optional json fence, parses and validates; the repair attempt is T-M2-02.
+- **Config:** each provider has `timeout_s` (default 60, TRD §6.4) and `max_response_bytes` (default 1,000,000; replies are untrusted, TRD §12).
+- **Gemini** uses the native `models/{model}:generateContent` (config `base_url` is the native `.../v1beta`; Workers AI likewise uses its native `.../accounts/{CF_ACCOUNT_ID}/ai`, the account id filled from the secret); the key is in `x-goog-api-key`, never the URL. Model ids starting with `gemma` get the system text folded into the user turn and no JSON mime type, because Gemma on the Gemini API has not always accepted `systemInstruction` or JSON mode; this was not verified for Gemma 4 against Google's docs, so recheck at setup and drop the fold if Gemma 4 accepts both.
+- **Groq** uses `providers/_openai_compat.py` (`OpenAICompatClient`; OpenRouter, T-M2-14, is a thin subclass setting `name` and `max_tokens_field`).
+- **Workers AI** posts to `/accounts/{CF_ACCOUNT_ID}/ai/run/{model}` and reads `result.response` as a string or an already-parsed object.
+- **FakeProvider** (`providers/fake.py`): `FakeProvider(name, maker, job=..., fixtures_dir=...)`; `script(ok(..), rate_limited(4), unavailable(), timeout(), invalid_json(), schema_invalid())` queues one outcome per call, then `fixtures/ai/<job>/<fixture_key(system, user)>.json` (`{"text": ...}`) answers; `calls` records model, system and user.
+
 Exact models, makers and limits are set in `config/providers.yaml` at setup (the strongest available on each free tier).
 
 ## Job-to-pool routing (default chains, `providers.yaml`)
