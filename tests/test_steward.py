@@ -753,8 +753,8 @@ def test_a_section_with_fewer_than_three_owner_groups_is_rejected(good_registry:
 
 def test_shrinking_the_evidence_by_more_than_the_limit_is_rejected(good_registry: Registry) -> None:
     evidence = [s for s in good_registry.sources if s.role == "evidence"]
-    # Sources whose loss leaves every section with at least three owner groups.
-    spare = [s for s in evidence if len(s.sections) == 1 and s.sections[0] == "research"]
+    # Single-section sources: losing one cannot touch the other sections.
+    spare = [s for s in evidence if len(s.sections) == 1]
     limit = CONFIG.steward.max_evidence_shrink
     allowed = int(len(evidence) * limit)
     assert len(spare) + 3 > allowed  # the fixture list is big enough for this test

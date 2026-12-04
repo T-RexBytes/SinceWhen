@@ -33,9 +33,9 @@ Work through in order. Each line is a box to tick.
 
 ### 2.2 Cloudflare
 - [x] Create a Pages project (direct upload). Done: project `since-when`, `https://since-when.pages.dev`, recorded in `CONTENT.md` §7 (closes OPEN-02)
-- [ ] Create an API token with **Cloudflare Pages: Edit** only → this is `CF_API_TOKEN`
-- [ ] Create a second API token with **Workers AI: Read** only → `CF_AI_TOKEN`
-- [ ] Note your **Account ID** → `CF_ACCOUNT_ID`
+- [x] Create an API token with **Cloudflare Pages: Edit** only → this is `CF_API_TOKEN`
+- [x] Create a second API token with **Workers AI: Read** only → `CF_AI_TOKEN`
+- [x] Note your **Account ID** → `CF_ACCOUNT_ID`
 
 ### 2.3 GitHub token for the trigger
 - [ ] GitHub → Settings → Developer settings → Fine-grained tokens → new token:
@@ -45,15 +45,16 @@ Work through in order. Each line is a box to tick.
 - [ ] This is `GH_DISPATCH_TOKEN`. It goes into the Cloudflare Worker, **not** GitHub
 
 ### 2.4 Secrets
-Secrets live in the GitHub **environment** `production` (Settings → Environments → `production` → Environment secrets), restricted to the `main` branch, **not** at repository level. Done 2026-12-04 for the secrets that exist so far; add the rest here as their tokens are created.
+Secrets live in the GitHub **environment** `production` (Settings → Environments → `production` → Environment secrets), restricted to the `main` branch, **not** at repository level. All six secrets are in place (done 2026-12-04) and the repository-level secret list is empty.
 
 | Secret | Where | Value from |
 |---|---|---|
-| `GEMINI_API_KEY` | GitHub environment `production` (main only) | Google AI Studio |
-| `GROQ_API_KEY` | same | Groq console |
-| `CF_API_TOKEN` | same | §2.2 |
-| `CF_AI_TOKEN` | same | §2.2 |
-| `CF_ACCOUNT_ID` | same | §2.2 |
+| [x] `GEMINI_API_KEY` | GitHub environment `production` (main only) | Google AI Studio |
+| [x] `GROQ_API_KEY` | same | Groq console |
+| [x] `OPENROUTER_API_KEY` | same | OpenRouter |
+| [x] `CF_API_TOKEN` | same | §2.2 |
+| [x] `CF_AI_TOKEN` | same | §2.2 |
+| [x] `CF_ACCOUNT_ID` | same | §2.2 |
 | `GH_DISPATCH_TOKEN` | Cloudflare Worker → Settings → Variables → Secret | §2.3 |
 
 GitHub Models needs no secret: the workflow's built-in token is used.

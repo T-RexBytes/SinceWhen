@@ -2,7 +2,7 @@
 
 The starting list the Source Steward turns into the first registry (setup mode, T-M1-06). It becomes `config/seed_sources.yaml`. After setup, the **Steward maintains the registry automatically** (PRD FR-SRC-07); this file is not edited to manage sources day to day.
 
-**Feed addresses are not listed here on purpose.** Feed URLs change. In setup mode the Steward finds each source's current RSS/Atom feed, tests it, and records it. A source whose feed can't be found or read is recorded as failed, not guessed. Where an address was checked by hand, `seed_sources.yaml` carries it as an optional `feed_hint`; the Steward tries the hint first and falls back to discovery from the homepage (feed `<link>` tags, `/feed`, `/rss`). A hint is a starting point, never a guarantee: it is tested like any other candidate.
+**Feed addresses are not listed here on purpose.** Feed URLs change. In setup mode the Steward finds each source's current RSS/Atom feed, tests it, and records it. A source whose feed can't be found or read is recorded as failed, not guessed. Where an address was checked by hand, `seed_sources.yaml` carries it as an optional `feed_hint`; the Steward tries the hint first and falls back to discovery from the homepage (feed `<link>` tags, `/feed`, `/rss`). A hint is a starting point, never a guarantee: it is tested like any other candidate. `cbc` and `moneycontrol` have no hint: the hand-checked address for CBC could not be fetched and Moneycontrol's returned HTTP 403, so both rely on discovery.
 
 **Owner groups** marked *confirm* are checked by the Steward at setup (publisher "About" pages). Getting them right matters: same-owner outlets count as **one** independent source (FR-SRC-05).
 
@@ -139,9 +139,9 @@ Every section must have evidence sources from **at least 3 different owner group
 | Section | Evidence owner groups in the starting list |
 |---|---|
 | World News | bbc, guardian, npr, dw, the-hindu-group, indian-express-group, al-jazeera-media-network, france-medias-monde, abc-australia, cbc-radio-canada, adani-group, ht-media, scroll |
-| Tools & Agents | conde-nast, vox-media, yahoo, the-register, infoq, the-new-stack, mit |
-| Research | bbc, conde-nast, ieee, mit, springer-nature, aaas, new-scientist, simons-foundation |
-| Tech News | bbc, guardian, npr, indian-express-group, conde-nast, vox-media, yahoo, the-register, ieee, mit, cnbc, ht-media, ziff-davis, 404-media |
+| Tools & Agents | conde-nast, vox-media, yahoo, infoq, the-new-stack, mit |
+| Research | bbc, conde-nast, ieee, mit, springer-nature, aaas, simons-foundation |
+| Tech News | bbc, guardian, npr, indian-express-group, conde-nast, vox-media, yahoo, ieee, mit, cnbc, ht-media, ziff-davis, 404-media |
 | Industry & Policy | guardian, the-hindu-group, yahoo, cnbc, politico, ht-media, bloomberg, ft, network18-reliance, times-group, rest-of-world |
 
 (Owner groups marked *confirm* above are shown under their outlet names until the Steward confirms them.)
@@ -161,6 +161,8 @@ Kept in `seed_sources.yaml` with `enabled: false` and the reason below, not dele
 | `afp` | No public feed; requests are blocked. |
 | `axios` | Blocks automated requests (HTTP 403 on the homepage). |
 | `venturebeat` | Rate-limits even a first request. |
+| `theregister` | robots.txt disallows the feed path |
+| `newscientist` | robots.txt disallows the feed path |
 
 ---
 
@@ -170,8 +172,8 @@ Looked at on 2026-12-04 and not added as new sources.
 
 | Outlet | Reason |
 |---|---|
-| The Register | robots.txt disallows the feed. It stays a starting source in §1.2 (`theregister`) so the entry is kept; the Steward marks it failed if it cannot be read. |
-| New Scientist | robots.txt disallows the feed. It stays a starting source in §1.4 (`newscientist`) so the entry is kept; the Steward marks it failed if it cannot be read. |
+| The Register | robots.txt disallows the feed path. Disabled in §5; the entry is kept. |
+| New Scientist | robots.txt disallows the feed path. Disabled in §5; the entry is kept. |
 | Euractiv | Considered and rejected. |
 | Lawfare | Considered and rejected. |
 | The Print | Considered and rejected. |
