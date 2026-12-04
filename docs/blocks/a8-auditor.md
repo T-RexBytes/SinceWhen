@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Kind** | Agent (rules first; AI second review on a different provider) |
+| **Kind** | Agent (rules first; AI second review by a different company) |
 | **Implements** | FR-CNT-02, FR-CNT-03, FR-CNT-04, FR-CNT-05, FR-CNT-06, FR-BAR-06, FR-AI-02, FR-AI-04 |
-| **Refs** | PF §6.8 · AR §8.8 · TRD §7.8–7.9 · `PROMPTS.md` §7 |
+| **Refs** | PF §6.8 · AR §8.8, §7.4 · TRD §6.4, §6.7, §6.8, §7.8–7.9 · `PROMPTS.md` §7 |
 | **Code** | `pipeline/agents/a8_auditor.py`, `pipeline/rules/headlines.py`, `pipeline/rules/text_limits.py`, `pipeline/fallback.py` |
-| **Tasks** | T-M1-16, T-M2-10 |
+| **Tasks** | T-M1-16, T-M2-10, T-M2-17, T-M2-19 |
 
 ## Purpose
 Treat every draft as untrusted. Approve, send back once, replace with plain fallback, or drop.
@@ -26,7 +26,9 @@ Treat every draft as untrusted. Approve, send back once, replace with plain fall
 Removing sentences can break limits (e.g. *what* drops under 60 words): that's a fail.
 
 ## AI second review
-- After rule checks pass, at quality levels 0–2: `review_story` with `exclude_providers = {story.ai_provider}`.
+- **Rules first, always.** `review_story` is called only after every rule check has passed. A draft that fails a rule goes straight to the rewrite path with the reasons, and no review call is made (TRD §6.7 item 4).
+- After rule checks pass, at quality levels 0–2: `review_story` with `exclude_providers = {story.ai_provider}` and `exclude_makers = {the writer model's maker}`: the reviewer is a different company from the writer (FR-AI-02). Missing writer provenance → no independent review is possible, so skip the review (rules already passed).
+- **Batching** (`batching.review_story`, default off): review 3–4 rule-passing drafts per call (`review_drafts_per_call`), grouped so the reviewer's provider and maker differ from every writer in the batch. Turn it on only if the eval harness scores it at or above the baseline.
 - Level 3+: skipped (rules only).
 - AI unavailable → skipped (rules already passed).
 
@@ -51,7 +53,9 @@ plain fallback fails rules      → drop (logged)
 ## Tests
 - One fixture per rule check failure (incl. each bad headline in `PROMPTS.md` §6.1)
 - Rewrite path then pass; rewrite path then fallback; fallback failing → drop
-- Writer exclusion respected
+- Writer exclusion respected (provider and maker)
+- A draft that fails a rule never reaches `review_story` (FakeProvider records no call)
+- Batched review: no draft is reviewed by its writer's company
 - Fixture editions: **0 unsupported names or numbers** in approved stories
 
 ## Done when

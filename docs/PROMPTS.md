@@ -8,17 +8,20 @@ The prompts for all 8 AI jobs. Each becomes `pipeline/ai/prompts/<job>.md` in th
 3. **Only what the sources say.** No outside knowledge, no guessing.
 4. **JSON only**, matching the schema. Anything else is a failure (TRD §6.3).
 5. Prompts change only with a version bump and passing fixture tests.
+6. **Compact outputs** (§0.4): short keys, IDs instead of repeated text, and no echo of the input. This saves tokens and changes nothing downstream, because the AI layer decodes the short form to the full schema before validation and rule checks.
 
-| Job | Block | Temperature | Max output tokens | Chain (AR §6.2) |
+| Job | Block | Temperature | Max output tokens | Chain (`providers.yaml`; AR §6.2) |
 |---|---|---|---|---|
-| `gate_unsure` | A2 | 0.0 | 400 | Groq → Workers AI → Gemini |
-| `group_confirm` | A3 | 0.0 | 400 | Groq → Gemini → GitHub Models |
-| `extract_facts` | A4 | 0.1 | 1,500 | Gemini A → GitHub Models → Groq |
-| `new_facts` | A5 | 0.0 | 500 | Gemini B → GitHub Models → Groq |
-| `section_tiebreak` | A6 | 0.0 | 100 | Groq → Gemini |
-| `write_story` | A7 | 0.4 | 1,400 | Gemini B → GitHub Models → Groq |
-| `review_story` | A8 | 0.0 | 600 | GitHub Models → Groq (never the writer's provider) |
-| `judge_source` | Steward | 0.1 | 500 | Gemini → GitHub Models |
+| `gate_unsure` | A2 | 0.0 | 400 | Groq gpt-oss-20b → Groq Qwen → Workers AI |
+| `group_confirm` | A3 | 0.0 | 400 | Groq gpt-oss-20b → Groq Qwen → Workers AI |
+| `extract_facts` | A4 | 0.1 | 1,500 | Gemini Flash-Lite → Gemini Flash → Groq gpt-oss-120b → OpenRouter `:free` |
+| `new_facts` | A5 | 0.0 | 500 | Groq gpt-oss-120b → Groq Qwen → Workers AI |
+| `section_tiebreak` | A6 | 0.0 | 100 | Groq gpt-oss-20b → Groq Qwen → Workers AI |
+| `write_story` | A7 | 0.4 | 1,400 | Gemini Flash → Gemini Flash-Lite → Groq gpt-oss-120b → OpenRouter `:free` |
+| `review_story` | A8 | 0.0 | 600 | Groq gpt-oss-120b → Groq Qwen → Workers AI → OpenRouter `:free` → Gemini Flash-Lite (never the writer's provider or maker) |
+| `judge_source` | Steward | 0.1 | 500 | Gemini Flash → Gemini Flash-Lite |
+
+Few, large calls (`extract_facts`, `write_story`) go to request-limited Gemini pools. Many small calls go to token-limited Groq pools, with Workers AI as backup (TRD §6.4). The reviewer is always from a different company from the writer.
 
 ---
 
@@ -58,15 +61,38 @@ House style:
 - No opinions and no predictions unless a source attributes them to someone, in which case attribute them.
 ```
 
+### 0.4 Compact outputs (all jobs)
+Output tokens cost quota, so every job asks for the shortest JSON that carries the same information. The schemas in §1–§8 are the **full form** that the pipeline validates and the rules use. The model returns the **wire form** below, and `pipeline/ai/` decodes it to the full form before validation and before any rule runs, so decoding changes no decision.
+
+Rules for every prompt:
+- **Short keys** as listed below. Omit a key whose value is null or empty (the decoder fills it back).
+- **IDs, not text:** refer to items, sources and facts by their IDs. Never repeat a headline, excerpt, fact text or quote that is already in the input, except `quote`, which must be copied exactly from the source.
+- **Never echo the input.** Return only the answer. No restating of the task, the sources or the draft.
+- Content that is the product stays in full words: the headline, bullets, brief, `summary_of_change` and a problem's `detail`.
+- Add this line to the end of every `<system>` prompt, after the schema: `Use exactly the short keys in the schema. Leave out keys that would be null or empty. Do not repeat the input.`
+
+| Job | Wire form (short key → full field) |
+|---|---|
+| `gate_unsure` | `{"r":[{"i":id,"t":type,"y":reason}]}`: `r`→`items`, `i`→`id`, `t`→`type`, `y`→`reason` (only when `t` is not `news`) |
+| `group_confirm` | `{"g":[{"i":[item ids],"e":event}]}`: `g`→`groups`, `i`→`item_ids`, `e`→`event` |
+| `extract_facts` | `{"f":[{"t":text,"e":[entities],"n":{"r":raw,"u":unit_hint},"s":[{"i":source_id,"q":quote}],"a":attributed_to}]}`: `f`→`facts`, `t`→`text`, `e`→`entities`, `n`→`number` (`r`→`raw`, `u`→`unit_hint`), `s`→`stated_by` (`i`→`source_id`, `q`→`quote`), `a`→`attributed_to` |
+| `new_facts` | `{"y":true,"n":[fact ids],"c":summary}`: `y`→`has_new_facts`, `n`→`new_fact_ids`, `c`→`summary_of_change` |
+| `section_tiebreak` | `{"s":"tech"}`: `s`→`section` |
+| `write_story` | `{"h":headline,"b":[3 bullets],"w":what,"y":why,"n":numbers_note,"l":[{"i":item_id,"w":why}]}`: `h`→`headline`, `b`→`bullets`, `w`→`brief.what`, `y`→`brief.why`, `n`→`brief.numbers_note`, `l`→`source_lines` (`i`→`item_id`, `w`→`why`) |
+| `review_story` | `{"p":true,"x":[{"f":field,"t":type,"d":detail}]}`: `p`→`pass`, `x`→`problems`, `f`→`field`, `t`→`type`, `d`→`detail` |
+| `judge_source` | `{"k":publication_type,"r":mostly_reporting,"o":owner_named,"c":[concerns]}`: `k`→`publication_type`, `r`→`mostly_reporting`, `o`→`owner_named`, `c`→`concerns` |
+
+A response that is missing a required key, uses an unknown key or fails the full-form schema after decoding is invalid like any other (TRD §6.3). The `max output tokens` above are unchanged; compact outputs leave headroom, and they can be lowered from Run Logs.
+
 ---
 
 ## 1. `gate_unsure` (A2 Gatekeeper)
 
 **Purpose:** for items where rules gave only a weak signal, decide whether each is a news report or excluded content. Batched (up to 25 items per call).
 
-**Output schema**
+**Output schema (full form; wire form in §0.4)**
 ```json
-{ "items": [ { "id": "string", "type": "news | opinion | analysis | clickbait | entertainment | sponsored | other", "reason": "string (≤ 120 chars)" } ] }
+{ "items": [ { "id": "string", "type": "news | opinion | analysis | clickbait | entertainment | sponsored | other", "reason": "string (≤ 120 chars) or null" } ] }
 ```
 
 **System (after 0.1)**
@@ -103,7 +129,7 @@ EXCERPT: {{excerpt}}
 
 **Purpose:** for a cluster in the uncertain similarity band, decide whether its items describe one event, or split them.
 
-**Output schema**
+**Output schema (full form; wire form in §0.4)**
 ```json
 { "groups": [ { "item_ids": ["string"], "event": "string (≤ 100 chars, plain description of the single event)" } ] }
 ```
@@ -138,7 +164,7 @@ EXCERPT: {{excerpt}}
 
 **Purpose:** pull the key factual statements and numbers out of a story's evidence paragraphs, noting which source states each. Rules then match every fact back to the text and assign labels (TRD §7.6).
 
-**Output schema**
+**Output schema (full form; wire form in §0.4)**
 ```json
 {
   "facts": [
@@ -172,13 +198,14 @@ List at most 12 facts, most important first. Skip opinions, predictions and back
 ```
 Event: {{event}}
 {{#evidence}}
-<source id="{{item_id}}" outlet="{{outlet}}" published="{{published_at}}">
+<source id="{{item_id}}" outlet="{{outlet}}" published="{{published_at}}"{{#also_in}} also_in="{{also_in}}"{{/also_in}}>
 {{relevant_paragraphs}}
 </source>
 {{/evidence}}
 ```
+Identical paragraphs across sources (wire copies, press releases) are sent once, under the first source that has them; `also_in` lists the other sources that carry the same text. The AI may quote the paragraph once. After the call, the rules match each quote back to every source in `also_in` as well as the source it was given under, so labels and independence are unchanged (TRD §6.7 item 3, A4 Part 2).
 
-**Rules after:** each quote must appear verbatim in its source text (whitespace-normalised); facts whose quotes don't match are discarded (FR-BAR-07); numbers are parsed by `numbers.py`; labels are assigned by rules.
+**Rules after:** each quote must appear verbatim in its source text (whitespace-normalised); the rules also look for it in each source named in `also_in`, and every source where it is found counts as stating the fact; facts whose quotes don't match are discarded (FR-BAR-07); numbers are parsed by `numbers.py`; labels are assigned by rules.
 
 ---
 
@@ -186,7 +213,7 @@ Event: {{event}}
 
 **Purpose:** decide whether today's facts add something real to a stored story.
 
-**Output schema**
+**Output schema (full form; wire form in §0.4)**
 ```json
 { "has_new_facts": true, "new_fact_ids": ["string"], "summary_of_change": "string (≤ 140 chars) or null" }
 ```
@@ -216,6 +243,8 @@ TODAY'S FACTS:
 {{/today}}
 ```
 
+**Rule before:** if every candidate fact already normalise-matches a stored fact (same entities and equal numbers), the call is not made: the answer is "no new facts" (TRD §6.7 item 2).
+
 **Rule after:** each `new_fact_id` must not normalise-match a stored fact (same entities and equal numbers), or it is removed.
 
 ---
@@ -224,7 +253,7 @@ TODAY'S FACTS:
 
 **Purpose:** when rules can't decide a section, choose one from the fixed list.
 
-**Output schema**
+**Output schema (full form; wire form in §0.4)**
 ```json
 { "section": "world | tools_agents | research | tech | industry_policy" }
 ```
@@ -256,7 +285,7 @@ KEY FACTS: {{top_facts}}
 
 **Purpose:** write a story's headline, three bullets, brief and source lines, using only its evidence and labelled facts.
 
-**Output schema**
+**Output schema (full form; wire form in §0.4)**
 ```json
 {
   "headline": "string",
@@ -353,9 +382,9 @@ Examples are illustrative; in real use every name and number must come from the 
 
 ## 7. `review_story` (A8 Auditor, AI second review)
 
-**Purpose:** a second check of tone and claim wording, after the rule checks have passed. Runs on a **different provider** from the writer.
+**Purpose:** a second check of tone and claim wording, after the rule checks have passed. Runs on a **different company** from the writer: neither the writer's provider nor any model made by the writer's maker. It is called only after every rule check has passed (TRD §6.7 item 4).
 
-**Output schema**
+**Output schema (full form; wire form in §0.4)**
 ```json
 { "pass": true, "problems": [ { "field": "headline | bullets[0] | bullets[1] | bullets[2] | what | why", "type": "claim_as_fact | hype | speculation | misleading | unsupported | style", "detail": "string (≤ 160 chars)" } ] }
 ```
@@ -398,7 +427,7 @@ WHY: {{why}}
 
 **Purpose:** judge a candidate source from its homepage and recent items, as one input to vetting. Rules and track record decide; this is advisory.
 
-**Output schema**
+**Output schema (full form; wire form in §0.4)**
 ```json
 {
   "publication_type": "news_outlet | specialist_press | company_blog | personal_blog | aggregator | content_farm | state_directed | other",

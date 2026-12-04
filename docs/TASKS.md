@@ -18,14 +18,14 @@ Exit check: CI passes on the skeleton; the `data` branch exists; secrets are set
 
 | | ID | Task | Block | Depends | Reqs | Done when |
 |---|---|---|---|---|---|---|
-| [ ] | T-M0-01 | **[Owner]** Create free accounts: Cloudflare, Google AI Studio, Groq; confirm admin access to `t-rexbytes/SinceWhen` | — | — | NFR-03 | Accounts exist, no card on any |
+| [ ] | T-M0-01 | **[Owner]** Create free accounts: Cloudflare, Google AI Studio, Groq, OpenRouter (free models only, no credits); confirm admin access to `t-rexbytes/SinceWhen` | — | — | NFR-03 | Accounts exist, no card on any |
 | [x] `1d7568b` | T-M0-02 | Repository skeleton per AR §2 and TRD §2: folders, `pyproject.toml`, `uv` lock, `site/` Vite + TS project, `worker/trigger/`, `.env.example`, `LICENSE` (MIT), `AGENTS.md` at root | — | — | FR-LEG-05 | Tree matches TRD §2; `uv sync` and `npm ci` succeed |
 | [x] `cd4fc96` | T-M0-03 | Tooling: ruff, mypy strict, pytest + coverage, ESLint, Prettier, Stylelint with banned-style rules (TRD §11.5), Vitest, Playwright | — | T-M0-02 | FR-SITE-07 | All tools run locally on the skeleton |
 | [x] `08a83bc` | T-M0-04 | `ci.yml` (TRD §9.5) with coverage gates | — | T-M0-03 | NFR-10 | CI green on push |
 | [x] `56dd7cd` | T-M0-05 | Config files with schemas and validation (TRD §8); `seed_sources.yaml` from `SOURCES.md` | — | T-M0-02 | NFR-09 | Invalid config fails with a clear message (test) |
 | [x] `8a7338b` | T-M0-06 | Create the `data` branch with empty, valid stores (TRD §4.7) | stores | T-M0-02 | — | Every store file validates |
-| [ ] | T-M0-07 | **[Owner]** Add secrets (TRD §14); create Cloudflare Pages project; enable GitHub Pages (Actions source); check subdomain (OPEN-02) | — | T-M0-01 | SEC-01..03 | `RUNBOOK.md` §2 checklist complete |
-| [ ] | T-M0-08 | **[Owner]** Measure free limits per provider/model and fill `providers.yaml` (`RUNBOOK.md` §3) | ai-layer | T-M0-07 | FR-AI-06 | `providers.yaml` validates with real numbers |
+| [ ] | T-M0-07 | **[Owner]** Create the `production` environment (only `main` may use it) and add the secrets to it (TRD §14, §9.1; includes `OPENROUTER_API_KEY`); create Cloudflare Pages project; enable GitHub Pages (Actions source); check subdomain (OPEN-02) | — | T-M0-01 | SEC-01..03 | `RUNBOOK.md` §2 checklist complete |
+| [ ] | T-M0-08 | **[Owner]** Measure free limits per provider and per model pool (rpm, rpd, tpm, tpd, neurons/day, `limit_kind`, `resets_at`, `maker`; OpenRouter `:free` models only) and fill `providers.yaml` (`RUNBOOK.md` §3) | ai-layer | T-M0-07 | FR-AI-06 | `providers.yaml` validates with real numbers |
 
 ## M1 — Pipeline without AI
 
@@ -50,9 +50,9 @@ Exit check: a dry-run edition built from live sources passes schema validation, 
 | [ ] | T-M1-15 | Rules: scoring; A6 Editor (sections, Trending, caps, no padding) | a6-editor | T-M1-14 | FR-SEC-01..05 | Layout tests incl. "no story twice" |
 | [ ] | T-M1-16 | Plain fallback writer: headline + bullets from evidence text; headline + text-limit rules (TRD §7.8–7.9) | a8-auditor | T-M1-15 | FR-CNT-01/02/03/04 | Every fallback headline passes all 7 checks |
 | [ ] | T-M1-17 | A9 Assembler + edition validation | a9-assembler | T-M1-16 | FR-SEC-01/02, FR-PUB-05 | Fixture edition validates |
-| [ ] | T-M1-18 | Orchestrator: step order, checkpoints, resume, deadlines (TRD §5, §3) | orchestrator | T-M1-17 | FR-PUB-03 | Kill-and-resume test passes |
+| [ ] | T-M1-18 | Orchestrator: step order, checkpoints (small state, hashes and excerpts only; article text re-fetched on resume, TRD §9.1), resume, deadlines (TRD §5, §3) | orchestrator | T-M1-17 | FR-PUB-03 | Kill-and-resume test passes |
 | [ ] | T-M1-19 | Publisher: archive, index, `release_at`, deploy to a **test** location (dry run) | publisher | T-M1-18 | FR-PUB-01 | Dry-run deploy works |
-| [ ] | T-M1-20 | `build.yml` (manual dispatch only for now) | scheduler | T-M1-19 | — | A manual run builds a dry-run edition from live sources |
+| [ ] | T-M1-20 | `build.yml` (manual dispatch only for now): `environment: production`, inputs passed through `env:` and regex-validated, `contents: write` only where needed and listed in `ALLOWED_WRITE` (TRD §9.1) | scheduler | T-M1-19 | — | A manual run builds a dry-run edition from live sources |
 | [ ] | T-M1-21 | Pipeline test: full offline build from fixtures, asserting every FR-BAR and FR-CNT rule | orchestrator | T-M1-20 | NFR-10 | Test passes in CI |
 
 ## M2 — AI writing
@@ -61,18 +61,25 @@ Exit check: full edition with AI text; zero unsupported names/numbers; provider 
 
 | | ID | Task | Block | Depends | Reqs | Done when |
 |---|---|---|---|---|---|---|
-| [ ] | T-M2-01 | Provider interface + 4 clients + `FakeProvider` (TRD §6.1, §15.4) | ai-layer | T-M1-21 | FR-AI-01 | Fake 429/5xx/invalid-JSON tests |
+| [ ] | T-M2-01 | Provider interface + Gemini, Groq and Workers AI clients + `FakeProvider` (TRD §6.1, §15.4); OpenRouter is T-M2-14 | ai-layer | T-M1-21 | FR-AI-01 | Fake 429/5xx/invalid-JSON tests |
 | [ ] | T-M2-02 | Prompt loader + output validation + repair attempt (TRD §6.2–6.3) | ai-layer | T-M2-01 | — | Tests with invalid outputs |
-| [ ] | T-M2-03 | Router with chains, pacing, writer-independence (TRD §6.4) | ai-layer | T-M2-02 | FR-AI-01/02 | Disable-each-primary tests |
+| [ ] | T-M2-03 | Router with chains, pacing, writer-independence by provider and maker (TRD §6.4) | ai-layer | T-M2-02 | FR-AI-01/02 | Disable-each-primary tests |
 | [ ] | T-M2-04 | Quota Ledger + store (TRD §6.5) | ai-layer | T-M2-03 | FR-AI-06 | Reset-time tests (incl. Pacific midnight) |
-| [ ] | T-M2-05 | Prompts for all 8 jobs from `PROMPTS.md` | ai-layer | T-M2-02 | FR-CNT-02/07, SEC-09 | Prompt files load; fixture responses validate |
+| [ ] | T-M2-05 | Prompts for all 8 jobs from `PROMPTS.md`, with compact wire outputs and their decoders (`PROMPTS.md` §0.4) | ai-layer | T-M2-02 | FR-CNT-02/07, SEC-09 | Prompt files load; fixture responses validate |
 | [ ] | T-M2-06 | A2 `gate_unsure`, A3 `group_confirm` AI jobs | a2-gatekeeper, a3-grouper | T-M2-05 | — | Agent tests with FakeProvider |
 | [ ] | T-M2-07 | A4 `extract_facts` + match-back to text | a4-verifier | T-M2-05 | FR-BAR-07 | Hallucinated-fact fixture discarded |
 | [ ] | T-M2-08 | A6 `section_tiebreak` | a6-editor | T-M2-05 | FR-SEC-05 | Tests |
 | [ ] | T-M2-09 | A7 Writer | a7-writer | T-M2-07 | FR-CNT-01..05/07/08 | Drafts validate on fixtures |
 | [ ] | T-M2-10 | A8 Auditor: rule checks + AI review + rewrite + fallback + drop | a8-auditor | T-M2-09 | FR-CNT-02/06, FR-BAR-06 | 0 unsupported names/numbers on fixture editions |
 | [ ] | T-M2-11 | Quality ladder selection (TRD §6.6) | orchestrator | T-M2-10 | FR-AI-03/04, FR-BAR-08 | Each level reached in tests; bar decisions identical |
-| [ ] | T-M2-12 | Live dry-run edition with real providers; review output with the owner | orchestrator | T-M2-11, T-M0-08 | — | **[Owner]** approves a sample edition |
+| [ ] | T-M2-12 | Live dry-run edition with real providers; review output with the owner | orchestrator | T-M2-11, T-M0-08, T-M2-13, T-M2-14, T-M2-15, T-M2-17 | — | **[Owner]** approves a sample edition |
+| [ ] | T-M2-13 | Job-to-pool router and quota ledger: each model is its own pool; `limit_kind`; `resets_at` (time + IANA zone: Gemini midnight Pacific between the editions, Groq and Workers AI 00:00 UTC); `edition_share` per edition; neurons/day; writer independence by provider and maker; versioned ledger store change (TRD §6.4–6.5, §4.7) | ai-layer | T-M2-04 | FR-AI-01/02/03/06 | Tests: exhausted pool falls down the chain; shared UTC pool capped at `edition_share`; Pacific and UTC resets incl. DST; maker exclusion |
+| [ ] | T-M2-14 | OpenRouter provider client: OpenAI-compatible, free models only (config rejects ids without `:free`, already tested), about 20 RPM and 50/day pacing (TRD §6.1) | ai-layer | T-M2-01 | FR-AI-01, FR-AI-06, NFR-03 | Fake 429/5xx tests; a non-`:free` model never reaches the client |
+| [ ] | T-M2-15 | Exact savings in A4 and A6: paragraph dedupe with provenance and match-back to every source; select-then-enrich with score bounds for Print and Forming (TRD §6.7 items 3, 5) | a4-verifier, a6-editor | T-M2-07, T-M1-15 | FR-BAR-01..08 | Layout and facts identical with the savings on and off on every fixture; Forming outside the top 5 never extracted |
+| [ ] | T-M2-16 | Exact savings in A4 and A5: skip unchanged repeats (source set and article-text hashes; adds the hash to Story Memory with schema, types, fixtures) and skip `new_facts` when every candidate fact matches a stored fact (TRD §6.7 items 1, 2) | a4-verifier, a5-historian | T-M2-15, T-M4-02 | FR-CON-01..03 | 3-edition sequence gives the same result with no AI call for unchanged and fully matched stories (not needed for the M2 exit check) |
+| [ ] | T-M2-17 | Exact savings in A8 and prompts: rule checks before `review_story` (a failing draft goes straight to rewrite with no review call); compact outputs and IDs for every job (TRD §6.7 items 4, 6) | a8-auditor, ai-layer | T-M2-10 | FR-CNT-06, FR-AI-02 | FakeProvider records no review call for a rule-failing draft; compact responses decode to the same output |
+| [ ] | T-M2-18 | Eval harness: about 30 fixed fixture stories, `FakeProvider` with recorded responses; metrics: Auditor pass rate, zero unsupported names or numbers, reviewer approval rate, headline checks (TRD §6.8) | ai-layer | T-M2-10, T-M2-15, T-M2-17 | FR-CNT-02/06 | Harness runs offline in CI and reports the exact-mode baseline |
+| [ ] | T-M2-19 | Batching switches, default off: batched `review_story` (3–4 drafts per call, reviewer company differs from every writer), batched `section_tiebreak` and leftover `new_facts`, shorter writer context (TRD §6.8); each is turned on only when the eval harness scores it at or above the baseline | a8-auditor, a7-writer, a5-historian, a6-editor | T-M2-18 | FR-AI-03, FR-BAR-08 | Each switch tested on and off; bar decisions identical; caps 90 calls / 250k tokens apply only with all three on |
 
 ## M3 — Reader site
 

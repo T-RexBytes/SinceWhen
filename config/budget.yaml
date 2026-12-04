@@ -1,4 +1,4 @@
-# Time and AI budgets per edition (TRD §5.2, §6.6; AR §5.3, §5.4, §7.1;
+# Time and AI budgets per edition (TRD §5.2, §6.6–6.8; AR §5.3, §5.4, §7.1;
 # docs/blocks/orchestrator.md, a4-verifier.md). Tune from Run Logs (RUNBOOK §6.3).
 
 # Minutes per step (TRD §5.2): 70 in total, inside the 75-minute build window.
@@ -21,23 +21,25 @@ margin_min: 5
 # assembly starts (AR §5.3).
 fallback_before_cutoff_min: 5
 
-# Most AI use one edition may plan for (AR §7.1 worst case: ~180-190 calls, ~650-700k tokens).
+# Most AI use one edition may plan for (AR §7.1). These caps assume the exact savings of
+# TRD §6.7, which are always on.
 edition_caps:
-  max_calls: 190
-  max_tokens: 700000
+  max_calls: 130
+  max_tokens: 380000
 
-# Default AI use per job for one edition, worst case of 40 printed + 5 Forming stories
-# (AR §7.1). Used to choose the quality level until the last 7 Run Logs give real
+# Default AI use per job for one edition with the exact savings, up to 40 printed + 5 Forming
+# stories (AR §7.1). Used to choose the quality level until the last 7 Run Logs give real
 # averages (TRD §6.6). `rewrites` are extra write_story calls (about 15% of stories).
+# The total must fit edition_caps.
 job_estimates:
-  gate_unsure: {calls: 6, tokens: 40000}
-  group_confirm: {calls: 10, tokens: 60000}
-  extract_facts: {calls: 50, tokens: 150000}
-  new_facts: {calls: 15, tokens: 30000}
-  section_tiebreak: {calls: 3, tokens: 10000}
-  write_story: {calls: 45, tokens: 220000}
-  review_story: {calls: 45, tokens: 135000}
-  rewrites: {calls: 7, tokens: 30000}
+  gate_unsure: {calls: 4, tokens: 16000}
+  group_confirm: {calls: 6, tokens: 18000}
+  extract_facts: {calls: 32, tokens: 96000}
+  new_facts: {calls: 6, tokens: 9000}
+  section_tiebreak: {calls: 2, tokens: 3000}
+  write_story: {calls: 40, tokens: 150000}
+  review_story: {calls: 34, tokens: 68000}
+  rewrites: {calls: 6, tokens: 20000}
 
 # Quality ladder (PF §5.2, TRD §6.6): pick the lowest level whose estimate fits
 # remaining capacity x safety_factor. Level 2 gives a short brief to stories ranked
@@ -46,5 +48,34 @@ ladder:
   safety_factor: 0.85
   short_brief_from_rank: 6
 
-# A4 Verifier: most tokens of relevant article paragraphs sent per story, across sources.
+# A4 Verifier: most tokens of relevant article paragraphs sent per story, across sources,
+# after identical paragraphs are removed (TRD §6.7 item 3).
 paragraph_token_budget: 2500
+
+# A4 Verifier: most facts one extract_facts call may return. It is also the upper bound of a
+# story's confirmed_facts when A4 decides which stories can still be shown (TRD §6.7 item 5).
+max_facts_per_story: 12
+
+# A4 Verifier: also drop near-duplicate paragraphs found with local embeddings (TRD §6.7
+# item 3). Optional and off: turned on only after the eval harness shows no change in output.
+near_duplicate_paragraphs:
+  enabled: false
+  similarity: 0.95
+
+# Batching switches (TRD §6.8). All off by default. Turn one on only when the eval harness
+# (docs/blocks/ai-layer.md) scores it at or above the baseline.
+batching:
+  # A8: review 3-4 drafts per call, grouped so the reviewer's company differs from every
+  # writer in the batch.
+  review_story: false
+  review_drafts_per_call: 4
+  # A5 and A6: one call for every leftover new_facts question, one for every tie-break.
+  tiebreak_and_new_facts: false
+  # A7: the writer gets the verified facts plus the best writer_context_tokens of de-duplicated
+  # paragraphs instead of the full paragraph_token_budget.
+  short_writer_context: false
+  writer_context_tokens: 900
+  # Caps that replace edition_caps when all three switches are on.
+  edition_caps:
+    max_calls: 90
+    max_tokens: 250000

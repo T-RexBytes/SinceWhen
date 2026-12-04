@@ -14,6 +14,7 @@ from pipeline.config import (
     SECTION_ORDER,
     Config,
     ConfigError,
+    ProvidersConfig,
     StrictModel,
     load_config,
     load_file,
@@ -22,8 +23,14 @@ from pipeline.config import (
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES_MD = ROOT / "docs" / "SOURCES.md"
 
-# Secret names allowed in providers.yaml: TRD §14 SEC-01 plus the workflow's built-in token.
-KNOWN_SECRETS = {"GEMINI_API_KEY", "GROQ_API_KEY", "CF_AI_TOKEN", "CF_ACCOUNT_ID", "GITHUB_TOKEN"}
+# Secret names allowed in providers.yaml: the AI provider secrets of TRD §14 SEC-01.
+KNOWN_SECRETS = {
+    "GEMINI_API_KEY",
+    "GROQ_API_KEY",
+    "OPENROUTER_API_KEY",
+    "CF_AI_TOKEN",
+    "CF_ACCOUNT_ID",
+}
 
 
 # ---- The committed config ----------------------------------------------------------------
@@ -87,11 +94,63 @@ def test_budget_steps_match_trd() -> None:
     assert budget.ladder.safety_factor == 0.85
 
 
+def test_budget_caps_match_design() -> None:
+    budget = load_config().budget
+    exact = (budget.edition_caps.max_calls, budget.edition_caps.max_tokens)
+    batched = (budget.batching.edition_caps.max_calls, budget.batching.edition_caps.max_tokens)
+    assert (exact, batched) == ((130, 380_000), (90, 250_000))
+    # Batching is adopted only after the eval harness shows no quality loss (TRD §6.8).
+    switches = budget.batching
+    assert not switches.review_story
+    assert not switches.tiebreak_and_new_facts
+    assert not switches.short_writer_context
+    assert not budget.near_duplicate_paragraphs.enabled
+    assert budget.active_caps == budget.edition_caps
+
+
+def test_batched_caps_apply_only_with_every_switch_on() -> None:
+    budget = load_config().budget
+    on = {"review_story": True, "tiebreak_and_new_facts": True, "short_writer_context": True}
+    all_on = budget.model_copy(update={"batching": budget.batching.model_copy(update=on)})
+    assert all_on.active_caps == budget.batching.edition_caps
+    one_off = on | {"short_writer_context": False}
+    partly = budget.model_copy(update={"batching": budget.batching.model_copy(update=one_off)})
+    assert partly.active_caps == budget.edition_caps
+
+
 def test_providers_hold_secret_names_only() -> None:
     providers = load_config().providers
     for provider in providers.providers.values():
         assert set(provider.secrets) <= KNOWN_SECRETS
-    assert providers.providers["gemini"].reset_tz == "America/Los_Angeles"
+    assert set(providers.providers) == {"gemini", "groq", "workers_ai", "openrouter"}
+
+
+def test_provider_resets_and_edition_shares() -> None:
+    providers = load_config().providers.providers
+    gemini = providers["gemini"]
+    assert (str(gemini.resets_at.time)[:5], gemini.resets_at.tz) == ("00:00", "America/Los_Angeles")
+    assert gemini.edition_share == 1.0  # resets between the editions: a fresh pool each
+    for name in ("groq", "workers_ai", "openrouter"):
+        assert (providers[name].resets_at.tz, providers[name].edition_share) == ("UTC", 0.5)
+
+
+def test_every_writer_has_an_independent_reviewer() -> None:
+    providers = load_config().providers
+    for writer in providers.chains.write_story:
+        reviewers = [r for r in providers.chains.review_story if providers.independent(writer, r)]
+        assert reviewers, writer
+        assert all(r.split("/")[0] != writer.split("/")[0] for r in reviewers)
+
+
+def test_independence_compares_provider_and_maker() -> None:
+    providers = load_config().providers
+    assert not providers.independent("groq/gpt-oss-120b", "groq/qwen")  # same provider
+    assert providers.independent("gemini/flash", "groq/gpt-oss-120b")  # google vs openai
+    # Same maker on another host is not independent.
+    named = providers.models["openrouter/main"].model_copy(update={"maker": "openai"})
+    swapped = providers.model_copy(update={"models": providers.models | {"openrouter/main": named}})
+    assert not swapped.independent("groq/gpt-oss-120b", "openrouter/main")
+    assert swapped.independent("gemini/flash", "openrouter/main")
 
 
 def test_unset_models_are_listed() -> None:
@@ -229,6 +288,20 @@ def _evidence_without_tier(data: dict[str, Any]) -> None:
     del data["sources"][0]["tier"]
 
 
+def _openrouter_model(name: str) -> Callable[[dict[str, Any]], None]:
+    def apply(data: dict[str, Any]) -> None:
+        data["models"]["openrouter/main"].update(name=name, maker="meta")
+
+    return apply
+
+
+def _review_only_by_openai_makers(data: dict[str, Any]) -> None:
+    # Two providers, but both reviewers are made by the company that made the writer.
+    data["models"]["openrouter/main"]["maker"] = "openai"
+    data["chains"]["write_story"] = ["groq/gpt-oss-120b"]
+    data["chains"]["review_story"] = ["groq/qwen", "openrouter/main"]
+
+
 INVALID_CASES = [
     # (file, mutation, fragments the message must contain)
     ("schedule.yaml", del_(("timezone",)), ["timezone", "Field required"]),
@@ -277,12 +350,12 @@ INVALID_CASES = [
     ),
     (
         "providers.yaml",
-        set_(("chains", "review_story"), ["groq/main"]),
+        set_(("chains", "review_story"), ["groq/qwen"]),
         ["chains.review_story", "FR-AI-02"],
     ),
     (
         "providers.yaml",
-        set_(("chains", "new_facts"), ["groq/main", "groq/main"]),
+        set_(("chains", "new_facts"), ["groq/qwen", "groq/qwen"]),
         ["chains.new_facts", "more than once"],
     ),
     ("providers.yaml", del_(("chains", "judge_source")), ["chains.judge_source", "Field required"]),
@@ -313,18 +386,111 @@ INVALID_CASES = [
         "providers.yaml",
         set_(
             ("models", "mistral/main"),
-            {"name": None, "limits": {"rpm": 0, "rpd": 0, "tpm": 0, "tpd": 0}},
+            {
+                "name": None,
+                "maker": "mistral",
+                "limit_kind": "requests",
+                "limits": {"rpm": 0, "rpd": 0, "tpm": 0, "tpd": 0},
+            },
         ),
         ["models.mistral/main", "'mistral'"],
     ),
     (
         "providers.yaml",
-        set_(("models", "groq/main", "limits", "rpm"), -1),
-        ["models.groq/main.limits.rpm"],
+        set_(("models", "groq/qwen", "limits", "rpm"), -1),
+        ["models.groq/qwen.limits.rpm"],
     ),
-    ("providers.yaml", set_(("models", "groq/main", "name"), ""), ["models.groq/main.name"]),
+    ("providers.yaml", set_(("models", "groq/qwen", "name"), ""), ["models.groq/qwen.name"]),
+    (
+        "providers.yaml",
+        _openrouter_model("meta-llama/llama-3.3-70b-instruct"),
+        ["models.openrouter/main", "must end in ':free'", "free models only"],
+    ),
+    (
+        "providers.yaml",
+        _openrouter_model(":free"),
+        ["models.openrouter/main", "must end in ':free'"],
+    ),
+    (
+        "providers.yaml",
+        _openrouter_model("meta-llama/llama-3.3-70b-instruct:FREE"),
+        ["models.openrouter/main", "must end in ':free'"],
+    ),
+    (
+        "providers.yaml",
+        _openrouter_model("meta-llama/llama-3.3-70b-instruct:free-trial"),
+        ["models.openrouter/main", "must end in ':free'"],
+    ),
+    (
+        "providers.yaml",
+        set_(("models", "workers_ai/main", "name"), "@cf/meta/llama-3.1-8b-instruct"),
+        ["models.workers_ai/main", "maker must be set once name is set"],
+    ),
+    ("providers.yaml", set_(("models", "gemini/flash", "maker"), "Google"), ["gemini/flash.maker"]),
+    (
+        "providers.yaml",
+        set_(("models", "gemini/flash", "limits", "rpd"), None),
+        ["models.gemini/flash", "limit_kind 'requests' needs limits.rpd"],
+    ),
+    (
+        "providers.yaml",
+        set_(("models", "groq/qwen", "limits", "tpd"), None),
+        ["models.groq/qwen", "limit_kind 'tokens' needs limits.tpd or limits.npd"],
+    ),
+    (
+        "providers.yaml",
+        set_(("models", "workers_ai/main", "limits", "npd"), None),
+        ["models.workers_ai/main.limits", "at least one daily limit", "FR-AI-06"],
+    ),
+    (
+        "providers.yaml",
+        set_(("models", "groq/qwen", "limit_kind"), "neurons"),
+        ["models.groq/qwen.limit_kind"],
+    ),
+    (
+        "providers.yaml",
+        _review_only_by_openai_makers,
+        ["no model independent of writer 'groq/gpt-oss-120b'", "FR-AI-02"],
+    ),
+    (
+        "providers.yaml",
+        set_(("providers", "groq", "resets_at", "tz"), "Mars/Base"),
+        ["providers.groq.resets_at.tz", "unknown time zone"],
+    ),
+    (
+        "providers.yaml",
+        set_(("providers", "groq", "resets_at", "time"), 0),
+        ["providers.groq.resets_at.time", "HH:MM"],
+    ),
+    ("providers.yaml", set_(("providers", "groq", "edition_share"), 0), ["groq.edition_share"]),
+    ("providers.yaml", set_(("providers", "groq", "edition_share"), 1.5), ["groq.edition_share"]),
+    (
+        "providers.yaml",
+        set_(("providers", "groq", "reset_tz"), "UTC"),
+        ["providers.groq.reset_tz", "Extra inputs are not permitted"],
+    ),
     ("budget.yaml", set_(("edition_caps", "max_calls"), 100), ["max_calls"]),
-    ("budget.yaml", set_(("edition_caps", "max_tokens"), 1000), ["max_tokens"]),
+    ("budget.yaml", set_(("edition_caps", "max_tokens"), 300_000), ["max_tokens"]),
+    (
+        "budget.yaml",
+        set_(("batching", "edition_caps", "max_calls"), 200),
+        ["batching.edition_caps must not exceed edition_caps"],
+    ),
+    (
+        "budget.yaml",
+        set_(("batching", "writer_context_tokens"), 3000),
+        ["writer_context_tokens must not exceed paragraph_token_budget"],
+    ),
+    ("budget.yaml", set_(("batching", "review_drafts_per_call"), 5), ["review_drafts_per_call"]),
+    ("budget.yaml", set_(("batching", "review_drafts_per_call"), 2), ["review_drafts_per_call"]),
+    ("budget.yaml", set_(("batching", "review_story"), "yes"), ["batching.review_story"]),
+    ("budget.yaml", del_(("batching", "short_writer_context")), ["short_writer_context"]),
+    (
+        "budget.yaml",
+        set_(("near_duplicate_paragraphs", "similarity"), 0.3),
+        ["near_duplicate_paragraphs.similarity"],
+    ),
+    ("budget.yaml", set_(("max_facts_per_story",), 0), ["max_facts_per_story"]),
     ("budget.yaml", set_(("ladder", "safety_factor"), 1.5), ["ladder.safety_factor"]),
     (
         "budget.yaml",
@@ -446,6 +612,31 @@ INVALID_CASES = [
     ("seed_sources.yaml", set_(("sources", 0, "paywalled"), "partly"), ["sources[0].paywalled"]),
     ("seed_sources.yaml", set_(("sources", 0, "tier"), 3), ["sources[0].tier"]),
 ]
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["meta-llama/llama-3.3-70b-instruct:free", "mistralai/mistral-7b-instruct:free", "x:free"],
+)
+def test_openrouter_accepts_free_model_ids(tmp_path: Path, name: str) -> None:
+    data = _original("providers.yaml")
+    _openrouter_model(name)(data)
+    path = tmp_path / "providers.yaml"
+    path.write_text(yaml.safe_dump(data), encoding="utf-8")
+
+    loaded = load_file(path, ProvidersConfig)
+
+    assert loaded.models["openrouter/main"].name == name
+
+
+def test_free_suffix_is_checked_for_openrouter_only(tmp_path: Path) -> None:
+    # Other providers' model names have no such suffix (a Groq model is not named ":free").
+    data = _original("providers.yaml")
+    data["models"]["groq/qwen"]["name"] = "qwen/qwen3-32b"
+    path = tmp_path / "providers.yaml"
+    path.write_text(yaml.safe_dump(data), encoding="utf-8")
+
+    assert load_file(path, ProvidersConfig).models["groq/qwen"].name == "qwen/qwen3-32b"
 
 
 @pytest.mark.parametrize(("filename", "mutate", "fragments"), INVALID_CASES)
@@ -585,6 +776,23 @@ CROSS_FILE_CASES = [
         "stores.yaml",
         set_(("registry_min_sources",), 10_000),
         ["registry_min_sources (10000) exceeds", "seed_sources.yaml"],
+    ),
+    (
+        "providers.yaml",
+        set_(("providers", "groq", "edition_share"), 0.6),
+        ["providers.groq.edition_share 0.6 is above 0.5", "both editions share one pool"],
+    ),
+    (
+        "providers.yaml",
+        set_(("providers", "gemini", "resets_at", "tz"), "UTC"),
+        ["providers.gemini.edition_share 1.0"],
+    ),
+    (
+        # 03:00 London is 08:30 IST in winter (between the editions) but 07:30 IST in summer
+        # (before the morning cutoff), so both editions can share one pool.
+        "providers.yaml",
+        set_(("providers", "gemini", "resets_at"), {"time": "03:00", "tz": "Europe/London"}),
+        ["providers.gemini.edition_share 1.0"],
     ),
     (
         "grouping.yaml",

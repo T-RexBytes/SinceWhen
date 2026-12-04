@@ -88,7 +88,7 @@ pipeline/
 ├── watchdog.py
 ├── ai/
 │   ├── base.py              Provider interface (§6.1)
-│   ├── providers/gemini.py, groq.py, github_models.py, workers_ai.py
+│   ├── providers/gemini.py, groq.py, workers_ai.py, openrouter.py
 │   ├── router.py            Chain selection (§6.4)
 │   ├── ledger.py            Quota Ledger (§6.5)
 │   └── prompts/<job>.md     One prompt per job (§6.2)
@@ -278,9 +278,9 @@ Validation: no story ID appears twice; section order fixed (FR-SEC-01); Trending
 | `archive/index.json` | `{schema_version, editions: [{key, kind, release_at, path, printed}]}` newest first (by `release_at`, keys unique), ≤ 7 days. `release_at` is IST (`+05:30`) on the key's date; `path` = `editions/<key>.json`, relative to the index file's folder (`archive/` on the `data` branch, `data/` on the hosts) |
 | `status.json` | `{schema_version, state: "live"\|"delayed", edition_expected: str\|null, message: str\|null, updated_at}`; `delayed` ⇒ `edition_expected` is set |
 | `memory/stories.json` | `{schema_version, stories: [Story without brief text]}`, 7 days. A memory story has every §4.4 field except `brief`; IDs unique |
-| `quota/ledger.json` | `{schema_version, models: {"provider/model": {window_start, requests, tokens, rpd, tpd, rpm, tpm, reset_tz, last_429}}}`. Keys as in `providers.yaml`; counts and limits ≥ 0; `reset_tz` an IANA zone; `last_429` datetime \| null |
+| `quota/ledger.json` | `{schema_version, models: {"provider/model": {window_start, requests, tokens, rpd, tpd, rpm, tpm, reset_tz, last_429}}}`. Keys as in `providers.yaml`; counts and limits ≥ 0; `reset_tz` an IANA zone; `last_429` datetime \| null. The M2 ledger task (T-M2-04) extends this with neuron counts (`npd`), the provider's `resets_at` time and per-edition usage (§6.5), with a `schema_version` bump and the schema, type and fixture changes in the same change |
 | `logs/<key>.json` | `{schema_version, edition, started_at, staged_at, steps: [{block, started_at, ended_at, counts, drops: {reason: n}, ai: {calls, tokens, by_provider}}], quality_level, errors: []}`. `staged_at` null until staged; `block` is a step name as in `budget.yaml` `steps_min` (`a1_collector` … `publisher`); `counts` `{name: n}`; `by_provider` `{provider: {calls, tokens}}`; `quality_level` 0–4, null until chosen; `errors` `[{at, block\|null, type, msg}]` with `type` the exception name (§3.3) |
-| Checkpoint | `{schema_version, edition, step, created_at, payload}` (artifact `ckpt-<key>-<step>`). `step` is `a1` … `a9`; `payload` is the step's output as JSON, validated against that step's output model on load |
+| Checkpoint | `{schema_version, edition, step, created_at, payload}` (artifact `ckpt-<key>-<step>`). `step` is `a1` … `a9`; `payload` holds small state, hashes and bounded excerpts (§9.1). Validate the reconstructed step output before resuming |
 
 ---
 
@@ -323,6 +323,15 @@ class Provider(Protocol):
 ```
 `ProviderResult` = parsed output + `{input_tokens, output_tokens, latency_ms, rate_limit_headers}`.
 
+| Provider | Free pool | Auth |
+|---|---|---|
+| Gemini | Flash and Flash-Lite on Google AI Studio | `GEMINI_API_KEY` |
+| Groq | Separate model pools for `gpt-oss-120b`, `gpt-oss-20b` and a Qwen model | `GROQ_API_KEY` |
+| Cloudflare Workers AI | About 10,000 neurons/day across the account | `CF_AI_TOKEN`, `CF_ACCOUNT_ID` |
+| OpenRouter | OpenAI-compatible API at `https://openrouter.ai/api/v1`. About 20 RPM and 50 requests/day across free variants, or 1,000/day if the account has already bought $10+ in credits | `OPENROUTER_API_KEY` |
+
+OpenRouter backs up writing and independent review. Config validation rejects named OpenRouter models whose IDs lack the `:free` suffix. Use the no-purchase allowance for planning and verify actual account limits at setup (T-M0-08). [OpenRouter limits](https://openrouter.ai/pricing) · [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+
 ### 6.2 Prompt files
 `pipeline/ai/prompts/<job>.md`: YAML front matter + template.
 ```
@@ -343,21 +352,53 @@ max_output_tokens: 1200
 1. Parse as JSON → validate against `output_schema`.
 2. Invalid → one repair attempt (same provider, error message included).
 3. Still invalid → `ProviderError` → next provider.
+4. Decode compact response keys and references to the same internal fields before applying the existing rules (§6.7, `PROMPTS.md` §0.4).
 
 ### 6.4 Router
-- Chains per job come from `config/providers.yaml` (AR §6.2).
-- **Selection:** first model in the chain with `remaining_requests ≥ 1` and `remaining_tokens ≥ estimate`.
-- **Writer independence (FR-AI-02):** `review_story` excludes the provider recorded in the story's `ai_provider`.
+Request-limited Gemini pools take the few large extraction and writing calls. Token-limited Groq pools take the many small checks, with Workers AI as backup. The default order below follows `config/providers.yaml`. Names shown after the slash are config slots.
+
+| Job | Ordered model slots |
+|---|---|
+| `gate_unsure`, `group_confirm`, `section_tiebreak` | `groq/gpt-oss-20b` → `groq/qwen` → `workers_ai/main` |
+| `extract_facts` | `gemini/flash-lite` → `gemini/flash` → `groq/gpt-oss-120b` → `openrouter/main` |
+| `new_facts` | `groq/gpt-oss-120b` → `groq/qwen` → `workers_ai/main` |
+| `write_story` | `gemini/flash` → `gemini/flash-lite` → `groq/gpt-oss-120b` → `openrouter/main` |
+| `review_story` | `groq/gpt-oss-120b` → `groq/qwen` → `workers_ai/main` → `openrouter/main` → `gemini/flash-lite` |
+| `judge_source` | `gemini/flash` → `gemini/flash-lite` (Steward uses morning leftovers) |
+
+- **Selection:** try the first available model whose call fits every applicable model, shared account and edition limit. When a chain is exhausted, follow the job's fallback and the quality ladder.
+- **Writer independence (FR-AI-02):** exclude both the provider recorded in the draft's `ai_provider` and the maker of its actual writer model. A7 carries the writer model slot in draft state so A8 can apply exclusions, including after a rewrite or resume. Apply both exclusions to every draft in a batch. If writer provenance is missing, use the no-independent-review fallback.
 - **Retries:** 429 → honour `retry-after` up to 20 s once, else next provider; 5xx/timeout → 2 retries with exponential backoff (1 s, 4 s), then next provider; timeout per call 60 s.
 - **Pacing:** a token bucket per model keeps calls under its RPM and TPM.
 
 ### 6.5 Quota Ledger
-- Updated after every call; written to the store at step end and on exit.
-- Day windows reset per provider: Gemini at midnight `America/Los_Angeles`; others as configured (default midnight UTC).
-- Limits start from `providers.yaml` (measured at setup) and are corrected from rate-limit headers when present.
+- Track attempts, usage and rate-limit headers per model, and enforce any provider-wide limits alongside per-model limits. Write the ledger at step end and on exit. Count retries and repair calls against the applicable quotas.
+- `limits` holds `rpm`/`rpd` (requests), `tpm`/`tpd` (tokens) and optional `npd` (neurons/day). A null dimension has no configured limit. Zero placeholders and unnamed models leave the configured pool unavailable. `limit_kind: requests` requires `rpd`. `limit_kind: tokens` requires `tpd` or `npd`.
+- `resets_at: {time, tz}` is a quoted local `HH:MM` and IANA zone. Gemini resets at midnight `America/Los_Angeles` (12:30 or 13:30 IST), between editions. Groq and Workers AI reset at 00:00 UTC (05:30 IST), so both builds share a window. The OpenRouter reset is configured provisionally at 00:00 UTC. The owner confirms limits and reset windows at setup.
+- `edition_share` limits each build to a fraction of the daily pool, rounded down per applicable unit and further limited by actual remaining capacity. Default 0.5 for shared pools, including the UTC defaults. A fresh window for each build allows Gemini's 1.0. Resume continues debiting the same edition allowance.
+- Runtime limits start from measured config and use rate-limit headers when present. The M2 ledger task owns persisting neuron usage and edition accounting, including any necessary versioned store changes to §4.7.
 
 ### 6.6 Quality ladder selection
-Before A7, estimate tokens for the planned edition using per-job averages from the last 7 Run Logs (defaults in `budget.yaml` until data exists). Choose the lowest level whose estimate fits remaining capacity × 0.85 (safety factor). Re-check after each story; step down further only if needed. The level is recorded in `Edition.quality_level`.
+Before A7, estimate calls and tokens for the planned edition using per-job averages from the last 7 Run Logs (defaults in `budget.yaml` until data exists). Choose the lowest level whose estimate fits remaining capacity × 0.85 (safety factor), within the remaining edition caps. Re-check after each story and step down only as needed. Record the level in `Edition.quality_level`. Level 0 gives selected Forming stories a full brief under FR-CNT-01/05. Level 1 starts the card-only degradation (PF §5.2). Print/Forming decisions are rules-only and identical with providers enabled or disabled at every level.
+
+### 6.7 Exact savings
+
+1. **Unchanged repeats (A4/A5):** before extraction, use A5's existing match and compare source-article identities and article-text hashes with the stored edition. Reuse stored facts for an exact match and skip both `extract_facts` and `new_facts`. The same articles and text give the same evidence and no new facts. Missing or mismatched fingerprints take the normal path. The article-text hash is a per-source addition to Story Memory that T-M2-16 makes together with §4.4, `pipeline/schemas/`, the generated types and fixtures.
+2. **Rule match before `new_facts` (A5):** if every candidate fact matches a stored fact under the existing rule, skip the call. The same post-filter would discard every returned fact ID.
+3. **Paragraph deduplication (A4):** send each identical or normalised-identical paragraph once, retaining ordered provenance for every source occurrence. Restore all occurrences for rule match-back, so labels and independence use the same evidence. Local-embedding near-duplicate removal is separately gated, defaults off and requires identical evaluation output before use.
+4. **Rules before review (A8):** a draft that fails any rule goes directly to the existing rewrite or fallback path with the reasons. A review cannot override a rule failure.
+5. **Select then enrich (A4/A5/A6):** `confirmed_facts` is the only directly model-dependent score input. Bound it from zero to `budget.yaml.max_facts_per_story`. Below two independent evidence owners, the bounds coincide at zero. Skip extraction for a candidate only when its upper bound cannot reach any shown slot under A6's Trending, section and Forming caps and tie rules. Resolve A5 continuity and A6 placement or conservatively account for every possible outcome when proving exclusion. Rank eligible Forming cards first with their fixed scores and enrich only the selected cards. A provably excluded story cannot change the layout. The owning blocks specify the evidence and ranking checks.
+6. **Compact responses (all jobs):** use short keys and references to existing facts and source spans. Decode to the same fields and evidence before validation and matching. Generated draft text and explanations still carry their required content. See `PROMPTS.md` §0.4.
+
+### 6.8 Evaluated switches and caps
+
+The exact mode caps are **130 calls / 380,000 tokens** per edition. With all three switches enabled, the caps are **90 calls / 250,000 tokens**. Partial activation keeps the exact-mode caps. The three switches in `budget.yaml` default off:
+
+- `review_story` (A8) reviews 3–4 rule-passing drafts together, using an independent reviewer for each writer in the batch.
+- `tiebreak_and_new_facts` (A5/A6) sends one batch for remaining continuity decisions and a separate batch for remaining section ties.
+- `short_writer_context` (A7) sends the verified facts plus about 900 tokens of the best deduplicated paragraphs instead of the full roughly 2,500-token budget.
+
+The M2 evaluation harness uses about 30 fixed fixture stories, `FakeProvider` and recorded responses. Compare Auditor pass rate, reviewer approval rate and headline checks against the exact-mode baseline, with zero unsupported names or numbers in every run. Enable a switch only when it meets or exceeds the baseline on each measure. Evaluate the combined configuration before enabling the combined mode.
 
 ---
 
@@ -434,8 +475,8 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 |---|---|
 | `schedule.yaml` | `timezone: Asia/Kolkata`; `editions: {morning: {start: "06:30", cutoff: "07:45", release: "08:00"}, evening: {start: "17:30", cutoff: "18:45", release: "19:00"}}`; `steward: {day: sun, time: "09:00"}`; `watchdog_offset_min: -10`; `retention_days: 7` |
 | `sections.yaml` | ordered sections with titles and rule keywords (Tech vs Industry and the others, A6); `trending_size: 5`; `section_cap: 8`; `forming_cap: 5`; `important_top_n: 3`; scoring weights and `recency_hours: 24` (§7.7) |
-| `providers.yaml` | providers (base URL, secret names, reset tz); models (provider model name, limits); chains per job. Model names and limits are placeholders (`name: null`, zero limits: never called) until the owner measures them (RUNBOOK §3, T-M0-08) |
-| `budget.yaml` | step time budgets (§5.2) and margin; fallback start before cutoff (5 min); per-edition call and token caps; default per-job estimates (AR §7.1); ladder: safety factor, short-brief rank; A4 paragraph token budget |
+| `providers.yaml` | providers (base URL, secret names, `resets_at`, `edition_share`); models (provider name, maker, `limit_kind`, per-model limits); chains per job (§6.4–6.5). Model names and limits are placeholders until the owner measures them (RUNBOOK §3, T-M0-08) |
+| `budget.yaml` | step timings and margin (§5.2); fallback start; exact and batching edition caps; per-job estimates; ladder settings; paragraph and fact caps; near-duplicate and batching switches (§6.6–6.8) |
 | `grouping.yaml` | similarity thresholds, time window, max cluster span (A3); republished-copy similarity and wire credit lines with their owner groups (§7.2; each owner group must be in `seed_sources.yaml`); Story Memory match (A5) |
 | `models.yaml` | local models (§1.1): embedding model, its pinned revision, vector size, batch size and rounding; spaCy model and version; entity labels; PyTorch threads and seed |
 | `exclusions.yaml` | URL patterns, labels, listicle patterns, clickbait phrases |
@@ -454,10 +495,20 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 ### 9.1 `build.yml`
 - **Triggers:** `workflow_dispatch` (input `edition`, `resume: bool`, `dry_run: bool`); `schedule` at `15 1 * * *` and `15 12 * * *` (backup).
 - **Concurrency:** `group: build-${{ edition }}`, `cancel-in-progress: false`.
-- **Permissions:** `contents: write`, `actions: read`, `models: read`.
+- **Security notes (SEC-01, SEC-04, SEC-05):**
+  - `build.yml` triggers only on `schedule` and `workflow_dispatch`: never on `pull_request`, `pull_request_target` or `push`.
+  - The job declares `environment: production`. Provider and deploy secrets live only in that environment, and its deployment rule allows only `main`.
+  - The job checks out `main` for code and nothing else. The `data` branch is read and written as store content and never run.
+  - Dispatch inputs are never interpolated into `run:`. They reach the shell through `env:` and are validated first: an edition key must match `^[0-9]{4}-[0-9]{2}-[0-9]{2}-(morning|evening)$` and parse as a calendar date; `resume` and `dry_run` must be `true` or `false`.
+  - `contents: write` is granted only to the job that writes `data`, and that grant is listed in `ALLOWED_WRITE` in `.github/scripts/check_workflows.py` when the workflow is added.
+- **Permissions:** `contents: write` (only where `data` is written, see above), `actions: read` (checkpoints).
 - **Timeout:** 75 minutes.
-- **Steps:** checkout `main` → checkout `data` into `./data` → set up uv + Python (cached) → restore model caches (embedding, spaCy) → `python -m pipeline build --edition <key>` (exits 0 early if already staged) → `python -m pipeline publish --edition <key>` → commit `data` (`edition <key>`) → push.
+- **Steps:** checkout `main` → checkout `data` into `./data` (store content only) → set up uv + Python (cached) → restore model caches (embedding, spaCy) → `python -m pipeline build --edition <key>` (exits 0 early if already staged) → `python -m pipeline publish --edition <key>` → commit `data` (`edition <key>`) → push.
 - An edition key derived from a schedule event is computed in IST from the event time.
+- **Checkpoints (SEC-06):** the repository is public, and any signed-in GitHub user can download workflow artifacts during retention. So a `ckpt-<key>-<step>` artifact (1-day retention) holds only small state: IDs, scores, labels, hashes and bounded excerpts, never full article text.
+  - **Bulky article text** (A4 input) is not in artifacts. On a resume it is **re-fetched** under §12 and its hash is checked against the one in the checkpoint. If the page has changed or gone, the affected step and the steps after it run again, using the excerpt fallback (FR-SRC-09) when needed.
+  - **Trade-off:** re-fetching costs build minutes and a page may have changed. The alternative is the GitHub Actions **cache** (`actions/cache`, key `articles-<key>-<step>`), which has no public download link and avoids the re-fetch. It is not used by default because a pull-request run, including one from a fork, can restore caches saved on the base branch, so anyone who can open a PR could read the text. Adopt it only if resume time proves too costly, and only with the owner's approval (SEC-05).
+  - Links: [artifact downloads](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts) · [cache access](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching)
 
 ### 9.2 `watchdog.yml`
 - **Triggers:** `workflow_dispatch` (input `edition`), `schedule` `25 2 * * *`, `25 13 * * *` (backup); post-release checks `schedule` `40 2 * * *`, `40 13 * * *`.
@@ -466,7 +517,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 
 ### 9.3 `steward.yml`
 - **Triggers:** `workflow_dispatch` (input `mode: weekly|setup`), `schedule` `45 3 * * 0` (backup).
-- **Timeout:** 60 minutes. **Permissions:** `contents: write`, `models: read`.
+- **Timeout:** 60 minutes. **Permissions:** `contents: write` only where the registry is written. Use the `production` environment when calling providers.
 
 ### 9.4 `backup.yml`
 - **Trigger:** `schedule` `15 4 * * 0`; `workflow_dispatch`.
@@ -587,12 +638,12 @@ A hand-written service worker caches the app shell on install, and caches each e
 
 | ID | Check |
 |---|---|
-| SEC-01 | Secrets exist only in GitHub Actions secrets (`GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `CF_API_TOKEN`, `CF_AI_TOKEN`, `CF_ACCOUNT_ID`) and the Worker secret (`GH_DISPATCH_TOKEN`) |
+| SEC-01 | Workflow secrets belong to the `production` environment restricted to `main` (`GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `CF_API_TOKEN`, `CF_AI_TOKEN`, `CF_ACCOUNT_ID`). The trigger uses the Worker secret `GH_DISPATCH_TOKEN`. GitHub supplies `GITHUB_TOKEN` for workflow operations |
 | SEC-02 | `GH_DISPATCH_TOKEN` is fine-grained: this repo only, *Actions: write* only |
 | SEC-03 | `CF_API_TOKEN` allows Pages deploys only; `CF_AI_TOKEN` allows Workers AI only |
 | SEC-04 | Workflows use least-privilege `permissions:`; third-party actions pinned to a full commit SHA |
 | SEC-05 | Pull-request runs from forks get no secrets and can't write to `data` |
-| SEC-06 | No secret, prompt or full article text in logs |
+| SEC-06 | Logs and public checkpoint artifacts exclude secrets, prompts and full article text (§9.1) |
 | SEC-07 | Site CSP and headers as §11.7; no `innerHTML` with external text (lint rule) |
 | SEC-08 | Feed and page input handled per §12 |
 | SEC-09 | AI prompts wrap source text as data and ignore instructions inside it (§6.2) |
@@ -618,7 +669,7 @@ A hand-written service worker caches the app shell on install, and caches each e
 - `python -m pipeline build --edition <key> --dry-run` → publishes to a test folder, not the live hosts
 - `--no-ai` → plain fallback everywhere (M1)
 - `--fixtures <dir>` → offline, reads recorded sources
-- `python -m pipeline replay --edition <key>` → rebuilds from saved checkpoints
+- `python -m pipeline replay --edition <key>` → rebuilds from saved checkpoints, re-fetching article text when required (§9.1)
 - `python -m pipeline record --sources <ids>` → records live feeds and articles into `fixtures/` (manual use only); **excerpts only (copyright)**, because the repository is public: it uses `SafeFetcher` (robots.txt, rate limit, size cap), finds each feed from the homepage (or `--feed-url id=url`), and keeps the newest `record.max_items` entries (default 5; `--max-items` can only lower it) with their title, link, id, dates, author and categories and a plain-text description of at most `record.summary_chars` characters (280), never `content:encoded`, Atom `<content>` or `<media:...>` bodies; each of `--articles` pages becomes a minimal document of its title, first `<h1>` and at most two paragraphs (400 characters in all). The limits are in `config/fetch.yaml` (`record:`) and capped by the config schema. It blanks credential-like URL parameters, refuses any file that still looks like a secret, and writes `fixtures/recorded.json` (source, URL, time, and skipped sources with reasons). `kind: page` sources are not recorded yet.
 
 ### 15.3 Fixtures
