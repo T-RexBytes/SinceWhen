@@ -18,6 +18,10 @@ Task: choose the ONE section that fits this story best.
 
 If a company did or shipped something → tech. If it is about money, deals, laws or courts → industry_policy.
 
+Schema:
+{"s": section}
+- s: exactly one of world, tools_agents, research, tech, industry_policy.
+
 {{> compact_output}}
 </system>
 <user>

@@ -19,6 +19,12 @@ NOT new: the same facts reworded, the same numbers in different units, backgroun
 If nothing is genuinely new, return has_new_facts=false and an empty list.
 summary_of_change: one plain sentence saying what changed, using only today's facts.
 
+Schema:
+{"y": true, "n": [fact ids], "c": summary}
+- y: true if today's facts add something new, otherwise false.
+- n: the ids of today's facts that are new. Leave out if none.
+- c: one plain sentence saying what changed, at most 140 characters. Leave out if y is false.
+
 {{> compact_output}}
 </system>
 <user>

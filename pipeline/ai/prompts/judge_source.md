@@ -17,6 +17,13 @@ Task: describe this website from its own pages, to help decide whether it can be
 
 Base every answer only on the provided pages.
 
+Schema:
+{"k": publication_type, "r": mostly_reporting, "o": owner_named, "c": [concerns]}
+- k: one of news_outlet, specialist_press, company_blog, personal_blog, aggregator, content_farm, state_directed, other.
+- r: true or false.
+- o: the owner named on the pages. Leave out if none.
+- c: concerns, each at most 120 characters. Leave out if none.
+
 {{> compact_output}}
 </system>
 <user>

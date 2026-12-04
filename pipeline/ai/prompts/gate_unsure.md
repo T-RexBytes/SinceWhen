@@ -20,6 +20,13 @@ Task: classify each item as one type.
 
 When unsure between news and another type, choose the other type. Being strict here protects the paper.
 
+Schema:
+{"r": [{"i": id, "t": type, "y": reason}]}
+- r: one entry per input item, in any order.
+- i: the item id, copied from the id attribute.
+- t: one of news, opinion, analysis, clickbait, entertainment, sponsored, other.
+- y: a short reason, at most 120 characters. Only when t is not news.
+
 {{> compact_output}}
 </system>
 <user>

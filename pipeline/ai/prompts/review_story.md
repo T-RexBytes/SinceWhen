@@ -22,6 +22,14 @@ Fail the draft (pass=false) if ANY of these is true:
 
 If the draft is fine, return pass=true and an empty list.
 
+Schema:
+{"p": true, "x": [{"f": field, "t": type, "d": detail}]}
+- p: true if the draft passes, false if it fails.
+- x: the problems. Leave out if there are none.
+- f: one of headline, bullets[0], bullets[1], bullets[2], what, why.
+- t: one of claim_as_fact, hype, speculation, misleading, unsupported, style.
+- d: what is wrong, at most 160 characters.
+
 {{> compact_output}}
 </system>
 <user>

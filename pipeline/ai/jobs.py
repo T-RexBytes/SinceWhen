@@ -372,6 +372,12 @@ Rows = Sequence[Mapping[str, str]]
 _esc = escape_source_tags
 
 
+def _flat(text: str) -> str:
+    """For values that go into a system prompt: tags neutralised, whitespace collapsed, so the
+    value cannot add lines of its own."""
+    return " ".join(_esc(text).split())
+
+
 def _lines(rows: Rows, template: str) -> str:
     return "\n".join(template.format(**{k: _esc(v) for k, v in row.items()}) for row in rows)
 
@@ -412,7 +418,7 @@ def extract_facts_values(*, event: str, max_facts_per_story: int, evidence: Rows
             attrs["also_in"] = r["also_in"]
         blocks.append(wrap_source_attrs(attrs, r["relevant_paragraphs"]))
     return {
-        "event": _esc(event),
+        "event": _flat(event),
         "max_facts_per_story": str(max_facts_per_story),
         "evidence": "\n".join(blocks),
     }
@@ -463,7 +469,7 @@ def write_story_values(
     if summary_of_change is not None:
         update_note = (
             "- This is an UPDATE to an earlier story. Lead the headline and the first bullet "
-            f"with what CHANGED: {_esc(summary_of_change)}"
+            f"with what CHANGED: {_flat(summary_of_change)}"
         )
         update_timeline = "PREVIOUS TIMELINE:\n" + _lines(timeline, "- {at}: {text}") + "\n"
     blocks = [

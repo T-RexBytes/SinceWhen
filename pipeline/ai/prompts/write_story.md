@@ -39,6 +39,15 @@ SOURCE LINES: for each evidence source, one line (≤ 100 chars) saying why it i
 
 Use only names, numbers and facts that appear in the FACTS or SOURCES below.
 
+Schema:
+{"h": headline, "b": [bullet, bullet, bullet], "w": what, "y": why, "n": numbers_note, "l": [{"i": item_id, "w": why}]}
+- h: the headline.
+- b: exactly 3 bullets.
+- w: the "what" paragraph of the brief.
+- y: the "why" paragraph of the brief. Leave out if null.
+- n: the numbers note. Leave out if null.
+- l: one entry per evidence source. i: the source id. w: why the source is useful, at most 100 characters.
+
 {{> compact_output}}
 </system>
 <user>

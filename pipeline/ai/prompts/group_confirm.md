@@ -16,6 +16,12 @@ A follow-up development (new facts days later about the same release) is the SAM
 
 Every item id must appear in exactly one group. A group may contain a single item.
 
+Schema:
+{"g": [{"i": [item ids], "e": event}]}
+- g: the groups.
+- i: the ids of the items in the group, copied from the id attributes. At least one.
+- e: a plain description of the single event, at most 100 characters.
+
 {{> compact_output}}
 </system>
 <user>
