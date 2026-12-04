@@ -7,7 +7,7 @@ never count as evidence.
 
 import hashlib
 import itertools
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -16,21 +16,45 @@ import yaml
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from pipeline.config import CONFIG_DIR, GroupingConfig, load_file
-from pipeline.rules.independence import (
-    WIRE_CREDITS,
-    evidence_groups,
-    independent_count,
-    place_groups,
-    places_found,
-    tag_republished,
-    wire_credit_group,
-)
+from pipeline.config import CONFIG_DIR, GroupingConfig, WireCreditConfig, load_file
+from pipeline.rules import independence
+from pipeline.rules.independence import Similarity, compile_wire_credits
 from pipeline.schemas import Item
 
 ROOT = Path(__file__).resolve().parent.parent
 T0 = datetime(2026, 12, 3, 6, 0, tzinfo=UTC)
-THRESHOLD = load_file(CONFIG_DIR / "grouping.yaml", GroupingConfig).republished_similarity
+GROUPING = load_file(CONFIG_DIR / "grouping.yaml", GroupingConfig)
+THRESHOLD = GROUPING.republished_similarity
+CREDITS = compile_wire_credits(GROUPING.wire_credits)
+
+
+# The rules take the wire credits from config; these wrappers pass the committed ones.
+def wire_credit_group(item: Item) -> str | None:
+    return independence.wire_credit_group(item, CREDITS)
+
+
+def tag_republished(
+    items: Sequence[Item], *, similarity: Similarity, threshold: float
+) -> list[Item]:
+    return independence.tag_republished(
+        items, similarity=similarity, threshold=threshold, wire_credits=CREDITS
+    )
+
+
+def independent_count(items: Sequence[Item], lookup: Mapping[str, Item] | None = None) -> int:
+    return independence.independent_count(items, wire_credits=CREDITS, lookup=lookup)
+
+
+def places_found(items: Sequence[Item], lookup: Mapping[str, Item] | None = None) -> int:
+    return independence.places_found(items, wire_credits=CREDITS, lookup=lookup)
+
+
+def place_groups(items: Sequence[Item]) -> frozenset[str]:
+    return independence.place_groups(items, wire_credits=CREDITS)
+
+
+def evidence_groups(items: Sequence[Item]) -> frozenset[str]:
+    return independence.evidence_groups(items, wire_credits=CREDITS)
 
 
 def make(
@@ -197,16 +221,14 @@ def test_wire_story_and_three_copies_are_one_place() -> None:
     ("text", "group"),
     [
         ("LONDON (Reuters) - Prices rose.", "thomson-reuters"),
-        ("WASHINGTON (AP) \u2014 Congress voted.", "associated-press"),
         ("Congress voted on Tuesday. \u2014 AP", "associated-press"),
-        ("Congress voted on Tuesday. \u2013 AP", "associated-press"),
-        ("Congress voted on Tuesday. - AP", "associated-press"),
         ("Talks resumed, AFP reported.", "afp"),
         ("Plain report with no credit.", None),
         ("Reuters reported that prices rose.", None),
-        ("The APAC market grew.", None),
-        ("Snap-AP pairs", None),
+        ("(reuters) lower case", None),
+        ("The APAC market grew. \u2014 APAC", None),
         ("CHAFP and AFPs", None),
+        ("Afp in lower case", None),
     ],
 )
 def test_wire_credit_detection(text: str, group: str | None) -> None:
@@ -214,7 +236,7 @@ def test_wire_credit_detection(text: str, group: str | None) -> None:
 
 
 def test_wire_credit_in_headline() -> None:
-    item = make("x", "bbc", headline="Quake hits coast (AP)")
+    item = make("x", "bbc", headline="Quake hits coast \u2014 AP")
     assert wire_credit_group(item) == "associated-press"
 
 
@@ -231,7 +253,19 @@ def test_first_credit_in_the_text_wins() -> None:
 def test_wire_credit_groups_exist_in_the_seed_registry() -> None:
     seed = yaml.safe_load((CONFIG_DIR / "seed_sources.yaml").read_text(encoding="utf-8"))
     wire_groups = {s["owner_group"] for s in seed["sources"] if s["category"] == "wire"}
-    assert {credit.owner_group for credit in WIRE_CREDITS} <= wire_groups
+    assert {credit.owner_group for credit in GROUPING.wire_credits} <= wire_groups
+
+
+def test_wire_credits_are_the_trd_list() -> None:
+    texts = [credit.text for credit in GROUPING.wire_credits]
+    assert texts == ["(Reuters)", "\u2014 AP", "AFP"]
+
+
+def test_compiled_credits_match_literally() -> None:
+    credits = compile_wire_credits([WireCreditConfig(text="a.b", owner_group="x")])
+    assert credits[0].pattern.search("see a.b now")
+    assert not credits[0].pattern.search("see axb now")
+    assert not credits[0].pattern.search("see a.bc now")
 
 
 def test_wire_copy_links_to_the_earliest_wire_item_even_if_published_later() -> None:
@@ -255,13 +289,34 @@ def test_wire_copy_without_the_original_counts_for_the_wire() -> None:
     assert independent_count([*tagged, reuters]) == 1
 
 
-def test_a_copy_never_adds_a_place() -> None:
-    """An outlet's own report and its copy of a wire story: one place (strictest reading)."""
-    own = make("own", "cnbc")
-    copy = make("copy", "cnbc", minutes=1, excerpt="(Reuters) - Prices rose.")
-    copy_afp = make("copy2", "cnbc", minutes=2, excerpt="Talks resumed, AFP said.")
-    assert independent_count([own, copy, copy_afp]) == 1
-    assert places_found([own, copy, copy_afp]) == 1
+def test_copy_counts_for_the_original_and_own_report_for_the_publisher() -> None:
+    """TRD §7.2: Reuters report + X's own report + X's Reuters copy = {Reuters, X} = 2."""
+    reuters = make("r", "thomson-reuters", headline="Prices rise")
+    own = make("own", "cnbc", minutes=1, headline="CNBC's own report")
+    copy = make("copy", "cnbc", minutes=2, headline="Prices rise", excerpt="(Reuters) - x")
+    tagged = tag_republished([reuters, own, copy], similarity=by_text, threshold=THRESHOLD)
+    assert links(tagged)[copy.id] == reuters.id
+    assert evidence_groups(tagged) == frozenset({"thomson-reuters", "cnbc"})
+    assert independent_count(tagged) == 2
+    assert places_found(tagged) == 2
+
+
+def test_a_copy_alone_counts_only_for_its_original() -> None:
+    reuters = make("r", "thomson-reuters", headline="Prices rise")
+    copy = make("copy", "cnbc", minutes=2, headline="Prices rise")
+    tagged = tag_republished([reuters, copy], similarity=by_text, threshold=THRESHOLD)
+    assert evidence_groups(tagged) == frozenset({"thomson-reuters"})
+
+
+def test_each_owner_group_counts_once() -> None:
+    items = [
+        make("own", "cnbc"),
+        make("own2", "cnbc", minutes=1),
+        make("copy", "bbc", minutes=2, excerpt="(Reuters) - x"),
+        make("copy2", "npr", minutes=3, excerpt="(Reuters) - y"),
+        make("r", "thomson-reuters", minutes=4),
+    ]
+    assert independent_count(items) == 2  # cnbc + thomson-reuters
 
 
 def test_near_identical_text_links_only_to_an_earlier_item() -> None:
@@ -387,8 +442,8 @@ def test_duplicate_ids_fail() -> None:
         tag_republished([a, a], similarity=by_text, threshold=THRESHOLD)
 
 
-def test_place_groups_are_deterministic_representatives() -> None:
-    copy = make("copy", "npr", excerpt="(AP) \u2014 x")
+def test_unlinked_wire_copy_counts_for_the_wire() -> None:
+    copy = make("copy", "npr", excerpt="x \u2014 AP")
     assert place_groups([copy]) == frozenset({"associated-press"})
 
 
@@ -396,7 +451,7 @@ def test_place_groups_are_deterministic_representatives() -> None:
 
 OWNERS = ["bbc", "npr", "thomson-reuters", "associated-press", "afp", "reddit", "google"]
 TEXTS = ["Text A", "Text B", "Text C"]
-EXCERPTS = ["", "(Reuters) - x", "(AP) \u2014 x", "AFP said", "plain"]
+EXCERPTS = ["", "(Reuters) - x", "x \u2014 AP", "AFP said", "plain"]
 
 
 @st.composite
@@ -442,22 +497,51 @@ def test_tagging_and_counts_do_not_depend_on_order(items: list[Item], data: st.D
 @settings(max_examples=200)
 @given(items=item_lists())
 def test_counts_never_exceed_distinct_owner_groups(items: list[Item]) -> None:
+    """Counts never exceed the owner groups behind the kept items: their own, plus the wires
+    their credit lines name (a wire copy counts for the wire, TRD §7.2)."""
     tagged = tag_republished(items, similarity=by_text, threshold=THRESHOLD)
     kept = [i for i in tagged if i.kept]
+
+    def possible(subset: list[Item]) -> set[str]:
+        return {i.owner_group for i in subset} | {
+            g for i in subset if (g := wire_credit_group(i)) is not None
+        }
+
+    evidence = [i for i in kept if i.role == "evidence"]
     for candidate in (items, tagged):
-        independent, places, _, _ = _counts(candidate)
-        assert independent <= len({i.owner_group for i in kept if i.role == "evidence"})
-        assert places <= len({i.owner_group for i in kept})
+        independent, places, groups, ev_groups = _counts(candidate)
+        assert independent <= len(evidence)
+        assert places <= len(kept)
+        # An evidence copy of a discovery post counts for the post's owner group.
+        assert ev_groups <= possible(kept)
+        assert groups <= possible(kept)
+        assert ev_groups <= groups
         assert independent <= places
 
 
 @settings(max_examples=200)
 @given(items=item_lists())
-def test_tagging_only_ever_merges(items: list[Item]) -> None:
-    """Tagging copies can only lower the counts, never raise them."""
+def test_without_credit_lines_counts_never_exceed_owner_groups(items: list[Item]) -> None:
+    plain = [i.model_copy(update={"excerpt": ""}) for i in items]
+    tagged = tag_republished(plain, similarity=by_text, threshold=THRESHOLD)
+    kept = [i for i in tagged if i.kept]
+    groups = {i.owner_group for i in kept}
+    # Evidence copies of a discovery post count for the post's owner group (TRD §7.2), so the
+    # evidence count is bounded by every kept owner group, not only the evidence ones.
+    assert independent_count(tagged) <= places_found(tagged) <= len(groups)
+    assert evidence_groups(tagged) <= place_groups(tagged) <= groups
+
+
+@settings(max_examples=200)
+@given(items=item_lists())
+def test_tagging_never_adds_a_place(items: list[Item]) -> None:
+    """A copy moves to its original's owner group, which is already a place.
+
+    (The evidence count can rise: an outlet's own report plus its copy of a discovery post
+    counts for the outlet and for the post's owner, TRD §7.2 read literally.)
+    """
     tagged = tag_republished(items, similarity=by_text, threshold=THRESHOLD)
-    assert independent_count(tagged) <= independent_count(items)
-    assert places_found(tagged) <= places_found(items)
+    assert place_groups(tagged) <= place_groups(items)
 
 
 @settings(max_examples=200)

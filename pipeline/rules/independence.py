@@ -1,26 +1,28 @@
 """Owner groups, republished copies and independent counts (TRD §7.2, FR-SRC-05).
 
-Pure functions: no I/O, no clock, no network, no AI. The similarity threshold comes from
-`config/grouping.yaml` (`republished_similarity`); the similarity itself is passed in as a
-function (A2 computes it from local embeddings of headline + excerpt).
+Pure functions: no I/O, no clock, no network, no AI. Everything tunable comes from
+`config/grouping.yaml`: the similarity threshold (`republished_similarity`) and the wire credit
+lines (`wire_credits`, compiled with `compile_wire_credits`). The similarity itself is passed in
+as a function (A2 computes it from local embeddings of headline + excerpt).
 
 **Republished copies** (`tag_republished`, run by A2):
 
-- *Wire credit*: the headline or excerpt credits a wire (`(Reuters)`, `— AP`, `AFP`, see
-  `WIRE_CREDITS`) whose owner group is not the item's own -> a copy of that wire's story. It is
+- *Wire credit*: the headline or excerpt contains a configured credit line (`(Reuters)`,
+  `— AP`, `AFP`) whose owner group is not the item's own -> a copy of that wire's story. It is
   linked to the earliest kept item from the wire's owner group, if there is one.
 - *Near-identical text*: headline + excerpt similarity >= the threshold with an earlier kept
   item from a different owner group -> linked to the earliest such item.
 - Links always point at the root original (never at another copy, never at the item itself).
 
-**Counting** (`places_found`, `independent_count`, used by A4): owner groups are merged when
-one kept item is a republished copy of another (`republished_of`) or credits a wire. Each
-merged group of owner groups is one place, so a copy counts once, for its original, and can
-never add a place (FR-SRC-05). Then:
+**Counting** (`places_found`, `independent_count`, used by A4). A republished copy counts for
+its original's owner group, instead of its publisher's (TRD §7.2, FR-SRC-05,
+a4-verifier.md Part 1): the original is the item `republished_of` points at, or, for a wire
+copy with no linked original, the credited wire's owner group. Every other kept item counts
+for its own owner group. Each owner group counts at most once:
 
-- `places_found` = merged groups containing any kept item (discovery + evidence);
-- `independent_count` = merged groups containing a kept **evidence** item. Discovery items
-  never count as evidence, so they can never verify a story or confirm a fact (FR-SRC-02).
+- `places_found` = distinct counted owner groups across discovery + evidence items;
+- `independent_count` = distinct counted owner groups across **evidence** items. Discovery
+  items never count as evidence, so they can never verify a story or confirm a fact (FR-SRC-02).
 
 Dropped items (`kept = False`) never count and are never originals.
 """
@@ -29,6 +31,7 @@ import re
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
+from pipeline.config import WireCreditConfig
 from pipeline.schemas.item import Item
 
 
@@ -40,19 +43,21 @@ class WireCredit:
     owner_group: str
 
 
-# TRD §7.2 / a2-gatekeeper.md step 5 name the credit lines; the owner groups are those of the
-# wire sources in config/seed_sources.yaml (a test checks they exist there).
-WIRE_CREDITS: tuple[WireCredit, ...] = (
-    WireCredit(re.compile(r"\(Reuters\)"), "thomson-reuters"),
-    WireCredit(re.compile(r"\(AP\)"), "associated-press"),
-    WireCredit(re.compile(r"(?:^|\s)[\u2014\u2013-]\s*AP\b"), "associated-press"),
-    WireCredit(re.compile(r"\bAFP\b"), "afp"),
-)
+def compile_wire_credits(credits: Iterable[WireCreditConfig]) -> tuple[WireCredit, ...]:
+    """`grouping.yaml` `wire_credits`: each text matched literally, never inside a longer word."""
+    compiled: list[WireCredit] = []
+    for credit in credits:
+        before = r"(?<!\w)" if re.match(r"\w", credit.text) else ""
+        after = r"(?!\w)" if re.search(r"\w$", credit.text) else ""
+        pattern = re.compile(before + re.escape(credit.text) + after)
+        compiled.append(WireCredit(pattern, credit.owner_group))
+    return tuple(compiled)
+
 
 Similarity = Callable[[Item, Item], float]
 
 
-def wire_credit_group(item: Item, wire_credits: Sequence[WireCredit] = WIRE_CREDITS) -> str | None:
+def wire_credit_group(item: Item, wire_credits: Sequence[WireCredit]) -> str | None:
     """Owner group of the wire this item credits, or None.
 
     An item that credits its own owner group is an original (a Reuters story carries
@@ -88,7 +93,7 @@ def tag_republished(
     *,
     similarity: Similarity,
     threshold: float,
-    wire_credits: Sequence[WireCredit] = WIRE_CREDITS,
+    wire_credits: Sequence[WireCredit],
 ) -> list[Item]:
     """Set `republished_of` on every kept item (TRD §7.2); dropped items come back unchanged.
 
@@ -134,106 +139,98 @@ def tag_republished(
     ]
 
 
-class _Merge:
-    """Union-find over owner groups."""
+def counted_group(
+    item: Item,
+    known: Mapping[str, Item],
+    wire_credits: Sequence[WireCredit],
+) -> str:
+    """The owner group an item counts for (TRD §7.2).
 
-    def __init__(self) -> None:
-        self._parent: dict[str, str] = {}
+    A copy counts for its original's owner group (following `republished_of` to the root);
+    an unlinked wire copy counts for the credited wire; anything else for its own group.
+    """
+    node = item
+    visited = {node.id}
+    while node.republished_of is not None:
+        original = known.get(node.republished_of)
+        if original is None:
+            raise ValueError(
+                f"item {node.id} is a copy of {node.republished_of}, which was not given; "
+                "pass every item of the edition as `lookup`"
+            )
+        if original.id in visited:
+            raise ValueError(f"republished_of forms a cycle at item {original.id}")
+        visited.add(original.id)
+        node = original
+    credited = wire_credit_group(node, wire_credits)
+    return credited if credited is not None else node.owner_group
 
-    def find(self, group: str) -> str:
-        self._parent.setdefault(group, group)
-        while self._parent[group] != group:
-            self._parent[group] = self._parent[self._parent[group]]
-            group = self._parent[group]
-        return group
 
-    def union(self, a: str, b: str) -> None:
-        root_a, root_b = self.find(a), self.find(b)
-        if root_a != root_b:
-            # Deterministic: the smaller name becomes the root.
-            low, high = sorted((root_a, root_b))
-            self._parent[high] = low
-
-
-def _merged(
+def _counted(
     items: Sequence[Item],
     lookup: Mapping[str, Item] | None,
     wire_credits: Sequence[WireCredit],
-) -> tuple[list[Item], _Merge]:
+    roles: frozenset[str],
+) -> frozenset[str]:
     _check_unique_ids(items)
     known: dict[str, Item] = dict(lookup or {})
     known.update((item.id, item) for item in items)
-    kept = [item for item in items if item.kept]
-    merge = _Merge()
-    for item in kept:
-        node = item
-        visited = {node.id}
-        while True:
-            merge.find(node.owner_group)
-            credited = wire_credit_group(node, wire_credits)
-            if credited is not None:
-                merge.union(node.owner_group, credited)
-            if node.republished_of is None:
-                break
-            original = known.get(node.republished_of)
-            if original is None:
-                raise ValueError(
-                    f"item {node.id} is a copy of {node.republished_of}, which was not given; "
-                    "pass every item of the edition as `lookup`"
-                )
-            if original.id in visited:
-                raise ValueError(f"republished_of forms a cycle at item {original.id}")
-            visited.add(original.id)
-            merge.union(node.owner_group, original.owner_group)
-            node = original
-    return kept, merge
+    return frozenset(
+        counted_group(item, known, wire_credits)
+        for item in items
+        if item.kept and item.role in roles
+    )
+
+
+_ALL_ROLES = frozenset({"discovery", "evidence"})
+_EVIDENCE = frozenset({"evidence"})
 
 
 def place_groups(
     items: Sequence[Item],
     *,
+    wire_credits: Sequence[WireCredit],
     lookup: Mapping[str, Item] | None = None,
-    wire_credits: Sequence[WireCredit] = WIRE_CREDITS,
 ) -> frozenset[str]:
-    """One representative owner group per independent place among the kept items."""
-    kept, merge = _merged(items, lookup, wire_credits)
-    return frozenset(merge.find(item.owner_group) for item in kept)
+    """The owner groups the kept items count for, discovery and evidence."""
+    return _counted(items, lookup, wire_credits, _ALL_ROLES)
 
 
 def evidence_groups(
     items: Sequence[Item],
     *,
+    wire_credits: Sequence[WireCredit],
     lookup: Mapping[str, Item] | None = None,
-    wire_credits: Sequence[WireCredit] = WIRE_CREDITS,
 ) -> frozenset[str]:
-    """One representative owner group per independent place with a kept evidence item."""
-    kept, merge = _merged(items, lookup, wire_credits)
-    return frozenset(merge.find(item.owner_group) for item in kept if item.role == "evidence")
+    """The owner groups the kept evidence items count for."""
+    return _counted(items, lookup, wire_credits, _EVIDENCE)
 
 
 def places_found(
     items: Sequence[Item],
     *,
+    wire_credits: Sequence[WireCredit],
     lookup: Mapping[str, Item] | None = None,
-    wire_credits: Sequence[WireCredit] = WIRE_CREDITS,
 ) -> int:
-    """Distinct owner groups across discovery + evidence items, after merging (TRD §7.2).
+    """Distinct owner groups across discovery + evidence items, copies counted for their
+    originals (TRD §7.2).
 
     `items` are one story's items; `lookup` holds any other items their `republished_of` links
     may point at (normally every item of the edition).
     """
-    return len(place_groups(items, lookup=lookup, wire_credits=wire_credits))
+    return len(place_groups(items, wire_credits=wire_credits, lookup=lookup))
 
 
 def independent_count(
     items: Sequence[Item],
     *,
+    wire_credits: Sequence[WireCredit],
     lookup: Mapping[str, Item] | None = None,
-    wire_credits: Sequence[WireCredit] = WIRE_CREDITS,
 ) -> int:
-    """Distinct owner groups among evidence items, after merging (TRD §7.2).
+    """Distinct owner groups among evidence items, copies counted for their originals
+    (TRD §7.2).
 
     For a fact, pass the items stating it: the fact is backed by this many independent
     evidence sources (TRD §7.6). Discovery items never count.
     """
-    return len(evidence_groups(items, lookup=lookup, wire_credits=wire_credits))
+    return len(evidence_groups(items, wire_credits=wire_credits, lookup=lookup))

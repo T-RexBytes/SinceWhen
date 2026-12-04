@@ -366,7 +366,7 @@ All rules are pure functions in `pipeline/rules/`, with thresholds from `config/
 
 ### 7.1 Exclusions (`exclusions.py`)
 - URL path patterns: `/opinion/`, `/opinions/`, `/comment/`, `/commentisfree/`, `/analysis/`, `/editorial/`, `/sponsored/`, `/partner/`, `/live/`, `/podcast/`, `/video/`, `/quiz/` (extendable list in `config/exclusions.yaml`).
-- Feed category and section labels: opinion, analysis, comment, entertainment, lifestyle, sponsored, advertorial.
+- Feed category and section labels: opinion, analysis, comment, entertainment, lifestyle, sponsored, advertorial, and their plurals (matched as whole words, so plurals are listed in `config/exclusions.yaml`).
 - Headline patterns: ends with `?`; listicle openers ("10 things…"); clickbait phrases list.
 - Any item matching → dropped with reason. Unsure (single weak signal) → `gate_unsure`.
 
@@ -428,7 +428,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 | `sections.yaml` | ordered sections with titles and rule keywords (Tech vs Industry and the others, A6); `trending_size: 5`; `section_cap: 8`; `forming_cap: 5`; `important_top_n: 3`; scoring weights and `recency_hours: 24` (§7.7) |
 | `providers.yaml` | providers (base URL, secret names, reset tz); models (provider model name, limits); chains per job. Model names and limits are placeholders (`name: null`, zero limits: never called) until the owner measures them (RUNBOOK §3, T-M0-08) |
 | `budget.yaml` | step time budgets (§5.2) and margin; fallback start before cutoff (5 min); per-edition call and token caps; default per-job estimates (AR §7.1); ladder: safety factor, short-brief rank; A4 paragraph token budget |
-| `grouping.yaml` | similarity thresholds, time window, max cluster span (A3); republished-copy similarity (§7.2); Story Memory match (A5) |
+| `grouping.yaml` | similarity thresholds, time window, max cluster span (A3); republished-copy similarity and wire credit lines with their owner groups (§7.2; each owner group must be in `seed_sources.yaml`); Story Memory match (A5) |
 | `exclusions.yaml` | URL patterns, labels, listicle patterns, clickbait phrases |
 | `banned_words.yaml` | headline banned list; vague openers (§7.8 rule 7) |
 | `aliases.yaml` | entity alias map |

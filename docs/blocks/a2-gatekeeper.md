@@ -32,14 +32,14 @@ Keep only legitimate, news-type items, and tag them for independence counting.
 Discovery items go through steps 1–2 and the headline rules only; the opinion/analysis checks apply to evidence items. Discovery items never become evidence regardless.
 
 **Rule details** (`rules/exclusions.py`, `rules/independence.py`, T-M1-08):
-- URL patterns match a whole path segment, ignoring case (`/opinion-polls/` and `opinion.example.com` do not match). Labels match as whole words in any feed category or section label (`Comment is free` matches `comment`). All configured labels are strong signals.
+- URL patterns match a whole path segment, ignoring case (`/opinion-polls/` and `opinion.example.com` do not match). Labels match as whole words in any feed category or section label (`Comment is free` matches `comment`), so plurals are listed separately in `exclusions.yaml`. All configured labels are strong signals.
 - One weak signal → unsure; two or more → drop (TRD §7.1). A trailing `?!` or a `?` inside closing quotes counts as ending with `?`.
 - Drop reasons: `url_pattern:/opinion/`, `label:opinion`, `headline_question`, `headline_listicle`, `headline_clickbait:<phrase>` (several weak signals joined with `+`); unsure items become `unsure_no_ai:<signal>` (AI unavailable) or `gate_unsure:<type>` (AI said not news).
-- Wire credits: `(Reuters)`, `(AP)`, `— AP` (also `–`/`-`), `AFP`; a credit to the item's own owner group is not a copy. A credited copy links to the earliest kept item of the wire's owner group (else falls back to the similarity check). Links always point at the root original; ties in time are broken by item ID, so the result does not depend on input order.
-- Counting (A4 uses the same functions): an item and its original (by `republished_of` or a wire credit) merge their owner groups into one place, so a copy never adds a place. `places_found` = merged places with any kept item; `independent_count` = merged places with a kept evidence item. Dropped items never count.
+- Wire credits are in `grouping.yaml` (`wire_credits`: `(Reuters)`, `— AP`, `AFP`, each with its owner group), matched literally and case-sensitively, never inside a longer word. A credit to the item's own owner group is not a copy; with several credits, the first in the text wins. A credited copy links to the earliest kept item of the wire's owner group (else falls back to the similarity check). Links always point at the root original; ties in time are broken by item ID, so the result does not depend on input order.
+- Counting (A4 uses the same functions, TRD §7.2): a republished copy counts for its original's owner group instead of its publisher's; an unlinked wire copy counts for the credited wire. The publisher's own (non-copy) items still count for the publisher. Each owner group counts once: `places_found` over discovery + evidence items, `independent_count` over evidence items. Dropped items never count.
 
 ## Config
-`exclusions.yaml`, republished similarity threshold in `grouping.yaml`.
+`exclusions.yaml`; republished similarity threshold and wire credit lines in `grouping.yaml`.
 
 ## Logging
 `gate.end {kept, dropped: {reason: n}, unsure, ai_calls}`.

@@ -24,6 +24,13 @@
     {"name": "label sponsored", "role": "evidence", "url": "https://www.example-news.com/2026/12/03/acme-cloud", "headline": "Acme Cloud expands storage tiers", "labels": ["Sponsored content"], "expect": "drop", "reason": "label:sponsored"},
     {"name": "label advertorial", "role": "evidence", "url": "https://www.example-news.com/2026/12/03/acme-cloud-2", "headline": "Acme Cloud wins retail customers", "labels": ["Technology", "Advertorial"], "expect": "drop", "reason": "label:advertorial"},
 
+    {"name": "label opinions", "role": "evidence", "url": "https://www.example-news.com/2026/12/03/opinions-item", "headline": "Atlas 2 is the wrong bet", "labels": ["Opinions"], "expect": "drop", "reason": "label:opinions"},
+    {"name": "label analyses", "role": "evidence", "url": "https://www.example-news.com/2026/12/03/analyses-item", "headline": "Atlas 2 and the price of compute", "labels": ["Analyses"], "expect": "drop", "reason": "label:analyses"},
+    {"name": "label comments", "role": "evidence", "url": "https://www.example-news.com/2026/12/03/comments-item", "headline": "Schools should get Atlas 2 free", "labels": ["Comments"], "expect": "drop", "reason": "label:comments"},
+    {"name": "label entertainments", "role": "evidence", "url": "https://www.example-news.com/2026/12/03/entertainments-item", "headline": "Atlas 2 writes a stage musical", "labels": ["Entertainments"], "expect": "drop", "reason": "label:entertainments"},
+    {"name": "label lifestyles", "role": "evidence", "url": "https://www.example-news.com/2026/12/03/lifestyles-item", "headline": "Atlas 2 comes to kitchen gadgets", "labels": ["Homes & Lifestyles"], "expect": "drop", "reason": "label:lifestyles"},
+    {"name": "label advertorials", "role": "evidence", "url": "https://www.example-news.com/2026/12/03/advertorials-item", "headline": "Acme Cloud powers new retail apps", "labels": ["Advertorials"], "expect": "drop", "reason": "label:advertorials"},
+
     {"name": "headline question", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-best", "headline": "Is Atlas 2 the best model yet?", "labels": [], "expect": "unsure", "reason": "headline_question"},
     {"name": "headline question inside quotes", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-ready", "headline": "“Are we ready for Atlas 2?” ", "labels": [], "expect": "unsure", "reason": "headline_question"},
     {"name": "headline listicle", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-things", "headline": "10 things Atlas 2 can do", "labels": [], "expect": "unsure", "reason": "headline_listicle"},
