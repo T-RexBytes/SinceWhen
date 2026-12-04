@@ -165,6 +165,6 @@ def test_malformed_envelope_is_invalid_output() -> None:
 def test_config_numbers_the_router_will_read() -> None:
     config = load_config().providers
     model = config.models["openrouter/main"]
-    assert model.name.endswith(":free")
+    assert (model.name or "").endswith(":free")
     assert (model.limits.rpm, model.limits.rpd) == (20, 50)
     assert config.providers["openrouter"].secrets == ["OPENROUTER_API_KEY"]
