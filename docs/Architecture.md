@@ -159,10 +159,10 @@ SinceWhen/                        (main branch: code)
 data branch (stores, PF §4)
 ├── registry/
 │   ├── sources.json              current
-│   └── sources.lkg.json          last-known-good
+│   └── sources.json.lkg          last-known-good
 ├── memory/
 │   ├── stories.json              7-day Story Memory
-│   └── stories.lkg.json
+│   └── stories.json.lkg
 ├── archive/
 │   ├── index.json                list of editions + release times
 │   └── editions/<edition-key>.json   (7 days)
@@ -404,7 +404,7 @@ Every agent: reads its input checkpoint → does its job → writes its output c
 - **Discovery of candidates:** counts the domains linked from discovery sources in the last 7 days' Run Logs → frequent domains not yet in the registry.
 - **Vetting:** rules (feed exists and parses, posting frequency, not on exclusion lists) + AI judgement (reporting vs opinion, owner identification, content-farm signals) + **track record** (how often its stories were also reported by existing evidence sources).
 - **Health of existing sources:** consecutive fetch failures, silence, low track record → demote or remove.
-- **Safe replace:** writes `sources.new.json` → validates it (schema, every section keeps evidence from ≥ 3 owner groups, shrink ≤ 20%) → swaps it in and keeps the old one as `sources.lkg.json`. On failure, the old registry stays.
+- **Safe replace:** writes `sources.json.new` → validates it (schema, every section keeps evidence from ≥ 3 owner groups, shrink ≤ 20%) → swaps it in and keeps the old one as `sources.json.lkg`. On failure, the old registry stays.
 - **First setup run:** loads `seed_sources.yaml`, finds and tests each feed, records owner groups, writes the first registry.
 
 ---
@@ -500,7 +500,7 @@ A summary for orientation. The exact fields, types and rules are in TRD §4, whi
 | §13.2 | Trigger | Cloudflare Worker cron | GitHub schedule +15 min → Watchdog resume |
 | §13.2 | Build | Step runs | Checkpoint resume (artifacts) → one retry |
 | §13.3 | AI | Primary provider per job | Chain (§6.2) → quality ladder (§5.4) → plain fallback (§8.8) |
-| §13.5 | Sources | Many sources per section | Skip unreachable; `sources.lkg.json` |
+| §13.5 | Sources | Many sources per section | Skip unreachable; `sources.json.lkg` |
 | §13.6 | Edition | New edition | Previous edition + delayed note (§12) |
 | §13.4 | Stores | `data` branch, validate-then-swap | `.lkg` copies → weekly snapshot → rebuild memory from archive |
 | §13.6 | Site | Cloudflare Pages | GitHub Pages mirror |
