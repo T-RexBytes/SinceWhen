@@ -62,7 +62,7 @@ def make_ctx(*, no_ai: bool = False, clock: FrozenClock | None = None, stores: A
         KEY,
         config=CONFIG,
         stores=stores if stores is not None else object(),
-        ai=object(),
+        ai=object(),  # type: ignore[arg-type]
         clock=clock if clock is not None else FrozenClock(NOW),
         environ={},
         log_stream=stream,

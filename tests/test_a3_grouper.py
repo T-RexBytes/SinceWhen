@@ -138,7 +138,7 @@ def test_run_logs_group_end() -> None:
         "2026-12-04-morning",
         config=CONFIG,
         stores=object(),
-        ai=None,
+        ai=None,  # type: ignore[arg-type]
         clock=FrozenClock(START),
         log_stream=stream,
     ).for_step("a3_grouper")
@@ -161,7 +161,7 @@ def test_run_logs_under_a3_grouper_when_given_another_step_context() -> None:
         "2026-12-04-morning",
         config=CONFIG,
         stores=object(),
-        ai=None,
+        ai=None,  # type: ignore[arg-type]
         clock=FrozenClock(START),
         log_stream=stream,
     ).for_step("a1_collector")

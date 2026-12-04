@@ -124,7 +124,7 @@ class World:
             KEY,
             config=config,
             stores=self.stores,
-            ai=object(),
+            ai=object(),  # type: ignore[arg-type]
             clock=self.clock,
             environ={},
             log_stream=self.log_stream,

@@ -7,6 +7,7 @@ import io
 import json
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
+from typing import Any
 
 import pytest
 from pydantic import BaseModel, ConfigDict
@@ -25,6 +26,7 @@ from pipeline.ai.prompt_loader import Prompt
 from pipeline.ai.providers import ProviderSet
 from pipeline.ai.providers.fake import (
     FakeProvider,
+    Outcome,
     invalid_json,
     ok,
     rate_limited,
@@ -162,7 +164,7 @@ def provider_of(slot: str) -> str:
     return slot.split("/", 1)[0]
 
 
-def with_models(config: ProvidersConfig, **changes: dict[str, object]) -> ProvidersConfig:
+def with_models(config: ProvidersConfig, **changes: dict[str, Any]) -> ProvidersConfig:
     """A copy of the config with fields of some models replaced: slot -> field changes."""
     copy = config.model_copy(deep=True)
     for slot, update in changes.items():
@@ -170,7 +172,7 @@ def with_models(config: ProvidersConfig, **changes: dict[str, object]) -> Provid
         model = copy.models[key]
         limits = update.pop("limits", None)
         if limits is not None:
-            update["limits"] = model.limits.model_copy(update=limits)  # type: ignore[arg-type]
+            update["limits"] = model.limits.model_copy(update=limits)
         copy.models[key] = model.model_copy(update=update)
     return copy
 
@@ -343,12 +345,12 @@ def test_429_at_exactly_twenty_seconds_is_honoured() -> None:
 
 @pytest.mark.parametrize("failure", [unavailable, timeout])
 def test_5xx_and_timeout_retry_after_1s_then_4s_then_next_slot(
-    failure: Callable[[], object],
+    failure: Callable[[], Outcome],
 ) -> None:
     router, fake, time = build()
     gate = InMemoryGate()
     router._gate = gate
-    fake["gemini"].script(failure(), failure(), failure())  # type: ignore[arg-type]
+    fake["gemini"].script(failure(), failure(), failure())
     out = router.run("write_story", VARS)
     assert out.slot == "gemini/flash-lite"
     assert time.sleeps == [1.0, 4.0]
@@ -594,7 +596,7 @@ def test_exhaustion_summary_lists_slot_and_reason_only() -> None:
 def test_log_lines_have_the_fields_and_no_prompt_or_reply_text() -> None:
     stream = io.StringIO()
     time = Time()
-    log = Logger(_WallClock(time), edition="2026-12-05-morning", stream=stream)  # type: ignore[arg-type]
+    log = Logger(_WallClock(time), edition="2026-12-05-morning", stream=stream)
     router, fake, _ = build(time=time, log=log, gate=InMemoryGate(denied={"gemini/flash"}))
     fake["gemini"].script(unavailable(), ok(REPLY))
     router.run("write_story", VARS)
@@ -617,7 +619,7 @@ def test_log_lines_have_the_fields_and_no_prompt_or_reply_text() -> None:
 def test_exhaustion_is_logged() -> None:
     stream = io.StringIO()
     time = Time()
-    log = Logger(_WallClock(time), stream=stream)  # type: ignore[arg-type]
+    log = Logger(_WallClock(time), stream=stream)
     router, _, _ = build(time=time, log=log, gate=InMemoryGate(denied=set(CONFIG.models)))
     with pytest.raises(QuotaExhausted):
         router.run("judge_source", VARS)

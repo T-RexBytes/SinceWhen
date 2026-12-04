@@ -36,7 +36,7 @@ def make_ctx(
         key,
         config=config,
         stores=object(),
-        ai=object(),
+        ai=object(),  # type: ignore[arg-type]
         clock=clock,
         log_stream=stream,
         **kwargs,  # type: ignore[arg-type]
@@ -53,7 +53,7 @@ def test_create_fills_every_trd_field(config: Config) -> None:
         KEY,
         config=config,
         stores=stores,
-        ai=ai,
+        ai=ai,  # type: ignore[arg-type]
         clock=FrozenClock(START),
         dry_run=True,
         no_ai=True,
@@ -74,7 +74,7 @@ def test_create_fills_every_trd_field(config: Config) -> None:
 
 
 def test_defaults(config: Config) -> None:
-    ctx = RunContext.create(KEY, config=config, stores=object(), ai=object(), environ={})
+    ctx = RunContext.create(KEY, config=config, stores=object(), ai=object(), environ={})  # type: ignore[arg-type]
     assert isinstance(ctx.clock, SystemClock)
     assert (ctx.dry_run, ctx.no_ai) == (False, False)
 
