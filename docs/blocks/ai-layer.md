@@ -20,7 +20,7 @@ result = ctx.ai.run(job="write_story", vars={...}, exclude_providers={"gemini"} 
 ## Providers
 | Provider | Client | Auth | Notes |
 |---|---|---|---|
-| Gemini | `providers/gemini.py` | `GEMINI_API_KEY` | Google AI Studio free tier: Flash-Lite and Flash, each its own request-limited pool; resets at midnight `America/Los_Angeles`, between the two editions |
+| Gemini | `providers/gemini.py` | `GEMINI_API_KEY` | Google AI Studio free tier: Flash, two Flash-Lite pools and Gemma 4 31B (`gemma-4-31b-it`, confirmed in Google's Gemini API docs), each its own request-limited pool; resets at midnight `America/Los_Angeles`, between the two editions (each pool still serves two editions) |
 | Groq | `providers/groq.py` | `GROQ_API_KEY` | OpenAI-compatible; each model (gpt-oss-120b, gpt-oss-20b, a Qwen model) is its own token-limited pool; resets 00:00 UTC |
 | Workers AI | `providers/workers_ai.py` | `CF_AI_TOKEN` (Workers AI only) + `CF_ACCOUNT_ID` | Backup for the small calls; about 10,000 neurons/day; resets 00:00 UTC |
 | OpenRouter | `providers/openrouter.py` | `OPENROUTER_API_KEY` | OpenAI-compatible, `https://openrouter.ai/api/v1`. **`:free` models only** (config rejects any other model id). About 20 requests/minute and 50/day (1,000/day only if the account has bought $10+ of credits). Backup writer or reviewer from a different company |
@@ -31,14 +31,48 @@ Exact models, makers and limits are set in `config/providers.yaml` at setup (the
 ## Job-to-pool routing (default chains, `providers.yaml`)
 | Kind of job | Jobs | Pool | Chain |
 |---|---|---|---|
-| Few, large calls | `extract_facts` | request-limited (Gemini) | Flash-Lite → Flash → groq/gpt-oss-120b → openrouter |
-| | `write_story` | request-limited (Gemini) | Flash → Flash-Lite → groq/gpt-oss-120b → openrouter |
-| Many small calls | `new_facts` | token-limited (Groq) | gpt-oss-120b → qwen → Workers AI |
-| | `review_story` | token-limited (Groq) | gpt-oss-120b → qwen → Workers AI → openrouter → gemini/flash-lite |
-| | `group_confirm`, `gate_unsure`, `section_tiebreak` | token-limited (Groq) | gpt-oss-20b → qwen → Workers AI |
-| Weekly | `judge_source` | Gemini leftovers | Flash → Flash-Lite |
+| Few, large calls | `extract_facts` | request-limited (Gemini) | flash-lite-2 → flash-lite → groq/gpt-oss-120b → openrouter |
+| | `write_story` | request-limited (Gemini) | flash → flash-lite → flash-lite-2 → groq/gpt-oss-120b → openrouter |
+| Many small calls | `new_facts` | token-limited (Groq) | gpt-oss-120b → qwen → gemma → Workers AI |
+| | `review_story` | token-limited (Groq) | gpt-oss-120b → qwen → Workers AI → openrouter → gemini/flash-lite-2 |
+| | `group_confirm`, `gate_unsure`, `section_tiebreak` | token-limited (Groq) | gpt-oss-20b → gemma → qwen → Workers AI |
+| Weekly | `judge_source` | Gemini pools the editions barely touch | gemma → flash-lite-2 → flash-lite |
 
 The reviewer must be a **different company** from the writer (FR-AI-02): `review_story` is called with the writer's provider and the writer's maker excluded. Config validation checks that every model in the `write_story` chain has at least one independent model in the `review_story` chain. Every chain falls back down the quality ladder when its pools are exhausted.
+
+## Routing at measured limits
+Limits measured by the owner on 2026-12-05 (RUNBOOK §3). Request-limited pools (Gemini) take few, large calls; token-limited pools (Groq) take many small ones.
+
+| Pool | Limits (rpm / rpd / tpm / tpd) | One edition (x 0.5 share x 0.85 safety) |
+|---|---|---|
+| gemini/flash (3.8 Flash) | 5 / 20 / 250k / none | 8 calls |
+| gemini/flash-lite (3.5) | 15 / 500 / 250k / none | 212 calls |
+| gemini/flash-lite-2 (3.1) | 15 / 500 / 250k / none | 212 calls |
+| gemini/gemma (Gemma 4 31B) | 30 / 14,400 / 16k / none | 6,120 calls |
+| groq gpt-oss-120b, gpt-oss-20b, qwen (each) | 30 / 1,000 / 8k / 200k | 212 calls, 85,000 tokens |
+| workers_ai (llama 3.3 70B) | 300 / none / none / 10,000 neurons | not counted (neurons cannot be turned into calls) |
+| openrouter (nemotron, `:free`) | 20 / 50 / none / none | 21 calls |
+
+Where each job goes and what it needs (worst case, `budget.yaml`; rewrites count with `write_story`):
+
+| Job | Needs (calls / tokens) | Placed on | Minutes at chain rpm / tpm vs step budget |
+|---|---|---|---|
+| `write_story` (+ rewrites) | 46 / 170k | flash 8, flash-lite 38 | 0.5 / 0.2 vs 18 (A7) |
+| `review_story` | 34 / 68k | gpt-oss-120b 34 (qwen takes over at the 8k-per-minute limit) | 0.1 / 4.2 vs 10 (A8) |
+| `extract_facts` | 32 / 96k | flash-lite-2 32 | 0.4 / 0.2 vs 18 (A4) |
+| `new_facts` | 6 / 9k | gpt-oss-120b 6 | 0.0 / 0.3 vs 4 (A5) |
+| `group_confirm` | 6 / 18k | gpt-oss-20b 6 | 0.0 / 0.6 vs 4 (A3) |
+| `gate_unsure` | 4 / 16k | gpt-oss-20b 4 | 0.0 / 0.5 vs 3 (A2) |
+| `section_tiebreak` | 2 / 3k | gpt-oss-20b 2 | 0.0 / 0.1 vs 1 (A6) |
+| `judge_source` (weekly) | 40 / 60k (`steward_weekly`) | gemma 40 | no step budget |
+
+Principles:
+- **Rank order writing (requirement).** Flash has only about 8 calls an edition, so A7 writes in importance order (Trending, then each section by rank, then Forming) and the first stories get Flash.
+- **Extraction starts on the pool writing does not use** (flash-lite-2); 3.8 Flash is never spent on extraction.
+- **Reviews spread over two 8k-per-minute pools** (gpt-oss-120b, then qwen) so they fit A8's time budget. The router skips the writer's provider and maker; the capacity check assumes the worst case, a Google writer, so no Gemini model counts for reviews.
+- **Gemma (16k tokens a minute) only takes small calls** (1,500 to 4,000 tokens each) and the weekly Steward.
+- **The Steward runs after the morning edition on the pool Saturday's evening and Sunday's morning editions shared.** It uses gemma first, which editions barely touch. The capacity check places it on what two full editions leave of each pool.
+- The check places jobs in priority order against one shared remaining pool per model, so a pool several jobs use is counted once. Per-minute pacing sums rpm and tpm over the chain; a missing limit adds nothing.
 
 ## Call path
 1. Load the prompt file for `job` (front matter + template); render with `vars` (sources wrapped per `PROMPTS.md` §0.2).
@@ -50,7 +84,7 @@ The reviewer must be a **different company** from the writer (FR-AI-02): `review
 7. Decode compact response keys to the full fields (`PROMPTS.md` §0.4), then return the output plus `provider` and model slot (recorded by A7, used by A8 to exclude the writer's provider and maker).
 
 ## Ledger
-`quota/ledger.json` (TRD §4.7; T-M2-13 is the one task that changes its schema, and until then the schema, `pipeline/schemas/stores.py` and `tests/test_schemas.py` keep `reset_tz`). One pool per model. Each model has limits `rpm`, `rpd`, `tpm`, `tpd` and (Workers AI) `npd` neurons/day, any of which may be null (no limit), and a `limit_kind` (`requests` or `tokens`). Day windows follow the provider's `resets_at` (a time and an IANA zone). Gemini's falls between the two editions, so each edition starts with a fresh pool; Groq, Workers AI and OpenRouter reset at 00:00 UTC, so both editions of a day share one pool and each may use at most `edition_share` (default 0.5) of it. Written at step end and on exit. If the ledger is missing or corrupt → rebuild with zero usage and conservative limits (half of configured) for the run.
+`quota/ledger.json` (TRD §4.7; T-M2-13 is the one task that changes its schema, and until then the schema, `pipeline/schemas/stores.py` and `tests/test_schemas.py` keep `reset_tz`). One pool per model. Each model has limits `rpm`, `rpd`, `tpm`, `tpd` and (Workers AI) `npd` neurons/day, any of which may be null (no limit), and a `limit_kind` (`requests` or `tokens`). Day windows follow the provider's `resets_at` (a time and an IANA zone). Gemini's falls between the two editions (the evening edition starts on a fresh pool), but the next morning's edition draws on the same pool; Groq, Workers AI and OpenRouter reset at 00:00 UTC, so both editions of a day share one pool. Every pool serves two editions, so each may use at most `edition_share` (at most 0.5, for every provider) of it. Written at step end and on exit. If the ledger is missing or corrupt → rebuild with zero usage and conservative limits (half of configured) for the run.
 
 ## Rules
 - Never send reader data; only source text and story data (FR-AI-05).
@@ -64,6 +98,8 @@ The reviewer must be a **different company** from the writer (FR-AI-02): `review
 ## Tests
 - Each failure type → correct fallback order
 - Writer exclusion enforced
+- Config rejects `edition_share` above 0.5 for any provider, Gemini included
+- `tests/test_capacity.py`: every job's planned use fits its chain at the measured limits, and each step's calls and tokens fit its time budget
 - Ledger reset at Pacific midnight (DST and standard time) and UTC midnight; `edition_share` caps one edition's use of a shared pool
 - Writer independence by provider **and** maker (a model by the writer's maker on another host is skipped)
 - An OpenRouter model id without `:free` is rejected at config load

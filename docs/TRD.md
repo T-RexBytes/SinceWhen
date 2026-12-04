@@ -325,7 +325,7 @@ class Provider(Protocol):
 
 | Provider | Free pool | Auth |
 |---|---|---|
-| Gemini | Flash and Flash-Lite on Google AI Studio | `GEMINI_API_KEY` |
+| Gemini | Flash, two Flash-Lite pools and Gemma on Google AI Studio | `GEMINI_API_KEY` |
 | Groq | Separate model pools for `gpt-oss-120b`, `gpt-oss-20b` and a Qwen model | `GROQ_API_KEY` |
 | Cloudflare Workers AI | About 10,000 neurons/day across the account | `CF_AI_TOKEN`, `CF_ACCOUNT_ID` |
 | OpenRouter | OpenAI-compatible API at `https://openrouter.ai/api/v1`. About 20 RPM and 50 requests/day across free variants, or 1,000/day if the account has already bought $10+ in credits | `OPENROUTER_API_KEY` |
@@ -359,12 +359,12 @@ Request-limited Gemini pools take the few large extraction and writing calls. To
 
 | Job | Ordered model slots |
 |---|---|
-| `gate_unsure`, `group_confirm`, `section_tiebreak` | `groq/gpt-oss-20b` → `groq/qwen` → `workers_ai/main` |
-| `extract_facts` | `gemini/flash-lite` → `gemini/flash` → `groq/gpt-oss-120b` → `openrouter/main` |
-| `new_facts` | `groq/gpt-oss-120b` → `groq/qwen` → `workers_ai/main` |
-| `write_story` | `gemini/flash` → `gemini/flash-lite` → `groq/gpt-oss-120b` → `openrouter/main` |
-| `review_story` | `groq/gpt-oss-120b` → `groq/qwen` → `workers_ai/main` → `openrouter/main` → `gemini/flash-lite` |
-| `judge_source` | `gemini/flash` → `gemini/flash-lite` (Steward uses morning leftovers) |
+| `gate_unsure`, `group_confirm`, `section_tiebreak` | `groq/gpt-oss-20b` → `gemini/gemma` → `groq/qwen` → `workers_ai/main` |
+| `extract_facts` | `gemini/flash-lite-2` → `gemini/flash-lite` → `groq/gpt-oss-120b` → `openrouter/main` |
+| `new_facts` | `groq/gpt-oss-120b` → `groq/qwen` → `gemini/gemma` → `workers_ai/main` |
+| `write_story` | `gemini/flash` → `gemini/flash-lite` → `gemini/flash-lite-2` → `groq/gpt-oss-120b` → `openrouter/main` |
+| `review_story` | `groq/gpt-oss-120b` → `groq/qwen` → `workers_ai/main` → `openrouter/main` → `gemini/flash-lite-2` |
+| `judge_source` | `gemini/gemma` → `gemini/flash-lite-2` → `gemini/flash-lite` (Steward, Sunday 09:00 IST, after the morning edition; its calls count against the pool that Saturday evening and Sunday morning shared, so `budget.yaml` `steward_weekly` is checked against what they leave) |
 
 - **Selection:** try the first available model whose call fits every applicable model, shared account and edition limit. When a chain is exhausted, follow the job's fallback and the quality ladder.
 - **Writer independence (FR-AI-02):** exclude both the provider recorded in the draft's `ai_provider` and the maker of its actual writer model. A7 carries the writer model slot in draft state so A8 can apply exclusions, including after a rewrite or resume. Apply both exclusions to every draft in a batch. If writer provenance is missing, A8 skips the review and logs it; the draft stays eligible to print because its rules already passed (`docs/blocks/a8-auditor.md`, AI second review).
@@ -374,8 +374,8 @@ Request-limited Gemini pools take the few large extraction and writing calls. To
 ### 6.5 Quota Ledger
 - Track attempts, usage and rate-limit headers per model, and enforce any provider-wide limits alongside per-model limits. Write the ledger at step end and on exit. Count retries and repair calls against the applicable quotas.
 - `limits` holds `rpm`/`rpd` (requests), `tpm`/`tpd` (tokens) and optional `npd` (neurons/day). A null dimension has no configured limit. Zero placeholders and unnamed models leave the configured pool unavailable. `limit_kind: requests` requires `rpd`. `limit_kind: tokens` requires `tpd` or `npd`.
-- `resets_at: {time, tz}` is a quoted local `HH:MM` and IANA zone. Gemini resets at midnight `America/Los_Angeles` (12:30 or 13:30 IST), between editions. Groq and Workers AI reset at 00:00 UTC (05:30 IST), so both builds share a window. The OpenRouter reset is configured provisionally at 00:00 UTC. The owner confirms limits and reset windows at setup.
-- `edition_share` limits each build to a fraction of the daily pool, rounded down per applicable unit and further limited by actual remaining capacity. Default 0.5 for shared pools, including the UTC defaults. A fresh window for each build allows Gemini's 1.0. Resume continues debiting the same edition allowance.
+- `resets_at: {time, tz}` is a quoted local `HH:MM` and IANA zone. Gemini resets at midnight `America/Los_Angeles` (12:30 or 13:30 IST), between editions: the evening edition starts on a fresh pool, but the next morning's edition draws on the same one. Groq and Workers AI reset at 00:00 UTC (05:30 IST), so both builds share a window. The OpenRouter reset is configured provisionally at 00:00 UTC. The owner confirms limits and reset windows at setup.
+- `edition_share` limits each build to a fraction of the daily pool, rounded down per applicable unit and further limited by actual remaining capacity. Every provider resets once a day, so every pool serves two consecutive editions: the share is at most 0.5 for all providers, Gemini included (config validation rejects more). `tests/test_capacity.py` proves each job's planned use fits the chains at the measured limits. Resume continues debiting the same edition allowance.
 - Runtime limits start from measured config and use rate-limit headers when present. The M2 ledger task owns persisting neuron usage and edition accounting, including any necessary versioned store changes to §4.7.
 
 ### 6.6 Quality ladder selection
@@ -483,8 +483,8 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 |---|---|
 | `schedule.yaml` | `timezone: Asia/Kolkata`; `editions: {morning: {start: "06:30", cutoff: "07:45", release: "08:00"}, evening: {start: "17:30", cutoff: "18:45", release: "19:00"}}`; `steward: {day: sun, time: "09:00"}`; `watchdog_offset_min: -10`; `retention_days: 7` |
 | `sections.yaml` | ordered sections with titles and rule keywords (Tech vs Industry and the others, A6); `trending_size: 5`; `section_cap: 8`; `forming_cap: 5`; `important_top_n: 3`; scoring weights and `recency_hours: 24` (§7.7) |
-| `providers.yaml` | providers (base URL, secret names, `resets_at`, `edition_share`); models (provider name, maker, `limit_kind`, per-model limits); chains per job (§6.4–6.5). Model names and limits are placeholders until the owner measures them (RUNBOOK §3, T-M0-08) |
-| `budget.yaml` | step timings and margin (§5.2); fallback start; exact and batching edition caps; per-job estimates; ladder settings; paragraph and fact caps; paragraph-dedupe, near-duplicate and batching switches (§6.6–6.8) |
+| `providers.yaml` | providers (base URL, secret names, `resets_at`, `edition_share`); models (provider name, maker, `limit_kind`, per-model limits); chains per job (§6.4–6.5). Limits were measured by the owner on 2026-12-05 (RUNBOOK §3, T-M0-08) |
+| `budget.yaml` | step timings and margin (§5.2); fallback start; exact and batching edition caps; per-job estimates; the weekly Steward's use (`steward_weekly`); ladder settings; paragraph and fact caps; paragraph-dedupe, near-duplicate and batching switches (§6.6–6.8) |
 | `grouping.yaml` | similarity thresholds, time window, max cluster span (A3); republished-copy similarity and wire credit lines with their owner groups (§7.2; each owner group must be in `seed_sources.yaml`); Story Memory match (A5) |
 | `models.yaml` | local models (§1.1): embedding model, its pinned revision, vector size, batch size and rounding; spaCy model and version; entity labels; PyTorch threads and seed |
 | `exclusions.yaml` | URL patterns, labels, listicle patterns, clickbait phrases; `unsure_batch_size: 25` (items per `gate_unsure` call, at most 25); `max_unsure_per_run: 100` (unsure items sent per run, the rest dropped as `unsure_over_cap`) |

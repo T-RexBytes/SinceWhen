@@ -1,11 +1,8 @@
 # AI providers, models and the chain of models for each job (AR §6, TRD §6, docs/blocks/ai-layer.md).
 #
-# PLACEHOLDERS: the owner fills this in at setup (RUNBOOK §3, task T-M0-08):
-#   - each model's `name` (and `maker` where it is null): the strongest model of that kind on
-#     the provider's free tier at the time;
-#   - each model's `limits`: measured from the provider's console.
-# Until then every model has `name: null` and zero limits, so the router treats it as
-# unavailable and stories use the plain fallback text (FR-AI-04). Nothing here is a real limit.
+# Limits below were measured by the owner in the provider consoles on 2026-12-05 (RUNBOOK §3,
+# T-M0-08). Recheck them when a provider changes its free tier: AI Studio "Rate limit" page,
+# Groq console Settings -> Limits.
 #
 # Free tiers only: no provider here may need a card. OpenRouter also serves paid models, so its
 # model names must end in ":free" (checked when this file loads).
@@ -15,23 +12,25 @@
 # Base URLs are the providers' OpenAI-compatible endpoints; check them at setup.
 #
 # `resets_at`: the clock time and IANA zone at which the provider's daily limits reset.
-#   Gemini resets at midnight America/Los_Angeles (13:30 IST; 12:30 IST in US summer time),
-#   between the 08:00 and 19:00 editions, so each edition starts with a fresh pool.
-#   Groq, Workers AI and OpenRouter reset at 00:00 UTC (05:30 IST), before the morning build,
-#   so both editions of a day share one pool.
+#   Gemini resets at midnight America/Los_Angeles (13:30 IST; 12:30 IST in US summer time).
+#   That falls between the 08:00 and 19:00 editions, so the evening edition starts on a fresh
+#   pool, but the NEXT morning edition draws on that same pool, so every Gemini pool still
+#   serves two editions. Groq, Workers AI and OpenRouter reset at 00:00 UTC (05:30 IST), before
+#   the morning build, so both editions of a day share one pool.
 # `edition_share`: the fraction of each model's daily pool one edition may use (TRD §6.5).
-#   A pool both editions share may give each at most 0.5 (checked against schedule.yaml).
+#   Every provider resets once a day, so every pool serves two consecutive editions and the
+#   share is at most 0.5 for all of them (checked when this file loads).
 
 providers:
   gemini:
     base_url: https://generativelanguage.googleapis.com/v1beta/openai/
     secrets: [GEMINI_API_KEY]
     resets_at: {time: "00:00", tz: America/Los_Angeles}
-    edition_share: 1.0
+    edition_share: 0.5
   groq:
     base_url: https://api.groq.com/openai/v1
     secrets: [GROQ_API_KEY]
-    resets_at: {time: "00:00", tz: UTC}
+    resets_at: {time: "00:00", tz: UTC}   # assumed; not shown in the console
     edition_share: 0.5
   workers_ai:
     base_url: https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai/v1
@@ -55,55 +54,78 @@ providers:
 # `maker`: the company that made the model, not the host. A review never uses the writer's
 #   provider or the writer's maker (FR-AI-02, TRD §6.4).
 models:
+  # Gemini (AI Studio, per project). No daily token cap is shown, so tpd is null.
+  # The names are the ids of the console's model labels; recheck them if a call returns 404.
   gemini/flash:
-    name: null   # SET AT SETUP: Gemini Flash on the AI Studio free tier
+    name: gemini-3.8-flash
     maker: google
     limit_kind: requests
-    limits: {rpm: 0, rpd: 0, tpm: 0, tpd: 0}
+    limits: {rpm: 5, rpd: 20, tpm: 250000, tpd: null}
   gemini/flash-lite:
-    name: null   # SET AT SETUP: Gemini Flash-Lite on the AI Studio free tier
+    name: gemini-3.5-flash-lite
     maker: google
     limit_kind: requests
-    limits: {rpm: 0, rpd: 0, tpm: 0, tpd: 0}
+    limits: {rpm: 15, rpd: 500, tpm: 250000, tpd: null}
+  # A separate pool from gemini/flash-lite.
+  gemini/flash-lite-2:
+    name: gemini-3.1-flash-lite
+    maker: google
+    limit_kind: requests
+    limits: {rpm: 15, rpd: 500, tpm: 250000, tpd: null}
+  # Gemma 4 31B, id confirmed in Google's Gemini API docs (ai.google.dev, Gemma 4 overview).
+  # Small tpm (16,000): only for small calls. Thinking is on by default, so keep calls small.
+  gemini/gemma:
+    name: gemma-4-31b-it
+    maker: google
+    limit_kind: requests
+    limits: {rpm: 30, rpd: 14400, tpm: 16000, tpd: null}
+  # Groq (console Settings -> Limits).
   groq/gpt-oss-120b:
-    name: null   # SET AT SETUP
+    name: openai/gpt-oss-120b
     maker: openai
     limit_kind: tokens
-    limits: {rpm: 0, rpd: 0, tpm: 0, tpd: 0}
+    limits: {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000}
   groq/gpt-oss-20b:
-    name: null   # SET AT SETUP
+    name: openai/gpt-oss-20b
     maker: openai
     limit_kind: tokens
-    limits: {rpm: 0, rpd: 0, tpm: 0, tpd: 0}
+    limits: {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000}
   groq/qwen:
-    name: null   # SET AT SETUP: a Qwen model on Groq's free plan
+    name: qwen/qwen3.8-27b   # preview model: Groq may remove it; then the chains skip to the next
     maker: alibaba
     limit_kind: tokens
-    limits: {rpm: 0, rpd: 0, tpm: 0, tpd: 0}
+    limits: {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000}
   workers_ai/main:
-    name: null   # SET AT SETUP, with its maker
-    maker: null
+    name: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    maker: meta
     limit_kind: tokens
-    limits: {rpm: 0, rpd: null, tpm: null, tpd: null, npd: 0}   # about 10,000 neurons a day
+    limits: {rpm: 300, rpd: null, tpm: null, tpd: null, npd: 10000}
   openrouter/main:
-    name: null   # SET AT SETUP, with its maker: must end in ":free"
-    maker: null
+    name: nvidia/nemotron-3-ultra-550b-a55b:free
+    maker: nvidia
     limit_kind: requests
-    limits: {rpm: 0, rpd: 0, tpm: null, tpd: null}
+    limits: {rpm: 20, rpd: 50, tpm: null, tpd: null}
 
 # First model with capacity wins; on failure or an exhausted pool the next one is tried, and
 # when the whole chain is out, the quality ladder steps down (FR-AI-01, FR-AI-03).
-# Few, large calls go to request-limited pools (Gemini); many small calls go to
-# token-limited pools (Groq), with Workers AI as backup (TRD §6.4).
+# Request-limited pools (Gemini) take few, large calls; token-limited pools (Groq) take many
+# small ones (TRD §6.4). The per-edition capacity check (tests/test_capacity.py) proves that
+# every job's expected use fits these chains at the measured limits.
 chains:
-  gate_unsure: [groq/gpt-oss-20b, groq/qwen, workers_ai/main]
-  group_confirm: [groq/gpt-oss-20b, groq/qwen, workers_ai/main]
-  extract_facts: [gemini/flash-lite, gemini/flash, groq/gpt-oss-120b, openrouter/main]
-  new_facts: [groq/gpt-oss-120b, groq/qwen, workers_ai/main]
-  section_tiebreak: [groq/gpt-oss-20b, groq/qwen, workers_ai/main]
-  write_story: [gemini/flash, gemini/flash-lite, groq/gpt-oss-120b, openrouter/main]
-  # Never the writer's provider or maker (FR-AI-02): the router skips those models.
-  review_story: [groq/gpt-oss-120b, groq/qwen, workers_ai/main, openrouter/main, gemini/flash-lite]
-  # Steward, weekly, on leftover Gemini quota before the Gemini reset (AR §7.2). Gemini only:
-  # the UTC pools are split between the two editions, so the Steward never takes from them.
-  judge_source: [gemini/flash, gemini/flash-lite]
+  # Small jobs: gemma's 16,000 tokens a minute fits their 1,500-4,000 token calls.
+  gate_unsure: [groq/gpt-oss-20b, gemini/gemma, groq/qwen, workers_ai/main]
+  group_confirm: [groq/gpt-oss-20b, gemini/gemma, groq/qwen, workers_ai/main]
+  section_tiebreak: [groq/gpt-oss-20b, gemini/gemma, groq/qwen, workers_ai/main]
+  # Starts on the Gemini pool that writing does not use first; never spends 3.8 Flash.
+  extract_facts: [gemini/flash-lite-2, gemini/flash-lite, groq/gpt-oss-120b, openrouter/main]
+  new_facts: [groq/gpt-oss-120b, groq/qwen, gemini/gemma, workers_ai/main]
+  # 3.8 Flash has about 8 calls per edition, so A7 writes the most important stories first.
+  write_story: [gemini/flash, gemini/flash-lite, gemini/flash-lite-2, groq/gpt-oss-120b, openrouter/main]
+  # Never the writer's provider or maker (FR-AI-02): the router skips those models. When
+  # 120b's per-minute tokens run out the next pool (qwen) takes over.
+  review_story: [groq/gpt-oss-120b, groq/qwen, workers_ai/main, openrouter/main, gemini/flash-lite-2]
+  # Steward, weekly, Sunday 09:00 IST: after the morning edition and before the Gemini reset,
+  # so its calls come out of the pool that Saturday's evening and Sunday's morning editions
+  # share. It uses the pools the editions barely touch, and budget.yaml `steward_weekly` is
+  # checked against what they leave (tests/test_capacity.py).
+  judge_source: [gemini/gemma, gemini/flash-lite-2, gemini/flash-lite]

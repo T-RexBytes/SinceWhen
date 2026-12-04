@@ -87,7 +87,7 @@ flowchart TD
 | **GitHub** (public repo) | Code, workflows, stores, snapshots, mirror site | Actions is free on standard runners in public repos. In public repos, scheduled workflows switch off after 60 days with no activity, so GitHub's own scheduler is only the backup trigger here. |
 | **Cloudflare Workers** | Primary trigger | Free plan: 100,000 requests a day, 10 ms CPU per run, and 5 cron triggers per account. This design uses 3 (one cron string can hold several times). |
 | **Cloudflare Pages** | Main site host | Static files only, free subdomain `*.pages.dev` |
-| **Google Gemini API** (AI Studio free tier: Flash-Lite and Flash) | Extraction and writing: few, large calls | Limited by requests a day. Daily quotas reset at midnight Pacific time, which matters for scheduling (§7.2). |
+| **Google Gemini API** (AI Studio free tier: Flash, two Flash-Lite pools and Gemma) | Extraction and writing: few, large calls | Limited by requests a day. Daily quotas reset at midnight Pacific time, between the two editions (§7.2); each pool still serves two editions. |
 | **Groq** | Many small calls: second review, new-fact checks, grouping, tie-breaks | Free plan needs no card; going over a limit returns a 429 error, not a charge. Each model (gpt-oss-120b, gpt-oss-20b, a Qwen model) has its own pool, limited by tokens a day. Resets at 00:00 UTC. |
 | **Cloudflare Workers AI** | Backup for the small calls | About 10,000 neurons a day on the free plan. Resets at 00:00 UTC. |
 | **OpenRouter** (`:free` models only) | Backup writer or reviewer from a different company | OpenAI-compatible API at `https://openrouter.ai/api/v1`. About 20 requests a minute and 50 a day; 1,000 a day only if the account has bought $10 or more of credits (not assumed). Never a paid model: config rejects any model id that does not end in `:free`. |
@@ -204,7 +204,7 @@ Everything that might need tuning lives in config, not code.
 | Source Steward | Sun 9:00 AM | Sun 03:30 | Worker → dispatch `steward.yml` | GitHub schedule Sun 03:45 |
 | Weekly snapshot | Sun 9:45 AM | Sun 04:15 | GitHub schedule | Next run |
 
-The Steward runs Sunday 9:00 AM. That's after the morning release and before the Gemini quota reset (§7.2), so it uses leftover quota and never takes from an edition.
+The Steward runs Sunday 9:00 AM. That's after the morning release and before the Gemini quota reset (§7.2), so it draws on the pool that Saturday's evening and Sunday's morning editions shared, using the pools they barely touch (Gemma first); the capacity test keeps room for it.
 
 ### 4.2 Trigger Worker
 - **3 cron strings:** `0 1,12 * * *` (builds), `20 2,13 * * *` (watchdog), `30 3 * * 0` (Steward).
@@ -263,14 +263,14 @@ Few, large calls go to **request-limited** pools (Gemini). Many small calls go t
 
 | AI job | Block | Primary | Backups, in order | Why |
 |---|---|---|---|---|
-| Unsure-item check | A2 | Groq gpt-oss-20b | Groq Qwen → Workers AI | Many small yes/no calls |
-| Group confirm/split | A3 | Groq gpt-oss-20b | Groq Qwen → Workers AI | Short, many |
-| Fact extraction | A4 | Gemini Flash-Lite | Gemini Flash → Groq gpt-oss-120b → OpenRouter | Few, large, long context |
-| "Real new facts?" | A5 | Groq gpt-oss-120b | Groq Qwen → Workers AI | Many small judgements |
-| Section tie-break | A6 | Groq gpt-oss-20b | Groq Qwen → Workers AI | Tiny |
-| Writing | A7 | Gemini Flash | Gemini Flash-Lite → Groq gpt-oss-120b → OpenRouter | Few, large; best free writing quality |
-| Second review | A8 | Groq gpt-oss-120b | Groq Qwen → Workers AI → OpenRouter → Gemini Flash-Lite | Many small; **never the company that wrote the story** |
-| Source judging | Steward | Gemini Flash | Gemini Flash-Lite | Weekly, off the critical path, on leftover Gemini quota |
+| Unsure-item check | A2 | Groq gpt-oss-20b | Gemma → Groq Qwen → Workers AI | Many small yes/no calls |
+| Group confirm/split | A3 | Groq gpt-oss-20b | Gemma → Groq Qwen → Workers AI | Short, many |
+| Fact extraction | A4 | Gemini 3.1 Flash-Lite | Gemini 3.5 Flash-Lite → Groq gpt-oss-120b → OpenRouter | Few, large, long context; leaves Flash to writing |
+| "Real new facts?" | A5 | Groq gpt-oss-120b | Groq Qwen → Gemma → Workers AI | Many small judgements |
+| Section tie-break | A6 | Groq gpt-oss-20b | Gemma → Groq Qwen → Workers AI | Tiny |
+| Writing | A7 | Gemini 3.8 Flash | Gemini 3.5 Flash-Lite → Gemini 3.1 Flash-Lite → Groq gpt-oss-120b → OpenRouter | Few, large; best free writing quality; Flash has about 8 calls an edition, so it writes the most important stories |
+| Second review | A8 | Groq gpt-oss-120b | Groq Qwen → Workers AI → OpenRouter → Gemini 3.1 Flash-Lite | Many small; **never the company that wrote the story** |
+| Source judging | Steward | Gemma 4 31B | Gemini 3.1 Flash-Lite → 3.5 Flash-Lite | Weekly, off the critical path, on the pools the editions barely touch |
 
 **Writer independence.** The reviewer must come from a different company from the writer: the router skips both the writer's provider and any model made by the writer's maker (for example an OpenAI model hosted by Groq or OpenRouter). Each model's `maker` is set in `providers.yaml`, and config validation checks that every possible writer has an independent reviewer in the chain.
 
@@ -285,8 +285,8 @@ When every pool in a chain is out, the quality ladder steps down (§5.4). Exact 
 ### 6.4 Quota Ledger
 - `quota/ledger.json` tracks, per model pool: requests, tokens and (Workers AI) neurons used in the current window, the window start, and the last 429 seen.
 - Each model's limits can be per minute and per day: requests (`rpm`, `rpd`), tokens (`tpm`, `tpd`) and neurons (`npd`). `limit_kind` says which daily limit runs out first: `requests` pools take few large calls, `tokens` pools take many small ones.
-- **Reset windows:** each provider has `resets_at` (a clock time and an IANA zone). Gemini resets at midnight `America/Los_Angeles`, between the 08:00 and 19:00 editions, so each edition has a fresh Gemini pool. Groq, Workers AI and OpenRouter reset at 00:00 UTC (05:30 IST), before the morning build, so both editions of a day share one pool.
-- **`edition_share`:** the fraction of a daily pool one edition may use. It is 0.5 for pools both editions share, so the morning edition cannot starve the evening one, and up to 1.0 for a pool each edition gets afresh (Gemini). Config validation rejects a share above 0.5 for a shared pool.
+- **Reset windows:** each provider has `resets_at` (a clock time and an IANA zone). Gemini resets at midnight `America/Los_Angeles`, between the 08:00 and 19:00 editions. That reset is useful (the evening edition starts on a fresh pool), but the next morning's edition draws on the same pool, so every Gemini pool still serves two editions. Groq, Workers AI and OpenRouter reset at 00:00 UTC (05:30 IST), before the morning build, so both editions of a day share one pool.
+- **`edition_share`:** the fraction of a daily pool one edition may use. Every provider resets once a day, so every pool serves two consecutive editions and the share is at most 0.5 for all of them, so one edition cannot starve the next. Config validation rejects a share above 0.5.
 - **Before each call**, the router picks the first model in the chain whose pool has enough remaining quota and edition share. **After each call**, it records usage, preferring the provider's own rate-limit headers.
 - **Pacing:** calls are spaced to stay under each model's per-minute limit, which is easy with about 130 calls spread over the build window. OpenRouter's free allowance (about 20 a minute, 50 a day) is small, so it is a backup only.
 - Limits start from values measured at setup (§17) and correct themselves when a provider reports different numbers.
@@ -316,9 +316,9 @@ That's about 260 calls and 760,000 tokens a day for two editions, spread over fo
 
 ### 7.2 Scheduling around quota resets
 - Gemini's daily quotas reset at **midnight Pacific**, which is **1:30 PM IST** (12:30 PM during US daylight saving).
-- That reset falls **between the morning and evening builds**, so **each edition gets a fresh daily Gemini quota.** This is the single biggest free quality boost in the design.
+- That reset falls **between the morning and evening builds**, so the evening edition starts on a fresh Gemini quota. The next morning's edition draws on the same quota, so each edition may use at most half of it (`edition_share` 0.5). Measured limits and the per-edition capacity table are in `docs/blocks/ai-layer.md` ("Routing at measured limits").
 - Groq, Workers AI and OpenRouter reset at **00:00 UTC (5:30 AM IST)**, before the morning build, so both editions of a day draw on one pool. Each edition may use at most half of it (`edition_share`, §6.4).
-- The Steward runs Sunday 9:00 AM, before the Gemini reset, so it only uses morning leftovers of Gemini quota.
+- The Steward runs Sunday 9:00 AM, after the morning edition and before the Gemini reset, so its calls come out of the pool that Saturday's evening and Sunday's morning editions shared. It uses the pools they barely touch (Gemma first), and the capacity test checks that `steward_weekly` in `budget.yaml` still fits.
 
 ### 7.3 Free quality that uses no AI quota
 These run **on the GitHub runner itself**, so they cost nothing and have no limits:
@@ -402,7 +402,7 @@ Every agent: reads its input checkpoint → does its job → writes its output c
 - **Output:** ordered layout → checkpoint `a6`.
 
 ### 8.7 A7 Writer (PF §6.7)
-- **Module:** `a7_writer.py`. **AI:** Gemini Flash first (chain in §6.2).
+- **Module:** `a7_writer.py`. **AI:** Gemini 3.8 Flash first (chain in §6.2).
 - **Input per story:** evidence items' relevant paragraphs, labelled facts, earlier timeline (updates only). Discovery items are never sent.
 - **One call → one schema:** headline, 3 bullets, brief (what / why / numbers / confirmed vs claimed / timeline), one source line per evidence source.
 - **Order:** Trending first, then each section by rank, then Forming. The best quota goes to the most important stories.
