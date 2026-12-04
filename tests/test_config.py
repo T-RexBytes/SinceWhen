@@ -100,6 +100,12 @@ def test_unset_models_are_listed() -> None:
     assert providers.unconfigured_models == sorted(unset)
 
 
+def test_store_bounds_match_trd() -> None:
+    stores = load_config().stores
+    assert stores.registry_min_sources == 10
+    assert stores.edition_max_bytes == 2_000_000
+
+
 def test_company_blogs_are_discovery() -> None:
     seeds = load_config().seed_sources.sources
     assert all(s.role == "discovery" for s in seeds if s.category == "company_blog")
@@ -246,6 +252,7 @@ INVALID_CASES = [
         ["editions", "before the evening build"],
     ),
     ("schedule.yaml", set_(("timezone",), "Mars/Olympus"), ["timezone", "unknown time zone"]),
+    ("schedule.yaml", set_(("timezone",), "UTC"), ["timezone must be 'Asia/Kolkata'", "TRD §3.2"]),
     ("schedule.yaml", set_(("watchdog_offset_min",), 5), ["watchdog_offset_min", "less than 0"]),
     ("schedule.yaml", set_(("watchdog_offset_min",), -20), ["watchdog", "before the build cutoff"]),
     ("schedule.yaml", set_(("steward", "time"), "07:00"), ["steward.time", "FR-SCH-05"]),
@@ -522,6 +529,11 @@ CROSS_FILE_CASES = [
         "sections.yaml",
         set_(("section_cap",), 5),
         ["short_brief_from_rank must not exceed section_cap"],
+    ),
+    (
+        "stores.yaml",
+        set_(("registry_min_sources",), 10_000),
+        ["registry_min_sources (10000) exceeds", "seed_sources.yaml"],
     ),
 ]
 
