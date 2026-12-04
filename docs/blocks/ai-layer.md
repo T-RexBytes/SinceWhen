@@ -4,7 +4,7 @@
 |---|---|
 | **Kind** | Shared service |
 | **Implements** | FR-AI-01, FR-AI-02, FR-AI-05, FR-AI-06, SEC-09 |
-| **Refs** | PF §11 · AR §6, §7 · TRD §6 (§6.7 exact savings, §6.8 switches) · `PROMPTS.md` |
+| **Refs** | PF §11 · AR §6, §7 · TRD §6 (§6.7 savings, §6.8 switches) · `PROMPTS.md` |
 | **Code** | `pipeline/ai/` |
 | **Tasks** | T-M0-08, T-M2-01 … T-M2-05, T-M2-13, T-M2-14, T-M2-18, T-M2-19 |
 
@@ -50,7 +50,7 @@ The reviewer must be a **different company** from the writer (FR-AI-02): `review
 7. Decode compact response keys to the full fields (`PROMPTS.md` §0.4), then return the output plus `provider` and model slot (recorded by A7, used by A8 to exclude the writer's provider and maker).
 
 ## Ledger
-`quota/ledger.json` (TRD §4.7). One pool per model. Each model has limits `rpm`, `rpd`, `tpm`, `tpd` and (Workers AI) `npd` neurons/day, any of which may be null (no limit), and a `limit_kind` (`requests` or `tokens`). Day windows follow the provider's `resets_at` (a time and an IANA zone). Gemini's falls between the two editions, so each edition starts with a fresh pool; Groq, Workers AI and OpenRouter reset at 00:00 UTC, so both editions of a day share one pool and each may use at most `edition_share` (default 0.5) of it. Written at step end and on exit. If the ledger is missing or corrupt → rebuild with zero usage and conservative limits (half of configured) for the run.
+`quota/ledger.json` (TRD §4.7; T-M2-13 is the one task that changes its schema, and until then the schema, `pipeline/schemas/stores.py` and `tests/test_schemas.py` keep `reset_tz`). One pool per model. Each model has limits `rpm`, `rpd`, `tpm`, `tpd` and (Workers AI) `npd` neurons/day, any of which may be null (no limit), and a `limit_kind` (`requests` or `tokens`). Day windows follow the provider's `resets_at` (a time and an IANA zone). Gemini's falls between the two editions, so each edition starts with a fresh pool; Groq, Workers AI and OpenRouter reset at 00:00 UTC, so both editions of a day share one pool and each may use at most `edition_share` (default 0.5) of it. Written at step end and on exit. If the ledger is missing or corrupt → rebuild with zero usage and conservative limits (half of configured) for the run.
 
 ## Rules
 - Never send reader data; only source text and story data (FR-AI-05).
@@ -70,8 +70,9 @@ The reviewer must be a **different company** from the writer (FR-AI-02): `review
 - Pacing keeps calls under RPM in a burst test
 - Prompt-injection fixture leaves output unchanged
 
-## Efficiency (output identical or evaluated)
-- **Exact savings** (TRD §6.7), always on: skip unchanged repeats (A4/A5), rule match before `new_facts` (A5), paragraph dedupe before `extract_facts` (A4), rules before `review_story` (A8), select-then-enrich (A4/A6), compact outputs (prompts). They live in the agent blocks; this block supplies the compact-output decoding.
+## Efficiency (exact or evaluated)
+- **Exact savings** (TRD §6.7 items 1, 2, 5, 6), always on: skip unchanged repeats (A4/A5), rule match before `new_facts` (A5), select-then-enrich (A4/A6), compact outputs (prompts).
+- **Evaluated savings** (TRD §6.7 items 3, 4): paragraph dedupe before `extract_facts` (A4, switch `paragraph_dedupe.enabled`, default on) and rules before `review_story` (A8). Bar and layout identical; text quality must be validated by the eval harness. They live in the agent blocks; this block supplies the compact-output decoding.
 - **Batching switches** (TRD §6.8), off by default: batched `review_story` (3–4 drafts per call, reviewer company differs from every writer in the batch), batched `section_tiebreak` and leftover `new_facts`, shorter writer context (~900 tokens). Each needs router support for multi-item calls.
 - **Eval harness** (T-M2-18): about 30 fixed fixture stories run with `FakeProvider` and recorded responses. Metrics: Auditor pass rate, zero unsupported names or numbers, reviewer approval rate, headline checks. A switch may be turned on only when it scores at or above the baseline.
 

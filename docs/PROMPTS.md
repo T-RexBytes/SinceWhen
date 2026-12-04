@@ -191,7 +191,7 @@ For each fact:
 - "attributed_to": if the source presents it as someone's statement ("the company said", "according to officials"), name who. Otherwise null.
 
 If two sources give different numbers for the same thing, list it as ONE fact and include both sources with their own quotes.
-List at most 12 facts, most important first. Skip opinions, predictions and background that is not about this event.
+List at most {{max_facts_per_story}} facts, most important first. Skip opinions, predictions and background that is not about this event.
 ```
 
 **User template**
@@ -205,7 +205,7 @@ Event: {{event}}
 ```
 Identical paragraphs across sources (wire copies, press releases) are sent once, under the first source that has them; `also_in` lists the other sources that carry the same text. The AI may quote the paragraph once. After the call, the rules match each quote back to every source in `also_in` as well as the source it was given under, so labels and independence are unchanged (TRD §6.7 item 3, A4 Part 2).
 
-**Rules after:** each quote must appear verbatim in its source text (whitespace-normalised); the rules also look for it in each source named in `also_in`, and every source where it is found counts as stating the fact; facts whose quotes don't match are discarded (FR-BAR-07); numbers are parsed by `numbers.py`; labels are assigned by rules.
+**Rules after:** A4 first truncates the list to `max_facts_per_story` (`budget.yaml`, 12 by default; the prompt gets the same number, so config is the only place it is set). The bound that decides which stories are extracted at all (TRD §6.7 item 5) relies on this truncation. Then each quote must appear verbatim in its source text (whitespace-normalised); the rules also look for it in each source named in `also_in`, and every source where it is found counts as stating the fact; facts whose quotes don't match are discarded (FR-BAR-07); numbers are parsed by `numbers.py`; labels are assigned by rules.
 
 ---
 

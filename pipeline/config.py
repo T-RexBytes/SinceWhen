@@ -405,8 +405,11 @@ class ProvidersConfig(StrictModel):
         if len({_provider_of(key) for key in self.chains.review_story}) < 2:
             raise ValueError("chains.review_story must include at least two providers (FR-AI-02)")
         # ...and never a model by the writer's maker: every possible writer must leave at
-        # least one reviewer from a different company (TRD §6.4).
+        # least one reviewer from a different company (TRD §6.4). A writer with no maker is
+        # not chosen yet (a named model must have one), so it is never called and not checked.
         for writer in self.chains.write_story:
+            if self.models[writer].maker is None:
+                continue
             if not any(self.independent(writer, r) for r in self.chains.review_story):
                 raise ValueError(
                     f"chains.review_story has no model independent of writer {writer!r} "
@@ -415,11 +418,19 @@ class ProvidersConfig(StrictModel):
         return self
 
     def independent(self, writer: str, reviewer: str) -> bool:
-        """True if `reviewer` may review a draft by `writer`: other provider, other maker."""
+        """True if `reviewer` may review a draft by `writer`: other provider, other maker.
+
+        Conservative: if either maker is unknown (null), independence cannot be shown, so False.
+        """
         if _provider_of(writer) == _provider_of(reviewer):
             return False
-        makers = self.models[writer].maker, self.models[reviewer].maker
-        return None in makers or makers[0] != makers[1]
+        writer_maker = self.models[writer].maker
+        reviewer_maker = self.models[reviewer].maker
+        return (
+            writer_maker is not None
+            and reviewer_maker is not None
+            and writer_maker != reviewer_maker
+        )
 
     @property
     def unconfigured_models(self) -> list[str]:
@@ -481,10 +492,21 @@ class Ladder(StrictModel):
     short_brief_from_rank: PositiveInt
 
 
+class ParagraphDedupe(StrictModel):
+    """A4 removal of identical or normalised-identical paragraphs before `extract_facts`
+    (TRD §6.7 item 3).
+
+    On by default. It keeps the bar and layout identical but changes what the model sees, so
+    the M2 eval harness (T-M2-18) must confirm text quality; turn it off if it does not.
+    """
+
+    enabled: bool
+
+
 class NearDuplicateParagraphs(StrictModel):
     """Optional A4 dedupe of near-identical paragraphs by local embeddings (TRD §6.7 item 3).
 
-    Off by default: adopted only after the eval harness shows no change in output.
+    Off by default: adopted only after the eval harness shows no loss of text quality.
     """
 
     enabled: bool
@@ -516,9 +538,12 @@ class BudgetConfig(StrictModel):
     job_estimates: JobEstimates
     ladder: Ladder
     paragraph_token_budget: PositiveInt
-    # Most facts one `extract_facts` call returns; also the upper bound of a story's
-    # `confirmed_facts` when A4 selects which stories can still be shown (TRD §6.7 item 5).
-    max_facts_per_story: PositiveInt
+    # Most facts A4 keeps from one `extract_facts` call (A4 truncates the output to this many,
+    # and the prompt asks for no more). It is also what makes the upper bound of a story's
+    # `confirmed_facts` sound when A4 selects which stories can still be shown (TRD §6.7
+    # item 5). The cap keeps the answer inside the job's 1,500 output tokens (PROMPTS.md).
+    max_facts_per_story: Annotated[int, Field(ge=1, le=25)]
+    paragraph_dedupe: ParagraphDedupe
     near_duplicate_paragraphs: NearDuplicateParagraphs
     batching: Batching
 
