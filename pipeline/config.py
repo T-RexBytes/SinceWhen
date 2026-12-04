@@ -533,9 +533,13 @@ class BannedWordsConfig(StrictModel):
 class AliasesConfig(StrictModel):
     # Canonical name -> other names for the same entity.
     aliases: dict[Text, Annotated[list[Text], Field(min_length=1)]]
+    # Capitalised words that are not entity names (articles, months, ...): rules/entities.py
+    # ignores them when it picks key entities out of capitalised tokens.
+    stop_words: list[Text]
 
     @model_validator(mode="after")
     def _unambiguous(self) -> Self:
+        _require_unique(self.stop_words, "stop_words")
         owner: dict[str, str] = {}
         for canonical in self.aliases:
             key = canonical.casefold()

@@ -397,6 +397,7 @@ INVALID_CASES = [
     ),
     ("aliases.yaml", set_(("aliases", "amazon web services"), ["Amazon AWS"]), ["listed twice"]),
     ("aliases.yaml", set_(("aliases", "Meta"), []), ["aliases.Meta"]),
+    ("aliases.yaml", append(("stop_words",), "the"), ["stop_words", "more than once"]),
     (
         "limits.yaml",
         set_(("headline", "words", "min"), 20),
