@@ -4,7 +4,7 @@ Everything needed to build, run and maintain **Since When**: a free, fully autom
 
 This folder is `docs/` in the public repository **`github.com/T-RexBytes/SinceWhen`** (owner: Sourish Panda). `AGENTS.md` is kept at the repository root as well, with identical content. Site: <https://since-when.pages.dev>, mirror <https://t-rexbytes.github.io/SinceWhen/>.
 
-**Where the project is:** milestone M1 (Pipeline without AI). Done: the collector, gatekeeper and grouper (rules only), their rules, the stores, the source list, the site router. In progress: rules for facts and labels (T-M1-13). Next: the Verifier (T-M1-14), then T-M1-14a to T-M1-22. Open owner task: T-M0-08 (measure provider limits). The live list is `TASKS.md`.
+**Where the project is:** milestone M1 (Pipeline without AI). Done: the collector, gatekeeper and grouper (rules only), their rules, the stores, the source list, the rules for facts and labels, the site router. Next: the Verifier (T-M1-14), then T-M1-14a to T-M1-22. Open owner task: T-M0-08 (measure provider limits). The live list is `TASKS.md`.
 
 **Security in brief:** public repo, no secrets in code; secrets only in the `production` environment (main only) and the Worker secret `GH_DISPATCH_TOKEN`; `main` takes pull requests only, with `ci` and `secret-scan` required. See `TRD.md` §14 and `RUNBOOK.md`.
 

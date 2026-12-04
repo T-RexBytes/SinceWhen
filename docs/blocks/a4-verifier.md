@@ -6,7 +6,7 @@
 | **Implements** | FR-BAR-01 … FR-BAR-08, FR-SRC-02, FR-SRC-05, FR-SRC-09, FR-LEG-06 |
 | **Refs** | PF §6.4 · AR §8.4, §7.4 · TRD §6.7, §7.2, §7.4–7.6, §12 · `PROMPTS.md` §3 |
 | **Code** | `pipeline/agents/a4_verifier.py`, `pipeline/rules/{independence,numbers,entities}.py`, `pipeline/rules/facts.py` |
-| **Tasks** | T-M1-13, T-M1-14, T-M2-07, T-M2-15, T-M2-16 |
+| **Tasks** | T-M1-13, T-M1-14, T-M1-14a, T-M2-07, T-M2-15, T-M2-16 |
 
 **This is the heart of the paper. Changes here need the owner's approval (AGENTS.md §3 rule 2).**
 

@@ -28,8 +28,7 @@ The current milestone is **M1 (Pipeline without AI)**. M0 (Setup) is done except
 
 | | What |
 |---|---|
-| Done | Schemas, stores, fetch layer, `record` CLI and fixtures, Source Steward setup mode, A1 Collector, A2 Gatekeeper, A3 Grouper (all rules only, no AI), independence, grouping, entity and number rules, local models, source list with RSS feeds, site fonts and styles, site router and data loading, the AI-layer design |
-| In progress | Rules for facts and labels (T-M1-13) |
+| Done | Schemas, stores, fetch layer, `record` CLI and fixtures, Source Steward setup mode, A1 Collector, A2 Gatekeeper, A3 Grouper (all rules only, no AI), independence, grouping, entity and number rules, fact and label rules, local models, source list with RSS feeds, site fonts and styles, site router and data loading, the AI-layer design |
 | Next | A4 Verifier (T-M1-14), a live dry run of how many stories pass the bar (T-M1-14a), then T-M1-15 to T-M1-22 (Editor, fallback writer, Assembler, Orchestrator, Publisher, `build.yml`, Steward 429 handling); site pages from T-M3-03 |
 
 Then M2 (AI writing), M3 (reader site), M4 (continuity), M5 (resilience) and M6 (burn-in and launch). The full ordered list is in [`docs/TASKS.md`](docs/TASKS.md).
