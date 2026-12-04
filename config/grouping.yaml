@@ -18,6 +18,25 @@ max_span_hours: 72
 # different owner = a republished copy, counted once for the original (FR-SRC-05).
 republished_similarity: 0.92
 
+# A2 Gatekeeper: wire credit lines (TRD §7.2; the list is extendable, and more entries only
+# make counting stricter). An item whose headline or excerpt contains
+# one of these, from an outlet outside the wire's owner group, is a republished copy and
+# counts for the wire's owner group (FR-SRC-05). Matched literally and case-sensitively,
+# never inside a longer word. Each owner_group must be an owner group in seed_sources.yaml.
+wire_credits:
+  - text: "(Reuters)"
+    owner_group: thomson-reuters
+  - text: "(AP)"
+    owner_group: associated-press
+  - text: "— AP"
+    owner_group: associated-press
+  - text: "– AP"
+    owner_group: associated-press
+  - text: "- AP"
+    owner_group: associated-press
+  - text: "AFP"
+    owner_group: afp
+
 # A5 Historian: a story matches one in Story Memory at this similarity with at least
 # this many shared key entities.
 memory_match:

@@ -427,6 +427,14 @@ class MemoryMatch(StrictModel):
     min_shared_entities: PositiveInt
 
 
+class WireCreditConfig(StrictModel):
+    """A credit line that marks an item as a copy of a wire's story (TRD §7.2)."""
+
+    # Matched literally (case-sensitive), never inside a longer word.
+    text: Text
+    owner_group: Slug
+
+
 class GroupingConfig(StrictModel):
     same_story: Similarity
     uncertain_min: Similarity
@@ -434,12 +442,14 @@ class GroupingConfig(StrictModel):
     window_hours: PositiveInt
     max_span_hours: PositiveInt
     republished_similarity: Similarity
+    wire_credits: Annotated[list[WireCreditConfig], Field(min_length=1)]
     memory_match: MemoryMatch
 
     @model_validator(mode="after")
     def _ordered(self) -> Self:
         if not self.uncertain_min < self.same_story:
             raise ValueError("uncertain_min must be below same_story")
+        _require_unique((credit.text for credit in self.wire_credits), "wire_credits text")
         return self
 
 
@@ -627,6 +637,33 @@ class StoresConfig(StrictModel):
     edition_max_bytes: PositiveInt
 
 
+# ---- steward.yaml (docs/blocks/source-steward.md) ---------------------------------------------
+
+
+class StewardConfig(StrictModel):
+    """How the Source Steward finds and tests feeds and checks a new registry."""
+
+    # Tried, in this order, after the feed links on the homepage: first under the homepage's own
+    # path (so `/r/x` gives `/r/x/.rss`), then at the site root (source-steward.md, setup step 2).
+    feed_paths: Annotated[
+        list[Annotated[str, Field(pattern=r"^/[A-Za-z0-9._/-]+$")]], Field(min_length=1)
+    ]
+    # A feed with fewer than `min_recent_items` items dated in the last `recent_days` is not a
+    # working feed for an evidence source ("posting at least weekly").
+    recent_days: PositiveInt
+    min_recent_items: PositiveInt
+    # At most this many feed addresses are tried per source, so one dead site is not hammered.
+    max_feed_candidates: PositiveInt
+    # A new registry may hold at most this share fewer evidence sources than the current one
+    # (FR-STW-03: "shrinks > 20% is rejected").
+    max_evidence_shrink: Annotated[float, Field(gt=0, lt=1)]
+
+    @model_validator(mode="after")
+    def _unique(self) -> Self:
+        _require_unique(self.feed_paths, "feed_paths")
+        return self
+
+
 # ---- seed_sources.yaml (SOURCES.md, PF §14, TRD §4.1) ----------------------------------------
 
 
@@ -708,6 +745,7 @@ class Config(StrictModel):
     seed_sources: SeedSourcesConfig
     fetch: FetchConfig
     stores: StoresConfig
+    steward: StewardConfig
 
     @model_validator(mode="after")
     def _files_agree(self) -> Self:
@@ -736,6 +774,23 @@ class Config(StrictModel):
                 f"the {len(self.seed_sources.sources)} sources in seed_sources.yaml, so the "
                 "first registry could never be written"
             )
+        # A wire credit makes a copy count for the wire, so it may only name an owner group
+        # with evidence sources: discovery owners never count as evidence (FR-SRC-02).
+        seed_owners = {source.owner_group for source in self.seed_sources.sources}
+        evidence_owners = {
+            source.owner_group for source in self.seed_sources.sources if source.role == "evidence"
+        }
+        for credit in self.grouping.wire_credits:
+            if credit.owner_group not in seed_owners:
+                raise ValueError(
+                    f"grouping.yaml wire_credits: owner_group {credit.owner_group!r} "
+                    f"({credit.text!r}) is not an owner group in seed_sources.yaml"
+                )
+            if credit.owner_group not in evidence_owners:
+                raise ValueError(
+                    f"grouping.yaml wire_credits: owner_group {credit.owner_group!r} "
+                    f"({credit.text!r}) has only discovery sources in seed_sources.yaml"
+                )
         return self
 
 
@@ -754,6 +809,7 @@ CONFIG_FILES: dict[str, tuple[str, type[StrictModel]]] = {
     "seed_sources": ("seed_sources.yaml", SeedSourcesConfig),
     "fetch": ("fetch.yaml", FetchConfig),
     "stores": ("stores.yaml", StoresConfig),
+    "steward": ("steward.yaml", StewardConfig),
 }
 
 

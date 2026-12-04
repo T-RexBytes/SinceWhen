@@ -338,6 +338,18 @@ INVALID_CASES = [
     ),
     ("grouping.yaml", set_(("uncertain_min",), 0.9), ["uncertain_min must be below same_story"]),
     ("grouping.yaml", set_(("same_story",), 1.2), ["same_story", "less than or equal to 1"]),
+    ("grouping.yaml", set_(("wire_credits",), []), ["wire_credits", "at least 1 item"]),
+    (
+        "grouping.yaml",
+        append(("wire_credits",), {"text": "afp", "owner_group": "afp"}),
+        ["wire_credits text", "more than once"],
+    ),
+    (
+        "grouping.yaml",
+        set_(("wire_credits", 0, "owner_group"), "Thomson Reuters"),
+        ["wire_credits[0].owner_group"],
+    ),
+    ("grouping.yaml", set_(("wire_credits", 0, "text"), " "), ["wire_credits[0].text"]),
     (
         "grouping.yaml",
         set_(("memory_match", "min_shared_entities"), 0),
@@ -396,6 +408,13 @@ INVALID_CASES = [
     ("fetch.yaml", set_(("timeouts", "connect_s"), 0), ["timeouts.connect_s"]),
     ("fetch.yaml", set_(("tracking_params",), ["UTM_*"]), ["tracking_params[0]"]),
     ("fetch.yaml", append(("tracking_params",), "ref"), ["tracking_params", "more than once"]),
+    ("steward.yaml", set_(("feed_paths",), []), ["feed_paths", "at least 1"]),
+    ("steward.yaml", set_(("feed_paths",), ["feed"]), ["feed_paths[0]"]),
+    ("steward.yaml", append(("feed_paths",), "/feed"), ["feed_paths", "more than once"]),
+    ("steward.yaml", set_(("recent_days",), 0), ["recent_days", "greater than 0"]),
+    ("steward.yaml", set_(("min_recent_items",), 0), ["min_recent_items"]),
+    ("steward.yaml", set_(("max_feed_candidates",), 0), ["max_feed_candidates"]),
+    ("steward.yaml", set_(("max_evidence_shrink",), 1), ["max_evidence_shrink"]),
     ("seed_sources.yaml", _duplicate_seed_id, ["'reuters' appears more than once"]),
     ("seed_sources.yaml", _company_blog_as_evidence, ["FR-SRC-03"]),
     ("seed_sources.yaml", _evidence_without_tier, ["sources[0]", "tier"]),
@@ -555,6 +574,16 @@ CROSS_FILE_CASES = [
         "stores.yaml",
         set_(("registry_min_sources",), 10_000),
         ["registry_min_sources (10000) exceeds", "seed_sources.yaml"],
+    ),
+    (
+        "grouping.yaml",
+        set_(("wire_credits", 2, "owner_group"), "agence-france-presse"),
+        ["owner_group 'agence-france-presse'", "not an owner group in seed_sources.yaml"],
+    ),
+    (
+        "grouping.yaml",
+        set_(("wire_credits", 2, "owner_group"), "google"),
+        ["owner_group 'google'", "has only discovery sources"],
     ),
 ]
 

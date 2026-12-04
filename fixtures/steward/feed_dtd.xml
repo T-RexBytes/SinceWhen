@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rss [
+  <!ENTITY lol "lol">
+]>
+<rss version="2.0">
+  <channel>
+    <title>Hostile</title>
+    <link>https://hostile.example.com/</link>
+    <description>&lol;</description>
+    <item>
+      <title>&lol;</title>
+      <link>https://hostile.example.com/a/1</link>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
