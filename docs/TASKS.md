@@ -34,16 +34,16 @@ Exit check: a dry-run edition built from live sources passes schema validation, 
 | | ID | Task | Block | Depends | Reqs | Done when |
 |---|---|---|---|---|---|---|
 | [x] `76ae1ad` | T-M1-01 | Schemas (TRD §4) as Pydantic models + matching TS types | stores | T-M0-05 | — | Round-trip tests for every model |
-| [ ] | T-M1-02 | `clock.py`, `context.py`, logging, error types (TRD §3) | orchestrator | T-M1-01 | — | Unit tests; frozen-clock test |
-| [ ] | T-M1-03 | Store access layer: validate-then-swap, `.lkg`, retention, recovery (TRD §10) | stores | T-M1-01 | FR-BAK-01, FR-BAK-04, FR-CON-04 | Corrupt-write and recovery tests pass |
-| [ ] | T-M1-04 | Fetch layer: safe HTTP, robots.txt, defusedxml, URL normalisation (TRD §12) | a1-collector | T-M1-02 | FR-LEG-06, SEC-08 | Tests with hostile fixtures (DTD, oversize, http redirect) |
-| [ ] | T-M1-05 | `record` CLI + first fixture set (feeds, articles) from the seed sources | a1-collector | T-M1-04 | NFR-10 | Fixtures committed; no secrets inside |
-| [ ] | T-M1-06 | **Steward setup mode**: build the first registry from `seed_sources.yaml`, discover and test feeds | source-steward | T-M1-04, T-M0-06 | FR-STW-01, FR-SRC-01/03/06 | Registry validates; each section has evidence sources |
-| [ ] | T-M1-07 | A1 Collector | a1-collector | T-M1-06 | FR-SRC-02 | Agent tests on fixtures |
-| [ ] | T-M1-08 | Rules: exclusions, independence (TRD §7.1–7.2) | a2-gatekeeper | T-M1-01 | FR-SRC-04/05 | ≥ 95% coverage; every exclusion fixture dropped |
+| [x] `be9469c` | T-M1-02 | `clock.py`, `context.py`, logging, error types (TRD §3) | orchestrator | T-M1-01 | — | Unit tests; frozen-clock test |
+| [x] `d2f4dbb` | T-M1-03 | Store access layer: validate-then-swap, `.lkg`, retention, recovery (TRD §10) | stores | T-M1-01 | FR-BAK-01, FR-BAK-04, FR-CON-04 | Corrupt-write and recovery tests pass |
+| [x] `8f15cc8` | T-M1-04 | Fetch layer: safe HTTP, robots.txt, defusedxml, URL normalisation (TRD §12) | a1-collector | T-M1-02 | FR-LEG-06, SEC-08 | Tests with hostile fixtures (DTD, oversize, http redirect) |
+| [x] `7554a74` | T-M1-05 | `record` CLI + first fixture set (feeds, articles) from the seed sources | a1-collector | T-M1-04 | NFR-10 | Fixtures committed; no secrets inside |
+| [x] `9ab9d0b` | T-M1-06 | **Steward setup mode**: build the first registry from `seed_sources.yaml`, discover and test feeds | source-steward | T-M1-04, T-M0-06 | FR-STW-01, FR-SRC-01/03/06 | Registry validates; each section has evidence sources |
+| [x] `f76cb26` | T-M1-07 | A1 Collector | a1-collector | T-M1-06 | FR-SRC-02 | Agent tests on fixtures |
+| [x] `1526cc3` | T-M1-08 | Rules: exclusions, independence (TRD §7.1–7.2) | a2-gatekeeper | T-M1-01 | FR-SRC-04/05 | ≥ 95% coverage; every exclusion fixture dropped |
 | [ ] | T-M1-09 | A2 Gatekeeper (rules only; AI job stubbed to "keep") | a2-gatekeeper | T-M1-07, T-M1-08 | FR-SRC-04/05 | Agent tests |
-| [ ] | T-M1-10 | Local models: embeddings + NER, with caching (TRD §1.1) | a3-grouper | T-M1-02 | — | Deterministic outputs on fixtures |
-| [ ] | T-M1-11 | Rules: grouping, entities, numbers (TRD §7.3–7.5) incl. property tests | a3-grouper, a4-verifier | T-M1-10 | FR-CNT-09 | ≥ 95% coverage; hypothesis tests pass |
+| [x] `ea5da08` | T-M1-10 | Local models: embeddings + NER, with caching (TRD §1.1) | a3-grouper | T-M1-02 | — | Deterministic outputs on fixtures |
+| [x] `642b9e2` | T-M1-11 | Rules: grouping, entities, numbers (TRD §7.3–7.5) incl. property tests | a3-grouper, a4-verifier | T-M1-10 | FR-CNT-09 | ≥ 95% coverage; hypothesis tests pass |
 | [ ] | T-M1-12 | A3 Grouper (rules only; uncertain band → separate stories) | a3-grouper | T-M1-11 | FR-CNT-09 | Duplicate-event fixtures → one story |
 | [ ] | T-M1-13 | Rules: facts and labels (TRD §7.6) | a4-verifier | T-M1-11 | FR-BAR-04/05/06 | Every bar fixture labelled correctly |
 | [ ] | T-M1-14 | A4 Verifier: the bar + article text + rule-based fact matching (AI extraction stubbed) | a4-verifier | T-M1-12, T-M1-13 | FR-BAR-01/02/03/07, FR-SRC-09 | All FR-BAR fixtures route correctly with AI off |
