@@ -1,0 +1,14 @@
+{
+  "domain": "example-wire.test",
+  "about_page_text": "Example Wire is a news agency owned by Example Media Ltd. Our reporters file from five cities.",
+  "recent_items": [
+    {
+      "headline": "Northwind Labs releases Lantern",
+      "excerpt": "The company said on Monday."
+    },
+    {
+      "headline": "Port workers end strike",
+      "excerpt": "Talks ended on Friday."
+    }
+  ]
+}

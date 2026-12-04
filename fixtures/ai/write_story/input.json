@@ -1,0 +1,31 @@
+{
+  "section": "tech",
+  "facts": [
+    {
+      "label": "CONFIRMED",
+      "text": "Northwind Labs released the Lantern model on Monday."
+    },
+    {
+      "label": "CLAIM",
+      "claimed_by": "Northwind Labs",
+      "text": "Lantern beats similar-sized open models on coding tests."
+    }
+  ],
+  "short_brief": false,
+  "evidence": [
+    {
+      "item_id": "i1",
+      "outlet": "Example Wire",
+      "published_at": "2026-12-04T03:00:00Z",
+      "headline": "Northwind Labs releases Lantern",
+      "relevant_paragraphs": "Northwind Labs released Lantern on Monday. The company said it beats similar-sized open models on coding tests."
+    },
+    {
+      "item_id": "i2",
+      "outlet": "Example Daily",
+      "published_at": "2026-12-04T05:30:00Z",
+      "headline": "Lantern model launched",
+      "relevant_paragraphs": "Northwind published the Lantern weights on Monday."
+    }
+  ]
+}

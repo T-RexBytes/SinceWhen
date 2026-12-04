@@ -1,0 +1,23 @@
+{
+  "headline_previous": "Northwind Labs releases Lantern model",
+  "stored": [
+    {
+      "id": "f1",
+      "text": "Northwind Labs released Lantern on Monday."
+    },
+    {
+      "id": "f2",
+      "text": "Lantern has 40 billion parameters."
+    }
+  ],
+  "today": [
+    {
+      "id": "t1",
+      "text": "Northwind Labs released Lantern on Monday."
+    },
+    {
+      "id": "t2",
+      "text": "Northwind Labs said a larger Lantern will follow in January."
+    }
+  ]
+}

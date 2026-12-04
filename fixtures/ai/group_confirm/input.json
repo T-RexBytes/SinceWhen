@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "id": "i1",
+      "outlet": "Example Wire",
+      "published_at": "2026-12-04T03:00:00Z",
+      "headline": "Northwind Labs releases Lantern",
+      "excerpt": "The model is free to download."
+    },
+    {
+      "id": "i2",
+      "outlet": "Example Daily",
+      "published_at": "2026-12-04T05:30:00Z",
+      "headline": "Lantern model launched by Northwind",
+      "excerpt": "Northwind published the weights on Monday."
+    },
+    {
+      "id": "i3",
+      "outlet": "Example Post",
+      "published_at": "2026-12-04T06:00:00Z",
+      "headline": "Northwind sued over Lantern data",
+      "excerpt": "A lawsuit was filed in court."
+    }
+  ]
+}

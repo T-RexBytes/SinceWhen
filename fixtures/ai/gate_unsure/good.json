@@ -1,0 +1,13 @@
+{
+  "r": [
+    {
+      "i": "i1",
+      "t": "news"
+    },
+    {
+      "i": "i2",
+      "t": "opinion",
+      "y": "argues a personal view"
+    }
+  ]
+}
