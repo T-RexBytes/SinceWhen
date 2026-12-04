@@ -475,6 +475,9 @@ RULE_CASES: list[tuple[str, type[Contract], str, Path_, Any, str]] = [
     ("kept with reason", Item, "items.json", (0, "drop_reason"), "opinion", "kept"),
     ("dropped no reason", Item, "items.json", (1, "drop_reason"), None, "required"),
     ("copy of itself", Item, "items.json", (1, "republished_of"), "0f1e2d3c4b5a", "itself"),
+    ("blank label", Item, "items.json", (0, "labels", 0), "  ", "labels"),
+    ("long label", Item, "items.json", (0, "labels", 0), "x" * 101, "100"),
+    ("too many labels", Item, "items.json", (0, "labels"), ["a"] * 11, "10"),
     # Fact (TRD §4.3)
     ("long fact", Edition, "edition.json", (*T0, "facts", 0, "text"), "x" * 301, "300"),
     (

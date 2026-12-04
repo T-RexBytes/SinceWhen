@@ -208,6 +208,7 @@ Defined as Pydantic models in `pipeline/schemas/` and mirrored as TypeScript typ
 | `kept` | bool | |
 | `drop_reason` | str \| null | required if not kept; null if kept |
 | `section_hints` | list[SectionId] | from source |
+| `labels` | list[str] | the feed entry's own category/section labels (≤ 10, each ≤ 100 chars; `[]` if none); read by A2's label rule (§7.1) |
 
 ### 4.3 Fact
 | Field | Type | Rules |
@@ -366,7 +367,7 @@ All rules are pure functions in `pipeline/rules/`, with thresholds from `config/
 
 ### 7.1 Exclusions (`exclusions.py`)
 - URL path patterns: `/opinion/`, `/opinions/`, `/comment/`, `/commentisfree/`, `/analysis/`, `/editorial/`, `/sponsored/`, `/partner/`, `/live/`, `/podcast/`, `/video/`, `/quiz/` (extendable list in `config/exclusions.yaml`).
-- Feed category and section labels: opinion, analysis, comment, entertainment, lifestyle, sponsored, advertorial.
+- Feed category and section labels (`Item.labels`, set by A1): opinion, analysis, comment, entertainment, lifestyle, sponsored, advertorial.
 - Headline patterns: ends with `?`; listicle openers ("10 things…"); clickbait phrases list.
 - Any item matching → dropped with reason. Unsure (single weak signal) → `gate_unsure`.
 
@@ -437,7 +438,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 | `seed_sources.yaml` | starting registry (PF §14) |
 | `stores.yaml` | store size bounds (§10.2): `registry_min_sources: 10`, `edition_max_bytes: 2000000` |
 | `steward.yaml` | Source Steward feed discovery and registry checks: `feed_paths` tried after the homepage's feed links (`/feed`, `/rss`, `/feeds/all`, `/.rss`), `recent_days: 7` and `min_recent_items: 1` for a working feed, `max_feed_candidates: 8`, `max_evidence_shrink: 0.2` (FR-STW-03) |
-| `fetch.yaml` | user agent, per-domain rate (default 1 request / 2 s), timeouts (10 s connect, 20 s read), max response 5 MB, max feed items 300, max redirects 5, parallel sources 8, tracking parameters |
+| `fetch.yaml` | user agent, per-domain rate (default 1 request / 2 s), timeouts (10 s connect, 20 s read per chunk, 45 s for a whole fetch), max response 5 MB, max feed items 300, max redirects 5, parallel sources 8, A1's window (2 h overlap, 24 h on a first run), api/page limits and the fail streak at which a source is no longer read (6), tracking parameters |
 
 ---
 
@@ -556,7 +557,7 @@ A hand-written service worker caches the app shell on install, and caches each e
 
 ## 12. Fetching and untrusted input
 - HTTPS only; redirects to non-HTTPS refused; at most 5 redirects.
-- Response cap 5 MB; feed items cap 300; timeouts from `fetch.yaml`.
+- Response cap 5 MB; feed items cap 300; timeouts from `fetch.yaml`: connect, read (per chunk) and `total_s`, a wall-clock limit on one whole fetch (all redirect hops and the body, rate-limit waits excluded) so a server that drips bytes cannot hold a connection open.
 - XML parsed only after `defusedxml` rejects DTDs and entity declarations.
 - Links kept only if `http(s)`; tracking parameters (`utm_*`, `fbclid`, `gclid`, …) removed.
 - robots.txt is fetched and cached per domain per run; disallowed article pages are never fetched (FR-LEG-06).
