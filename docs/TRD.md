@@ -429,12 +429,14 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 | `providers.yaml` | providers (base URL, secret names, reset tz); models (provider model name, limits); chains per job. Model names and limits are placeholders (`name: null`, zero limits: never called) until the owner measures them (RUNBOOK §3, T-M0-08) |
 | `budget.yaml` | step time budgets (§5.2) and margin; fallback start before cutoff (5 min); per-edition call and token caps; default per-job estimates (AR §7.1); ladder: safety factor, short-brief rank; A4 paragraph token budget |
 | `grouping.yaml` | similarity thresholds, time window, max cluster span (A3); republished-copy similarity (§7.2); Story Memory match (A5) |
+| `models.yaml` | local models (§1.1): embedding model, its pinned revision, vector size, batch size and rounding; spaCy model and version; entity labels; PyTorch threads and seed |
 | `exclusions.yaml` | URL patterns, labels, listicle patterns, clickbait phrases |
 | `banned_words.yaml` | headline banned list; vague openers (§7.8 rule 7) |
 | `aliases.yaml` | entity alias map |
 | `limits.yaml` | text limits (PRD §7) |
 | `seed_sources.yaml` | starting registry (PF §14) |
 | `stores.yaml` | store size bounds (§10.2): `registry_min_sources: 10`, `edition_max_bytes: 2000000` |
+| `steward.yaml` | Source Steward feed discovery and registry checks: `feed_paths` tried after the homepage's feed links (`/feed`, `/rss`, `/feeds/all`, `/.rss`), `recent_days: 7` and `min_recent_items: 1` for a working feed, `max_feed_candidates: 8`, `max_evidence_shrink: 0.2` (FR-STW-03) |
 | `fetch.yaml` | user agent, per-domain rate (default 1 request / 2 s), timeouts (10 s connect, 20 s read), max response 5 MB, max feed items 300, max redirects 5, parallel sources 8, tracking parameters |
 
 ---
@@ -632,8 +634,9 @@ Each row is one gate on the combined line coverage of its paths. `ci.yml` (§9.5
 ## 16. Local development
 
 ```
-uv sync                                   # install pipeline deps
-uv run pytest                             # all Python tests
+uv sync                                   # install pipeline deps (incl. the spaCy model)
+uv run python -m pipeline.local_models download   # once: embedding model into .cache/models/ (network)
+uv run pytest                             # all Python tests (the real-model tests skip without the download)
 uv run python -m pipeline build --edition 2026-12-04-morning --fixtures fixtures/ --dry-run --no-ai
 cd site && npm ci && npm run dev          # site with a fixture edition
 npm run test && npm run e2e               # site tests
@@ -641,6 +644,8 @@ cd worker/trigger && npm ci && npm test   # worker tests
 ```
 
 `.env.example` lists the secret names (no values) for running against live providers locally.
+
+The embedding model is pinned (name and revision) in `config/models.yaml`. Nothing downloads it while the pipeline or the tests run: only `python -m pipeline.local_models download` uses the network, and loading is offline from `$SINCEWHEN_MODEL_CACHE` (default `.cache/models/`). CI restores that directory with `actions/cache`, keyed by `models.yaml`, and sets `SINCEWHEN_REQUIRE_MODELS=1` so the tests marked `local_models` fail rather than skip if a model is missing.
 
 ---
 

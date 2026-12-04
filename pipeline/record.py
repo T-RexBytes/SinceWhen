@@ -26,12 +26,13 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import urlsplit, urlunsplit
 
 from pipeline.config import SeedSource
 from pipeline.errors import SourceFetchError
 from pipeline.fetch import FetchResponse, SafeFetcher, normalise_url, parse_feed
 from pipeline.log import SECRET_NAMES, Logger
+from pipeline.steward.steward import discover_feed_links, guess_feed_urls
 
 __all__ = [
     "MANIFEST_NAME",
@@ -65,9 +66,6 @@ _API_FEEDS: dict[str, tuple[str, str]] = {
     ),
 }
 _FEED_PATHS = ("/feed", "/rss", "/feed.xml", "/rss.xml", "/atom.xml", "/index.xml")
-_LINK_TAG = re.compile(r"<link\b[^>]*>", re.IGNORECASE)
-_ATTR = re.compile(r"""([a-zA-Z:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
-_FEED_TYPES = ("application/rss+xml", "application/atom+xml")
 
 _ENTRY_BLOCK = re.compile(r"<(item|entry)(?=[\s>/])[\s\S]*?</\1>", re.IGNORECASE)
 _XML_DECL_ENCODING = re.compile(r"""(<\?xml[^>]*?encoding\s*=\s*)(["'])[^"']*\2""", re.IGNORECASE)
@@ -185,7 +183,9 @@ class RecordReport:
     files: list[Path] = field(default_factory=list)
 
 
-def _discover_feed(fetcher: SafeFetcher, source: SeedSource, max_items: int) -> str:
+def _discover_feed(
+    fetcher: SafeFetcher, source: SeedSource, max_items: int, feed_paths: Sequence[str]
+) -> str:
     """The feed URL of `source`: `<link rel=alternate>` tags on its homepages (robots.txt
     respected), then common paths. Raises `SourceFetchError` when none parses."""
     homepages = [str(source.homepage), *(str(h) for h in source.extra_homepages)]
@@ -195,21 +195,8 @@ def _discover_feed(fetcher: SafeFetcher, source: SeedSource, max_items: int) -> 
             page = fetcher.fetch(home, respect_robots=True)
         except SourceFetchError:
             continue
-        for tag in _LINK_TAG.findall(_decode(page.content)):
-            attrs = {
-                m.group(1).lower(): (m.group(2) or m.group(3) or "") for m in _ATTR.finditer(tag)
-            }
-            href = attrs.get("href", "")
-            if (
-                "alternate" in attrs.get("rel", "").lower()
-                and attrs.get("type", "").lower() in _FEED_TYPES
-                and href
-                and "comment" not in href.lower()
-            ):
-                candidates.append(urljoin(page.url, href))
-    for home in homepages[:1]:
-        origin = "{0.scheme}://{0.netloc}".format(urlsplit(home))
-        candidates.extend(origin + path for path in _FEED_PATHS)
+        candidates.extend(discover_feed_links(page.content, page.url))
+    candidates.extend(guess_feed_urls(homepages[0], [*feed_paths, *_FEED_PATHS]))
     last: SourceFetchError | None = None
     for url in dict.fromkeys(candidates):
         try:
@@ -253,6 +240,7 @@ def record_sources(
     log: Logger,
     tracking_params: list[str],
     feed_urls: dict[str, str] | None = None,
+    feed_paths: Sequence[str] = (),
     max_items: int = 15,
     articles_per_feed: int = 1,
     max_article_bytes: int = 120_000,
@@ -270,7 +258,7 @@ def record_sources(
         try:
             entry = _record_source(
                 fetcher, source, out_dir, report, feed_urls or {}, max_items,
-                articles_per_feed, max_article_bytes, tracking_params, now,
+                articles_per_feed, max_article_bytes, tracking_params, now, feed_paths,
             )  # fmt: skip
         except (SourceFetchError, ValueError) as exc:
             report.skipped[source.id] = f"{type(exc).__name__}: {exc}"
@@ -303,11 +291,14 @@ def _record_source(
     max_article_bytes: int,
     tracking_params: list[str],
     now: datetime,
+    feed_paths: Sequence[str],
 ) -> dict[str, object]:
     if source.id in _API_FEEDS:
         feed_url, ext = _API_FEEDS[source.id]
     elif source.kind == "rss":
-        feed_url = feed_urls.get(source.id) or _discover_feed(fetcher, source, max_items)
+        feed_url = feed_urls.get(source.id) or _discover_feed(
+            fetcher, source, max_items, feed_paths
+        )
         ext = "xml"
     else:
         raise SourceFetchError(f"kind {source.kind!r} is not recorded yet")

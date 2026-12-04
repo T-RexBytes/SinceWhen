@@ -15,6 +15,7 @@ from pipeline.config import load_config
 from pipeline.fetch import SafeFetcher
 from pipeline.log import SECRET_NAMES, Logger, Redactor, secret_values
 from pipeline.record import record_sources
+from pipeline.steward import steward
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -45,6 +46,7 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="ID=URL",
         help="use this feed URL for a source instead of discovering it (repeatable)",
     )
+    steward.add_parser(commands)
     return parser
 
 
@@ -69,6 +71,7 @@ def _run_record(args: argparse.Namespace) -> int:
             log=log,
             tracking_params=config.fetch.tracking_params,
             feed_urls=feed_urls,
+            feed_paths=config.steward.feed_paths,
             max_items=args.max_items,
             articles_per_feed=args.articles,
             max_article_bytes=args.max_article_kb * 1000,
@@ -84,6 +87,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "record":
         return _run_record(args)
+    if args.command == "steward":
+        return steward.run_cli(args)
     parser.print_help()
     return 0
 

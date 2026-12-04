@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Example Daily</title>
+    <link>https://news.example.com/</link>
+    <description>Fixture feed with recent items (clock is 2026-12-04)</description>
+    <item>
+      <title>Rates held</title>
+      <link>https://news.example.com/a/1</link>
+      <description>The bank kept its rate unchanged.</description>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Bridge opens</title>
+      <link>https://news.example.com/a/2</link>
+      <description>A bridge opened.</description>
+      <pubDate>Wed, 02 Dec 2026 15:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Older story</title>
+      <link>https://news.example.com/a/0</link>
+      <description>Outside the recent window.</description>
+      <pubDate>Mon, 02 Nov 2026 15:30:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
