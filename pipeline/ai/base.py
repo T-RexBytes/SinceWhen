@@ -32,6 +32,7 @@ __all__ = [
     "int_or_zero",
     "keep_rate_limit_headers",
     "parse_model_reply",
+    "strip_fence",
 ]
 
 _EMPTY: Final[Mapping[str, str]] = MappingProxyType({})
@@ -142,6 +143,12 @@ def keep_rate_limit_headers(headers: Mapping[str, str]) -> Mapping[str, str]:
 _FENCE = re.compile(r"^\s*```(?:json)?[ \t]*\n?(.*?)\n?```\s*$", re.DOTALL | re.IGNORECASE)
 
 
+def strip_fence(raw_text: str) -> str:
+    """The reply without an optional ```json fence around it."""
+    fenced = _FENCE.match(raw_text)
+    return fenced.group(1) if fenced else raw_text
+
+
 def parse_model_reply[T: BaseModel](
     raw_text: str, schema: type[T], usage: Usage | None = None
 ) -> T:
@@ -151,10 +158,7 @@ def parse_model_reply[T: BaseModel](
     paths only, never the reply's values.
     """
     used = usage if usage is not None else Usage()
-    text = raw_text
-    fenced = _FENCE.match(text)
-    if fenced:
-        text = fenced.group(1)
+    text = strip_fence(raw_text)
     try:
         data = json.loads(text)
     except ValueError:
