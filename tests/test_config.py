@@ -136,7 +136,7 @@ def test_seed_ids_match_sources_md() -> None:
 def test_seed_evidence_matches_sources_md() -> None:
     seeds = _seeds()
     rows = _table_rows("## 1.")
-    assert len(rows) == 30
+    assert len(rows) == 42
     for sid, name, homepage, sections, owner, tier, paywalled in rows:
         seed = seeds[sid.strip("`")]
         assert seed.role == "evidence"
@@ -153,6 +153,31 @@ def test_seed_evidence_matches_sources_md() -> None:
         assert seed.tier == int(tier)
         # "partly" and "yes" both mean facts come only from visible text (FR-SRC-09).
         assert seed.paywalled is (not paywalled.startswith("no")), sid
+
+
+def test_seed_disabled_matches_sources_md() -> None:
+    seeds = _seeds()
+    rows = _table_rows("## 5.")
+    assert {r[0].strip("`") for r in rows} == {i for i, s in seeds.items() if not s.enabled}
+    for sid, reason in rows:
+        assert seeds[sid.strip("`")].disabled_reason == reason, sid
+
+
+def test_every_enabled_world_section_still_has_three_owner_groups() -> None:
+    # Reuters, AP and AFP are disabled (no public feed): the rest must carry the sections alone.
+    for section in SECTION_ORDER:
+        owners = {
+            s.owner_group
+            for s in _seeds().values()
+            if s.enabled and s.role == "evidence" and section in s.sections
+        }
+        assert len(owners) >= 3, section
+
+
+def test_feed_hints_are_https_feed_addresses_on_rss_sources_only() -> None:
+    hinted = {i: s for i, s in _seeds().items() if s.feed_hint is not None}
+    assert {"bbc", "dw", "science", "wired", "cnbc", "ft"} <= set(hinted)
+    assert all(s.kind == "rss" and s.feed_hint.startswith("https://") for s in hinted.values())
 
 
 def test_seed_discovery_matches_sources_md() -> None:
@@ -215,7 +240,7 @@ def _company_blog_as_evidence(data: dict[str, Any]) -> None:
 
 
 def _thin_world_coverage(data: dict[str, Any]) -> None:
-    keep = {"reuters", "ap"}
+    keep = {"bbc", "guardian"}
     data["sources"] = [
         s for s in data["sources"] if "world" not in s["sections"] or s["id"] in keep
     ]
@@ -382,6 +407,9 @@ INVALID_CASES = [
     ),
     ("exclusions.yaml", set_(("url_path_patterns",), ["opinion"]), ["url_path_patterns[0]"]),
     ("exclusions.yaml", append(("labels",), "Opinion"), ["labels", "more than once"]),
+    ("exclusions.yaml", set_(("unsure_batch_size",), 0), ["unsure_batch_size"]),
+    ("exclusions.yaml", set_(("unsure_batch_size",), 26), ["unsure_batch_size"]),
+    ("exclusions.yaml", set_(("max_unsure_per_run",), 0), ["max_unsure_per_run"]),
     (
         "exclusions.yaml",
         append(("headline", "clickbait_phrases"), "Here's why"),
@@ -445,6 +473,18 @@ INVALID_CASES = [
     ("seed_sources.yaml", set_(("sources", 0, "id"), "Reuters"), ["sources[0].id"]),
     ("seed_sources.yaml", set_(("sources", 0, "paywalled"), "partly"), ["sources[0].paywalled"]),
     ("seed_sources.yaml", set_(("sources", 0, "tier"), 3), ["sources[0].tier"]),
+    (
+        "seed_sources.yaml",
+        set_(("sources", 0, "feed_hint"), "http://feeds.example.com/rss"),
+        ["sources[0].feed_hint", "https://"],
+    ),
+    (
+        "seed_sources.yaml",
+        del_(("sources", 0, "disabled_reason")),
+        ["sources[0]", "disabled_reason"],
+    ),
+    ("seed_sources.yaml", set_(("sources", 0, "enabled"), True), ["sources[0]", "enabled: false"]),
+    ("seed_sources.yaml", set_(("sources", 0, "enabled"), "no"), ["sources[0].enabled"]),
 ]
 
 
