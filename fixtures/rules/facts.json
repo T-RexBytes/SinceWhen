@@ -837,6 +837,101 @@
       "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
     },
     {
+      "name": "ordinals by suffix: eleventh against twelfth",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas is the eleventh model this year",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas is the eleventh model this year"},
+          {"item": "bbc-1", "quote": "Atlas is the twelfth model this year"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "ordinals of scales: hundredth against thousandth",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas is the hundredth model on the list",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas is the hundredth model on the list"},
+          {"item": "bbc-1", "quote": "Atlas is the thousandth model on the list"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "multipliers by stem: doubling against tripling",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas is doubling its speed",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas is doubling its speed"},
+          {"item": "bbc-1", "quote": "Atlas is tripling its speed"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "multipliers by stem: triples against doubles",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas triples its speed",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas triples its speed"},
+          {"item": "bbc-1", "quote": "Atlas doubles its speed"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "multipliers by stem: quadruple against quintuple",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas will quadruple its output",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas will quadruple its output"},
+          {"item": "bbc-1", "quote": "Atlas will quintuple its output"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
       "name": "a dropped item is never a source",
       "tags": ["claim"],
       "items": [

@@ -31,7 +31,8 @@ An item with figures in that unit that disagree with each other has an *unclear*
    - the fact has no entities (with nothing to match, any quote would "contain" it);
    - the fact's number cannot be read by `numbers.py`; or, with or without a `number`, its
      text or any matched evidence quote holds a number `numbers.py` does not read: a number
-     word ("two million"), an ordinal or multiplier ("second", "twice", "half"), or digits it
+     word ("two million"), an ordinal or multiplier matched by stem and suffix ("second",
+     "eleventh", "hundredth", "doubling", "quintuple", "tenfold", "half"), or digits it
      cannot parse ("1,5", "GPT-5"), since such figures could disagree unseen. Figures it does
      parse ("7bn", "7 billion") are not unread;
    - an item's figure differs from a stating item's, or an item's figure is unclear, but no
@@ -154,12 +155,24 @@ def _order_key(item: Item) -> tuple[str, str]:
     return (item.published_at.isoformat(), item.id)
 
 
-_NUMBER_WORDS = (
-    "zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen"
-    "|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy"
-    "|eighty|ninety|hundreds?|thousands?|millions?|billions?|trillions?|dozens?|half"
-    "|lakhs?|crores?|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth"
-    "|double|doubled|twice|triple|tripled"
+# Number words matched by stem and suffix, not as a fixed list, so every form is caught.
+_TEENS = r"(?:thir|four|fif|six|seven|eigh|nine)teen"
+_TENS = r"(?:twen|thir|for|fif|six|seven|eigh|nine)t"
+_SCALES = r"(?:hundred|thousand|million|billion|trillion|lakh|crore|dozen)"
+_NUMBER_WORDS = "|".join(
+    (
+        # Cardinals and their plurals ("two", "tens", "thousands", "eighties").
+        rf"(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|{_TEENS}"
+        rf"|{_SCALES})s?",
+        rf"{_TENS}(?:y|ies)",
+        # Ordinals, by suffix ("eleventh", "hundredth", "twentieth", "thirds").
+        r"(?:first|second|third|fifth|eighth|ninth|twelfth)s?",
+        rf"(?:four|six|seven|ten|eleven|{_TEENS}|{_SCALES}|zero)ths?",
+        rf"{_TENS}ieths?",
+        # Multipliers and fractions ("doubling", "triples", "quadrupled", "tenfold", "halved").
+        r"doubl\w*|tripl\w*|quadrupl\w*|quintupl\w*|sextupl\w*|\w+fold|twice|thrice",
+        r"half|halv\w*",
+    )
 )
 _NUMBER_WORD = re.compile(rf"\b(?:{_NUMBER_WORDS})\b", re.IGNORECASE)
 # A number word right after a digit or another scale word is part of a figure ("7 billion",
