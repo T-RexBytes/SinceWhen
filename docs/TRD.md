@@ -370,6 +370,7 @@ All rules are pure functions in `pipeline/rules/`, with thresholds from `config/
 - Feed category and section labels (`Item.labels`, set by A1): opinion, analysis, comment, entertainment, lifestyle, sponsored, advertorial, and their plurals (matched as whole words, so plurals are listed in `config/exclusions.yaml`).
 - Headline patterns: ends with `?`; listicle openers ("10 things…"); clickbait phrases list.
 - Any item matching → dropped with reason. Unsure (single weak signal) → `gate_unsure`.
+- **Duplicate URLs** (clarification): the Item ID is derived from the normalised URL (§3.5), so the same URL from two sources gives two Items with one ID. A2 keeps the **earliest** copy (ties: lowest `source_id`; a copy whose source is no longer in the registry never wins) and *removes* the others from its output, counting them as `duplicate_url` in the Run Log drops, so no ID appears twice downstream (§7.2, A3). It does not prefer the evidence copy.
 
 ### 7.2 Independence (`independence.py`)
 - `owner_group` from the registry merges same-owner outlets.
@@ -438,7 +439,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 | `budget.yaml` | step time budgets (§5.2) and margin; fallback start before cutoff (5 min); per-edition call and token caps; default per-job estimates (AR §7.1); ladder: safety factor, short-brief rank; A4 paragraph token budget |
 | `grouping.yaml` | similarity thresholds, time window, max cluster span (A3); republished-copy similarity and wire credit lines with their owner groups (§7.2; each owner group must be in `seed_sources.yaml`); Story Memory match (A5) |
 | `models.yaml` | local models (§1.1): embedding model, its pinned revision, vector size, batch size and rounding; spaCy model and version; entity labels; PyTorch threads and seed |
-| `exclusions.yaml` | URL patterns, labels, listicle patterns, clickbait phrases |
+| `exclusions.yaml` | URL patterns, labels, listicle patterns, clickbait phrases; `unsure_batch_size: 25` (items per `gate_unsure` call) |
 | `banned_words.yaml` | headline banned list; vague openers (§7.8 rule 7) |
 | `aliases.yaml` | entity alias map; stop words for capitalised-token entities (§7.5) |
 | `limits.yaml` | text limits (PRD §7) |

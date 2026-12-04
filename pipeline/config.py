@@ -504,6 +504,8 @@ class ExclusionsConfig(StrictModel):
     url_path_patterns: Annotated[list[UrlPathPattern], Field(min_length=1)]
     labels: Annotated[list[Text], Field(min_length=1)]
     headline: HeadlineExclusions
+    # Unsure items per `gate_unsure` AI call (PROMPTS.md §1).
+    unsure_batch_size: PositiveInt
 
     @model_validator(mode="after")
     def _unique(self) -> Self:

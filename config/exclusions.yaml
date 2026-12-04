@@ -49,3 +49,6 @@ headline:
     - here's why
     - here's what
     - everything you need to know
+
+# Unsure items sent to the gate_unsure AI job per call (PROMPTS.md §1).
+unsure_batch_size: 25

@@ -17,14 +17,14 @@ Keep only legitimate, news-type items, and tag them for independence counting.
 
 ## Steps
 1. **Registry check:** source still in the registry → else drop `not_in_registry`.
-2. **Duplicates:** same normalised URL → keep the earliest, drop others `duplicate_url`.
+2. **Duplicates:** same normalised URL (so the same Item ID, TRD §3.5; A1 keeps the same URL from different sources) → keep the **earliest** copy (ties: lowest `source_id`; a copy whose source is not in the registry never wins; the evidence copy is not preferred) and **remove** the others from the output. They are counted as `duplicate_url` in the Run Log drops and are not carried as `kept = false` items, because A3 and `independence.py` need unique IDs (TRD §7.1).
 3. **Exclusion rules** (`config/exclusions.yaml`):
    - URL path patterns (`/opinion/`, `/analysis/`, `/sponsored/`, …) → drop with the matched reason
    - Feed category / section labels, read from `Item.labels` (set by A1) (opinion, analysis, comment, entertainment, lifestyle, sponsored, advertorial) → drop
    - Headline patterns: ends with `?`; listicle opener; clickbait phrase → drop
    - **Strong signal** (URL pattern or label) → drop immediately
    - **Weak signal** (headline pattern only, or an ambiguous label) → unsure
-4. **Unsure items** → `gate_unsure` AI job, batched 25 per call; keep only `type = news`. If AI is unavailable (`QuotaExhausted`), **drop** unsure items (strict by default).
+4. **Unsure items** → `gate_unsure` AI job, batched 25 per call (`exclusions.yaml` `unsure_batch_size`); keep only `type = news`. If AI is unavailable (`QuotaExhausted`, a failed call, `--no-ai`, no time left, or no answer for an item), **drop** unsure items (strict by default). In M1 (T-M1-09) the job is the injectable stub `keep_unsure`, which answers `news` for every item; T-M2-06 passes the real job as `unsure_gate`.
 5. **Independence tags** (`rules/independence.py`):
    - `owner_group` already on the item
    - `republished_of`: wire credit in headline/excerpt (`(Reuters)`, `— AP`, `AFP`), or headline + excerpt similarity ≥ 0.92 with an earlier item from a different owner → link to the earliest
@@ -38,11 +38,14 @@ Discovery items go through steps 1–2 and the headline rules only; the opinion/
 - Wire credits are in `grouping.yaml` (`wire_credits`, an extendable list: `(Reuters)`, `(AP)`, `— AP`, `– AP`, `- AP`, `AFP`, each with its owner group), matched literally and case-sensitively, never inside a longer word. A credit to the item's own owner group is not a copy; with several credits, the first in the text wins. A credited copy links to the earliest kept item of the wire's owner group (else falls back to the similarity check). Links always point at the root original; ties in time are broken by item ID, so the result does not depend on input order.
 - Counting (A4 uses the same functions, TRD §7.2): a republished copy counts for its original's owner group instead of its publisher's; an unlinked wire copy counts for the credited wire. The publisher's own (non-copy) items still count for the publisher. Each owner group counts once: `places_found` over discovery + evidence items, `independent_count` over evidence items. An evidence item's copy of a **discovery** item (e.g. a republished company blog post) counts for the discovery owner group as a place only: it adds nothing to `independent_count` and does not count for its publisher (TRD §7.2), so a discovery owner group never counts as evidence. A wire credit may name only an owner group with evidence sources: checked against the seed list when the config loads, and at runtime `independent_count` takes the current registry's evidence owner groups and ignores a credit to any other group. Dropped items never count, and a copy whose original was dropped is an error.
 
+## Interface
+`gate(ctx, items, registry, *, embedder, unsure_gate=keep_unsure) -> GateResult` (`items`, plus `counts()` and `drops()` for the Run Log step); `run(ctx, items)` is the TRD §5.2 entry point: it reads the registry from the stores and embeds headline + excerpt with the local model. The output holds each Item ID once, kept and dropped items together; A3 receives the kept ones. A2 does not count independent sources (A4 does), so it passes no `evidence_owners`.
+
 ## Config
-`exclusions.yaml`; republished similarity threshold and wire credit lines in `grouping.yaml`.
+`exclusions.yaml` (also `unsure_batch_size`); republished similarity threshold and wire credit lines in `grouping.yaml`.
 
 ## Logging
-`gate.end {kept, dropped: {reason: n}, unsure, ai_calls}`.
+`gate.end {kept, dropped: {reason: n}, unsure, ai_calls}`; `dropped` keys are the full drop reasons (`url_pattern:/opinion/`, `duplicate_url`, ...). Run Log `counts`: `items_in`, `kept`, `dropped`, `unsure`, `republished`, `ai_calls`; `drops`: reason → n.
 
 ## Tests
 - One fixture per exclusion reason → dropped with that reason
