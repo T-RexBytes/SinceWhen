@@ -1,0 +1,954 @@
+{
+  "about": "Fact label fixtures (TRD §7.6, FR-BAR-04/05/06, T-M1-13). Each case gives the items of a story (source = a source ID in config/seed_sources.yaml, which sets role, owner group and outlet name; minutes after 06:00 UTC; republished_of = another item's name) and one fact as extract_facts proposes it, with quotes already matched to their sources. expect is the label with claimed_by, source_items (in publish order), value, unit and values, or \"discarded\" when no evidence item states the fact. tags mark the edge cases the task requires.",
+  "cases": [
+    {
+      "name": "two independent evidence sources, same figure in different forms",
+      "tags": ["confirmed"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters",
+        "entities": ["Atlas"],
+        "number": "7bn parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "bbc-1", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "reuters-1", "quote": "Atlas 2, with 7bn parameters, is open source"}
+        ]
+      },
+      "expect": {"label": "confirmed", "claimed_by": null, "source_items": ["reuters-1", "bbc-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
+    },
+    {
+      "name": "figures equal after rounding to the coarser precision",
+      "tags": ["confirmed"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "ft-1", "source": "ft", "minutes": 5}
+      ],
+      "fact": {
+        "text": "Acme raised $1.2 billion",
+        "entities": ["Acme"],
+        "number": "$1.2 billion",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme raised $1.2 billion in new funding"},
+          {"item": "ft-1", "quote": "Acme raised US$1,203,000,000 from investors"}
+        ]
+      },
+      "expect": {"label": "confirmed", "claimed_by": null, "source_items": ["reuters-1", "ft-1"], "value": 1200000000.0, "unit": "USD", "values": []}
+    },
+    {
+      "name": "fact without a number in two independent sources",
+      "tags": ["confirmed"],
+      "items": [
+        {"name": "ap-1", "source": "ap", "minutes": 0},
+        {"name": "guardian-1", "source": "guardian", "minutes": 30}
+      ],
+      "fact": {
+        "text": "Acme released Atlas on Wednesday",
+        "entities": ["Acme", "Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "ap-1", "quote": "Acme released Atlas on Wednesday"},
+          {"item": "guardian-1", "quote": "Atlas, released by Acme on Wednesday"}
+        ]
+      },
+      "expect": {"label": "confirmed", "claimed_by": null, "source_items": ["ap-1", "guardian-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "alias names the same entity",
+      "tags": ["confirmed"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "theregister-1", "source": "theregister", "minutes": 10}
+      ],
+      "fact": {
+        "text": "AWS opened a data centre in Pune",
+        "entities": ["AWS", "Pune"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "AWS opened a data centre in Pune"},
+          {"item": "theregister-1", "quote": "Amazon Web Services has opened a data centre in Pune"}
+        ]
+      },
+      "expect": {"label": "confirmed", "claimed_by": null, "source_items": ["reuters-1", "theregister-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "the same range in two independent sources",
+      "tags": ["confirmed"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas has 8-10 million users",
+        "entities": ["Atlas"],
+        "number": "8-10 million users",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas has 8-10 million users"},
+          {"item": "bbc-1", "quote": "Atlas now has between 8 and 10 million users"}
+        ]
+      },
+      "expect": {"label": "confirmed", "claimed_by": null, "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": "users", "values": []}
+    },
+    {
+      "name": "fact in one evidence source",
+      "tags": ["claim"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Acme will cut 500 jobs",
+        "entities": ["Acme"],
+        "number": "500 jobs",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme will cut 500 jobs"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": 500.0, "unit": "jobs", "values": []}
+    },
+    {
+      "name": "fact in one source, attributed by the source",
+      "tags": ["claim"],
+      "items": [
+        {"name": "techcrunch-1", "source": "techcrunch", "minutes": 0}
+      ],
+      "fact": {
+        "text": "Atlas 2 beats every rival on coding tests",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": "Acme",
+        "stated_by": [
+          {"item": "techcrunch-1", "quote": "Atlas 2 beats every rival on coding tests, the company said"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Acme", "source_items": ["techcrunch-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "attributed statement repeated by two independent outlets stays a claim",
+      "tags": ["claim", "owner_question"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Acme says Atlas 2 has 40 million users",
+        "entities": ["Acme", "Atlas"],
+        "number": "40 million users",
+        "attributed_to": "Acme",
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas 2 has 40 million users, Acme said"},
+          {"item": "bbc-1", "quote": "Acme says Atlas 2 has 40 million users"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Acme", "source_items": ["reuters-1", "bbc-1"], "value": 40000000.0, "unit": "users", "values": []}
+    },
+    {
+      "name": "different numbers in two independent sources",
+      "tags": ["figures_differ", "conflicting_numbers"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Acme raised $1.2 billion",
+        "entities": ["Acme"],
+        "number": "$1.2 billion",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme raised $1.2 billion"},
+          {"item": "bbc-1", "quote": "Acme raised $1.5bn"}
+        ]
+      },
+      "expect": {"label": "figures_differ", "claimed_by": null, "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": "USD", "values": [
+        {"item": "reuters-1", "value": 1200000000.0, "unit": "USD"},
+        {"item": "bbc-1", "value": 1500000000.0, "unit": "USD"}
+      ]}
+    },
+    {
+      "name": "figures one rounding step apart differ",
+      "tags": ["figures_differ", "conflicting_numbers"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bloomberg-1", "source": "bloomberg", "minutes": 3}
+      ],
+      "fact": {
+        "text": "Acme is valued at $1.2 billion",
+        "entities": ["Acme"],
+        "number": "$1.2 billion",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme is valued at $1.2 billion"},
+          {"item": "bloomberg-1", "quote": "Acme is valued at $1.3 billion"}
+        ]
+      },
+      "expect": {"label": "figures_differ", "claimed_by": null, "source_items": ["reuters-1", "bloomberg-1"], "value": null, "unit": "USD", "values": [
+        {"item": "reuters-1", "value": 1200000000.0, "unit": "USD"},
+        {"item": "bloomberg-1", "value": 1300000000.0, "unit": "USD"}
+      ]}
+    },
+    {
+      "name": "two sources agree and a third differs: every value is kept",
+      "tags": ["figures_differ", "conflicting_numbers"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "ap-1", "source": "ap", "minutes": 10},
+        {"name": "dw-1", "source": "dw", "minutes": 40}
+      ],
+      "fact": {
+        "text": "The quake killed 120 people",
+        "entities": [],
+        "number": "120 people",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "dw-1", "quote": "The quake killed 135 people"},
+          {"item": "ap-1", "quote": "the quake killed 120 people"},
+          {"item": "reuters-1", "quote": "The quake killed 120 people"}
+        ]
+      },
+      "expect": {"label": "figures_differ", "claimed_by": null, "source_items": ["reuters-1", "ap-1", "dw-1"], "value": null, "unit": "people", "values": [
+        {"item": "reuters-1", "value": 120.0, "unit": "people"},
+        {"item": "ap-1", "value": 120.0, "unit": "people"},
+        {"item": "dw-1", "value": 135.0, "unit": "people"}
+      ]}
+    },
+    {
+      "name": "differing figures are kept even when the fact is attributed",
+      "tags": ["figures_differ", "conflicting_numbers"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "cnbc-1", "source": "cnbc", "minutes": 15}
+      ],
+      "fact": {
+        "text": "Acme will hire 2,000 employees",
+        "entities": ["Acme"],
+        "number": "2,000 employees",
+        "attributed_to": "Acme",
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme will hire 2,000 employees, it said"},
+          {"item": "cnbc-1", "quote": "Acme said it will hire 2,500 employees"}
+        ]
+      },
+      "expect": {"label": "figures_differ", "claimed_by": null, "source_items": ["reuters-1", "cnbc-1"], "value": null, "unit": "employees", "values": [
+        {"item": "reuters-1", "value": 2000.0, "unit": "employees"},
+        {"item": "cnbc-1", "value": 2500.0, "unit": "employees"}
+      ]}
+    },
+    {
+      "name": "two outlets of one owner group are one source",
+      "tags": ["claim", "same_owner_group"],
+      "items": [
+        {"name": "wired-1", "source": "wired", "minutes": 0},
+        {"name": "arstechnica-1", "source": "arstechnica", "minutes": 25}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters",
+        "entities": ["Atlas"],
+        "number": "7 billion parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "arstechnica-1", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "wired-1", "quote": "Atlas 2 has 7 billion parameters"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Wired", "source_items": ["wired-1", "arstechnica-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
+    },
+    {
+      "name": "two outlets of one owner group with different numbers",
+      "tags": ["claim", "same_owner_group", "conflicting_numbers"],
+      "items": [
+        {"name": "wired-1", "source": "wired", "minutes": 0},
+        {"name": "arstechnica-1", "source": "arstechnica", "minutes": 25}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters",
+        "entities": ["Atlas"],
+        "number": "7 billion parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "wired-1", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "arstechnica-1", "quote": "Atlas 2 has 8 billion parameters"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Wired", "source_items": ["wired-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
+    },
+    {
+      "name": "one owner group and an independent source",
+      "tags": ["confirmed", "same_owner_group"],
+      "items": [
+        {"name": "wired-1", "source": "wired", "minutes": 0},
+        {"name": "arstechnica-1", "source": "arstechnica", "minutes": 25},
+        {"name": "theverge-1", "source": "theverge", "minutes": 30}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters",
+        "entities": ["Atlas"],
+        "number": "7 billion parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "wired-1", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "arstechnica-1", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "theverge-1", "quote": "Atlas 2 packs 7 billion parameters"}
+        ]
+      },
+      "expect": {"label": "confirmed", "claimed_by": null, "source_items": ["wired-1", "arstechnica-1", "theverge-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
+    },
+    {
+      "name": "one owner group's figure against an independent source's",
+      "tags": ["figures_differ", "same_owner_group", "conflicting_numbers"],
+      "items": [
+        {"name": "wired-1", "source": "wired", "minutes": 0},
+        {"name": "arstechnica-1", "source": "arstechnica", "minutes": 25},
+        {"name": "theverge-1", "source": "theverge", "minutes": 30}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters",
+        "entities": ["Atlas"],
+        "number": "7 billion parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "wired-1", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "arstechnica-1", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "theverge-1", "quote": "Atlas 2 packs 9 billion parameters"}
+        ]
+      },
+      "expect": {"label": "figures_differ", "claimed_by": null, "source_items": ["wired-1", "arstechnica-1", "theverge-1"], "value": null, "unit": "parameters", "values": [
+        {"item": "wired-1", "value": 7000000000.0, "unit": "parameters"},
+        {"item": "arstechnica-1", "value": 7000000000.0, "unit": "parameters"},
+        {"item": "theverge-1", "value": 9000000000.0, "unit": "parameters"}
+      ]}
+    },
+    {
+      "name": "wire story and its republished copy count once",
+      "tags": ["claim", "wire_copy"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0, "headline": "Acme releases Atlas 2"},
+        {"name": "cnbc-copy", "source": "cnbc", "minutes": 40, "headline": "Acme releases Atlas 2", "republished_of": "reuters-1"}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters",
+        "entities": ["Atlas"],
+        "number": "7 billion parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "cnbc-copy", "quote": "Atlas 2 has 7 billion parameters"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "cnbc-copy"], "value": 7000000000.0, "unit": "parameters", "values": []}
+    },
+    {
+      "name": "wire story and three republished copies, nothing else",
+      "tags": ["claim", "wire_copy"],
+      "items": [
+        {"name": "ap-1", "source": "ap", "minutes": 0},
+        {"name": "npr-copy", "source": "npr", "minutes": 10, "republished_of": "ap-1"},
+        {"name": "thehindu-copy", "source": "thehindu", "minutes": 20, "republished_of": "ap-1"},
+        {"name": "mint-copy", "source": "mint", "minutes": 30, "republished_of": "ap-1"}
+      ],
+      "fact": {
+        "text": "The strike closed 40 ports",
+        "entities": [],
+        "number": "40",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "ap-1", "quote": "The strike closed 40 ports"},
+          {"item": "npr-copy", "quote": "The strike closed 40 ports"},
+          {"item": "thehindu-copy", "quote": "The strike closed 40 ports"},
+          {"item": "mint-copy", "quote": "The strike closed 40 ports"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Associated Press", "source_items": ["ap-1", "npr-copy", "thehindu-copy", "mint-copy"], "value": 40.0, "unit": null, "values": []}
+    },
+    {
+      "name": "two unlinked copies crediting the same wire count once",
+      "tags": ["claim", "wire_copy"],
+      "items": [
+        {"name": "cnbc-copy", "source": "cnbc", "minutes": 0, "excerpt": "SAN FRANCISCO (Reuters) - Acme released Atlas 2 on Wednesday."},
+        {"name": "guardian-copy", "source": "guardian", "minutes": 30, "excerpt": "LONDON (Reuters) - Acme released Atlas 2."}
+      ],
+      "fact": {
+        "text": "Acme released Atlas 2",
+        "entities": ["Acme", "Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "cnbc-copy", "quote": "Acme released Atlas 2 on Wednesday"},
+          {"item": "guardian-copy", "quote": "Acme released Atlas 2"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "CNBC", "source_items": ["cnbc-copy", "guardian-copy"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "an unlinked wire copy counts for the wire, independent of another outlet",
+      "tags": ["confirmed", "wire_copy"],
+      "items": [
+        {"name": "cnbc-copy", "source": "cnbc", "minutes": 0, "excerpt": "SAN FRANCISCO (Reuters) - Acme released Atlas 2 on Wednesday."},
+        {"name": "bbc-1", "source": "bbc", "minutes": 30}
+      ],
+      "fact": {
+        "text": "Acme released Atlas 2",
+        "entities": ["Acme", "Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "cnbc-copy", "quote": "Acme released Atlas 2 on Wednesday"},
+          {"item": "bbc-1", "quote": "Acme has released Atlas 2"}
+        ]
+      },
+      "expect": {"label": "confirmed", "claimed_by": null, "source_items": ["cnbc-copy", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "discovery sources only",
+      "tags": ["discarded", "discovery_only"],
+      "items": [
+        {"name": "hn-1", "source": "hn", "minutes": 0},
+        {"name": "openai-1", "source": "openai-blog", "minutes": 5},
+        {"name": "reddit-1", "source": "r-localllama", "minutes": 9}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters",
+        "entities": ["Atlas"],
+        "number": "7 billion parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "hn-1", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "openai-1", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "reddit-1", "quote": "Atlas 2 has 7 billion parameters"}
+        ]
+      },
+      "expect": "discarded"
+    },
+    {
+      "name": "discovery sources never confirm one evidence source's fact",
+      "tags": ["claim", "discovery_only"],
+      "items": [
+        {"name": "hn-1", "source": "hn", "minutes": 0},
+        {"name": "openai-1", "source": "openai-blog", "minutes": 5},
+        {"name": "reuters-1", "source": "reuters", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters",
+        "entities": ["Atlas"],
+        "number": "7 billion parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "hn-1", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "openai-1", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "reuters-1", "quote": "Atlas 2 has 7 billion parameters"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
+    },
+    {
+      "name": "an evidence copy of a discovery post adds no evidence",
+      "tags": ["claim", "discovery_only"],
+      "items": [
+        {"name": "openai-1", "source": "openai-blog", "minutes": 0},
+        {"name": "techcrunch-copy", "source": "techcrunch", "minutes": 10, "republished_of": "openai-1"},
+        {"name": "reuters-1", "source": "reuters", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters",
+        "entities": ["Atlas"],
+        "number": "7 billion parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "openai-1", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "techcrunch-copy", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "reuters-1", "quote": "Atlas 2 has 7 billion parameters"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "TechCrunch", "source_items": ["techcrunch-copy", "reuters-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
+    },
+    {
+      "name": "copies of a discovery post never make figures differ",
+      "tags": ["claim", "discovery_only", "conflicting_numbers"],
+      "items": [
+        {"name": "openai-1", "source": "openai-blog", "minutes": 0},
+        {"name": "techcrunch-copy", "source": "techcrunch", "minutes": 10, "republished_of": "openai-1"},
+        {"name": "reuters-1", "source": "reuters", "minutes": 20},
+        {"name": "bbc-1", "source": "bbc", "minutes": 30}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters",
+        "entities": ["Atlas"],
+        "number": "7 billion parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "techcrunch-copy", "quote": "Atlas 2 has 9 billion parameters"},
+          {"item": "reuters-1", "quote": "Atlas 2 has 7 billion parameters"},
+          {"item": "bbc-1", "quote": "Atlas 2 has 7 billion parameters"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
+    },
+    {
+      "name": "invented figure: no source states the number",
+      "tags": ["discarded"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters",
+        "entities": ["Atlas"],
+        "number": "7 billion parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas 2 is a small open model"},
+          {"item": "bbc-1", "quote": "Atlas 2 is small"}
+        ]
+      },
+      "expect": "discarded"
+    },
+    {
+      "name": "invented name: no source mentions the entity",
+      "tags": ["discarded"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0}
+      ],
+      "fact": {
+        "text": "Microsoft invested in Acme",
+        "entities": ["Microsoft", "Acme"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme raised new funding"}
+        ]
+      },
+      "expect": "discarded"
+    },
+    {
+      "name": "different currencies are never compared",
+      "tags": ["claim", "conflicting_numbers"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "dw-1", "source": "dw", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Acme raised $1 billion",
+        "entities": ["Acme"],
+        "number": "$1 billion",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme raised $1 billion"},
+          {"item": "dw-1", "quote": "Acme raised €1 billion"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": 1000000000.0, "unit": "USD", "values": []}
+    },
+    {
+      "name": "a bound does not confirm a figure",
+      "tags": ["claim"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas has 6 million users",
+        "entities": ["Atlas"],
+        "number": "6 million users",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas has 6 million users"},
+          {"item": "bbc-1", "quote": "Atlas has over 5 million users"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": 6000000.0, "unit": "users", "values": []}
+    },
+    {
+      "name": "a contradicting range blocks confirmation but cannot be a listed value",
+      "tags": ["claim", "conflicting_numbers", "owner_question"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "ap-1", "source": "ap", "minutes": 5},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas has 10 million users",
+        "entities": ["Atlas"],
+        "number": "10 million users",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas has 10 million users"},
+          {"item": "ap-1", "quote": "Atlas has 10 million users"},
+          {"item": "bbc-1", "quote": "Atlas has between 12 and 15 million users"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "ap-1"], "value": 10000000.0, "unit": "users", "values": []}
+    },
+    {
+      "name": "a source with several disagreeing figures blocks confirmation",
+      "tags": ["claim", "conflicting_numbers", "owner_question"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "ap-1", "source": "ap", "minutes": 5},
+        {"name": "guardian-1", "source": "guardian", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Acme's revenue was $10 billion",
+        "entities": ["Acme"],
+        "number": "$10 billion",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme's revenue was $10 billion"},
+          {"item": "ap-1", "quote": "Acme's revenue was $10 billion"},
+          {"item": "guardian-1", "quote": "Acme's revenue rose from $8bn to $9bn"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "ap-1"], "value": 10000000000.0, "unit": "USD", "values": []}
+    },
+    {
+      "name": "every figure of the fact must be stated by each confirming source",
+      "tags": ["claim"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Acme will cut 500 jobs and close 3 offices",
+        "entities": ["Acme"],
+        "number": "500 jobs",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme will cut 500 jobs and close 3 offices"},
+          {"item": "bbc-1", "quote": "Acme will cut 500 jobs"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": 500.0, "unit": "jobs", "values": []}
+    },
+    {
+      "name": "a number the rules cannot read never confirms",
+      "tags": ["claim"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas has two million users",
+        "entities": ["Atlas"],
+        "number": "two million users",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas has two million users"},
+          {"item": "bbc-1", "quote": "Atlas has two million users"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "one outlet quoted twice is still one source",
+      "tags": ["claim"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0}
+      ],
+      "fact": {
+        "text": "Acme will cut 500 jobs",
+        "entities": ["Acme"],
+        "number": "500 jobs",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme will cut 500 jobs"},
+          {"item": "reuters-1", "quote": "the 500 jobs Acme will cut"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": 500.0, "unit": "jobs", "values": []}
+    },
+    {
+      "name": "a fact without entities is never confirmed, even by unrelated quotes",
+      "tags": ["claim", "no_entities"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Something happened",
+        "entities": [],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme released Atlas on Wednesday"},
+          {"item": "bbc-1", "quote": "The weather was mild in London"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "a fact without entities is never confirmed, even with an equal figure",
+      "tags": ["claim", "no_entities"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Prices fell 5%",
+        "entities": [],
+        "number": "5%",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Prices fell 5%"},
+          {"item": "bbc-1", "quote": "stocks fell 5%"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": 5.0, "unit": "%", "values": []}
+    },
+    {
+      "name": "number words the rules cannot read never confirm a fact without a number",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas has two million users",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas has two million users"},
+          {"item": "bbc-1", "quote": "Atlas has three million users"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "digits the rules cannot parse in a quote never confirm a fact without a number",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "dw-1", "source": "dw", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Acme cut its prices",
+        "entities": ["Acme"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme cut its prices by 1,5 percent"},
+          {"item": "dw-1", "quote": "Acme cut its prices by 2,5 percent"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "dw-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "entities and figure must be in the same quote",
+      "tags": ["claim", "same_quote"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Acme will cut 500 jobs",
+        "entities": ["Acme"],
+        "number": "500 jobs",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme will cut jobs"},
+          {"item": "reuters-1", "quote": "500 jobs will go at the plant"},
+          {"item": "bbc-1", "quote": "Acme will cut 500 jobs"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "BBC News", "source_items": ["bbc-1"], "value": 500.0, "unit": "jobs", "values": []}
+    },
+    {
+      "name": "entities and figure split across quotes in every source: discarded",
+      "tags": ["discarded", "same_quote"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Acme will cut 500 jobs",
+        "entities": ["Acme"],
+        "number": "500 jobs",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme will cut jobs"},
+          {"item": "reuters-1", "quote": "500 jobs will go at the plant"},
+          {"item": "bbc-1", "quote": "Acme is restructuring"},
+          {"item": "bbc-1", "quote": "the plan cuts 500 jobs"}
+        ]
+      },
+      "expect": "discarded"
+    },
+    {
+      "name": "an unread number word is checked even when the fact has a number",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters and two million users",
+        "entities": ["Atlas"],
+        "number": "7bn parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas 2 has 7 billion parameters and two million users"},
+          {"item": "bbc-1", "quote": "Atlas 2 has 7bn parameters and three million users"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
+    },
+    {
+      "name": "unparsed digits are checked even when the fact has a number",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters, beating GPT-5",
+        "entities": ["Atlas"],
+        "number": "7bn parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas 2 has 7 billion parameters, beating GPT-5"},
+          {"item": "bbc-1", "quote": "Atlas 2 has 7bn parameters, beating GPT-4"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
+    },
+    {
+      "name": "ordinals are unread numbers",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas 2 is its second model",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas 2 is its second model"},
+          {"item": "bbc-1", "quote": "Atlas 2 is its third model"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "ordinals by suffix: eleventh against twelfth",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas is the eleventh model this year",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas is the eleventh model this year"},
+          {"item": "bbc-1", "quote": "Atlas is the twelfth model this year"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "ordinals of scales: hundredth against thousandth",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas is the hundredth model on the list",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas is the hundredth model on the list"},
+          {"item": "bbc-1", "quote": "Atlas is the thousandth model on the list"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "multipliers by stem: doubling against tripling",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas is doubling its speed",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas is doubling its speed"},
+          {"item": "bbc-1", "quote": "Atlas is tripling its speed"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "multipliers by stem: triples against doubles",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas triples its speed",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas triples its speed"},
+          {"item": "bbc-1", "quote": "Atlas doubles its speed"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "multipliers by stem: quadruple against quintuple",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas will quadruple its output",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas will quadruple its output"},
+          {"item": "bbc-1", "quote": "Atlas will quintuple its output"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
+      "name": "a dropped item is never a source",
+      "tags": ["claim"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20, "kept": false}
+      ],
+      "fact": {
+        "text": "Acme will cut 500 jobs",
+        "entities": ["Acme"],
+        "number": "500 jobs",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Acme will cut 500 jobs"},
+          {"item": "bbc-1", "quote": "Acme will cut 500 jobs"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": 500.0, "unit": "jobs", "values": []}
+    }
+  ]
+}
