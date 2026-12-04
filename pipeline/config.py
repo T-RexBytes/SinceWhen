@@ -623,6 +623,33 @@ class StoresConfig(StrictModel):
     edition_max_bytes: PositiveInt
 
 
+# ---- steward.yaml (docs/blocks/source-steward.md) ---------------------------------------------
+
+
+class StewardConfig(StrictModel):
+    """How the Source Steward finds and tests feeds and checks a new registry."""
+
+    # Tried, in this order, after the feed links on the homepage: first under the homepage's own
+    # path (so `/r/x` gives `/r/x/.rss`), then at the site root (source-steward.md, setup step 2).
+    feed_paths: Annotated[
+        list[Annotated[str, Field(pattern=r"^/[A-Za-z0-9._/-]+$")]], Field(min_length=1)
+    ]
+    # A feed with fewer than `min_recent_items` items dated in the last `recent_days` is not a
+    # working feed for an evidence source ("posting at least weekly").
+    recent_days: PositiveInt
+    min_recent_items: PositiveInt
+    # At most this many feed addresses are tried per source, so one dead site is not hammered.
+    max_feed_candidates: PositiveInt
+    # A new registry may hold at most this share fewer evidence sources than the current one
+    # (FR-STW-03: "shrinks > 20% is rejected").
+    max_evidence_shrink: Annotated[float, Field(gt=0, lt=1)]
+
+    @model_validator(mode="after")
+    def _unique(self) -> Self:
+        _require_unique(self.feed_paths, "feed_paths")
+        return self
+
+
 # ---- seed_sources.yaml (SOURCES.md, PF §14, TRD §4.1) ----------------------------------------
 
 
@@ -704,6 +731,7 @@ class Config(StrictModel):
     seed_sources: SeedSourcesConfig
     fetch: FetchConfig
     stores: StoresConfig
+    steward: StewardConfig
 
     @model_validator(mode="after")
     def _files_agree(self) -> Self:
@@ -750,6 +778,7 @@ CONFIG_FILES: dict[str, tuple[str, type[StrictModel]]] = {
     "seed_sources": ("seed_sources.yaml", SeedSourcesConfig),
     "fetch": ("fetch.yaml", FetchConfig),
     "stores": ("stores.yaml", StoresConfig),
+    "steward": ("steward.yaml", StewardConfig),
 }
 
 

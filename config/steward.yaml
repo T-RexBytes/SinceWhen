@@ -1,0 +1,18 @@
+# Source Steward: feed discovery and registry checks (docs/blocks/source-steward.md).
+
+# Feed addresses tried after the feed links found on the homepage, first under the homepage's
+# own path (https://www.reddit.com/r/x -> /r/x/.rss), then at the site root. The first three
+# are the block doc's list; /.rss is Reddit's convention.
+feed_paths: [/feed, /rss, /feeds/all, /.rss]
+
+# A working evidence feed has at least min_recent_items items dated within recent_days
+# ("posting at least weekly", source-steward.md).
+recent_days: 7
+min_recent_items: 1
+
+# At most this many feed addresses are tried per source.
+max_feed_candidates: 8
+
+# A new registry may hold at most this share fewer evidence sources than the current one
+# (FR-STW-03: shrinks by more than 20% is rejected).
+max_evidence_shrink: 0.2
