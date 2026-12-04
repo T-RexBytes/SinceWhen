@@ -102,6 +102,7 @@ _SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("github token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}")),
     ("google key", re.compile(r"\bAIza[0-9A-Za-z_-]{30,}")),
     ("groq key", re.compile(r"\bgsk_[A-Za-z0-9]{20,}")),
+    ("openrouter key", re.compile(r"\bsk-or-[A-Za-z0-9_-]{20,}")),
     ("private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
     (
         "credential in query string",

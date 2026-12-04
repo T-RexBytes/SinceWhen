@@ -587,7 +587,7 @@ A hand-written service worker caches the app shell on install, and caches each e
 
 | ID | Check |
 |---|---|
-| SEC-01 | Secrets exist only in GitHub Actions secrets (`GEMINI_API_KEY`, `GROQ_API_KEY`, `CF_API_TOKEN`, `CF_AI_TOKEN`, `CF_ACCOUNT_ID`) and the Worker secret (`GH_DISPATCH_TOKEN`) |
+| SEC-01 | Secrets exist only in GitHub Actions secrets (`GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `CF_API_TOKEN`, `CF_AI_TOKEN`, `CF_ACCOUNT_ID`) and the Worker secret (`GH_DISPATCH_TOKEN`) |
 | SEC-02 | `GH_DISPATCH_TOKEN` is fine-grained: this repo only, *Actions: write* only |
 | SEC-03 | `CF_API_TOKEN` allows Pages deploys only; `CF_AI_TOKEN` allows Workers AI only |
 | SEC-04 | Workflows use least-privilege `permissions:`; third-party actions pinned to a full commit SHA |

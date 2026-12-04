@@ -56,6 +56,7 @@ LEVELS: Final[dict[Level, int]] = {"debug": 10, "info": 20, "warn": 30, "error":
 SECRET_NAMES: Final = (
     "GEMINI_API_KEY",
     "GROQ_API_KEY",
+    "OPENROUTER_API_KEY",
     "CF_API_TOKEN",
     "CF_AI_TOKEN",
     "CF_ACCOUNT_ID",
@@ -81,6 +82,7 @@ _SECRET_SHAPES: Final = (
     re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}"),
     re.compile(r"\bAIza[0-9A-Za-z_-]{30,}"),
     re.compile(r"\bgsk_[A-Za-z0-9]{20,}"),
+    re.compile(r"\bsk-or-[A-Za-z0-9_-]{20,}"),
 )
 # Keys whose values are credentials. `token` only as a whole word (`ai_tokens` is a count).
 _SECRET_KEY: Final = re.compile(
