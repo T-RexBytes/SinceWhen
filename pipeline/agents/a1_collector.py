@@ -107,15 +107,20 @@ class _TextOnly(HTMLParser):
             self.parts.append(data)
 
 
+# Raw feed text parsed at most this far: the result is clipped to a few hundred characters anyway.
+_STRIP_INPUT_MAX = 20_000
+
+
 def _is_control(char: str) -> bool:
-    return unicodedata.category(char) in ("Cc", "Cs") and not char.isspace()
+    # Cf: bidi overrides and zero-width characters, which can disguise text.
+    return unicodedata.category(char) in ("Cc", "Cs", "Cf") and not char.isspace()
 
 
 def strip_html(text: str) -> str:
     """Plain text from `text`: tags removed, entities decoded, control characters dropped and
     whitespace collapsed to single spaces (a1-collector.md "Item construction")."""
     parser = _TextOnly()
-    parser.feed(text)
+    parser.feed(text[:_STRIP_INPUT_MAX])
     parser.close()
     plain = "".join(c for c in "".join(parser.parts) if not _is_control(c))
     return " ".join(plain.split())
@@ -158,7 +163,10 @@ def _linked_url(summary_html: str) -> str | None:
     parser.feed(summary_html)
     parser.close()
     for href, text in parser.links:
-        host = (urlsplit(href).hostname or "").lower()
+        try:
+            host = (urlsplit(href).hostname or "").lower()
+        except ValueError:  # `http://[`, a fullwidth slash in the host: not a usable link
+            continue
         if text == "[link]" and host and not host.endswith(_REDDIT_HOSTS):
             return href
     return None
@@ -274,7 +282,7 @@ def collection_window(ctx: RunContext) -> tuple[datetime, datetime]:
 def _json(content: bytes, what: str) -> object:
     try:
         return json.loads(content)
-    except ValueError:
+    except (ValueError, RecursionError):  # RecursionError: absurdly deep nesting
         raise SourceFetchError(f"{what} is not valid JSON") from None
 
 
@@ -543,6 +551,26 @@ class _SourceRun:
 
 
 def _read_source(
+    ctx: RunContext, fetcher: SafeFetcher, source: Source, window: tuple[datetime, datetime]
+) -> _SourceRun:
+    """`_read_one_source`, but a bug or a hostile input that raises something unexpected only
+    fails this source: it is logged and recorded as unreachable (a `RunError` follows), and the
+    other sources go on. `DeadlineReached` is handled inside, as before."""
+    started = ctx.now()
+    try:
+        return _read_one_source(ctx, fetcher, source, window)
+    except Exception as exc:
+        message = f"unexpected {type(exc).__name__}: {exc}"[:_ERROR_MAX]
+        ms = int((ctx.now() - started).total_seconds() * 1000)
+        ctx.log.exception("collect.source_error", exc, level="warn", id=source.id)
+        report = SourceReport(
+            source.id, "unreachable", ms=ms, error_type=type(exc).__name__, error=message
+        )
+        ctx.log.warn("collect.source", message, id=source.id, items=0, ms=ms, status="unreachable")
+        return _SourceRun(report, [])
+
+
+def _read_one_source(
     ctx: RunContext, fetcher: SafeFetcher, source: Source, window: tuple[datetime, datetime]
 ) -> _SourceRun:
     cfg = ctx.config.fetch
