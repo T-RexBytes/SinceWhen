@@ -13,7 +13,7 @@ of items that report one event. Counting independent sources is A4's job.
 """
 
 import hashlib
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 
 from pipeline.config import Config
@@ -66,6 +66,7 @@ def group(
     config: Config,
     embedder: Embedder,
     extractor: EntityExtractor,
+    on_before_model: Callable[[], None] | None = None,
 ) -> GroupResult:
     """Group the kept items into candidates, with the AI unavailable (see the module doc)."""
     kept = sorted((item for item in items if item.kept), key=lambda i: (i.published_at, i.id))
@@ -73,7 +74,11 @@ def group(
     if len(by_id) != len(kept):
         raise ValueError("an item ID appears more than once")
     texts = [_text(item) for item in kept]
+    if on_before_model:
+        on_before_model()
     vectors = embedder.embed(texts) if texts else []
+    if on_before_model:
+        on_before_model()
     found = extractor.extract(texts) if texts else []
     matcher = EntityMatcher.from_config(config.aliases)
     group_items_in = [
@@ -93,8 +98,10 @@ def run(
     ctx: RunContext, inp: Iterable[Item], embedder: Embedder, extractor: EntityExtractor
 ) -> list[Candidate]:
     """The agent entry point (TRD §5.2): the kept items as candidate stories."""
+    if ctx.block != "a3_grouper":
+        ctx = ctx.for_step("a3_grouper")
     items = list(inp)
-    result = group(items, ctx.config, embedder, extractor)
+    result = group(items, ctx.config, embedder, extractor, on_before_model=ctx.check_deadline)
     ctx.log.info(
         "group.end",
         items=sum(1 for item in items if item.kept),

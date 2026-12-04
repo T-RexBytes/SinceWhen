@@ -113,6 +113,7 @@ def test_uncertain_pair_is_kept_separate_without_ai() -> None:
     result = group([a2, b2], CONFIG, FakeEmbedder(), FakeEntityExtractor(KNOWN))
     assert len(result.candidates) == 2
     assert result.ai_calls == 0
+    assert len(result.grouping.doubtful) >= 1
 
 
 def test_same_input_same_output_in_any_order() -> None:
@@ -145,3 +146,25 @@ def test_run_logs_group_end() -> None:
     assert len(out) == 4
     line = json.loads(next(ln for ln in stream.getvalue().splitlines() if '"group.end"' in ln))
     assert line["data"] == {"items": 9, "candidates": 4, "uncertain_groups": 0, "ai_calls": 0}
+
+
+def test_candidate_id_is_a_known_literal_and_ignores_input_order() -> None:
+    items = [ITEMS[n] for n in ("r1", "r2", "r3", "r4", "r5")]
+    expected = "38eabce65cb6"
+    assert do_group(items)[0].candidate_id == expected
+    assert do_group(list(reversed(items)))[0].candidate_id == expected
+
+
+def test_run_logs_under_a3_grouper_when_given_another_step_context() -> None:
+    stream = io.StringIO()
+    ctx = RunContext.create(
+        "2026-12-04-morning",
+        config=CONFIG,
+        stores=object(),
+        ai=None,
+        clock=FrozenClock(START),
+        log_stream=stream,
+    ).for_step("a1_collector")
+    run(ctx, list(ITEMS.values()), FakeEmbedder(), FakeEntityExtractor(KNOWN))
+    line = json.loads(next(ln for ln in stream.getvalue().splitlines() if '"group.end"' in ln))
+    assert line["block"] == "a3_grouper"
