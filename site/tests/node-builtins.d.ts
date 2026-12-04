@@ -23,6 +23,7 @@ declare module "node:http" {
     listen(port: number, host: string, callback: () => void): void;
     address(): { port: number } | string | null;
     close(): void;
+    closeAllConnections?(): void;
   }
   export function createServer(
     handler: (req: IncomingMessage, res: ServerResponse) => void,

@@ -53,10 +53,34 @@ describe("parseRoute (TRD §11.2)", () => {
   });
 });
 
-function fakeHost(hash: string): RouterHost & { fire: () => void } {
+interface FakeHost extends RouterHost {
+  fire: () => void;
+  replaced: string[];
+  assigned: string[];
+}
+
+function fakeHost(hash: string): FakeHost {
   let listener: () => void = () => undefined;
+  const replaced: string[] = [];
+  const assigned: string[] = [];
+  const location = {
+    _hash: hash,
+    get hash(): string {
+      return this._hash;
+    },
+    set hash(v: string) {
+      assigned.push(v);
+      this._hash = v;
+    },
+  };
   return {
-    location: { hash },
+    location,
+    history: {
+      replaceState: (_d, _u, url) => {
+        replaced.push(url);
+        location._hash = url;
+      },
+    },
     document: { title: "" },
     addEventListener: (_t, l) => {
       listener = l;
@@ -64,6 +88,8 @@ function fakeHost(hash: string): RouterHost & { fire: () => void } {
     fire: () => {
       listener();
     },
+    replaced,
+    assigned,
   };
 }
 
@@ -79,20 +105,20 @@ describe("startRouter", () => {
     expect(seen).toEqual(["about", "legal"]);
     expect(current()).toEqual({ name: "legal" });
   });
-  it("rewrites an unknown route to #/ and then renders the front page", () => {
+  it("normalises an unknown route with replaceState and renders at once (no back-button trap)", () => {
     const host = fakeHost("#/nope");
     const seen: string[] = [];
     startRouter(host, (r) => seen.push(r.name));
+    expect(host.replaced).toEqual(["#/"]);
+    expect(host.assigned).toEqual([]); // never assigns location.hash
     expect(host.location.hash).toBe("#/");
-    expect(seen).toEqual([]); // waits for the hashchange the rewrite triggers
-    host.fire();
     expect(seen).toEqual(["front"]);
   });
   it("renders an empty hash as the front page without rewriting", () => {
     const host = fakeHost("");
     const seen: string[] = [];
     startRouter(host, (r) => seen.push(r.name));
-    expect(host.location.hash).toBe("");
+    expect(host.replaced).toEqual([]);
     expect(seen).toEqual(["front"]);
   });
 });
