@@ -1,0 +1,21 @@
+{
+  "facts": [
+    {
+      "label": "CONFIRMED",
+      "text": "Northwind Labs released the Lantern model on Monday."
+    },
+    {
+      "label": "CLAIM",
+      "claimed_by": "Northwind Labs",
+      "text": "Lantern beats similar-sized open models on coding tests."
+    }
+  ],
+  "headline": "Northwind Labs releases Lantern language model",
+  "bullets": [
+    "The model is free to download, according to Northwind.",
+    "Northwind says it beats similar-sized open models on coding tests.",
+    "Two outlets reported the release on Monday."
+  ],
+  "what": "Northwind Labs released its Lantern language model on Monday.",
+  "why": null
+}

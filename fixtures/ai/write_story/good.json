@@ -1,0 +1,19 @@
+{
+  "h": "Northwind Labs releases Lantern language model",
+  "b": [
+    "The model is free to download, according to Northwind.",
+    "Northwind says it beats similar-sized open models on coding tests.",
+    "Two outlets reported the release on Monday."
+  ],
+  "w": "Northwind Labs released its Lantern language model on Monday. Two outlets confirm the release. Northwind says it beats similar-sized open models on coding tests.",
+  "l": [
+    {
+      "i": "i1",
+      "w": "Wire report of the release"
+    },
+    {
+      "i": "i2",
+      "w": "Confirms the weights were published"
+    }
+  ]
+}

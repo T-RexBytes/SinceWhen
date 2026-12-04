@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "i1",
+      "outlet": "Example Wire",
+      "section_label": "Technology",
+      "headline": "Northwind Labs releases Lantern model",
+      "excerpt": "Northwind Labs said on Monday it had released a language model called Lantern."
+    },
+    {
+      "id": "i2",
+      "outlet": "Example Daily",
+      "section_label": "Opinion",
+      "headline": "Why Lantern is the wrong bet",
+      "excerpt": "In my view the release misses the point."
+    }
+  ]
+}

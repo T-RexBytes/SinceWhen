@@ -1,0 +1,10 @@
+{
+  "p": false,
+  "x": [
+    {
+      "f": "bullets[1]",
+      "t": "claim_as_fact",
+      "d": "The coding claim is attributed, but check the wording."
+    }
+  ]
+}

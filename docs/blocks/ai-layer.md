@@ -61,6 +61,12 @@ result = ctx.ai.run(job="write_story", vars={...}, deadline=ctx.step_deadline, e
 - **Exhaustion:** nothing left raises `DeadlineReached` if the step deadline cut anything short, else `ProviderError` if a call failed, else `NoIndependentReviewer` (a `QuotaExhausted` subclass in `pipeline/errors.py`) if at least one slot was skipped for a provider or maker exclusion and every skip was an exclusion (A8 logs "no independent reviewer" separately from a quota shortage), else `QuotaExhausted` (every slot was skipped: model not chosen, no key, quota, or a mix with exclusions). The message lists `slot: reason` for each slot, never keys, replies or prompt text. A step deadline already passed raises `DeadlineReached` before any call.
 - **Logs:** one `ai.attempt` line per attempt (job, slot, attempt, outcome, latency_ms, input and output tokens, provider calls, `repaired`) plus `ai.skip` and `ai.exhausted`; no prompt or reply text.
 
+### Jobs (T-M2-05)
+- **Prompts:** `pipeline/ai/prompts/<job>.md` for the 8 jobs of `PROMPTS.md`, version 1, text word for word. The system prompt is `{{> preamble}}` (+ `{{> house_style}}` for `write_story` and `review_story`) + the task + `{{> compact_output}}`.
+- **Models and decoders:** `pipeline/ai/jobs.py`. Per job a wire model (`<Job>Wire`, short keys, registered in `SCHEMAS`; sent to the provider as the reply schema) and a full model (`<Job>`, PROMPTS.md §1-§8, `extra=forbid`, strict). `JOBS[name]` is a `JobSpec(prompt, wire_schema, full_schema, decode, values)`; `encode_wire(job, full)` is the inverse of the decoder (null and empty values left out). `values(**inputs)` renders the lists and optional blocks of PROMPTS.md (`{{#items}}` and the like) into the plain `{{name}}` variables the loader fills. Pipeline types are not used here: AI output models stay in `pipeline/ai/`.
+- **Safety:** source text goes through `wrap_source` / `wrap_source_attrs`; text that is not source-wrapped by PROMPTS.md (facts, the draft, the event, the section) has literal `<source` / `</source` neutralised by `escape_source_tags`.
+- **Fixtures:** `fixtures/ai/<job>/` holds `input.json`, `good.json` and three `bad_*.json` replies (wire form); `write_story/auditor_cases.json` has the PROMPTS.md §6.1 headlines for the Auditor tests (T-M2-10).
+
 Exact models, makers and limits are set in `config/providers.yaml` at setup (the strongest available on each free tier).
 
 ## Job-to-pool routing (default chains, `providers.yaml`)
