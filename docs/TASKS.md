@@ -61,9 +61,11 @@ Exit check: a dry-run edition built from live sources passes schema validation, 
 
 Exit check: full edition with AI text; zero unsupported names/numbers; provider failover proven (PRD §4).
 
+The AI foundation (T-M2-01 onward, `pipeline/ai/` only, tested with `FakeProvider`) may start while M1 is still open: it touches no M1 files. The owner approved this on 2026-12-05. Tasks that change agents still wait for their M1 dependencies.
+
 | | ID | Task | Block | Depends | Reqs | Done when |
 |---|---|---|---|---|---|---|
-| [ ] | T-M2-01 | Provider interface + Gemini, Groq and Workers AI clients + `FakeProvider` (TRD §6.1, §15.4); OpenRouter is T-M2-14 | ai-layer | T-M1-21 | FR-AI-01 | Fake 429/5xx/invalid-JSON tests |
+| [ ] | T-M2-01 | Provider interface + Gemini, Groq and Workers AI clients + `FakeProvider` (TRD §6.1, §15.4); OpenRouter is T-M2-14 | ai-layer | T-M1-02 | FR-AI-01 | Fake 429/5xx/invalid-JSON tests |
 | [ ] | T-M2-02 | Prompt loader + output validation + repair attempt (TRD §6.2–6.3) | ai-layer | T-M2-01 | — | Tests with invalid outputs |
 | [ ] | T-M2-03 | Router with chains, pacing, writer-independence by provider and maker (TRD §6.4) | ai-layer | T-M2-02 | FR-AI-01/02 | Disable-each-primary tests |
 | [ ] | T-M2-04 | Quota Ledger + store (TRD §6.5), on the current ledger schema (TRD §4.7; the schema change is T-M2-13's) | ai-layer | T-M2-03 | FR-AI-06 | Reset-time tests (incl. Pacific midnight) |
