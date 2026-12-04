@@ -100,6 +100,12 @@ def test_unset_models_are_listed() -> None:
     assert providers.unconfigured_models == sorted(unset)
 
 
+def test_store_bounds_match_trd() -> None:
+    stores = load_config().stores
+    assert stores.registry_min_sources == 10
+    assert stores.edition_max_bytes == 2_000_000
+
+
 def test_company_blogs_are_discovery() -> None:
     seeds = load_config().seed_sources.sources
     assert all(s.role == "discovery" for s in seeds if s.category == "company_blog")
@@ -543,6 +549,11 @@ CROSS_FILE_CASES = [
         "sections.yaml",
         set_(("section_cap",), 5),
         ["short_brief_from_rank must not exceed section_cap"],
+    ),
+    (
+        "stores.yaml",
+        set_(("registry_min_sources",), 10_000),
+        ["registry_min_sources (10000) exceeds", "seed_sources.yaml"],
     ),
 ]
 

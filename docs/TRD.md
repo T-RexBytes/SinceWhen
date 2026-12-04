@@ -435,6 +435,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 | `aliases.yaml` | entity alias map |
 | `limits.yaml` | text limits (PRD §7) |
 | `seed_sources.yaml` | starting registry (PF §14) |
+| `stores.yaml` | store size bounds (§10.2): `registry_min_sources: 10`, `edition_max_bytes: 2000000` |
 | `fetch.yaml` | user agent, per-domain rate (default 1 request / 2 s), timeouts (10 s connect, 20 s read), max response 5 MB, max feed items 300, max redirects 5, parallel sources 8, tracking parameters |
 
 ---
@@ -558,6 +559,9 @@ A hand-written service worker caches the app shell on install, and caches each e
 - XML parsed only after `defusedxml` rejects DTDs and entity declarations.
 - Links kept only if `http(s)`; tracking parameters (`utm_*`, `fbclid`, `gclid`, …) removed.
 - robots.txt is fetched and cached per domain per run; disallowed article pages are never fetched (FR-LEG-06).
+  A missing robots.txt (404 and other 4xx except 401/403/429) allows everything; an unreachable or forbidden one disallows everything for that host. Rules follow RFC 9309 (wildcards, `$`, longest match, our product token before `*`).
+- Literal private, loopback and link-local IPs and local host names (`localhost`, `*.local`, `*.internal`, single-label names) are refused, also on redirects (SSRF guard). Names are not resolved by the fetcher.
+- Implemented in `pipeline/fetch.py` (`SafeFetcher`, `normalise_url`, `parse_feed`).
 - User agent: `SinceWhenBot/1.0 (+<site>/#/about)`.
 - All text is treated as plain text; the site inserts it with `textContent`, never `innerHTML`.
 
