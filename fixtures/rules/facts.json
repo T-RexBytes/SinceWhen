@@ -780,6 +780,63 @@
       "expect": "discarded"
     },
     {
+      "name": "an unread number word is checked even when the fact has a number",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters and two million users",
+        "entities": ["Atlas"],
+        "number": "7bn parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas 2 has 7 billion parameters and two million users"},
+          {"item": "bbc-1", "quote": "Atlas 2 has 7bn parameters and three million users"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
+    },
+    {
+      "name": "unparsed digits are checked even when the fact has a number",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas 2 has 7 billion parameters, beating GPT-5",
+        "entities": ["Atlas"],
+        "number": "7bn parameters",
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas 2 has 7 billion parameters, beating GPT-5"},
+          {"item": "bbc-1", "quote": "Atlas 2 has 7bn parameters, beating GPT-4"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
+    },
+    {
+      "name": "ordinals are unread numbers",
+      "tags": ["claim", "conflicting_numbers", "unread_number"],
+      "items": [
+        {"name": "reuters-1", "source": "reuters", "minutes": 0},
+        {"name": "bbc-1", "source": "bbc", "minutes": 20}
+      ],
+      "fact": {
+        "text": "Atlas 2 is its second model",
+        "entities": ["Atlas"],
+        "number": null,
+        "attributed_to": null,
+        "stated_by": [
+          {"item": "reuters-1", "quote": "Atlas 2 is its second model"},
+          {"item": "bbc-1", "quote": "Atlas 2 is its third model"}
+        ]
+      },
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+    },
+    {
       "name": "a dropped item is never a source",
       "tags": ["claim"],
       "items": [

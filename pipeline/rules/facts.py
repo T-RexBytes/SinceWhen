@@ -29,10 +29,11 @@ An item with figures in that unit that disagree with each other has an *unclear*
    - the fact is attributed (`attributed_to`, e.g. "the company said"): a statement from only
      one side stays a claim however many outlets repeat it (FR-BAR-06);
    - the fact has no entities (with nothing to match, any quote would "contain" it);
-   - the fact's number cannot be read by `numbers.py`; or the fact has no `number` but its
-     text or a matched evidence quote holds a number `numbers.py` does not read (a number word
-     such as "two million", or digits it cannot parse such as "1,5" or "GPT-5"), since such
-     figures could disagree unseen;
+   - the fact's number cannot be read by `numbers.py`; or, with or without a `number`, its
+     text or any matched evidence quote holds a number `numbers.py` does not read: a number
+     word ("two million"), an ordinal or multiplier ("second", "twice", "half"), or digits it
+     cannot parse ("1,5", "GPT-5"), since such figures could disagree unseen. Figures it does
+     parse ("7bn", "7 billion") are not unread;
    - an item's figure differs from a stating item's, or an item's figure is unclear, but no
      independent pair of plain figures differs (e.g. two outlets of one owner group, or a copy of
      a discovery item);
@@ -157,7 +158,8 @@ _NUMBER_WORDS = (
     "zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen"
     "|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy"
     "|eighty|ninety|hundreds?|thousands?|millions?|billions?|trillions?|dozens?|half"
-    "|lakhs?|crores?"
+    "|lakhs?|crores?|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth"
+    "|double|doubled|twice|triple|tripled"
 )
 _NUMBER_WORD = re.compile(rf"\b(?:{_NUMBER_WORDS})\b", re.IGNORECASE)
 # A number word right after a digit or another scale word is part of a figure ("7 billion",
@@ -278,9 +280,8 @@ def label_fact(candidate: FactCandidate, rules: LabelRules) -> Fact | None:
     """The labelled fact (TRD §7.6), or `None` if no evidence item states it."""
     main, required, readable = _fact_figures(candidate)
     evidence = _evidence_quotes(candidate)
-    if candidate.number is None or not candidate.number.strip():
-        texts = [candidate.text, *(q for _, quotes in evidence for q in quotes)]
-        readable = not any(_has_unread_number(text) for text in texts)
+    texts = [candidate.text, *(q for _, quotes in evidence for q in quotes)]
+    readable = readable and not any(_has_unread_number(text) for text in texts)
     sources = _sources(candidate, rules, evidence, main, required)
     stating = [s for s in sources if s.states]
     if not stating:
