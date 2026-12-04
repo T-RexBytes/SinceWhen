@@ -1,0 +1,535 @@
+"""Safe fetching of untrusted feeds and pages (TRD §12, SEC-08, FR-LEG-06).
+
+Everything the pipeline reads from the internet goes through here (docs/blocks/a1-collector.md):
+
+- **HTTPS only.** A plain-`http` URL is refused, and so is a redirect to one. At most
+  `max_redirects` redirects are followed, each hop re-checked.
+- **No private targets.** Literal private/loopback/link-local IPs and local host names are
+  refused (SSRF guard). Names are not resolved here: that would need the network and would not
+  stop DNS rebinding anyway; hosts come from the reviewed registry and from feed links.
+- **Size cap.** The body is streamed and the read is aborted the moment it passes
+  `max_response_bytes` (decoded bytes, so a compression bomb is stopped too). `Content-Length`
+  is only a shortcut, never trusted.
+- **Timeouts** from `fetch.yaml`; a non-2xx status is an error.
+- **Per-domain rate limit**: at least `per_domain_interval_s` between requests to one host,
+  across threads. Time and sleeping are injected, so tests run instantly.
+- **robots.txt** (`respect_robots=True`, the default) is fetched once per host per run, cached,
+  and parsed per RFC 9309 (wildcards, `$`, longest match). A missing robots.txt allows
+  everything; an unreachable one (5xx, network error, 401/403) is treated as disallow all.
+  Feeds are fetched with `respect_robots=False` (the block doc: article pages need the check).
+- **XML** is parsed only after `defusedxml` has refused DTDs, entity declarations and external
+  references (`parse_feed`); feeds are then capped at `max_feed_items` entries.
+- **URLs** kept from feeds go through `normalise_url`.
+
+Every failure is a `SourceFetchError` (or a subclass), which the collector turns into "skip this
+source, log, count it unreachable" (TRD §3.3). Nothing here judges content.
+"""
+
+import io
+import ipaddress
+import re
+import threading
+import time
+from collections.abc import Callable, Iterator
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+from typing import Self
+from urllib.parse import SplitResult, quote, unquote, urljoin, urlsplit, urlunsplit
+
+import feedparser
+import httpx
+from defusedxml.ElementTree import ParseError, fromstring
+
+from pipeline.clock import Clock
+from pipeline.config import FetchConfig
+from pipeline.context import RunContext
+from pipeline.errors import SourceFetchError
+from pipeline.log import Logger
+
+__all__ = [
+    "DomainRateLimiter",
+    "FeedEntry",
+    "FetchResponse",
+    "HttpStatusError",
+    "ParsedFeed",
+    "RobotsDisallowedError",
+    "RobotsRules",
+    "SafeFetcher",
+    "UnsafeXmlError",
+    "check_xml_safe",
+    "normalise_url",
+    "parse_feed",
+    "robots_token",
+]
+
+_REDIRECT_STATUSES = frozenset({301, 302, 303, 307, 308})
+_LOCAL_SUFFIXES = (".localhost", ".local", ".internal", ".localdomain", ".lan", ".home.arpa")
+_ACCEPT = "application/atom+xml, application/rss+xml, application/xml, text/xml, */*;q=0.5"
+
+
+class UnsafeXmlError(SourceFetchError):
+    """The XML has a DTD, entity declaration or external reference, or is not well-formed.
+
+    The collector logs this as `unsafe_feed` (a1-collector.md, Failure handling).
+    """
+
+
+class HttpStatusError(SourceFetchError):
+    """The server answered with a non-2xx status."""
+
+    def __init__(self, url: str, status: int) -> None:
+        super().__init__(f"HTTP {status} from {url}")
+        self.status = status
+
+
+class RobotsDisallowedError(SourceFetchError):
+    """robots.txt does not allow this URL for our user agent (FR-LEG-06)."""
+
+
+# ---- URL normalisation (TRD §3.5, §4.2, §12) -----------------------------------------------
+
+
+def _is_tracking(name: str, patterns: list[str]) -> bool:
+    name = name.lower()
+    for pattern in patterns:
+        pattern = pattern.lower()
+        if name.startswith(pattern[:-1]) if pattern.endswith("*") else name == pattern:
+            return True
+    return False
+
+
+def _host_is_local(host: str) -> bool:
+    """True for hosts that must never be fetched: private IPs and local names (SSRF guard)."""
+    host = host.rstrip(".").lower()
+    if not host:
+        return True
+    try:
+        return not ipaddress.ip_address(host).is_global
+    except ValueError:
+        pass
+    if host == "localhost" or host.endswith(_LOCAL_SUFFIXES) or "." not in host:
+        return True
+    # "2130706433", "0x7f.1" and the like are IP addresses to the resolver but not to `ipaddress`.
+    last = host.rsplit(".", 1)[-1]
+    return last.isdigit() or last.startswith("0x")
+
+
+def normalise_url(url: str, tracking_params: list[str]) -> str:
+    """The canonical form of a link (TRD §4.2, §12; a1-collector.md "Item construction").
+
+    Lowercase scheme and host, `http` upgraded to `https` (default ports dropped), fragment and
+    credentials removed, tracking parameters (`fetch.yaml` `tracking_params`, a trailing `*`
+    matches any suffix) removed, an empty path made `/`. Other parameters keep their order.
+
+    Raises `ValueError` for anything that is not an `http(s)` link with a host, so callers keep
+    only valid links (TRD §12).
+    """
+    parts = urlsplit(url.strip())
+    if parts.scheme.lower() not in ("http", "https"):
+        raise ValueError(f"not an http(s) link: {url!r}")
+    try:
+        host = (parts.hostname or "").rstrip(".").lower()
+        port = parts.port
+    except ValueError:
+        raise ValueError(f"invalid host or port in {url!r}") from None
+    if not host:
+        raise ValueError(f"link has no host: {url!r}")
+    try:
+        host = host.encode("idna").decode("ascii")
+    except UnicodeError:
+        raise ValueError(f"invalid host name in {url!r}") from None
+    if ":" in host:  # IPv6 literal
+        host = f"[{host}]"
+    if port not in (None, 80, 443):
+        host = f"{host}:{port}"
+    query = "&".join(
+        pair
+        for pair in parts.query.split("&")
+        if pair and not _is_tracking(unquote(pair.partition("=")[0]), tracking_params)
+    )
+    return urlunsplit(("https", host, parts.path or "/", query, ""))
+
+
+# ---- Rate limit ----------------------------------------------------------------------------
+
+
+class DomainRateLimiter:
+    """At least `interval_s` between requests to the same host, even across threads.
+
+    A caller reserves the next free slot for its host under a lock and then sleeps (outside the
+    lock) until the slot starts, so threads for one host queue up and other hosts never wait.
+    """
+
+    def __init__(
+        self, interval_s: float, clock: Clock, sleep: Callable[[float], None] = time.sleep
+    ) -> None:
+        self._interval = timedelta(seconds=interval_s)
+        self._clock = clock
+        self._sleep = sleep
+        self._next_free: dict[str, datetime] = {}
+        self._lock = threading.Lock()
+
+    def wait(self, host: str) -> None:
+        with self._lock:
+            now = self._clock.now()
+            start = max(now, self._next_free.get(host, now))
+            self._next_free[host] = start + self._interval
+        delay = (start - now).total_seconds()
+        if delay > 0:
+            self._sleep(delay)
+
+
+# ---- robots.txt (RFC 9309) -----------------------------------------------------------------
+
+
+def robots_token(user_agent: str) -> str:
+    """The product token robots.txt groups are matched against: `SinceWhenBot/1.0 (...)` →
+    `sincewhenbot`."""
+    return user_agent.split("/", 1)[0].split()[0].lower()
+
+
+@dataclass(frozen=True)
+class _Rule:
+    allow: bool
+    pattern: re.Pattern[str]
+    length: int
+
+
+def _rule_pattern(path: str) -> re.Pattern[str]:
+    ends = path.endswith("$")
+    body = path[:-1] if ends else path
+    regex = ".*".join(re.escape(piece) for piece in body.split("*"))
+    return re.compile(regex + ("$" if ends else ""))
+
+
+class RobotsRules:
+    """The rules of one robots.txt that apply to one user agent."""
+
+    def __init__(self, rules: list[_Rule], *, disallow_all: bool = False) -> None:
+        self._rules = rules
+        self._disallow_all = disallow_all
+
+    @classmethod
+    def allow_all(cls) -> Self:
+        return cls([])
+
+    @classmethod
+    def disallow_everything(cls) -> Self:
+        return cls([], disallow_all=True)
+
+    @classmethod
+    def parse(cls, text: str, token: str) -> Self:
+        """The rules for `token` (a lowercase product token) from robots.txt `text`.
+
+        Groups naming the token are used if any exist (several are merged), else the `*` group.
+        """
+        groups: list[tuple[list[str], list[_Rule]]] = []
+        agents: list[str] = []
+        rules: list[_Rule] = []
+        collecting_agents = False
+        for raw in text.splitlines():
+            line = raw.split("#", 1)[0].strip()
+            key, sep, value = line.partition(":")
+            if not sep:
+                continue
+            key, value = key.strip().lower(), value.strip()
+            if key == "user-agent":
+                if not collecting_agents:
+                    agents, rules = [], []
+                    groups.append((agents, rules))
+                agents.append(value.lower())
+                collecting_agents = True
+            elif key in ("allow", "disallow"):
+                collecting_agents = False
+                if agents and value:  # "Disallow:" with no value allows everything
+                    path = quote(unquote(value), safe="/*$?&=:@!~'()+,;%-._")
+                    rules.append(_Rule(key == "allow", _rule_pattern(path), len(path)))
+            else:
+                collecting_agents = False
+        named = [r for names, r in groups if token in names]
+        chosen = named or [r for names, r in groups if "*" in names]
+        return cls([rule for group in chosen for rule in group])
+
+    def allows(self, url: str) -> bool:
+        if self._disallow_all:
+            return False
+        parts = urlsplit(url)
+        target = quote(unquote(parts.path or "/"), safe="/*$?&=:@!~'()+,;%-._")
+        if parts.query:
+            target = f"{target}?{parts.query}"
+        best: _Rule | None = None
+        for rule in self._rules:
+            if rule.pattern.match(target) and (
+                best is None
+                or rule.length > best.length
+                or (rule.length == best.length and rule.allow)
+            ):
+                best = rule
+        return best is None or best.allow
+
+
+# ---- Feeds ---------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class FeedEntry:
+    """One feed entry as read, not yet an Item: the collector normalises, strips HTML and caps
+    lengths (a1-collector.md "Item construction")."""
+
+    title: str
+    link: str | None
+    summary: str
+    published_at: datetime | None
+
+
+@dataclass(frozen=True)
+class ParsedFeed:
+    entries: list[FeedEntry]
+    # Entries in the document beyond `max_feed_items` that were dropped.
+    dropped: int = 0
+
+
+def check_xml_safe(content: bytes) -> None:
+    """Raise `UnsafeXmlError` unless `content` is well-formed XML without a DTD, entity
+    declaration or external reference (TRD §12). Nothing is expanded: defusedxml refuses first.
+    """
+    try:
+        fromstring(content, forbid_dtd=True)
+    except ParseError as exc:
+        raise UnsafeXmlError(f"feed is not well-formed XML: {exc}") from None
+    except Exception as exc:  # defusedxml's DTD/entity/external-reference exceptions
+        # These all derive from ValueError; anything else from the parser is also a rejection.
+        raise UnsafeXmlError(f"unsafe XML rejected ({type(exc).__name__})") from None
+
+
+def _entry_time(entry: feedparser.FeedParserDict) -> datetime | None:
+    for key in ("published_parsed", "updated_parsed"):
+        # Raw dict lookup: FeedParserDict.get() maps one key onto the other with a warning.
+        parsed = dict.get(entry, key)
+        if parsed:
+            try:
+                year, month, day, hour, minute, second = (int(v) for v in parsed[:6])
+                return datetime(year, month, day, hour, minute, second, tzinfo=UTC)
+            except (TypeError, ValueError, OverflowError):
+                return None
+    return None
+
+
+def parse_feed(content: bytes, *, max_items: int, tracking_params: list[str]) -> ParsedFeed:
+    """Parse an RSS/Atom document that has passed `check_xml_safe`, keeping `max_items` entries.
+
+    Links that are not `http(s)` are dropped (`link=None`); the rest are normalised.
+    """
+    check_xml_safe(content)
+    # A file-like object, so feedparser never mistakes the content for a URL to download.
+    document = feedparser.parse(io.BytesIO(content))
+    raw_entries = list(document.entries)
+    entries: list[FeedEntry] = []
+    for entry in raw_entries[:max_items]:
+        link: str | None = None
+        if entry.get("link"):
+            try:
+                link = normalise_url(str(entry["link"]), tracking_params)
+            except ValueError:
+                link = None
+        entries.append(
+            FeedEntry(
+                title=str(entry.get("title", "")),
+                link=link,
+                summary=str(entry.get("summary", "")),
+                published_at=_entry_time(entry),
+            )
+        )
+    return ParsedFeed(entries=entries, dropped=max(0, len(raw_entries) - max_items))
+
+
+# ---- The fetcher ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class FetchResponse:
+    url: str  # the final URL, after redirects
+    status: int
+    content: bytes
+    content_type: str | None
+    redirects: int
+
+
+def _require_safe_url(url: str) -> SplitResult:
+    parts = urlsplit(url)
+    if parts.scheme.lower() != "https":
+        raise SourceFetchError(f"refused non-HTTPS URL {url!r}")
+    try:
+        host = parts.hostname
+        parts.port  # noqa: B018 (raises ValueError for a bad port)
+    except ValueError:
+        raise SourceFetchError(f"refused malformed URL {url!r}") from None
+    if not host:
+        raise SourceFetchError(f"refused URL without a host {url!r}")
+    if parts.username is not None or parts.password is not None:
+        raise SourceFetchError(f"refused URL with credentials {url!r}")
+    if _host_is_local(host):
+        raise SourceFetchError(f"refused private or local host {host!r}")
+    return parts
+
+
+class SafeFetcher:
+    """GET over HTTPS with the safety rules in the module docstring. Thread-safe.
+
+    Build one per run (`from_context`) so the robots.txt cache lives for the run (TRD §12).
+    Tests pass a `client` over `httpx.MockTransport` and a `sleep` that advances a `FrozenClock`.
+    """
+
+    def __init__(
+        self,
+        config: FetchConfig,
+        *,
+        clock: Clock,
+        log: Logger,
+        client: httpx.Client | None = None,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> None:
+        self._config = config
+        self._log = log
+        self._token = robots_token(config.user_agent)
+        self._limiter = DomainRateLimiter(config.per_domain_interval_s, clock, sleep)
+        self._owns_client = client is None
+        self._client = client if client is not None else self._make_client(config)
+        self._robots: dict[str, RobotsRules] = {}
+        self._robots_lock = threading.Lock()
+
+    @classmethod
+    def from_context(
+        cls,
+        ctx: RunContext,
+        *,
+        client: httpx.Client | None = None,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> Self:
+        return cls(ctx.config.fetch, clock=ctx.clock, log=ctx.log, client=client, sleep=sleep)
+
+    @staticmethod
+    def _make_client(config: FetchConfig) -> httpx.Client:
+        timeouts = config.timeouts
+        return httpx.Client(
+            http2=True,
+            follow_redirects=False,  # redirects are followed by hand, one checked hop at a time
+            timeout=httpx.Timeout(
+                connect=timeouts.connect_s,
+                read=timeouts.read_s,
+                write=timeouts.read_s,
+                pool=timeouts.connect_s,
+            ),
+        )
+
+    def close(self) -> None:
+        if self._owns_client:
+            self._client.close()
+
+    def __enter__(self) -> Self:
+        return self
+
+    def __exit__(self, *_exc: object) -> None:
+        self.close()
+
+    # -- public API --
+
+    def fetch(self, url: str, *, respect_robots: bool = True) -> FetchResponse:
+        """GET `url` and return the capped body of the final 2xx response.
+
+        With `respect_robots` (article pages), every hop must be allowed by its host's
+        robots.txt, else `RobotsDisallowedError`. Any other problem is a `SourceFetchError`.
+        """
+        current = url
+        for hop in range(self._config.max_redirects + 1):
+            parts = _require_safe_url(current)
+            if respect_robots and not self._robots_for(parts).allows(current):
+                raise RobotsDisallowedError(f"robots.txt disallows {current}")
+            self._limiter.wait(parts.netloc.lower())
+            target = self._request(current, hop)
+            if isinstance(target, FetchResponse):
+                return target
+            current = target
+        raise SourceFetchError(f"more than {self._config.max_redirects} redirects from {url}")
+
+    def fetch_feed(self, url: str) -> ParsedFeed:
+        """Fetch and parse an RSS/Atom feed (no robots check: feeds are for machines)."""
+        response = self.fetch(url, respect_robots=False)
+        return parse_feed(
+            response.content,
+            max_items=self._config.max_feed_items,
+            tracking_params=self._config.tracking_params,
+        )
+
+    # -- internals --
+
+    def _request(self, url: str, hop: int) -> "FetchResponse | str":
+        """One request: the response, or the absolute URL to redirect to."""
+        headers = {"User-Agent": self._config.user_agent, "Accept": _ACCEPT}
+        try:
+            with self._client.stream("GET", url, headers=headers) as response:
+                if response.status_code in _REDIRECT_STATUSES:
+                    return self._redirect_target(url, response)
+                if not response.is_success:
+                    raise HttpStatusError(url, response.status_code)
+                declared = response.headers.get("content-length", "")
+                if declared.isdigit() and int(declared) > self._config.max_response_bytes:
+                    raise SourceFetchError(f"response from {url} declares {declared} bytes")
+                return FetchResponse(
+                    url=url,
+                    status=response.status_code,
+                    content=self._read_capped(url, response.iter_bytes()),
+                    content_type=response.headers.get("content-type"),
+                    redirects=hop,
+                )
+        except httpx.HTTPError as exc:
+            # Timeouts, connection and protocol errors, and bodies that fail mid-stream.
+            raise SourceFetchError(f"{type(exc).__name__} fetching {url}") from exc
+
+    def _redirect_target(self, url: str, response: httpx.Response) -> str:
+        location = response.headers.get("location")
+        if not location:
+            raise SourceFetchError(f"redirect without Location from {url}")
+        target: str = urljoin(url, location)
+        if urlsplit(target).scheme.lower() != "https":
+            raise SourceFetchError(f"refused redirect to non-HTTPS URL {target!r} from {url}")
+        return target
+
+    def _read_capped(self, url: str, chunks: Iterator[bytes]) -> bytes:
+        cap = self._config.max_response_bytes
+        body = bytearray()
+        for chunk in chunks:
+            body += chunk
+            if len(body) > cap:
+                raise SourceFetchError(f"response from {url} is over the {cap}-byte cap")
+        return bytes(body)
+
+    def _robots_for(self, parts: SplitResult) -> RobotsRules:
+        """The cached robots.txt rules for a host, fetched on first use this run."""
+        host = parts.netloc.lower()
+        with self._robots_lock:
+            cached = self._robots.get(host)
+        if cached is not None:
+            return cached
+        rules = self._load_robots(host)
+        with self._robots_lock:
+            return self._robots.setdefault(host, rules)
+
+    def _load_robots(self, host: str) -> RobotsRules:
+        try:
+            response = self.fetch(f"https://{host}/robots.txt", respect_robots=False)
+        except HttpStatusError as exc:
+            if 400 <= exc.status < 500 and exc.status not in (401, 403, 429):
+                # No robots.txt: the site sets no rules (RFC 9309 §2.3.1.3).
+                self._log.debug("fetch.robots", host=host, status=exc.status, rules="none")
+                return RobotsRules.allow_all()
+            return self._robots_unavailable(host, exc)
+        except SourceFetchError as exc:
+            return self._robots_unavailable(host, exc)
+        self._log.debug("fetch.robots", host=host, status=response.status)
+        return RobotsRules.parse(response.content.decode("utf-8", errors="replace"), self._token)
+
+    def _robots_unavailable(self, host: str, exc: SourceFetchError) -> RobotsRules:
+        # Unreachable or forbidden: assume the worst and fetch nothing from this host.
+        self._log.warn("fetch.robots_unavailable", str(exc), host=host)
+        return RobotsRules.disallow_everything()

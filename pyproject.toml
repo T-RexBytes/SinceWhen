@@ -78,14 +78,20 @@ plugins = ["pydantic.mypy"]
 warn_unreachable = true
 
 [[tool.mypy.overrides]]
-# PyYAML ships no type hints and its stub package is not in TRD §1, so yaml is typed as Any.
-module = ["yaml", "yaml.*"]
+# These ship no type hints and their stub packages are not in TRD §1, so they are typed as Any
+# (PyYAML, feedparser, defusedxml). Their use stays inside narrow, tested wrappers.
+module = ["yaml", "yaml.*", "feedparser", "feedparser.*", "defusedxml", "defusedxml.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = ["--strict-markers", "--strict-config", "-ra"]
+markers = [
+    # Tests that load the real embedding and spaCy models from the local model cache. CI
+    # downloads the models in a step of their own first; pytest itself never downloads.
+    "local_models: needs the real local models (python -m pipeline.local_models download)",
+]
 
 [tool.coverage.run]
 source = ["pipeline"]
