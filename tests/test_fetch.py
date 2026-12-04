@@ -984,7 +984,9 @@ def test_a_pathological_robots_wildcard_rule_matches_in_bounded_time() -> None:
     text = "User-agent: *\nDisallow: /*a*a*a*a*a*a*a*a*a*a*b\n"
     rules = RobotsRules.parse(text, TOKEN)
     started = time.perf_counter()
-    assert rules.allows("https://example.com/" + "a" * 10_000)
+    assert rules.allows("https://example.com/" + "a" * 2_000)
+    assert not rules.allows("https://example.com/" + "a" * 2_000 + "b")
+    assert not rules.allows("https://example.com/" + "a" * 10_000)  # past the window: closed
     assert not rules.allows("https://example.com/" + "a" * 10_000 + "b")
     assert time.perf_counter() - started < 1.0
 
@@ -1002,10 +1004,46 @@ def test_robots_parsing_is_capped_in_size_and_rules_per_group() -> None:
     assert allowed(filler * 600 + late, "/late")  # past 500 KiB: not read
     many = "User-agent: *\n" + "".join(f"Disallow: /p{i}/\n" for i in range(5_000))
     assert not allowed(many, "/p0/")
-    assert allowed(many, "/p4999/")  # past the per-group cap: not kept
+    assert not allowed(many, "/p4999/")
 
 
-def test_an_overlong_robots_pattern_is_cut_and_still_matches_its_prefix() -> None:
-    text = "User-agent: *\nDisallow: /" + "a" * 2_000 + "$\n"
-    assert not allowed(text, "/" + "a" * 3_000)  # the cut pattern is a prefix rule
+def test_an_overlong_disallow_is_kept_as_its_unanchored_prefix() -> None:
+    text = "User-agent: *\n" + "Disallow: /" + "a" * 2_000 + "$\n"
+    assert not allowed(text, "/" + "a" * 600)  # the 512-character prefix blocks it
     assert allowed(text, "/b")
+
+
+def test_an_overlong_allow_is_dropped() -> None:
+    text = "User-agent: *\nDisallow: /p/\nAllow: /p/" + "a" * 2_000 + "\n"
+    assert not allowed(text, "/p/" + "a" * 2_000)  # the Allow does not unblock anything
+
+
+def test_a_group_over_the_rule_cap_is_disallow_all_and_is_logged() -> None:
+    many = "User-agent: *\n" + "".join(f"Allow: /p{i}/\n" for i in range(501))
+    assert not allowed(many, "/p0/")
+    assert not allowed(many, "/elsewhere")
+    assert RobotsRules.parse(many, TOKEN).too_complex
+    exactly = "User-agent: *\n" + "".join(f"Disallow: /p{i}/\n" for i in range(500))
+    assert not RobotsRules.parse(exactly, TOKEN).too_complex
+    assert allowed(exactly, "/elsewhere")
+    other = many + "\nUser-agent: sincewhenbot\nDisallow: /x\n"
+    assert allowed(other, "/p0/")  # only the group that applies to us counts
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            return httpx.Response(200, content=many.encode())
+        return httpx.Response(200, content=b"page")
+
+    h = Harness(handler)
+    with pytest.raises(RobotsDisallowedError):
+        h.fetcher.fetch("https://a.example/news")
+    assert "fetch.robots_too_complex" in h.log_events()
+
+
+def test_a_path_longer_than_the_match_window_is_decided_on_its_start_or_disallowed() -> None:
+    long = "a" * 3_000
+    assert not allowed("User-agent: *\nDisallow: /a\n", "/" + long)  # decided in the window
+    assert not allowed("User-agent: *\nDisallow: /b\n", "/b")
+    assert not allowed("User-agent: *\nDisallow: /b\n", "/" + long)  # no decision: disallowed
+    assert not allowed("User-agent: *\nDisallow: /*.pdf$\n", "/" + long)  # anchors undecidable
+    assert allowed("User-agent: *\nDisallow: /b\n", "/" + "a" * 2_000)  # inside the window
