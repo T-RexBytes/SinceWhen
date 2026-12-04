@@ -2,11 +2,11 @@
 
 The starting list the Source Steward turns into the first registry (setup mode, T-M1-06). It becomes `config/seed_sources.yaml`. After setup, the **Steward maintains the registry automatically** (PRD FR-SRC-07); this file is not edited to manage sources day to day.
 
-**Feed addresses are not listed here on purpose.** Feed URLs change. In setup mode the Steward finds each source's current RSS/Atom feed from its homepage (feed `<link>` tags, `/feed`, `/rss`), tests it, and records it. A source whose feed can't be found or read is recorded as failed, not guessed.
+**Feed addresses are not listed here on purpose.** Feed URLs change. In setup mode the Steward finds each source's current RSS/Atom feed, tests it, and records it. A source whose feed can't be found or read is recorded as failed, not guessed. Where an address was checked by hand, `seed_sources.yaml` carries it as an optional `feed_hint`; the Steward tries the hint first and falls back to discovery from the homepage (feed `<link>` tags, `/feed`, `/rss`). A hint is a starting point, never a guarantee: it is tested like any other candidate.
 
 **Owner groups** marked *confirm* are checked by the Steward at setup (publisher "About" pages). Getting them right matters: same-owner outlets count as **one** independent source (FR-SRC-05).
 
-**In `seed_sources.yaml`**, an owner group marked *confirm* has `confirm_owner: true` (it is written as the outlet's own name until confirmed), and Paywalled "partly" and "yes" are both `paywalled: true` (facts are confirmed only from visible text, FR-SRC-09), with the difference kept in `notes`. A test checks that the file matches the tables below.
+**In `seed_sources.yaml`**, an owner group marked *confirm* has `confirm_owner: true` (it is written as the outlet's own name until confirmed), and Paywalled "partly" and "yes" are both `paywalled: true` (facts are confirmed only from visible text, FR-SRC-09), with the difference kept in `notes`. A source in §5 has `enabled: false` and a `disabled_reason`: it stays in the file and in the tables, but the Steward does not put it in the registry. A test checks that the file matches the tables below.
 
 ---
 
@@ -26,6 +26,13 @@ Can verify stories and confirm facts; shown to readers as sources.
 | `dw` | Deutsche Welle | dw.com | world | dw | 1 | no |
 | `thehindu` | The Hindu | thehindu.com | world, industry_policy | the-hindu-group | 1 | partly |
 | `indianexpress` | The Indian Express | indianexpress.com | world, tech | indian-express-group | 1 | partly |
+| `aljazeera` | Al Jazeera | aljazeera.com | world | al-jazeera-media-network | 2 | no |
+| `france24` | France 24 | france24.com | world | france-medias-monde | 1 | no |
+| `abcau` | ABC Australia | abc.net.au/news | world | abc-australia | 1 | no |
+| `cbc` | CBC News | cbc.ca/news | world | cbc-radio-canada | 1 | no |
+| `ndtv` | NDTV | ndtv.com | world | adani-group | 2 | no |
+| `hindustantimes` | Hindustan Times | hindustantimes.com | world | ht-media | 2 | no |
+| `scroll` | Scroll | scroll.in | world | scroll | 2 | no |
 
 ### 1.2 Established tech press
 | id | Name | Homepage | Sections | Owner group | Tier | Paywalled |
@@ -33,13 +40,16 @@ Can verify stories and confirm facts; shown to readers as sources.
 | `arstechnica` | Ars Technica | arstechnica.com | tech, tools_agents, research | conde-nast | 2 | no |
 | `wired` | Wired | wired.com | tech, tools_agents | conde-nast | 2 | partly |
 | `theverge` | The Verge | theverge.com | tech, tools_agents | vox-media (*confirm*) | 2 | partly |
-| `techcrunch` | TechCrunch | techcrunch.com | tech, tools_agents, industry_policy | *confirm* | 2 | no |
+| `techcrunch` | TechCrunch | techcrunch.com | tech, tools_agents, industry_policy | yahoo (*confirm*) | 2 | no |
 | `theregister` | The Register | theregister.com | tech, tools_agents | *confirm* | 2 | no |
 | `venturebeat` | VentureBeat | venturebeat.com | tools_agents, tech | *confirm* | 2 | no |
 | `infoq` | InfoQ | infoq.com | tools_agents | *confirm* | 2 | no |
 | `thenewstack` | The New Stack | thenewstack.io | tools_agents | *confirm* | 2 | no |
 | `ieeespectrum` | IEEE Spectrum | spectrum.ieee.org | tech, research | ieee | 2 | no |
 | `mittr` | MIT Technology Review | technologyreview.com | tech, research, tools_agents | mit | 2 | partly |
+| `zdnet` | ZDNet | zdnet.com | tech | ziff-davis | 2 | no |
+| `404media` | 404 Media | 404media.co | tech | 404-media | 2 | partly |
+| `restofworld` | Rest of World | restofworld.org | industry_policy | rest-of-world | 2 | no |
 
 ### 1.3 Business, industry and policy
 | id | Name | Homepage | Sections | Owner group | Tier | Paywalled |
@@ -47,9 +57,11 @@ Can verify stories and confirm facts; shown to readers as sources.
 | `cnbc` | CNBC | cnbc.com | industry_policy, tech | *confirm* | 1 | no |
 | `axios` | Axios | axios.com | industry_policy, tech | *confirm* | 2 | no |
 | `politico` | Politico (technology) | politico.com | industry_policy | *confirm* | 2 | partly |
-| `mint` | Mint | livemint.com | industry_policy, tech | *confirm* | 1 | partly |
+| `mint` | Mint | livemint.com | industry_policy, tech | ht-media | 1 | partly |
 | `bloomberg` | Bloomberg | bloomberg.com | industry_policy | bloomberg | 1 | **yes** (headline + excerpt only) |
 | `ft` | Financial Times | ft.com | industry_policy | *confirm* | 1 | **yes** (headline + excerpt only) |
+| `moneycontrol` | Moneycontrol | moneycontrol.com | industry_policy | network18-reliance | 2 | partly |
+| `economictimes` | The Economic Times | economictimes.indiatimes.com | industry_policy | times-group | 1 | partly |
 
 Reuters and AP business coverage comes through the same sources as §1.1 (same owner groups); they are not separate sources.
 
@@ -63,6 +75,8 @@ Reuters and AP business coverage comes through the same sources as §1.1 (same o
 | `sciam` | Scientific American | scientificamerican.com | research | springer-nature | 2 | partly |
 
 Nature and Scientific American share an owner group, so together they count as one independent source.
+
+Other shared owner groups in the lists above: Ars Technica and Wired (conde-nast); Hindustan Times and Mint (ht-media). Each pair counts as one.
 
 ---
 
@@ -111,6 +125,8 @@ Subreddits and GitHub trending may block requests from cloud servers. They are d
 ### 3.2 State-directed media
 Outlets whose editorial line is set by a government are excluded. **Public broadcasters with legally protected editorial independence** (such as BBC, NPR and DW) are allowed. The Steward records the reason for each.
 
+**Editorial note (2026-12-04).** With no wire services available (§5), several world outlets are publicly funded: BBC, DW, NPR, CBC, ABC Australia, France 24 and Al Jazeera. They have different owner groups and different funders, so they are independent of each other and the bar is unaffected. Al Jazeera is funded by the state of Qatar; it is included at tier 2, with that noted in the registry.
+
 ### 3.3 Always excluded
 Opinion and analysis sections of any outlet, clickbait, entertainment, tabloids, state-directed media, content farms, press-release aggregators, and forum or social threads other than the discovery list above.
 
@@ -122,10 +138,40 @@ Every section must have evidence sources from **at least 3 different owner group
 
 | Section | Evidence owner groups in the starting list |
 |---|---|
-| World News | thomson-reuters, associated-press, afp, bbc, guardian, npr, dw, the-hindu-group, indian-express-group |
-| Tools & Agents | thomson-reuters, associated-press, conde-nast, vox-media, techcrunch, the-register, venturebeat, infoq, the-new-stack, mit |
-| Research | thomson-reuters, associated-press, bbc, conde-nast, ieee, mit, springer-nature, aaas, new-scientist, simons-foundation |
-| Tech News | thomson-reuters, associated-press, bbc, guardian, npr, indian-express-group, conde-nast, vox-media, techcrunch, the-register, venturebeat, ieee, mit, cnbc, axios, mint |
-| Industry & Policy | thomson-reuters, associated-press, guardian, the-hindu-group, techcrunch, cnbc, axios, politico, mint, bloomberg, ft |
+| World News | bbc, guardian, npr, dw, the-hindu-group, indian-express-group, al-jazeera-media-network, france-medias-monde, abc-australia, cbc-radio-canada, adani-group, ht-media, scroll |
+| Tools & Agents | conde-nast, vox-media, yahoo, the-register, infoq, the-new-stack, mit |
+| Research | bbc, conde-nast, ieee, mit, springer-nature, aaas, new-scientist, simons-foundation |
+| Tech News | bbc, guardian, npr, indian-express-group, conde-nast, vox-media, yahoo, the-register, ieee, mit, cnbc, ht-media, ziff-davis, 404-media |
+| Industry & Policy | guardian, the-hindu-group, yahoo, cnbc, politico, ht-media, bloomberg, ft, network18-reliance, times-group, rest-of-world |
 
 (Owner groups marked *confirm* above are shown under their outlet names until the Steward confirms them.)
+
+Disabled sources (§5) are left out of this table.
+
+---
+
+## 5. Disabled in the starting list
+
+Kept in `seed_sources.yaml` with `enabled: false` and the reason below, not deleted, so the decision stays on record. The Steward does not put them in the registry.
+
+| id | Reason |
+|---|---|
+| `reuters` | No public feed; requests are blocked. |
+| `ap` | No public feed; requests are blocked. |
+| `afp` | No public feed; requests are blocked. |
+| `axios` | Blocks automated requests (HTTP 403 on the homepage). |
+| `venturebeat` | Rate-limits even a first request. |
+
+---
+
+## 6. Considered and rejected
+
+Looked at on 2026-12-04 and not added as new sources.
+
+| Outlet | Reason |
+|---|---|
+| The Register | robots.txt disallows the feed. It stays a starting source in §1.2 (`theregister`) so the entry is kept; the Steward marks it failed if it cannot be read. |
+| New Scientist | robots.txt disallows the feed. It stays a starting source in §1.4 (`newscientist`) so the entry is kept; the Steward marks it failed if it cannot be read. |
+| Euractiv | Considered and rejected. |
+| Lawfare | Considered and rejected. |
+| The Print | Considered and rejected. |

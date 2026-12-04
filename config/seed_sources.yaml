@@ -3,8 +3,12 @@
 # (FR-SRC-07): this file is not edited to manage sources day to day.
 #
 # Fields follow the Source schema (TRD §4.1). Not set here, on purpose:
-#   - feed_url: the Steward finds and tests each feed from the homepage (SOURCES.md);
+#   - feed_url: the Steward finds and tests each feed (SOURCES.md);
 #   - reason_accepted, added_at, health: written by the Steward.
+# feed_hint: a feed address checked by hand. The Steward tries it first and, if it does not
+#   work, falls back to discovery from the homepage.
+# enabled: false keeps a source in this file but out of the registry; disabled_reason says why
+#   (SOURCES.md §5). Disabled sources do not count towards a section's three owner groups.
 # confirm_owner: true = the owner group is marked *confirm* in SOURCES.md; until the
 #   Steward confirms it, the outlet counts as its own owner group.
 # paywalled: true for "partly" and "yes" in SOURCES.md (the stricter reading: facts are
@@ -30,6 +34,8 @@ sources:
     tier: 1
     paywalled: false
     language: en
+    enabled: false
+    disabled_reason: "No public feed; requests are blocked."
   - id: ap
     name: Associated Press
     homepage: https://apnews.com
@@ -41,6 +47,8 @@ sources:
     tier: 1
     paywalled: false
     language: en
+    enabled: false
+    disabled_reason: "No public feed; requests are blocked."
   - id: afp
     name: "AFP (English)"
     homepage: https://afp.com
@@ -52,6 +60,8 @@ sources:
     tier: 1
     paywalled: false
     language: en
+    enabled: false
+    disabled_reason: "No public feed; requests are blocked."
   - id: bbc
     name: BBC News
     homepage: https://bbc.com/news
@@ -63,6 +73,7 @@ sources:
     tier: 1
     paywalled: false
     language: en
+    feed_hint: https://feeds.bbci.co.uk/news/rss.xml
   - id: guardian
     name: The Guardian
     homepage: https://theguardian.com
@@ -96,6 +107,7 @@ sources:
     tier: 1
     paywalled: false
     language: en
+    feed_hint: https://rss.dw.com/rdf/rss-en-all
   - id: thehindu
     name: The Hindu
     homepage: https://thehindu.com
@@ -120,6 +132,84 @@ sources:
     paywalled: true
     language: en
     notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: aljazeera
+    name: Al Jazeera
+    homepage: https://aljazeera.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [world]
+    owner_group: al-jazeera-media-network
+    tier: 2
+    paywalled: false
+    language: en
+    notes: "Publicly funded by the state of Qatar; see SOURCES.md 3.2."
+  - id: france24
+    name: France 24
+    homepage: https://france24.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [world]
+    owner_group: france-medias-monde
+    tier: 1
+    paywalled: false
+    language: en
+  - id: abcau
+    name: ABC Australia
+    homepage: https://abc.net.au/news
+    kind: rss
+    role: evidence
+    category: general
+    sections: [world]
+    owner_group: abc-australia
+    tier: 1
+    paywalled: false
+    language: en
+  - id: cbc
+    name: CBC News
+    homepage: https://cbc.ca/news
+    kind: rss
+    role: evidence
+    category: general
+    sections: [world]
+    owner_group: cbc-radio-canada
+    tier: 1
+    paywalled: false
+    language: en
+  - id: ndtv
+    name: NDTV
+    homepage: https://ndtv.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [world]
+    owner_group: adani-group
+    tier: 2
+    paywalled: false
+    language: en
+  - id: hindustantimes
+    name: Hindustan Times
+    homepage: https://hindustantimes.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [world]
+    owner_group: ht-media
+    tier: 2
+    paywalled: false
+    language: en
+  - id: scroll
+    name: Scroll
+    homepage: https://scroll.in
+    kind: rss
+    role: evidence
+    category: general
+    sections: [world]
+    owner_group: scroll
+    tier: 2
+    paywalled: false
+    language: en
 
   # 1.2 Established tech press
   - id: arstechnica
@@ -144,6 +234,7 @@ sources:
     tier: 2
     paywalled: true
     language: en
+    feed_hint: https://www.wired.com/feed/rss
     notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
   - id: theverge
     name: The Verge
@@ -165,7 +256,7 @@ sources:
     role: evidence
     category: tech_press
     sections: [tech, tools_agents, industry_policy]
-    owner_group: techcrunch
+    owner_group: yahoo
     confirm_owner: true
     tier: 2
     paywalled: false
@@ -194,6 +285,8 @@ sources:
     tier: 2
     paywalled: false
     language: en
+    enabled: false
+    disabled_reason: "Rate-limits even a first request."
   - id: infoq
     name: InfoQ
     homepage: https://infoq.com
@@ -240,7 +333,42 @@ sources:
     tier: 2
     paywalled: true
     language: en
+    feed_hint: https://www.technologyreview.com/feed/
     notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: zdnet
+    name: ZDNet
+    homepage: https://zdnet.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech]
+    owner_group: ziff-davis
+    tier: 2
+    paywalled: false
+    language: en
+  - id: 404media
+    name: 404 Media
+    homepage: https://404media.co
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech]
+    owner_group: 404-media
+    tier: 2
+    paywalled: true
+    language: en
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: restofworld
+    name: Rest of World
+    homepage: https://restofworld.org
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [industry_policy]
+    owner_group: rest-of-world
+    tier: 2
+    paywalled: false
+    language: en
 
   # 1.3 Business, industry and policy
   - id: cnbc
@@ -255,6 +383,7 @@ sources:
     tier: 1
     paywalled: false
     language: en
+    feed_hint: https://www.cnbc.com/id/100003114/device/rss/rss.html
   - id: axios
     name: Axios
     homepage: https://axios.com
@@ -267,6 +396,8 @@ sources:
     tier: 2
     paywalled: false
     language: en
+    enabled: false
+    disabled_reason: "Blocks automated requests (HTTP 403 on the homepage)."
   - id: politico
     name: "Politico (technology)"
     homepage: https://politico.com
@@ -279,6 +410,7 @@ sources:
     tier: 2
     paywalled: true
     language: en
+    feed_hint: https://rss.politico.com/technology.xml
     notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
   - id: mint
     name: Mint
@@ -287,11 +419,11 @@ sources:
     role: evidence
     category: business
     sections: [industry_policy, tech]
-    owner_group: mint
-    confirm_owner: true
+    owner_group: ht-media
     tier: 1
     paywalled: true
     language: en
+    feed_hint: https://www.livemint.com/rss/news
     notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
   - id: bloomberg
     name: Bloomberg
@@ -304,6 +436,7 @@ sources:
     tier: 1
     paywalled: true
     language: en
+    feed_hint: https://www.bloomberg.com/feeds/technology/news.rss
     notes: "Paywalled: headline and excerpt only (FR-SRC-09)."
   - id: ft
     name: Financial Times
@@ -317,7 +450,32 @@ sources:
     tier: 1
     paywalled: true
     language: en
+    feed_hint: https://www.ft.com/rss/home/international
     notes: "Paywalled: headline and excerpt only (FR-SRC-09)."
+  - id: moneycontrol
+    name: Moneycontrol
+    homepage: https://moneycontrol.com
+    kind: rss
+    role: evidence
+    category: business
+    sections: [industry_policy]
+    owner_group: network18-reliance
+    tier: 2
+    paywalled: true
+    language: en
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: economictimes
+    name: The Economic Times
+    homepage: https://economictimes.indiatimes.com
+    kind: rss
+    role: evidence
+    category: business
+    sections: [industry_policy]
+    owner_group: times-group
+    tier: 1
+    paywalled: true
+    language: en
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
 
   # 1.4 Science and research publications
   - id: nature
@@ -343,6 +501,7 @@ sources:
     tier: 2
     paywalled: true
     language: en
+    feed_hint: https://www.science.org/rss/news_current.xml
     notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
   - id: newscientist
     name: New Scientist

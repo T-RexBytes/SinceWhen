@@ -15,6 +15,8 @@ Setup and day-to-day operations for the owner (Sourish Panda) and anyone helping
 | Google AI Studio | Gemini API key | Free tier |
 | Groq | Groq API key | Free plan |
 
+Done 2026-12-04: all four accounts exist (T-M0-01).
+
 Use **one account per service**. Never create extra accounts to get more free quota; that breaks the providers' terms.
 
 ---
@@ -26,11 +28,11 @@ Work through in order. Each line is a box to tick.
 ### 2.1 Repository
 - [ ] Repository is **public** (Actions is only free on standard runners in public repos)
 - [ ] Settings → Actions → General: allow GitHub Actions; workflow permissions *Read and write*
-- [ ] Settings → Pages: Source = *GitHub Actions* (mirror host)
+- [x] Settings → Pages: Source = *GitHub Actions* (mirror host): `https://t-rexbytes.github.io/SinceWhen/`
 - [ ] Create the `data` branch (an agent does this in T-M0-06): an orphan branch holding exactly the files in `fixtures/stores/empty/`. The registry is not there yet; the Steward's setup run (§2.5) writes it
 
 ### 2.2 Cloudflare
-- [ ] Create a Pages project (direct upload). Pick the subdomain, e.g. `sincewhen.pages.dev`; if it's taken, pick another and record it in `CONTENT.md` (closes OPEN-02)
+- [x] Create a Pages project (direct upload). Done: project `since-when`, `https://since-when.pages.dev`, recorded in `CONTENT.md` §7 (closes OPEN-02)
 - [ ] Create an API token with **Cloudflare Pages: Edit** only → this is `CF_API_TOKEN`
 - [ ] Create a second API token with **Workers AI: Read** only → `CF_AI_TOKEN`
 - [ ] Note your **Account ID** → `CF_ACCOUNT_ID`
@@ -43,9 +45,11 @@ Work through in order. Each line is a box to tick.
 - [ ] This is `GH_DISPATCH_TOKEN`. It goes into the Cloudflare Worker, **not** GitHub
 
 ### 2.4 Secrets
+Secrets live in the GitHub **environment** `production` (Settings → Environments → `production` → Environment secrets), restricted to the `main` branch, **not** at repository level. Done 2026-12-04 for the secrets that exist so far; add the rest here as their tokens are created.
+
 | Secret | Where | Value from |
 |---|---|---|
-| `GEMINI_API_KEY` | GitHub → Settings → Secrets → Actions | Google AI Studio |
+| `GEMINI_API_KEY` | GitHub environment `production` (main only) | Google AI Studio |
 | `GROQ_API_KEY` | same | Groq console |
 | `CF_API_TOKEN` | same | §2.2 |
 | `CF_AI_TOKEN` | same | §2.2 |

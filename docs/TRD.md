@@ -442,7 +442,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 | `banned_words.yaml` | headline banned list; vague openers (§7.8 rule 7) |
 | `aliases.yaml` | entity alias map; stop words for capitalised-token entities (§7.5) |
 | `limits.yaml` | text limits (PRD §7) |
-| `seed_sources.yaml` | starting registry (PF §14) |
+| `seed_sources.yaml` | starting registry (PF §14); optional per seed: `feed_hint` (a hand-checked feed address the Steward tries first), `enabled: false` with `disabled_reason` (kept in the file, left out of the registry) |
 | `stores.yaml` | store size bounds (§10.2): `registry_min_sources: 10`, `edition_max_bytes: 2000000` |
 | `steward.yaml` | Source Steward feed discovery and registry checks: `feed_paths` tried after the homepage's feed links (`/feed`, `/rss`, `/feeds/all`, `/.rss`), `recent_days: 7` and `min_recent_items: 1` for a working feed, `max_feed_candidates: 8`, `max_evidence_shrink: 0.2` (FR-STW-03) |
 | `fetch.yaml` | user agent, per-domain rate (default 1 request / 2 s), timeouts (10 s connect, 20 s read per chunk, 45 s for a whole fetch), max response 5 MB, max feed items 300, max redirects 5, parallel sources 8, A1's window (2 h overlap, 24 h on a first run), api/page limits and the fail streak at which a source is no longer read (6), tracking parameters |

@@ -66,7 +66,7 @@ __all__ = [
     "section_owner_groups",
 ]
 
-_FEED_TYPES = frozenset({"application/rss+xml", "application/atom+xml"})
+_FEED_TYPES = frozenset({"application/rss+xml", "application/atom+xml", "application/rdf+xml"})
 _MAX_PAGE_LINKS = 20
 _REASON_MAX = 200  # Source.reason_accepted
 _PROBLEM_MAX = 160
@@ -76,7 +76,7 @@ _PROBLEM_MAX = 160
 
 
 class _FeedLinks(HTMLParser):
-    """Collects `<link rel="alternate" type="application/rss+xml|atom+xml" href=...>`."""
+    """Collects `<link rel="alternate" type="application/rss+xml|atom+xml|rdf+xml" href=...>`."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -185,7 +185,7 @@ class SourceOutcome:
 def _discover(
     fetcher: SafeFetcher, seed: SeedSource, cfg: StewardConfig, now: datetime
 ) -> SourceOutcome:
-    """Find a working feed for an `rss` seed: homepage links first, then the common paths."""
+    """Find a working feed for an `rss` seed: its `feed_hint`, homepage links, the common paths."""
     homepages = [seed.homepage, *seed.extra_homepages]
     tried: list[str] = []
     problems: list[str] = []
@@ -210,6 +210,9 @@ def _discover(
     def found(probe: FeedProbe) -> SourceOutcome:
         return SourceOutcome(seed, "ok", probe, problems=tuple(problems), tried=tuple(tried))
 
+    # Stage 0: the feed address the seed list already knows (checked by hand).
+    if seed.feed_hint is not None and (probe := attempt(seed.feed_hint)) is not None:
+        return found(probe)
     # Stage 1: feed links the homepage advertises.
     for homepage in homepages:
         try:
@@ -393,8 +396,11 @@ def run_setup(
     """
     log = log.bind(block="steward")
     now = clock.now()
-    seeds = config.seed_sources.sources
     cfg = config.steward
+    seeds = [seed for seed in config.seed_sources.sources if seed.enabled]
+    for seed in config.seed_sources.sources:
+        if not seed.enabled:
+            log.info("steward.source_disabled", id=seed.id, reason=seed.disabled_reason)
     log.info("steward.start", mode="setup", sources=len(seeds))
 
     try:
