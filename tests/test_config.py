@@ -552,6 +552,11 @@ CROSS_FILE_CASES = [
         set_(("wire_credits", 2, "owner_group"), "agence-france-presse"),
         ["owner_group 'agence-france-presse'", "not an owner group in seed_sources.yaml"],
     ),
+    (
+        "grouping.yaml",
+        set_(("wire_credits", 2, "owner_group"), "google"),
+        ["owner_group 'google'", "has only discovery sources"],
+    ),
 ]
 
 

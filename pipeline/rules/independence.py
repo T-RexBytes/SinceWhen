@@ -23,6 +23,9 @@ for its own owner group. Each owner group counts at most once:
 - `places_found` = distinct counted owner groups across discovery + evidence items;
 - `independent_count` = distinct counted owner groups across **evidence** items. Discovery
   items never count as evidence, so they can never verify a story or confirm a fact (FR-SRC-02).
+  An evidence item's copy of a discovery item (e.g. a republished company blog post) counts
+  for the discovery owner group as a place only: it adds nothing to `independent_count`, and
+  does not count for its publisher either.
 
 Dropped items (`kept = False`) never count and are never originals.
 """
@@ -143,14 +146,18 @@ def counted_group(
     item: Item,
     known: Mapping[str, Item],
     wire_credits: Sequence[WireCredit],
-) -> str:
-    """The owner group an item counts for (TRD §7.2).
+) -> tuple[str, bool]:
+    """The owner group an item counts for, and whether it may count as evidence (TRD §7.2).
 
     A copy counts for its original's owner group (following `republished_of` to the root);
     an unlinked wire copy counts for the credited wire; anything else for its own group.
+    Only an evidence item whose originals are all evidence may count as evidence: a copy of a
+    discovery item counts for the discovery owner group as a place and never as evidence
+    (discovery sources never confirm, FR-SRC-02).
     """
     node = item
     visited = {node.id}
+    evidence = item.role == "evidence"
     while node.republished_of is not None:
         original = known.get(node.republished_of)
         if original is None:
@@ -161,29 +168,29 @@ def counted_group(
         if original.id in visited:
             raise ValueError(f"republished_of forms a cycle at item {original.id}")
         visited.add(original.id)
+        evidence = evidence and original.role == "evidence"
         node = original
     credited = wire_credit_group(node, wire_credits)
-    return credited if credited is not None else node.owner_group
+    # Wire credits name evidence owner groups only (checked when the config loads).
+    return (credited if credited is not None else node.owner_group), evidence
 
 
 def _counted(
     items: Sequence[Item],
     lookup: Mapping[str, Item] | None,
     wire_credits: Sequence[WireCredit],
-    roles: frozenset[str],
+    evidence_only: bool,
 ) -> frozenset[str]:
     _check_unique_ids(items)
     known: dict[str, Item] = dict(lookup or {})
     known.update((item.id, item) for item in items)
-    return frozenset(
-        counted_group(item, known, wire_credits)
-        for item in items
-        if item.kept and item.role in roles
-    )
-
-
-_ALL_ROLES = frozenset({"discovery", "evidence"})
-_EVIDENCE = frozenset({"evidence"})
+    groups: set[str] = set()
+    for item in items:
+        if item.kept:
+            group, evidence = counted_group(item, known, wire_credits)
+            if evidence or not evidence_only:
+                groups.add(group)
+    return frozenset(groups)
 
 
 def place_groups(
@@ -193,7 +200,7 @@ def place_groups(
     lookup: Mapping[str, Item] | None = None,
 ) -> frozenset[str]:
     """The owner groups the kept items count for, discovery and evidence."""
-    return _counted(items, lookup, wire_credits, _ALL_ROLES)
+    return _counted(items, lookup, wire_credits, evidence_only=False)
 
 
 def evidence_groups(
@@ -203,7 +210,7 @@ def evidence_groups(
     lookup: Mapping[str, Item] | None = None,
 ) -> frozenset[str]:
     """The owner groups the kept evidence items count for."""
-    return _counted(items, lookup, wire_credits, _EVIDENCE)
+    return _counted(items, lookup, wire_credits, evidence_only=True)
 
 
 def places_found(

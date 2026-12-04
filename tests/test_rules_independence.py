@@ -181,13 +181,32 @@ def test_discovery_and_evidence_of_one_owner_are_one_place() -> None:
     assert independent_count(items) == 1
 
 
-def test_evidence_copy_of_a_discovery_post_adds_no_place() -> None:
+def test_evidence_copy_of_a_discovery_post_is_never_evidence() -> None:
     blog = make("blog", "google", "discovery", headline="Introducing Atlas 2")
     copy = make("tc", "techcrunch", minutes=5, headline="Introducing Atlas 2")
     tagged = tag_republished([blog, copy], similarity=by_text, threshold=THRESHOLD)
     assert links(tagged)[copy.id] == blog.id
-    assert places_found(tagged) == 1
+    assert place_groups(tagged) == frozenset({"google"})
+    assert independent_count(tagged) == 0
+
+
+def test_own_report_plus_copy_of_a_discovery_post() -> None:
+    """X's own report + X's copy of a Google post: independent_count = 1 (X only)."""
+    blog = make("blog", "google", "discovery", headline="Introducing Atlas 2")
+    own = make("own", "techcrunch", minutes=3, headline="TechCrunch tests Atlas 2")
+    copy = make("copy", "techcrunch", minutes=5, headline="Introducing Atlas 2")
+    tagged = tag_republished([blog, own, copy], similarity=by_text, threshold=THRESHOLD)
+    assert links(tagged)[copy.id] == blog.id
+    assert evidence_groups(tagged) == frozenset({"techcrunch"})
     assert independent_count(tagged) == 1
+    assert place_groups(tagged) == frozenset({"google", "techcrunch"})
+
+
+def test_copy_of_a_discovery_post_found_through_lookup_is_not_evidence() -> None:
+    blog = make("blog", "google", "discovery")
+    copy = make("copy", "techcrunch", minutes=5, republished_of=blog.id)
+    assert independent_count([copy], lookup={blog.id: blog}) == 0
+    assert places_found([copy], lookup={blog.id: blog}) == 1
 
 
 def test_two_outlets_copying_one_blog_post_are_one_place() -> None:
@@ -197,7 +216,7 @@ def test_two_outlets_copying_one_blog_post_are_one_place() -> None:
     tagged = tag_republished([vb, tc, blog], similarity=by_text, threshold=THRESHOLD)
     assert links(tagged) == {blog.id: None, tc.id: blog.id, vb.id: blog.id}
     assert places_found(tagged) == 1
-    assert independent_count(tagged) == 1
+    assert independent_count(tagged) == 0
 
 
 # ---- Republished copies ---------------------------------------------------------------------
@@ -450,6 +469,8 @@ def test_unlinked_wire_copy_counts_for_the_wire() -> None:
 # ---- Properties ----------------------------------------------------------------------------
 
 OWNERS = ["bbc", "npr", "thomson-reuters", "associated-press", "afp", "reddit", "google"]
+# As in the registry, an owner group's sources share one role.
+DISCOVERY_OWNERS = frozenset({"reddit", "google"})
 TEXTS = ["Text A", "Text B", "Text C"]
 EXCERPTS = ["", "(Reuters) - x", "x \u2014 AP", "AFP said", "plain"]
 
@@ -462,8 +483,8 @@ def item_lists(draw: st.DrawFn) -> list[Item]:
         items.append(
             make(
                 f"item-{n}",
-                draw(st.sampled_from(OWNERS)),
-                draw(st.sampled_from(["discovery", "evidence"])),
+                owner := draw(st.sampled_from(OWNERS)),
+                "discovery" if owner in DISCOVERY_OWNERS else "evidence",
                 minutes=draw(st.integers(min_value=0, max_value=3)),
                 headline=draw(st.sampled_from(TEXTS)),
                 excerpt=draw(st.sampled_from(EXCERPTS)),
@@ -494,52 +515,60 @@ def test_tagging_and_counts_do_not_depend_on_order(items: list[Item], data: st.D
     assert _counts(items) == _counts(shuffled)
 
 
-@settings(max_examples=200)
+def _evidence_bases(items: Sequence[Item]) -> list[Item]:
+    """Kept evidence items that are not copies of a discovery item."""
+    by_id = {i.id: i for i in items}
+    return [
+        i
+        for i in items
+        if i.kept
+        and i.role == "evidence"
+        and (i.republished_of is None or by_id[i.republished_of].role == "evidence")
+    ]
+
+
+@settings(max_examples=300)
+@given(items=item_lists())
+def test_no_discovery_owner_group_is_ever_evidence(items: list[Item]) -> None:
+    tagged = tag_republished(items, similarity=by_text, threshold=THRESHOLD)
+    for candidate in (items, tagged):
+        assert not evidence_groups(candidate) & DISCOVERY_OWNERS
+
+
+@settings(max_examples=300)
 @given(items=item_lists())
 def test_counts_never_exceed_distinct_owner_groups(items: list[Item]) -> None:
-    """Counts never exceed the owner groups behind the kept items: their own, plus the wires
-    their credit lines name (a wire copy counts for the wire, TRD §7.2)."""
+    """independent_count <= distinct evidence owner groups (plus, only for wire copies with
+    no linked original, the wire named in the credit line: TRD §7.2 counts the copy for it)."""
     tagged = tag_republished(items, similarity=by_text, threshold=THRESHOLD)
-    kept = [i for i in tagged if i.kept]
-
-    def possible(subset: list[Item]) -> set[str]:
-        return {i.owner_group for i in subset} | {
-            g for i in subset if (g := wire_credit_group(i)) is not None
-        }
-
-    evidence = [i for i in kept if i.role == "evidence"]
     for candidate in (items, tagged):
+        bases = _evidence_bases(candidate)
+        credited = {g for i in bases if (g := wire_credit_group(i)) is not None}
+        kept = [i for i in candidate if i.kept]
         independent, places, groups, ev_groups = _counts(candidate)
-        assert independent <= len(evidence)
-        assert places <= len(kept)
-        # An evidence copy of a discovery post counts for the post's owner group.
-        assert ev_groups <= possible(kept)
-        assert groups <= possible(kept)
+        assert ev_groups <= {i.owner_group for i in bases} | credited
+        all_credited = {g for i in kept if (g := wire_credit_group(i)) is not None}
+        assert groups <= {i.owner_group for i in kept} | all_credited
         assert ev_groups <= groups
         assert independent <= places
 
 
-@settings(max_examples=200)
+@settings(max_examples=300)
 @given(items=item_lists())
 def test_without_credit_lines_counts_never_exceed_owner_groups(items: list[Item]) -> None:
     plain = [i.model_copy(update={"excerpt": ""}) for i in items]
     tagged = tag_republished(plain, similarity=by_text, threshold=THRESHOLD)
     kept = [i for i in tagged if i.kept]
-    groups = {i.owner_group for i in kept}
-    # Evidence copies of a discovery post count for the post's owner group (TRD §7.2), so the
-    # evidence count is bounded by every kept owner group, not only the evidence ones.
-    assert independent_count(tagged) <= places_found(tagged) <= len(groups)
-    assert evidence_groups(tagged) <= place_groups(tagged) <= groups
+    evidence = {i.owner_group for i in _evidence_bases(tagged)}
+    assert independent_count(tagged) <= len(evidence)
+    assert evidence_groups(tagged) <= evidence
+    assert places_found(tagged) <= len({i.owner_group for i in kept})
 
 
 @settings(max_examples=200)
 @given(items=item_lists())
 def test_tagging_never_adds_a_place(items: list[Item]) -> None:
-    """A copy moves to its original's owner group, which is already a place.
-
-    (The evidence count can rise: an outlet's own report plus its copy of a discovery post
-    counts for the outlet and for the post's owner, TRD §7.2 read literally.)
-    """
+    """A copy moves to its original's owner group, which is already a place."""
     tagged = tag_republished(items, similarity=by_text, threshold=THRESHOLD)
     assert place_groups(tagged) <= place_groups(items)
 

@@ -709,12 +709,22 @@ class Config(StrictModel):
                 f"the {len(self.seed_sources.sources)} sources in seed_sources.yaml, so the "
                 "first registry could never be written"
             )
+        # A wire credit makes a copy count for the wire, so it may only name an owner group
+        # with evidence sources: discovery owners never count as evidence (FR-SRC-02).
         seed_owners = {source.owner_group for source in self.seed_sources.sources}
+        evidence_owners = {
+            source.owner_group for source in self.seed_sources.sources if source.role == "evidence"
+        }
         for credit in self.grouping.wire_credits:
             if credit.owner_group not in seed_owners:
                 raise ValueError(
                     f"grouping.yaml wire_credits: owner_group {credit.owner_group!r} "
                     f"({credit.text!r}) is not an owner group in seed_sources.yaml"
+                )
+            if credit.owner_group not in evidence_owners:
+                raise ValueError(
+                    f"grouping.yaml wire_credits: owner_group {credit.owner_group!r} "
+                    f"({credit.text!r}) has only discovery sources in seed_sources.yaml"
                 )
         return self
 
