@@ -31,6 +31,13 @@ Keep only legitimate, news-type items, and tag them for independence counting.
 
 Discovery items go through steps 1–2 and the headline rules only; the opinion/analysis checks apply to evidence items. Discovery items never become evidence regardless.
 
+**Rule details** (`rules/exclusions.py`, `rules/independence.py`, T-M1-08):
+- URL patterns match a whole path segment, ignoring case (`/opinion-polls/` and `opinion.example.com` do not match). Labels match as whole words in any feed category or section label (`Comment is free` matches `comment`). All configured labels are strong signals.
+- One weak signal → unsure; two or more → drop (TRD §7.1). A trailing `?!` or a `?` inside closing quotes counts as ending with `?`.
+- Drop reasons: `url_pattern:/opinion/`, `label:opinion`, `headline_question`, `headline_listicle`, `headline_clickbait:<phrase>` (several weak signals joined with `+`); unsure items become `unsure_no_ai:<signal>` (AI unavailable) or `gate_unsure:<type>` (AI said not news).
+- Wire credits: `(Reuters)`, `(AP)`, `— AP` (also `–`/`-`), `AFP`; a credit to the item's own owner group is not a copy. A credited copy links to the earliest kept item of the wire's owner group (else falls back to the similarity check). Links always point at the root original; ties in time are broken by item ID, so the result does not depend on input order.
+- Counting (A4 uses the same functions): an item and its original (by `republished_of` or a wire credit) merge their owner groups into one place, so a copy never adds a place. `places_found` = merged places with any kept item; `independent_count` = merged places with a kept evidence item. Dropped items never count.
+
 ## Config
 `exclusions.yaml`, republished similarity threshold in `grouping.yaml`.
 
