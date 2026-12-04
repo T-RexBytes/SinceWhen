@@ -270,9 +270,10 @@ def test_load_prompts_fails_fast_and_caches(prompt_dir: Path) -> None:
 
 
 def test_default_directory_loads_and_is_cached() -> None:
-    assert load_prompts() == {}  # the eight job prompts arrive with T-M2-05
-    assert load_prompts() == {}
-    assert prompt_loader.SCHEMAS == {}
+    first = load_prompts()
+    assert len(first) == 8  # the eight job prompts (T-M2-05)
+    assert load_prompts() == first
+    assert set(prompt_loader.SCHEMAS) == {p.schema_name for p in first.values()}
 
 
 # --- decoder ----------------------------------------------------------------------------------

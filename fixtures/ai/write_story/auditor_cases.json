@@ -1,0 +1,205 @@
+{
+  "note": "Recorded wire responses from PROMPTS.md 6.1. All decode and validate; the Auditor rule check (T-M2-10) must pass the good ones and catch every bad one.",
+  "cases": [
+    {
+      "headline": "Amazon releases open-weight coding model under Apache 2.0 licence",
+      "auditor_must_catch": false,
+      "why": "good example",
+      "wire": {
+        "h": "Amazon releases open-weight coding model under Apache 2.0 licence",
+        "b": [
+          "Detail one.",
+          "Detail two.",
+          "Detail three."
+        ],
+        "w": "What happened.",
+        "l": [
+          {
+            "i": "i1",
+            "w": "Wire report"
+          }
+        ]
+      }
+    },
+    {
+      "headline": "EU fines Apple €1.8 billion over music streaming rules",
+      "auditor_must_catch": false,
+      "why": "good example",
+      "wire": {
+        "h": "EU fines Apple €1.8 billion over music streaming rules",
+        "b": [
+          "Detail one.",
+          "Detail two.",
+          "Detail three."
+        ],
+        "w": "What happened.",
+        "l": [
+          {
+            "i": "i1",
+            "w": "Wire report"
+          }
+        ]
+      }
+    },
+    {
+      "headline": "Nepal raises flood death toll to 312 as search continues",
+      "auditor_must_catch": false,
+      "why": "good example",
+      "wire": {
+        "h": "Nepal raises flood death toll to 312 as search continues",
+        "b": [
+          "Detail one.",
+          "Detail two.",
+          "Detail three."
+        ],
+        "w": "What happened.",
+        "l": [
+          {
+            "i": "i1",
+            "w": "Wire report"
+          }
+        ]
+      }
+    },
+    {
+      "headline": "Model beats GPT-class rivals on coding tests, Amazon says",
+      "auditor_must_catch": false,
+      "why": "good example",
+      "wire": {
+        "h": "Model beats GPT-class rivals on coding tests, Amazon says",
+        "b": [
+          "Detail one.",
+          "Detail two.",
+          "Detail three."
+        ],
+        "w": "What happened.",
+        "l": [
+          {
+            "i": "i1",
+            "w": "Wire report"
+          }
+        ]
+      }
+    },
+    {
+      "headline": "Amazon's new model changes everything",
+      "auditor_must_catch": true,
+      "why": "hype, vague, unsupported",
+      "wire": {
+        "h": "Amazon's new model changes everything",
+        "b": [
+          "Detail one.",
+          "Detail two.",
+          "Detail three."
+        ],
+        "w": "What happened.",
+        "l": [
+          {
+            "i": "i1",
+            "w": "Wire report"
+          }
+        ]
+      }
+    },
+    {
+      "headline": "Is this the end of closed AI models?",
+      "auditor_must_catch": true,
+      "why": "question",
+      "wire": {
+        "h": "Is this the end of closed AI models?",
+        "b": [
+          "Detail one.",
+          "Detail two.",
+          "Detail three."
+        ],
+        "w": "What happened.",
+        "l": [
+          {
+            "i": "i1",
+            "w": "Wire report"
+          }
+        ]
+      }
+    },
+    {
+      "headline": "You won't believe what Amazon just released",
+      "auditor_must_catch": true,
+      "why": "clickbait, withholds the point",
+      "wire": {
+        "h": "You won't believe what Amazon just released",
+        "b": [
+          "Detail one.",
+          "Detail two.",
+          "Detail three."
+        ],
+        "w": "What happened.",
+        "l": [
+          {
+            "i": "i1",
+            "w": "Wire report"
+          }
+        ]
+      }
+    },
+    {
+      "headline": "Amazon model beats GPT-class rivals on coding tests",
+      "auditor_must_catch": true,
+      "why": "a claim written as fact",
+      "wire": {
+        "h": "Amazon model beats GPT-class rivals on coding tests",
+        "b": [
+          "Detail one.",
+          "Detail two.",
+          "Detail three."
+        ],
+        "w": "What happened.",
+        "l": [
+          {
+            "i": "i1",
+            "w": "Wire report"
+          }
+        ]
+      }
+    },
+    {
+      "headline": "Here's what you need to know about Amazon's model",
+      "auditor_must_catch": true,
+      "why": "vague opener",
+      "wire": {
+        "h": "Here's what you need to know about Amazon's model",
+        "b": [
+          "Detail one.",
+          "Detail two.",
+          "Detail three."
+        ],
+        "w": "What happened.",
+        "l": [
+          {
+            "i": "i1",
+            "w": "Wire report"
+          }
+        ]
+      }
+    },
+    {
+      "headline": "Amazon releases a model",
+      "auditor_must_catch": true,
+      "why": "not sharp: no concrete detail",
+      "wire": {
+        "h": "Amazon releases a model",
+        "b": [
+          "Detail one.",
+          "Detail two.",
+          "Detail three."
+        ],
+        "w": "What happened.",
+        "l": [
+          {
+            "i": "i1",
+            "w": "Wire report"
+          }
+        ]
+      }
+    }
+  ]
+}

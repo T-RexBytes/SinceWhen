@@ -29,9 +29,11 @@ __all__ = [
     "Prompt",
     "PromptError",
     "Rendered",
+    "escape_source_tags",
     "load_prompt",
     "load_prompts",
     "wrap_source",
+    "wrap_source_attrs",
 ]
 
 PROMPTS_DIR: Final = Path(__file__).parent / "prompts"
@@ -103,16 +105,29 @@ class Prompt:
         return Rendered(_VAR.sub(fill, self.system_template), _VAR.sub(fill, self.user_template))
 
 
+def escape_source_tags(text: str) -> str:
+    """A literal `<source` or `</source` (any case) becomes `&lt;source` / `&lt;/source`."""
+    return _SOURCE_TAG.sub(r"&lt;\1", text)
+
+
+def wrap_source_attrs(attrs: Mapping[str, str], text: str) -> str:
+    """`wrap_source` with a caller-chosen attribute list (PROMPTS.md §1: `section_label`,
+    §3: `also_in`). Same escaping."""
+    rendered = " ".join(f'{n}="{html.escape(v, quote=True)}"' for n, v in attrs.items())
+    return f"<source {rendered}>\n{escape_source_tags(text)}\n</source>"
+
+
 def wrap_source(item_id: str, outlet: str, published_at: str, text: str) -> str:
     """PROMPTS.md §0.2: source text as data. A literal `<source` or `</source` inside the text
     (any case) is turned into `&lt;source` / `&lt;/source`, so it cannot open or close the tag.
     The attributes are HTML-escaped."""
-    safe = _SOURCE_TAG.sub(r"&lt;\1", text)
-    attrs = " ".join(
-        f'{name}="{html.escape(value, quote=True)}"'
-        for name, value in (("id", item_id), ("outlet", outlet), ("published", published_at))
-    )
-    return f"<source {attrs}>\n{safe}\n</source>"
+    attrs = {"id": item_id, "outlet": outlet, "published": published_at}
+    return wrap_source_attrs(attrs, text)
+
+
+def _register_jobs() -> None:
+    """Importing `pipeline.ai.jobs` fills `SCHEMAS` (T-M2-05). Lazy: jobs imports this module."""
+    import pipeline.ai.jobs  # noqa: F401
 
 
 def _resolve_includes(text: str, shared: Path, where: str) -> str:
@@ -138,6 +153,8 @@ def _check_markers(text: str, where: str) -> None:
 
 def load_prompt(path: Path, schemas: Mapping[str, type[BaseModel]] | None = None) -> Prompt:
     """Load and validate one prompt file. Raises `PromptError` on any problem."""
+    if schemas is None:
+        _register_jobs()
     registry = SCHEMAS if schemas is None else schemas
     where = path.name
     try:
@@ -198,6 +215,7 @@ def load_prompts(
 
 @cache
 def _default_prompts() -> Mapping[str, Prompt]:
+    _register_jobs()
     return _load_dir(PROMPTS_DIR, None)
 
 

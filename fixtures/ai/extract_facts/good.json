@@ -1,0 +1,38 @@
+{
+  "f": [
+    {
+      "t": "Northwind Labs released the Lantern model on Monday.",
+      "e": [
+        "Northwind Labs",
+        "Lantern"
+      ],
+      "s": [
+        {
+          "i": "i1",
+          "q": "Northwind Labs released Lantern on Monday."
+        },
+        {
+          "i": "i3",
+          "q": "Lantern was released on Monday"
+        }
+      ]
+    },
+    {
+      "t": "Lantern has 40 billion parameters.",
+      "e": [
+        "Lantern"
+      ],
+      "n": {
+        "r": "40 billion",
+        "u": "parameters"
+      },
+      "s": [
+        {
+          "i": "i1",
+          "q": "The model has 40 billion parameters"
+        }
+      ],
+      "a": "Northwind Labs"
+    }
+  ]
+}

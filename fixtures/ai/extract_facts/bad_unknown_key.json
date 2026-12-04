@@ -1,0 +1,14 @@
+{
+  "f": [
+    {
+      "t": "Lantern was released.",
+      "s": [
+        {
+          "i": "i1",
+          "q": "Northwind Labs released Lantern on Monday."
+        }
+      ],
+      "confidence": 0.9
+    }
+  ]
+}

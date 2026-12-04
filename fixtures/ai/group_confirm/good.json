@@ -1,0 +1,17 @@
+{
+  "g": [
+    {
+      "i": [
+        "i1",
+        "i2"
+      ],
+      "e": "Northwind Labs released the Lantern model"
+    },
+    {
+      "i": [
+        "i3"
+      ],
+      "e": "Northwind Labs sued over Lantern training data"
+    }
+  ]
+}
