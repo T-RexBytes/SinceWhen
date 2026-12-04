@@ -35,6 +35,7 @@ For each candidate:
    - **confirmed:** matched quotes from ≥ 2 distinct evidence owner groups, numbers equal
    - **figures_differ:** ≥ 2 evidence owner groups, same entities and unit, unequal numbers → keep every value with its source
    - **claim:** otherwise; `claimed_by` = `attributed_to` if given, else the outlet
+   - Rules: `rules/facts.py` (`label_fact`), with the strict readings listed in TRD §7.6; fixtures: `fixtures/rules/facts.json`.
 7. Discovery items are never used as fact sources.
 
 ## Config
