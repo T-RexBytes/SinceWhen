@@ -13,8 +13,8 @@ One way for every block to call AI: a job name, a prompt, a schema → validated
 
 ## Interface
 ```python
-result = ctx.ai.run(job="write_story", vars={...}, exclude_providers={"gemini"} | None, exclude_makers={"google"} | None)
-# returns validated output model, or raises QuotaExhausted / ProviderError after the whole chain fails
+result = ctx.ai.run(job="write_story", vars={...}, deadline=ctx.step_deadline, exclude_providers={"gemini"} | None, exclude_makers={"google"} | None)
+# returns a RunOutcome (validated output model + who served it), or raises QuotaExhausted (NoIndependentReviewer) / ProviderError / DeadlineReached after the whole chain fails
 ```
 
 ## Providers
@@ -42,6 +42,24 @@ result = ctx.ai.run(job="write_story", vars={...}, exclude_providers={"gemini"} 
 - **Variables:** `{{name}}` (`[a-z][a-z0-9_]*`). `Prompt.render(values)` raises `PromptError` for a missing or extra name. Values go in literally, in one pass: `{{x}}` inside a value is not expanded. `wrap_source(item_id, outlet, published_at, text)` builds the §0.2 `<source>` block, HTML-escapes the attributes and rewrites a literal `<source` or `</source` in the text to `&lt;source` / `&lt;/source`, so source text cannot close its tag.
 - **Output handling** (`pipeline/ai/output.py`, TRD §6.3): `run_prompt(provider, model, prompt, values, wire_schema=..., full_schema=..., decode=...)` calls once; on `InvalidOutput` (or a reply that fails `decode` or the full schema) it makes exactly ONE repair call to the same provider and model: the same system and user text plus a fixed instruction (`REPAIR_INSTRUCTION`) holding the field-path error and the previous reply (first 4,000 characters). Still invalid raises `InvalidOutput` with the usage of both calls added up. Every other `ProviderError` propagates with no repair. `PromptRun.usages` has one `Usage` per call: record all of them in the ledger (repair calls count against quota). When a call raises a non-invalid `ProviderError` after an earlier call was spent (for example the repair call is rate limited), `usages_of(exc)` returns the usage already spent (the failed call itself is not included); the router adds it to the ledger. The repair prompt carries field paths and pydantic error types only, never validator messages.
 - **Decoder:** `make_decoder(keymap)` maps short keys to full ones: `{"y": "has_new_facts", "n": K("new_fact_ids", fill=[]), "x": K("problems", sub={...}, fill=[])}`. A dotted full name nests (`brief.what`), `sub` decodes an object or each object of a list, an omitted key gets `fill` (null by default), an unknown short key raises `DecodeError`. Per-job maps come with the prompts (T-M2-05).
+
+### Router (T-M2-03)
+- **API** (`pipeline/ai/router.py`): `Router(config.providers, provider_set, jobs, *, gate, clock, monotonic, sleep, log)`; `router.run(job, vars, *, deadline=None, exclude_providers=None, exclude_makers=None) -> RunOutcome(output, job, provider, slot, model, maker, usages, calls)` (`.usage` sums `usages`). `output` is the decoded, validated full form. A7 keeps `slot` and `maker` for A8's exclusions. `jobs` is a plain mapping job -> `JobSpec(prompt, wire_schema, full_schema, decode)`; tests fill it with test specs, the eight real specs come with the prompts (T-M2-05). `AiRouter` in `pipeline/context.py` has `run(...)`. Blocks pass `deadline=ctx.step_deadline`; the router keeps no deadline between calls. With `deadline=None` no single wait passes 30 s and one `run()` waits 60 s in total at most (`MAX_WAIT_S`, `MAX_TOTAL_WAIT_S`), so nothing waits unbounded.
+- **Selection:** walk the chain from config. A slot is skipped, with no call, when its model is not chosen, its provider has no client (missing key), its provider or its maker is excluded (FR-AI-02; names are stripped and case-folded; both, so a model by the writer's maker on another host is skipped), or the quota gate says no. Each skip is logged (`ai.skip`).
+- **QuotaGate** (`pipeline/ai/gate.py`; the Quota Ledger, T-M2-04, implements it): `allows(slot, est_input_tokens, est_output_tokens) -> bool` before a slot is tried (estimates: prompt characters / 4, and the prompt's `max_output_tokens`), and `record(slot, usage, *, kind)` after EVERY provider call, `kind` one of `call` (first call), `retry` (repeat after 429/5xx/timeout) or `repair` (the one repair call). A failed call is recorded too, with zero tokens (a 429 carries its rate-limit headers in `usage`). `UnlimitedGate` and `InMemoryGate` are for tests and dry runs.
+- **Pacing** (`pipeline/ai/pacing.py`): a sliding 60-second window per slot. A call is allowed only if the requests in the last 60 s are below `rpm` and the tokens in the last 60 s plus the call's estimate are within `tpm`; otherwise it waits until the oldest entries are 60 s old. A null limit means no limit of that kind. Every provider call, retries and repairs included, waits for room first; when the real usage is known it replaces the estimate (an overshoot is charged). The clock and sleeper are injected.
+- **Retries:**
+
+| Failure | Router action |
+|---|---|
+| 429 | wait `retry-after` once if it is at most 20 s, then retry; a second 429, a longer or missing `retry-after`: next slot |
+| 5xx, connection failure, timeout | retry after 1 s, then after 4 s; then next slot |
+| request error (4xx), not configured, reply too large | next slot, no retry |
+| invalid output | one repair call (T-M2-02); still invalid: next slot |
+| any wait that would reach the step deadline (or, with no deadline, pass the 30 s / 60 s caps) | no wait: next slot |
+
+- **Exhaustion:** nothing left raises `DeadlineReached` if the step deadline cut anything short, else `ProviderError` if a call failed, else `NoIndependentReviewer` (a `QuotaExhausted` subclass in `pipeline/errors.py`) if at least one slot was skipped for a provider or maker exclusion and every skip was an exclusion (A8 logs "no independent reviewer" separately from a quota shortage), else `QuotaExhausted` (every slot was skipped: model not chosen, no key, quota, or a mix with exclusions). The message lists `slot: reason` for each slot, never keys, replies or prompt text. A step deadline already passed raises `DeadlineReached` before any call.
+- **Logs:** one `ai.attempt` line per attempt (job, slot, attempt, outcome, latency_ms, input and output tokens, provider calls, `repaired`) plus `ai.skip` and `ai.exhausted`; no prompt or reply text.
 
 ### Jobs (T-M2-05)
 - **Prompts:** `pipeline/ai/prompts/<job>.md` for the 8 jobs of `PROMPTS.md`, version 1, text word for word. The system prompt is `{{> preamble}}` (+ `{{> house_style}}` for `write_story` and `review_story`) + the task + `{{> compact_output}}`.
@@ -99,7 +117,7 @@ Principles:
 
 ## Call path
 1. Load the prompt file for `job` (front matter + template); render with `vars` (sources wrapped per `PROMPTS.md` §0.2).
-2. Router picks the first model in the job's chain that isn't excluded and has enough remaining quota in its own pool (ledger), enough of the edition's share of that pool (`edition_share`) and RPM/TPM headroom (token bucket).
+2. Router picks the first model in the job's chain that isn't excluded and has enough remaining quota in its own pool (ledger), enough of the edition's share of that pool (`edition_share`) and RPM/TPM headroom (sliding 60 s window).
 3. Call with timeout 60 s.
 4. Parse JSON → validate schema. Invalid → one repair call to the same model with the validation error.
 5. Errors: 429 → wait `retry-after` if ≤ 20 s then retry once, else next model; 5xx/timeout → retry ×2 (1 s, 4 s) then next model; invalid after repair → next model.

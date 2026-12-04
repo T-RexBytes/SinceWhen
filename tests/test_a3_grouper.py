@@ -13,6 +13,7 @@ from hashlib import sha256
 from pathlib import Path
 
 import pytest
+from ai_stubs import NullRouter
 
 from pipeline.agents.a3_grouper import Candidate, group, run
 from pipeline.clock import FrozenClock
@@ -138,7 +139,7 @@ def test_run_logs_group_end() -> None:
         "2026-12-04-morning",
         config=CONFIG,
         stores=object(),
-        ai=None,
+        ai=NullRouter(),
         clock=FrozenClock(START),
         log_stream=stream,
     ).for_step("a3_grouper")
@@ -161,7 +162,7 @@ def test_run_logs_under_a3_grouper_when_given_another_step_context() -> None:
         "2026-12-04-morning",
         config=CONFIG,
         stores=object(),
-        ai=None,
+        ai=NullRouter(),
         clock=FrozenClock(START),
         log_stream=stream,
     ).for_step("a1_collector")

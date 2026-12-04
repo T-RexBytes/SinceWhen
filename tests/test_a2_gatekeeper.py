@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from ai_stubs import NullRouter
 
 from pipeline.agents import a2_gatekeeper
 from pipeline.agents.a2_gatekeeper import GateResult, gate, keep_unsure, run
@@ -62,7 +63,7 @@ def make_ctx(*, no_ai: bool = False, clock: FrozenClock | None = None, stores: A
         KEY,
         config=CONFIG,
         stores=stores if stores is not None else object(),
-        ai=object(),
+        ai=NullRouter(),
         clock=clock if clock is not None else FrozenClock(NOW),
         environ={},
         log_stream=stream,

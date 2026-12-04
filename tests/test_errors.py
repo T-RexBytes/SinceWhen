@@ -31,7 +31,15 @@ TRD_ERRORS: list[type[SinceWhenError]] = [
 
 
 def test_module_exports_exactly_the_trd_errors_and_their_base() -> None:
-    assert set(errors.__all__) == {cls.__name__ for cls in TRD_ERRORS} | {"SinceWhenError"}
+    extra = {"SinceWhenError", "NoIndependentReviewer"}
+    assert set(errors.__all__) == {cls.__name__ for cls in TRD_ERRORS} | extra
+
+
+def test_no_independent_reviewer_is_a_quota_exhausted() -> None:
+    # A subclass, so a handler for QuotaExhausted still catches it (FR-AI-02).
+    assert issubclass(errors.NoIndependentReviewer, QuotaExhausted)
+    with pytest.raises(QuotaExhausted):
+        raise errors.NoIndependentReviewer("no independent reviewer")
 
 
 @pytest.mark.parametrize("cls", TRD_ERRORS)

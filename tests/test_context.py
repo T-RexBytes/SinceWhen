@@ -6,6 +6,7 @@ from dataclasses import FrozenInstanceError, replace
 from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
+from ai_stubs import NullRouter
 
 from pipeline.clock import FrozenClock, SystemClock
 from pipeline.config import Config, load_config
@@ -36,7 +37,7 @@ def make_ctx(
         key,
         config=config,
         stores=object(),
-        ai=object(),
+        ai=NullRouter(),
         clock=clock,
         log_stream=stream,
         **kwargs,  # type: ignore[arg-type]
@@ -48,7 +49,7 @@ def make_ctx(
 
 
 def test_create_fills_every_trd_field(config: Config) -> None:
-    stores, ai = object(), object()
+    stores, ai = object(), NullRouter()
     ctx = RunContext.create(
         KEY,
         config=config,
@@ -74,7 +75,7 @@ def test_create_fills_every_trd_field(config: Config) -> None:
 
 
 def test_defaults(config: Config) -> None:
-    ctx = RunContext.create(KEY, config=config, stores=object(), ai=object(), environ={})
+    ctx = RunContext.create(KEY, config=config, stores=object(), ai=NullRouter(), environ={})
     assert isinstance(ctx.clock, SystemClock)
     assert (ctx.dry_run, ctx.no_ai) == (False, False)
 

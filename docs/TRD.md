@@ -143,6 +143,7 @@ fixtures/                    Recorded feeds, articles, AI responses, editions
 | `SourceFetchError` | A source couldn't be fetched or parsed | Skip source, log, continue |
 | `ProviderError` | AI call failed (network, 5xx, invalid output) | Next provider in chain |
 | `QuotaExhausted` | Ledger says no capacity | Next provider; then quality ladder |
+| `NoIndependentReviewer` (a `QuotaExhausted`) | Every remaining model was skipped for a provider or maker exclusion (FR-AI-02) | Same as `QuotaExhausted`; A8 logs "no independent reviewer" |
 | `ValidationError` | Data failed its schema | Fail the step (resume possible) |
 | `DeadlineReached` | Step time budget or cutoff hit | Orchestrator moves to assembly |
 | `StoreCorrupt` | A store failed validation on read | Recovery (§10.4) |

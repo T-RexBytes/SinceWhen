@@ -18,6 +18,7 @@ from typing import Any
 
 import httpx
 import pytest
+from ai_stubs import NullRouter
 
 from pipeline.agents import a1_collector
 from pipeline.agents.a1_collector import (
@@ -124,7 +125,7 @@ class World:
             KEY,
             config=config,
             stores=self.stores,
-            ai=object(),
+            ai=NullRouter(),
             clock=self.clock,
             environ={},
             log_stream=self.log_stream,

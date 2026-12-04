@@ -13,11 +13,12 @@ Times are UTC (`ctx.now()`, `deadline`, `step_deadline`); see `pipeline.clock`.
 """
 
 import os
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from typing import Protocol, Self, TextIO
 
+from pipeline.ai.router import RunOutcome
 from pipeline.clock import Clock, SystemClock, edition_window, parse_edition_key, to_utc
 from pipeline.config import Config
 from pipeline.errors import DeadlineReached
@@ -36,10 +37,21 @@ class StoreAccess(Protocol):
 
 
 class AiRouter(Protocol):
-    """The AI router (`pipeline/ai/router.py`, TRD §6.4, docs/blocks/ai-layer.md).
+    """The AI router (`pipeline/ai/router.py`, TRD §6.4, docs/blocks/ai-layer.md)."""
 
-    Its members are defined by the AI layer (T-M2-01 … T-M2-05).
-    """
+    def run(
+        self,
+        job: str,
+        vars: Mapping[str, str],
+        *,
+        deadline: datetime | None = None,
+        exclude_providers: Collection[str] | None = None,
+        exclude_makers: Collection[str] | None = None,
+    ) -> RunOutcome:
+        """Run `job` on the first model of its chain that is allowed and works (FR-AI-01).
+        Blocks pass `ctx.step_deadline` as `deadline`. Raises `QuotaExhausted` (or its subclass
+        `NoIndependentReviewer`), `ProviderError` or `DeadlineReached` when none can."""
+        ...
 
 
 @dataclass(frozen=True, kw_only=True)
