@@ -5,6 +5,7 @@ import gzip
 import io
 import json
 import threading
+import time
 from collections.abc import Callable, Iterator
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -935,3 +936,114 @@ def test_robots_requests_are_rate_limited_like_any_other() -> None:
     )
     h.fetcher.fetch("https://news.example.com/a")
     assert h.sleeper.delays == [CONFIG.per_domain_interval_s]  # robots.txt, then the page
+
+
+# ---- Hostile: malformed URLs, robots patterns, ports (security review) ------------------------
+
+
+FULLWIDTH_SLASH = chr(0xFF0F)  # NFKC-normalises to "/", which urlsplit refuses in a host
+
+
+@pytest.mark.parametrize(
+    "location", ["https://[x", "https://exam" + FULLWIDTH_SLASH + "ple.com/", "https://[::1"]
+)
+def test_a_malformed_redirect_location_is_a_source_fetch_error(location: str) -> None:
+    h = Harness(
+        serve(
+            {"https://a.example/f": httpx.Response(302, headers=[(b"location", location.encode())])}
+        )
+    )
+    with pytest.raises(SourceFetchError):
+        h.fetcher.fetch("https://a.example/f", respect_robots=False)
+
+
+@pytest.mark.parametrize(
+    "url", ["https://[x/feed", "https://exam" + FULLWIDTH_SLASH + "ple.com/feed"]
+)
+def test_a_malformed_initial_url_is_a_source_fetch_error(url: str) -> None:
+    h = Harness(lambda _r: httpx.Response(200))
+    with pytest.raises(SourceFetchError):
+        h.fetcher.fetch(url, respect_robots=False)
+    assert h.requests == []
+
+
+@pytest.mark.parametrize("url", ["https://a.example:8443/f", "https://a.example:80/f"])
+def test_only_the_default_https_port_is_allowed(url: str) -> None:
+    h = Harness(lambda _r: httpx.Response(200))
+    with pytest.raises(SourceFetchError, match="port"):
+        h.fetcher.fetch(url, respect_robots=False)
+    assert h.requests == []
+
+
+def test_the_default_port_written_out_is_allowed() -> None:
+    h = Harness(lambda _r: httpx.Response(200, content=b"ok"))
+    assert h.fetcher.fetch("https://a.example:443/f", respect_robots=False).content == b"ok"
+
+
+def test_a_pathological_robots_wildcard_rule_matches_in_bounded_time() -> None:
+    text = "User-agent: *\nDisallow: /*a*a*a*a*a*a*a*a*a*a*b\n"
+    rules = RobotsRules.parse(text, TOKEN)
+    started = time.perf_counter()
+    assert rules.allows("https://example.com/" + "a" * 2_000)
+    assert not rules.allows("https://example.com/" + "a" * 2_000 + "b")
+    assert not rules.allows("https://example.com/" + "a" * 10_000)  # past the window: closed
+    assert not rules.allows("https://example.com/" + "a" * 10_000 + "b")
+    assert time.perf_counter() - started < 1.0
+
+
+def test_robots_repeated_stars_collapse_and_anchors_still_work() -> None:
+    text = "User-agent: *\nDisallow: /a***b$\n"
+    assert not allowed(text, "/aXXb")
+    assert allowed(text, "/aXXbc")
+    assert not allowed(text, "/ab")
+
+
+def test_robots_parsing_is_capped_in_size_and_rules_per_group() -> None:
+    filler = "# " + "x" * 998 + "\n"
+    late = "User-agent: *\nDisallow: /late\n"
+    assert allowed(filler * 600 + late, "/late")  # past 500 KiB: not read
+    many = "User-agent: *\n" + "".join(f"Disallow: /p{i}/\n" for i in range(5_000))
+    assert not allowed(many, "/p0/")
+    assert not allowed(many, "/p4999/")
+
+
+def test_an_overlong_disallow_is_kept_as_its_unanchored_prefix() -> None:
+    text = "User-agent: *\n" + "Disallow: /" + "a" * 2_000 + "$\n"
+    assert not allowed(text, "/" + "a" * 600)  # the 512-character prefix blocks it
+    assert allowed(text, "/b")
+
+
+def test_an_overlong_allow_is_dropped() -> None:
+    text = "User-agent: *\nDisallow: /p/\nAllow: /p/" + "a" * 2_000 + "\n"
+    assert not allowed(text, "/p/" + "a" * 2_000)  # the Allow does not unblock anything
+
+
+def test_a_group_over_the_rule_cap_is_disallow_all_and_is_logged() -> None:
+    many = "User-agent: *\n" + "".join(f"Allow: /p{i}/\n" for i in range(501))
+    assert not allowed(many, "/p0/")
+    assert not allowed(many, "/elsewhere")
+    assert RobotsRules.parse(many, TOKEN).too_complex
+    exactly = "User-agent: *\n" + "".join(f"Disallow: /p{i}/\n" for i in range(500))
+    assert not RobotsRules.parse(exactly, TOKEN).too_complex
+    assert allowed(exactly, "/elsewhere")
+    other = many + "\nUser-agent: sincewhenbot\nDisallow: /x\n"
+    assert allowed(other, "/p0/")  # only the group that applies to us counts
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            return httpx.Response(200, content=many.encode())
+        return httpx.Response(200, content=b"page")
+
+    h = Harness(handler)
+    with pytest.raises(RobotsDisallowedError):
+        h.fetcher.fetch("https://a.example/news")
+    assert "fetch.robots_too_complex" in h.log_events()
+
+
+def test_a_path_longer_than_the_match_window_is_decided_on_its_start_or_disallowed() -> None:
+    long = "a" * 3_000
+    assert not allowed("User-agent: *\nDisallow: /a\n", "/" + long)  # decided in the window
+    assert not allowed("User-agent: *\nDisallow: /b\n", "/b")
+    assert not allowed("User-agent: *\nDisallow: /b\n", "/" + long)  # no decision: disallowed
+    assert not allowed("User-agent: *\nDisallow: /*.pdf$\n", "/" + long)  # anchors undecidable
+    assert allowed("User-agent: *\nDisallow: /b\n", "/" + "a" * 2_000)  # inside the window

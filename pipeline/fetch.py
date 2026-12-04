@@ -196,26 +196,75 @@ def robots_token(user_agent: str) -> str:
     return user_agent.split("/", 1)[0].split()[0].lower()
 
 
+# RFC 9309 §2.5: a crawler parses at least 500 KiB of robots.txt and may ignore the rest. The
+# other caps keep a hostile file from costing more than a bounded amount of work.
+_ROBOTS_MAX_BYTES = 500 * 1024
+_ROBOTS_MAX_RULES_PER_GROUP = 500
+_ROBOTS_MAX_PATTERN = 512
+_ROBOTS_MAX_PATH = 2048
+# Every cap fails closed: it can only make us fetch less, never more.
+
+
 @dataclass(frozen=True)
 class _Rule:
     allow: bool
-    pattern: re.Pattern[str]
+    pattern: str  # `*` runs collapsed to one; no end anchor
+    anchored: bool  # the pattern ended in `$`
     length: int
 
 
-def _rule_pattern(path: str) -> re.Pattern[str]:
-    ends = path.endswith("$")
-    body = path[:-1] if ends else path
-    regex = ".*".join(re.escape(piece) for piece in body.split("*"))
-    return re.compile(regex + ("$" if ends else ""))
+def _make_rule(allow: bool, path: str) -> _Rule | None:
+    """The rule for one Allow/Disallow value. A pattern over the length cap is kept as its
+    unanchored prefix if it is a Disallow (which blocks more) and dropped if it is an Allow
+    (which would otherwise unblock more)."""
+    anchored = path.endswith("$")
+    body = path[:-1] if anchored else path
+    if len(body) > _ROBOTS_MAX_PATTERN:
+        if allow:
+            return None
+        body, anchored = body[:_ROBOTS_MAX_PATTERN], False
+    body = re.sub(r"\*+", "*", body)
+    return _Rule(allow, body, anchored, len(path))
+
+
+def _glob_match(pattern: str, target: str, *, anchored: bool) -> bool:
+    """True if `pattern` (`*` = any run of characters) matches the start of `target`, or all of
+    it when `anchored`. Iterative two-pointer matching: no regex, so no exponential or
+    polynomial-degree backtracking. The work is O(len(pattern) * len(target)); with the caps
+    (pattern 512, target 2,048 characters) that is at most about a million steps per rule."""
+    p_len, t_len = len(pattern), len(target)
+    i = j = 0
+    star = -1  # index in `pattern` of the last `*`
+    mark = 0  # where in `target` that `*` currently stops absorbing
+    while True:
+        if i == p_len:
+            if not anchored or j == t_len:
+                return True
+        elif pattern[i] == "*":
+            star, mark = i, j
+            i += 1
+            continue
+        elif j < t_len and pattern[i] == target[j]:
+            i += 1
+            j += 1
+            continue
+        # Mismatch: let the last `*` absorb one more character.
+        if star < 0 or mark >= t_len:
+            return False
+        mark += 1
+        i, j = star + 1, mark
 
 
 class RobotsRules:
     """The rules of one robots.txt that apply to one user agent."""
 
-    def __init__(self, rules: list[_Rule], *, disallow_all: bool = False) -> None:
+    def __init__(
+        self, rules: list[_Rule], *, disallow_all: bool = False, too_complex: bool = False
+    ) -> None:
         self._rules = rules
         self._disallow_all = disallow_all
+        # A group of ours had more than the rule cap: it is treated as `Disallow: /`.
+        self.too_complex = too_complex
 
     @classmethod
     def allow_all(cls) -> Self:
@@ -231,9 +280,11 @@ class RobotsRules:
 
         Groups naming the token are used if any exist (several are merged), else the `*` group.
         """
+        text = text[:_ROBOTS_MAX_BYTES]  # characters never outnumber bytes
         groups: list[tuple[list[str], list[_Rule]]] = []
         agents: list[str] = []
         rules: list[_Rule] = []
+        overflowed: set[int] = set()  # id() of the rule lists of groups over the cap
         collecting_agents = False
         for raw in text.splitlines():
             line = raw.split("#", 1)[0].strip()
@@ -249,14 +300,25 @@ class RobotsRules:
                 collecting_agents = True
             elif key in ("allow", "disallow"):
                 collecting_agents = False
-                if agents and value:  # "Disallow:" with no value allows everything
+                # "Disallow:" with no value allows everything.
+                if agents and value and id(rules) not in overflowed:
+                    if len(rules) >= _ROBOTS_MAX_RULES_PER_GROUP:
+                        # Too complex to trust: fetch nothing for this group.
+                        overflowed.add(id(rules))
+                        rules[:] = [_Rule(False, "/", False, 1)]
+                        continue
                     path = quote(unquote(value), safe="/*$?&=:@!~'()+,;%-._")
-                    rules.append(_Rule(key == "allow", _rule_pattern(path), len(path)))
+                    rule = _make_rule(key == "allow", path)
+                    if rule is not None:
+                        rules.append(rule)
             else:
                 collecting_agents = False
         named = [r for names, r in groups if token in names]
         chosen = named or [r for names, r in groups if "*" in names]
-        return cls([rule for group in chosen for rule in group])
+        return cls(
+            [rule for group in chosen for rule in group],
+            too_complex=any(id(group) in overflowed for group in chosen),
+        )
 
     def allows(self, url: str) -> bool:
         if self._disallow_all:
@@ -265,15 +327,22 @@ class RobotsRules:
         target = quote(unquote(parts.path or "/"), safe="/*$?&=:@!~'()+,;%-._")
         if parts.query:
             target = f"{target}?{parts.query}"
+        too_long = len(target) > _ROBOTS_MAX_PATH
+        if too_long:  # bound the matching cost: look at the start only
+            target = target[:_ROBOTS_MAX_PATH]
         best: _Rule | None = None
         for rule in self._rules:
-            if rule.pattern.match(target) and (
+            if too_long and rule.anchored:
+                continue  # an end anchor cannot be decided from a prefix
+            if _glob_match(rule.pattern, target, anchored=rule.anchored) and (
                 best is None
                 or rule.length > best.length
                 or (rule.length == best.length and rule.allow)
             ):
                 best = rule
-        return best is None or best.allow
+        if best is None:
+            return not too_long  # no decision within the prefix of a long path: disallowed
+        return best.allow
 
 
 # ---- Feeds ---------------------------------------------------------------------------------
@@ -376,15 +445,26 @@ class FetchResponse:
     redirects: int
 
 
+def _split(url: str) -> SplitResult:
+    """`urlsplit`, with a URL it cannot parse (`https://[x`, a fullwidth slash in the host) turned
+    into a `SourceFetchError`: a publisher must not be able to raise anything else."""
+    try:
+        return urlsplit(url)
+    except ValueError:
+        raise SourceFetchError(f"refused malformed URL {url[:200]!r}") from None
+
+
 def _require_safe_url(url: str) -> SplitResult:
-    parts = urlsplit(url)
+    parts = _split(url)
     if parts.scheme.lower() != "https":
         raise SourceFetchError(f"refused non-HTTPS URL {url!r}")
     try:
         host = parts.hostname
-        parts.port  # noqa: B018 (raises ValueError for a bad port)
+        port = parts.port
     except ValueError:
         raise SourceFetchError(f"refused malformed URL {url!r}") from None
+    if port not in (None, 443):
+        raise SourceFetchError(f"refused URL with non-default port {port} {url!r}")
     if not host:
         raise SourceFetchError(f"refused URL without a host {url!r}")
     if parts.username is not None or parts.password is not None:
@@ -543,8 +623,11 @@ class SafeFetcher:
         location = response.headers.get("location")
         if not location:
             raise SourceFetchError(f"redirect without Location from {url}")
-        target: str = urljoin(url, location)
-        if urlsplit(target).scheme.lower() != "https":
+        try:
+            target: str = urljoin(url, location)
+        except ValueError:
+            raise SourceFetchError(f"refused malformed redirect from {url}") from None
+        if _split(target).scheme.lower() != "https":
             raise SourceFetchError(f"refused redirect to non-HTTPS URL {target!r} from {url}")
         return target
 
@@ -581,7 +664,17 @@ class SafeFetcher:
         except SourceFetchError as exc:
             return self._robots_unavailable(host, exc)
         self._log.debug("fetch.robots", host=host, status=response.status)
-        return RobotsRules.parse(response.content.decode("utf-8", errors="replace"), self._token)
+        rules = RobotsRules.parse(
+            response.content[:_ROBOTS_MAX_BYTES].decode("utf-8", errors="replace"), self._token
+        )
+        if rules.too_complex:
+            self._log.warn(
+                "fetch.robots_too_complex",
+                f"robots.txt has more than {_ROBOTS_MAX_RULES_PER_GROUP} rules in a group; "
+                "treating that group as Disallow: /",
+                host=host,
+            )
+        return rules
 
     def _robots_unavailable(self, host: str, exc: SourceFetchError) -> RobotsRules:
         # Unreachable or forbidden: assume the worst and fetch nothing from this host.
