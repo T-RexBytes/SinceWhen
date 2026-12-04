@@ -246,6 +246,7 @@ INVALID_CASES = [
         ["editions", "before the evening build"],
     ),
     ("schedule.yaml", set_(("timezone",), "Mars/Olympus"), ["timezone", "unknown time zone"]),
+    ("schedule.yaml", set_(("timezone",), "UTC"), ["timezone must be 'Asia/Kolkata'", "TRD §3.2"]),
     ("schedule.yaml", set_(("watchdog_offset_min",), 5), ["watchdog_offset_min", "less than 0"]),
     ("schedule.yaml", set_(("watchdog_offset_min",), -20), ["watchdog", "before the build cutoff"]),
     ("schedule.yaml", set_(("steward", "time"), "07:00"), ["steward.time", "FR-SCH-05"]),
