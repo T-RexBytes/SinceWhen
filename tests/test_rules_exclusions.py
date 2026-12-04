@@ -171,6 +171,8 @@ def test_rules_follow_the_config_passed_in() -> None:
         url_path_patterns=["/blogs/"],
         labels=["satire"],
         headline=HeadlineExclusions(listicle_patterns=[], clickbait_phrases=["slams"]),
+        unsure_batch_size=25,
+        max_unsure_per_run=100,
     )
     rules = ExclusionRules.from_config(config)
     assert _classify(CASES[0], rules).decision == "keep"  # /opinion/ is not configured here

@@ -407,6 +407,9 @@ INVALID_CASES = [
     ),
     ("exclusions.yaml", set_(("url_path_patterns",), ["opinion"]), ["url_path_patterns[0]"]),
     ("exclusions.yaml", append(("labels",), "Opinion"), ["labels", "more than once"]),
+    ("exclusions.yaml", set_(("unsure_batch_size",), 0), ["unsure_batch_size"]),
+    ("exclusions.yaml", set_(("unsure_batch_size",), 26), ["unsure_batch_size"]),
+    ("exclusions.yaml", set_(("max_unsure_per_run",), 0), ["max_unsure_per_run"]),
     (
         "exclusions.yaml",
         append(("headline", "clickbait_phrases"), "Here's why"),
