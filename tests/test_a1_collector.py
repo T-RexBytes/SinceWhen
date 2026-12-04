@@ -582,7 +582,7 @@ def test_a_feed_over_the_item_cap_is_cut_to_it(tmp_path: Path) -> None:
         ("fish &amp; chips &lt;3 &#233;", "fish & chips <3 é"),
         ("  lots \n\t of   space  ", "lots of space"),
         ("<script>alert(1)</script>safe<style>p{}</style>", "safe"),
-        ("ctrl\x00\x07chars​", "ctrlchars​"),
+        ("ctrl\x00\x07chars\u200b", "ctrlchars"),  # control and format characters go
         ("<a href='x'>link</a>", "link"),
         ("", ""),
     ],
@@ -929,3 +929,70 @@ def test_the_documented_log_lines_are_written(tmp_path: Path) -> None:
     assert any(e["event"] == "collect.start" for e in events)
     # Nothing logged carries an article body.
     assert "alert(1)" not in world.log_stream.getvalue()
+
+
+# ---- Hostile feeds: malformed URLs and unexpected errors must not stop the run -----------------
+
+
+FULLWIDTH_SLASH = chr(0xFF0F)  # NFKC-normalises to "/", which urlsplit refuses in a host
+
+
+def test_a_redirect_to_a_malformed_url_makes_the_source_unreachable_not_the_run_fail(
+    tmp_path: Path,
+) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if str(request.url) == WIRE:
+            return httpx.Response(302, headers=[(b"location", b"https://[x")])
+        return fixture("atom.xml") if str(request.url) == SPECIALIST else httpx.Response(404)
+
+    result = World(tmp_path, handler).collect(only("wire", "specialist"))
+    assert report(result, "wire").status == "unreachable"
+    assert report(result, "specialist").status == "ok"
+    assert len(result.run_errors(NOW)) == 1
+
+
+def test_an_unexpected_exception_in_one_source_is_recorded_and_the_rest_continue(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real = SafeFetcher.fetch_feed
+
+    def broken(self: SafeFetcher, url: str) -> object:
+        if url == WIRE:
+            raise ValueError("Invalid IPv6 URL")
+        return real(self, url)
+
+    monkeypatch.setattr(SafeFetcher, "fetch_feed", broken)
+    result = World(tmp_path).collect(only("wire", "specialist"))
+    assert [r.status for r in result.sources] == ["unreachable", "ok"]
+    assert report(result, "wire").error_type == "ValueError"
+    assert len(result.run_errors(NOW)) == 1
+
+
+def test_a_feed_link_with_a_malformed_href_is_skipped() -> None:
+    assert a1_collector._linked_url('<a href="http://[">[link]</a>') is None
+    bad = f'<a href="https://exam{FULLWIDTH_SLASH}ple.com/">[link]</a>'
+    assert a1_collector._linked_url(bad) is None
+    good = '<a href="http://[">[link]</a> <a href="https://wire.example.com/x">[link]</a>'
+    assert a1_collector._linked_url(good) == "https://wire.example.com/x"
+
+
+def test_format_characters_are_stripped_from_feed_text() -> None:
+    assert strip_html("pay‮txt.exe​ now⁦") == "paytxt.exe now"
+
+
+def test_the_summary_is_capped_before_it_is_parsed(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[int] = []
+    real = a1_collector._TextOnly.feed
+
+    def spy(self: a1_collector._TextOnly, data: str) -> None:
+        seen.append(len(data))
+        real(self, data)
+
+    monkeypatch.setattr(a1_collector._TextOnly, "feed", spy)
+    strip_html("<b>x</b>" * 100_000)
+    assert seen == [20_000]
+
+
+def test_deeply_nested_json_is_a_source_fetch_error() -> None:
+    with pytest.raises(SourceFetchError):
+        a1_collector._json(b"[" * 200_000, "list")

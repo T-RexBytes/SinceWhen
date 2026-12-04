@@ -793,3 +793,25 @@ def test_cli_reports_a_bad_config(
 
     assert main(["steward", "--mode", "setup"]) == 2
     assert "config/steward.yaml: broken" in capsys.readouterr().err
+
+
+def test_a_malformed_redirect_marks_the_source_failed_and_setup_continues(tmp_path: Path) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if str(request.url).startswith("https://news.example.com"):
+            return httpx.Response(302, headers={"location": "https://[x"})
+        return httpx.Response(404)
+
+    outcome, _ = one(handler, tmp_path)
+    assert outcome.status == "failed"
+
+
+def test_an_unexpected_exception_marks_the_source_failed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def boom(*_a: object, **_k: object) -> None:
+        raise ValueError("Invalid IPv6 URL")
+
+    monkeypatch.setattr(steward, "_discover", boom)
+    outcome, _ = one(lambda _r: httpx.Response(404), tmp_path)
+    assert outcome.status == "failed"
+    assert "ValueError" in outcome.problems[0]

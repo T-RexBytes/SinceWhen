@@ -43,7 +43,7 @@ from pipeline.config import (
     StewardConfig,
     load_config,
 )
-from pipeline.errors import ConfigError, SinceWhenError, SourceFetchError, StoreCorrupt
+from pipeline.errors import ConfigError, SourceFetchError, StoreCorrupt
 from pipeline.errors import ValidationError as PipelineValidationError
 from pipeline.fetch import SafeFetcher
 from pipeline.log import Logger
@@ -248,7 +248,9 @@ def _outcome(
             outcome = _discover(fetcher, seed, cfg, now)
         else:
             outcome = _check_listing(fetcher, seed)
-    except SinceWhenError as exc:  # never fatal: the source is recorded as failed (TRD §3.1)
+    except Exception as exc:  # never fatal: the source is recorded as failed (TRD §3.1)
+        # SinceWhenError is the expected case; anything else (a hostile URL that trips the
+        # standard library, say) must not stop the other sources either.
         log.exception("steward.source_error", exc, level="warn", id=seed.id)
         problem = _clip(f"{type(exc).__name__}: {exc}", _PROBLEM_MAX)
         outcome = SourceOutcome(seed, "failed", problems=(problem,))
