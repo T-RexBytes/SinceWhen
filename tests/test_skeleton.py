@@ -34,10 +34,7 @@ PIPELINE_MODULES = [
     "pipeline.publisher",
     "pipeline.watchdog",
     "pipeline.ai.base",
-    *(
-        f"pipeline.ai.providers.{name}"
-        for name in ("gemini", "groq", "github_models", "workers_ai")
-    ),
+    *(f"pipeline.ai.providers.{name}" for name in ("gemini", "groq", "workers_ai", "openrouter")),
     "pipeline.ai.router",
     "pipeline.ai.ledger",
     *(
