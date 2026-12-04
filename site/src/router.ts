@@ -70,6 +70,7 @@ export function routeTitle(route: Route): string {
 /** Minimal slice of `Window` the router uses, so tests can fake it. */
 export interface RouterHost {
   location: { hash: string };
+  history: { replaceState(data: unknown, unused: string, url: string): void };
   document: { title: string };
   addEventListener(type: "hashchange", listener: () => void): void;
 }
@@ -82,11 +83,11 @@ export function startRouter(host: RouterHost, onRoute: (route: Route) => void): 
   let current: Route = parseRoute(host.location.hash);
   const apply = (): void => {
     current = parseRoute(host.location.hash);
+    // Unknown routes are normalised in place: replaceState (no new history entry, so the
+    // back button isn't trapped) and a direct render. Known routes keep the reader's address.
     const canonical = routeHash(current);
-    // Only normalise unknown routes; known ones keep the reader's address untouched.
     if (current.name === "front" && host.location.hash !== "" && host.location.hash !== canonical) {
-      host.location.hash = canonical;
-      return; // the resulting hashchange re-enters apply()
+      host.history.replaceState(null, "", canonical);
     }
     host.document.title = routeTitle(current);
     onRoute(current);

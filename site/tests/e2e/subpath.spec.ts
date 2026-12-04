@@ -19,10 +19,10 @@ const index = {
   schema_version: 1,
   editions: [
     {
-      key: "2026-12-04-morning",
+      key: "2020-01-01-morning",
       kind: "morning",
-      release_at: "2026-12-04T08:00:00+05:30",
-      path: "editions/2026-12-04-morning.json",
+      release_at: "2020-01-01T08:00:00+05:30",
+      path: "editions/2020-01-01-morning.json",
       printed: 1,
     },
     {
@@ -36,7 +36,7 @@ const index = {
 };
 const data: Record<string, unknown> = {
   "data/index.json": index,
-  "data/editions/2026-12-04-morning.json": { key: "2026-12-04-morning" },
+  "data/editions/2020-01-01-morning.json": { key: "2020-01-01-morning" },
   "data/editions/2099-01-01-morning.json": { key: "2099-01-01-morning" },
   "data/status.json": {
     schema_version: 1,
@@ -85,6 +85,7 @@ test.beforeAll(async () => {
 });
 
 test.afterAll(() => {
+  server.closeAllConnections?.();
   server.close();
 });
 
@@ -95,11 +96,11 @@ test("the built site loads its data and routes under /SinceWhen/", async ({ page
   });
   await page.goto(`${origin}${PREFIX}`);
   // The newest released edition is shown; the staged 2099 edition is not.
-  await expect(page.locator("#app")).toHaveText("front | 2026-12-04-morning");
+  await expect(page.locator("#app")).toHaveText("front | 2020-01-01-morning");
   await page.goto(`${origin}${PREFIX}#/about`);
-  await expect(page.locator("#app")).toHaveText("about | 2026-12-04-morning");
+  await expect(page.locator("#app")).toHaveText("about | 2020-01-01-morning");
   await page.goto(`${origin}${PREFIX}#/no-such-page`);
-  await expect(page.locator("#app")).toHaveText("front | 2026-12-04-morning");
+  await expect(page.locator("#app")).toHaveText("front | 2020-01-01-morning");
   expect(page.url()).toBe(`${origin}${PREFIX}#/`);
   // Nothing was requested outside the sub-path.
   expect(requested.filter((u) => !u.startsWith(PREFIX))).toEqual([]);
