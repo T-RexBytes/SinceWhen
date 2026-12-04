@@ -35,10 +35,12 @@ answers `AGREE`, `DIFFER` or `UNKNOWN`:
 - different units (or one without a unit) -> `UNKNOWN`;
 - both plain figures -> `AGREE` if equal as above, else `DIFFER`;
 - two ranges -> `AGREE` if both ends are equal, else `DIFFER`;
+- two bounds in the same direction -> `AGREE` only if their limits are exactly equal (a limit
+  is not a rounded measurement) and both include it or both exclude it, else `UNKNOWN`;
 - a range or a bound (`over 5 million`) against anything else is an interval of possible
   values: intervals that cannot overlap -> `DIFFER`, otherwise `UNKNOWN` (they do not
   contradict each other, but they do not confirm each other either); two bounds in the same
-  direction agree only when their limits are equal.
+  direction agree only when their limits are exactly equal.
 
 A4 labels a fact `confirmed` only on `AGREE`, and `figures_differ` only on `DIFFER`.
 Numbers are exact (`Fraction`) inside; `Quantity.value` gives the float the schema stores.
@@ -83,7 +85,9 @@ class Quantity:
     """One figure: its exact value (or the ends of a range), unit and written precision.
 
     `low_step` and `high_step` are the place value of the last written digit, in the unit's base
-    (so `1.2 billion` has step 10^8). For a single figure `low == high`.
+    (so `1.2 billion` has step 10^8). For a single figure `low == high`. `inclusive` tells a
+    bound that includes its limit ("at least", "up to", `5,000+`) from one that excludes it
+    ("over", "under").
     """
 
     low: Fraction
@@ -93,6 +97,7 @@ class Quantity:
     unit: str | None
     qualifier: Qualifier = Qualifier.EXACT
     is_range: bool = False
+    inclusive: bool = False
 
     @property
     def value(self) -> float | None:
@@ -269,6 +274,12 @@ _INDIAN = re.compile(r"\d{1,2}(?:,\d{2})*,\d{3}")
 _FROM = re.compile(r"\bfrom\s+$", re.IGNORECASE)
 _APPROX_RE = re.compile(_APPROX, re.IGNORECASE)
 _AT_LEAST_RE = re.compile(_AT_LEAST, re.IGNORECASE)
+# Bounds that include their limit; the others ("over", "under", ...) exclude it.
+_INCLUSIVE_RE = re.compile(
+    r"at\s+least|upwards?\s+of|≥|>=|up\s+to|at\s+most|no\s+more\s+than|as\s+many\s+as"
+    r"|≤|<=",
+    re.IGNORECASE,
+)
 
 
 # ---- parsing --------------------------------------------------------------------------------
@@ -374,9 +385,12 @@ def _build(match: re.Match[str], text: str) -> tuple[Quantity | None, int]:
         if ranged is not None:
             return ranged, match.end()
     qualifier = _qualifier(match)
+    inclusive = bool(match.group("qual") and _INCLUSIVE_RE.fullmatch(match.group("qual")))
     if qualifier is Qualifier.EXACT and match.group("plus1"):
-        qualifier = Qualifier.AT_LEAST
-    single = Quantity(first.value, first.value, first.step, first.step, first.unit, qualifier)
+        qualifier, inclusive = Qualifier.AT_LEAST, True
+    single = Quantity(
+        first.value, first.value, first.step, first.step, first.unit, qualifier, inclusive=inclusive
+    )
     return single, match.end("a1")
 
 
@@ -432,26 +446,39 @@ def _kind(quantity: Quantity) -> str:
     return "point"
 
 
-def _extent(quantity: Quantity) -> tuple[Fraction | None, Fraction | None]:
-    """The values the statement allows.
+def _extent(
+    quantity: Quantity,
+) -> tuple[tuple[Fraction, bool] | None, tuple[Fraction, bool] | None]:
+    """The values the statement allows, as (limit, includes the limit) for each end.
 
-    Figures and range ends are widened by the rounding of their written digits; the limit of
-    "over 5 million" is the stated value itself, not a measurement rounded to it.
+    Figures and range ends are widened by the rounding of their written digits (a rounded
+    figure includes its lower edge and excludes its upper edge); the limit of "over 5 million"
+    is the stated value itself, not a measurement rounded to it, and "at least 5 million"
+    includes it.
     """
     kind = _kind(quantity)
     if kind == "min":
-        return quantity.low, None
+        return (quantity.low, quantity.inclusive), None
     if kind == "max":
-        return None, quantity.high
-    return quantity.low - quantity.low_step * _HALF, quantity.high + quantity.high_step * _HALF
+        return None, (quantity.high, quantity.inclusive)
+    low = quantity.low - quantity.low_step * _HALF
+    high = quantity.high + quantity.high_step * _HALF
+    return (low, True), (high, False)
+
+
+def _below(high: tuple[Fraction, bool] | None, low: tuple[Fraction, bool] | None) -> bool:
+    """Whether everything up to `high` lies below everything from `low` on."""
+    if high is None or low is None:
+        return False
+    if high[0] != low[0]:
+        return high[0] < low[0]
+    return not (high[1] and low[1])  # a shared limit is shared only if both include it
 
 
 def _apart(a: Quantity, b: Quantity) -> bool:
     a_low, a_high = _extent(a)
     b_low, b_high = _extent(b)
-    return (a_high is not None and b_low is not None and a_high <= b_low) or (
-        b_high is not None and a_low is not None and b_high <= a_low
-    )
+    return _below(a_high, b_low) or _below(b_high, a_low)
 
 
 def compare(a: Quantity, b: Quantity) -> Comparison:
@@ -460,11 +487,15 @@ def compare(a: Quantity, b: Quantity) -> Comparison:
         return Comparison.UNKNOWN
     kind = _kind(a)
     if kind == _kind(b):
-        if _same(a.low, a.low_step, b.low, b.low_step) and _same(
+        if kind in ("min", "max"):
+            # A bound's limit is exact, so only the very same limit agrees.
+            if a.low == b.low and a.inclusive == b.inclusive:
+                return Comparison.AGREE
+        elif _same(a.low, a.low_step, b.low, b.low_step) and _same(
             a.high, a.high_step, b.high, b.high_step
         ):
             return Comparison.AGREE
-        if kind in ("point", "range"):
+        elif kind in ("point", "range"):
             return Comparison.DIFFER
     return Comparison.DIFFER if _apart(a, b) else Comparison.UNKNOWN
 

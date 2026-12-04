@@ -262,6 +262,8 @@ def test_a_number_ending_a_sentence_is_found() -> None:
         ("8-10%", "8 to 10 percent"),
         ("over 5 million", "more than 5 million"),
         ("up to 300", "at most 300"),
+        ("at least 5 million", "≥ 5 million"),
+        ("5,000+", "at least 5,000"),
     ],
 )
 def test_the_same_figure_in_two_formats_agrees(a: str, b: str) -> None:
@@ -287,6 +289,10 @@ def test_the_same_figure_in_two_formats_agrees(a: str, b: str) -> None:
         ("over 1 million", "800,000"),
         ("under 5%", "7%"),
         ("over 10 million", "under 5 million"),
+        ("over 5 million", "under 5 million"),
+        ("over 5 million", "at most 5 million"),  # nothing is above and at most 5 million
+        ("at least 5 million", "under 5 million"),
+        ("at least 5.5 million", "at most 5 million"),
     ],
 )
 def test_different_figures_differ(a: str, b: str) -> None:
@@ -306,6 +312,12 @@ def test_different_figures_differ(a: str, b: str) -> None:
         ("8-10%", "9%"),  # a figure inside a range: no contradiction, no confirmation
         ("over 5 million", "6 million"),
         ("over 5 million", "over 8 million"),
+        ("over 5 million", "over 5.4 million"),  # a limit is exact: no rounding slack
+        ("as many as 5 million", "as many as 5.3 million"),
+        ("under 5 million", "under 5.1 million"),
+        ("at least 5 million", "at most 5 million"),  # they share the endpoint 5 million
+        ("over 5 million", "at least 5 million"),  # same limit, one includes it
+        ("under 5 million", "at most 5 million"),
         ("over 5 million", "5 million"),
         ("under 5 million", "5 million"),
     ],
@@ -556,3 +568,14 @@ def test_property_arbitrary_text_never_raises(text: str) -> None:
 def test_property_figure_like_text_never_raises(text: str) -> None:
     for found in find_quantities(text):
         assert found.low <= found.high
+
+
+@PROPERTY
+@given(mantissas, mantissas, decimals, st.sampled_from(["over", "at least", "under", "up to"]))
+def test_property_same_direction_bounds_agree_only_with_exactly_the_same_limit(
+    first: int, second: int, places: int, word: str
+) -> None:
+    a = q(f"{word} {written(first, places)} million")
+    b = q(f"{word} {written(second, places)} million")
+    assert (compare(a, b) is AGREE) == (first == second)
+    assert compare(a, b) is not DIFFER
