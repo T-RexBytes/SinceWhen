@@ -13,6 +13,7 @@ setup run has no step in `budget.yaml`, so the harness's own limit is used for i
 
 import io
 import json
+import re
 import shutil
 import tempfile
 from collections import Counter
@@ -118,9 +119,17 @@ def default_deps(empty_stores: Path) -> CollectDeps:
     return CollectDeps(fetcher, embedder, extractor, empty_stores)
 
 
+# The Steward's note for a feed that was fetched and parsed but had too few recent items:
+# "<url>: 10 items, 0 in the last 7 days" (steward._discover). That feed is reachable, so it is
+# `no_recent_items` even when other candidate addresses of the same source gave a 404.
+_NO_RECENT: Final = re.compile(r"\b\d+ items?, \d+ in the last \d+ days?\b")
+
+
 def classify_reason(text: str) -> str:
     """A short class for a failure message, so failures can be counted by reason."""
     lowered = text.lower()
+    if _NO_RECENT.search(lowered):
+        return "no_recent_items"
     for needle, label in (
         ("not tried", "not_tried"),
         ("robots", "robots"),

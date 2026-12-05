@@ -36,7 +36,14 @@ from pipeline.local_models.fakes import FakeEmbedder, FakeEntityExtractor
 from pipeline.log import Logger
 from pipeline.schemas import Registry
 from pipeline.smoke import collect_stage, runner
-from pipeline.smoke.chains_stage import ForcedFailureProvider, run_chains_stage
+from pipeline.smoke.chains_stage import (
+    GENERIC_INDEPENDENCE,
+    GOOGLE_INDEPENDENCE,
+    OPENAI_INDEPENDENCE,
+    AttemptTap,
+    ForcedFailureProvider,
+    run_chains_stage,
+)
 from pipeline.smoke.collect_stage import (
     CollectDeps,
     LogTap,
@@ -54,6 +61,7 @@ from pipeline.smoke.report import (
     StageReport,
     UsageTally,
     audit_dir,
+    is_figure,
     render_summary,
     title,
     write_stage,
@@ -167,6 +175,10 @@ def check_named(report: StageReport, name: str) -> Check:
     return next(c for c in report.checks if c.name == name)
 
 
+def independence(report: StageReport) -> Check:
+    return check_named(report, GENERIC_INDEPENDENCE)
+
+
 def with_models_unnamed(config: Config, *slots: str) -> Config:
     models = dict(config.providers.models)
     for slot in slots:
@@ -209,6 +221,43 @@ def test_sanitizer_drops_urls_with_the_account_id() -> None:
 def test_sanitizer_drops_forbidden_keys(key: str) -> None:
     out = Sanitizer().clean({key: "anything at all", "title": "kept"})
     assert out == {key: "[dropped]", "title": "kept"}
+
+
+@pytest.mark.parametrize(
+    "figure", ["40 billion", "$1.2 trillion", "Rs 5,000 crore", "12%", "3-5 lakh", "1.5bn", "300"]
+)
+def test_sanitizer_keeps_a_short_figure_under_raw(figure: str) -> None:
+    assert Sanitizer().clean({"number": {"raw": figure, "value": 4}}) == {
+        "number": {"raw": figure, "value": 4}
+    }
+    assert is_figure(figure)
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "gsk_abcdefghijklmnop1234567890",
+        "Bearer abcdefghijklmnopqrstuvwxyz",
+        "0123456789abcdef0123456789abcdef",
+        "40 billion dollars were raised by the company in a round",
+        "1234567890" * 5,
+        "12345678901234567890",
+        "",
+        "https://user:pw@example.com/1",
+    ],
+)
+def test_sanitizer_still_drops_anything_but_a_figure_under_raw(value: str) -> None:
+    assert Sanitizer().clean({"raw": value}) == {"raw": "[dropped]"}
+
+
+def test_sanitizer_raw_figure_exception_is_only_for_the_key_raw_and_strings() -> None:
+    s = Sanitizer()
+    assert s.clean({"raw_text": "40 billion"}) == {"raw_text": "[dropped]"}
+    assert s.clean({"body": "40 billion"}) == {"body": "[dropped]"}
+    assert s.clean({"raw": 40}) == {"raw": "[dropped]"}
+    assert s.clean({"raw": ["40 billion"]}) == {"raw": "[dropped]"}
+    # A figure that is also a registered secret value is still scrubbed.
+    assert Sanitizer(["987654321"]).clean({"raw": "987654321"}) == {"raw": "[redacted]"}
 
 
 def test_sanitizer_keeps_token_counts_and_edition_keys() -> None:
@@ -494,7 +543,7 @@ def test_chains_stage_every_job_survives_one_and_two_failures() -> None:
     providers, fakes = provider_set()
     report = run_chains_stage(env, providers, deadline=env.stage_deadline("chains"))
     assert report.passed, [(c.name, c.detail) for c in report.checks if c.status != "PASS"]
-    assert len(report.checks) == 8 * 3 + 1
+    assert len(report.checks) == 8 * 3 + 3
     for job in ("write_story", "extract_facts", "review_story", "gate_unsure"):
         chain = getattr(CONFIG.providers.chains, job)
         cases = {c.data["case"]: c.data for c in report.checks if c.data.get("job") == job}
@@ -505,16 +554,73 @@ def test_chains_stage_every_job_survives_one_and_two_failures() -> None:
         assert cases["first slot forced to fail"]["forced_attempts"] == 1
     # Only real calls are tallied; a forced failure reached no provider.
     assert env.tally.total_calls == sum(len(f.calls) for f in fakes.values())
-    assert env.tally.total_calls == 8 * 3 + 1  # the writer of the normal case is reused
+    # The writer of the normal case is reused; the OpenAI-maker writer and each review are extra.
+    assert env.tally.total_calls == 8 * 3 + 3
 
 
 def test_chains_stage_independence_uses_a_different_provider_and_maker() -> None:
     env = make_env()
     providers, _ = provider_set()
-    check = run_chains_stage(env, providers).checks[-1]
+    check = independence(run_chains_stage(env, providers))
     assert check.status == "PASS"
     assert check.data["writer_provider"] != check.data["reviewer_provider"]
     assert check.data["writer_maker"] != check.data["reviewer_maker"]
+
+
+def test_chains_stage_google_writer_gets_a_reviewer_that_is_neither_gemini_nor_google() -> None:
+    env = make_env()
+    providers, _ = provider_set()
+    report = run_chains_stage(env, providers)
+    check = check_named(report, GOOGLE_INDEPENDENCE)
+    assert check.status == "PASS", check.detail
+    assert check.data["writer_provider"] == "gemini"
+    assert check.data["writer_maker"] == "google"
+    assert check.data["reviewer_provider"] != "gemini"
+    assert check.data["reviewer_maker"] != "google"
+
+
+def test_chains_stage_openai_writer_on_groq_gets_a_reviewer_of_another_maker() -> None:
+    env = make_env()
+    providers, fakes = provider_set()
+    report = run_chains_stage(env, providers)
+    check = check_named(report, OPENAI_INDEPENDENCE)
+    assert check.status == "PASS", check.detail
+    assert check.data["writer_slot"] == "groq/gpt-oss-120b"
+    assert check.data["writer_maker"] == "openai"
+    assert check.data["reviewer_maker"] != "openai"
+    assert check.data["reviewer_provider"] != "groq"
+    # The slots before the writer were forced to fail, so that model wrote.
+    writer_attempts = check.data["writer_attempts"]
+    assert isinstance(writer_attempts, list)
+    assert [a["slot"] for a in writer_attempts][-1] == "groq/gpt-oss-120b"
+    assert all(a["forced"] for a in writer_attempts[:-1])
+    assert fakes["groq"].calls
+
+
+def test_chains_stage_writer_cases_are_blocked_when_the_writer_cannot_be_used() -> None:
+    environ = {"GEMINI_API_KEY": ENVIRON["GEMINI_API_KEY"]}
+    env = make_env(environ=environ)
+    providers, _ = provider_set(environ)
+    report = run_chains_stage(env, providers)
+    openai = check_named(report, OPENAI_INDEPENDENCE)
+    assert openai.status == "BLOCKED"
+    assert "GROQ_API_KEY" in openai.detail
+    assert check_named(report, GOOGLE_INDEPENDENCE).status in ("BLOCKED", "PASS")
+
+
+def test_chains_stage_openai_writer_on_openrouter_counts_as_the_same_maker() -> None:
+    # An OpenAI model hosted on another provider is excluded as a reviewer too.
+    cfg = CONFIG
+    models = dict(cfg.providers.models)
+    models["openrouter/main"] = models["openrouter/main"].model_copy(update={"maker": "openai"})
+    cfg = cfg.model_copy(update={"providers": cfg.providers.model_copy(update={"models": models})})
+    env = make_env(config=cfg)
+    providers, _ = provider_set(config=cfg)
+    report = run_chains_stage(env, providers)
+    check = check_named(report, OPENAI_INDEPENDENCE)
+    assert check.status == "PASS", check.detail
+    assert check.data["reviewer_slot"] != "openrouter/main"
+    assert check.data["reviewer_maker"] != "openai"
 
 
 def test_chains_stage_blocks_a_case_that_has_no_slot_to_fall_back_to() -> None:
@@ -527,7 +633,7 @@ def test_chains_stage_blocks_a_case_that_has_no_slot_to_fall_back_to() -> None:
     assert "GEMINI_API_KEY" in blocked.detail
     assert "needs 2 usable slots, has 1" in blocked.detail
     assert check_named(report, "extract_facts: normal").status == "PASS"
-    assert report.checks[-1].status == "BLOCKED"
+    assert independence(report).status == "BLOCKED"
     assert not report.passed
 
 
@@ -589,7 +695,7 @@ def test_chains_stage_independence_fails_if_the_reviewer_is_not_independent(
         return outcome
 
     monkeypatch.setattr(Router, "run", run)
-    check = run_chains_stage(env, providers).checks[-1]
+    check = independence(run_chains_stage(env, providers))
     assert check.status == "FAIL"
     assert "not independent" in check.detail
 
@@ -601,7 +707,7 @@ def test_chains_stage_independence_reports_a_reviewer_error() -> None:
         model = CONFIG.providers.models[slot].name
         assert model is not None
         fakes[slot.split("/")[0]].fail[model] = ProviderRequestError("down")
-    check = run_chains_stage(env, providers).checks[-1]
+    check = independence(run_chains_stage(env, providers))
     assert check.status == "FAIL"
     assert check.data["error_class"] == "ProviderError"
 
@@ -612,8 +718,8 @@ def test_chains_stage_independence_reuses_a_writer_that_was_served_by_a_fallback
     fakes["gemini"].fail["gemini-3.8-flash"] = ProviderRequestError("down")
     report = run_chains_stage(env, providers)
     assert check_named(report, "write_story: normal").status == "FAIL"
-    assert report.checks[-1].status == "PASS"
-    assert report.checks[-1].data["writer_slot"] == "gemini/flash-lite"
+    assert independence(report).status == "PASS"
+    assert independence(report).data["writer_slot"] == "gemini/flash-lite"
 
 
 def test_chains_stage_independence_writes_again_when_the_normal_case_raised(
@@ -633,15 +739,15 @@ def test_chains_stage_independence_writes_again_when_the_normal_case_raised(
     monkeypatch.setattr(Router, "run", run)
     report = run_chains_stage(env, providers)
     assert check_named(report, "write_story: normal").status == "FAIL"
-    assert report.checks[-1].status == "PASS"
-    assert report.checks[-1].data["writer_slot"] == "gemini/flash"
+    assert independence(report).status == "PASS"
+    assert independence(report).data["writer_slot"] == "gemini/flash"
 
 
 def test_chains_stage_independence_is_blocked_when_nothing_can_write() -> None:
     environ: dict[str, str] = {}
     env = make_env(environ=environ)
     providers, _ = provider_set(environ)
-    check = run_chains_stage(env, providers).checks[-1]
+    check = independence(run_chains_stage(env, providers))
     assert check.status == "BLOCKED"
     assert "no usable write_story slot" in check.detail
 
@@ -653,7 +759,7 @@ def test_chains_stage_independence_fails_when_it_cannot_write() -> None:
         model = CONFIG.providers.models[slot].name
         assert model is not None
         fakes[slot.split("/")[0]].fail[model] = ProviderRequestError("down")
-    check = run_chains_stage(env, providers).checks[-1]
+    check = independence(run_chains_stage(env, providers))
     assert check.status == "FAIL"
     assert "write_story failed first" in check.detail
 
@@ -913,6 +1019,13 @@ def test_log_tap_counts_events_and_ignores_noise() -> None:
         ("the read timed out", "timeout"),
         ("unsafe XML: DTD", "unsafe_xml"),
         ("no recent items in the feed", "no_recent_items"),
+        ("https://a.example/feed: 10 items, 0 in the last 7 days", "no_recent_items"),
+        (
+            "https://a.example/rss: HTTP 404 from https://a.example/rss; "
+            "https://a.example/feed: 10 items, 0 in the last 7 days",
+            "no_recent_items",
+        ),
+        ("https://a.example/feed: HTTP 404 from https://a.example/feed", "http_404"),
         ("something else", "other"),
     ],
 )
@@ -1401,9 +1514,80 @@ def test_chains_trace_lists_every_call_with_its_kind_and_outcome() -> None:
         "outcome": "forced_failure",
         "input_tokens": 0,
         "output_tokens": 0,
+        "latency_ms": 0,
     }
     assert trace[-1]["slot"] == "gemini/gemma"
     assert forced["repaired"] is False
+
+
+def test_chains_cases_keep_attempts_with_error_and_status_fields() -> None:
+    env = make_env()
+    providers, _ = provider_set()
+    report = run_chains_stage(env, providers, only="groq/gpt-oss-20b")
+    forced = check_named(report, "gate_unsure: first slot forced to fail").data
+    attempts = forced["attempts"]
+    assert isinstance(attempts, list)
+    first = attempts[0]
+    assert first["slot"] == "groq/gpt-oss-20b"
+    assert first["forced"] is True
+    assert first["outcome"] == "unavailable"
+    assert first["kind"] == "call"
+    # A router that does not log `error` and `status` yet leaves them empty; it does not fail.
+    assert {"error", "status", "latency_ms", "input_tokens", "output_tokens"} <= set(first)
+    served = attempts[-1]
+    assert served["slot"] == "gemini/gemma"
+    assert served["outcome"] == "ok"
+    assert served["forced"] is False
+
+
+def test_attempt_tap_reads_error_and_status_when_the_router_logs_them() -> None:
+    env = make_env()
+    tap = AttemptTap(env.log, env.clock, env.sanitizer.text)
+    tap.info(
+        "ai.attempt",
+        job="j",
+        slot="gemini/gemma",
+        attempt=1,
+        outcome="unavailable",
+        error=f"HTTPStatusError {ENVIRON['GEMINI_API_KEY']}",
+        status=503,
+        latency_ms=1200,
+        input_tokens=0,
+        output_tokens=0,
+        provider_calls=1,
+        repaired=False,
+    )
+    tap.info("ai.attempt", slot="x", attempt=0, outcome="ok", status="oops")
+    tap.info("ai.skip", slot="y")
+    assert len(tap.attempts) == 2
+    first, second = tap.attempts
+    assert first["status"] == 503
+    assert first["kind"] == "retry"
+    assert isinstance(first["error"], str)
+    assert ENVIRON["GEMINI_API_KEY"] not in first["error"]
+    assert first["error"].startswith("HTTPStatusError")
+    assert second["error"] is None
+    assert second["status"] is None
+
+
+def test_chains_cases_keep_the_decoded_output_of_a_success(tmp_path: Path) -> None:
+    env = make_env()
+    providers, _ = provider_set()
+    report = run_chains_stage(env, providers, deadline=env.stage_deadline("chains"))
+    story = check_named(report, "write_story: normal").data["output"]
+    assert isinstance(story, dict)
+    assert story["headline"]
+    facts = check_named(report, "extract_facts: normal").data["output"]
+    assert isinstance(facts, dict)
+    review = independence(report).data
+    assert isinstance(review["output"], dict)
+    written = write_stage(tmp_path, report, env.sanitizer)
+    text = written[0].read_text(encoding="utf-8")
+    assert len(text.encode("utf-8")) <= MAX_FILE_BYTES
+    assert story["headline"] in text
+    # extract_facts: a figure string under `raw` survives, nothing else under it does.
+    assert '"raw": "[dropped]"' not in text
+    assert '"raw"' in text
 
 
 def test_a_rate_limit_retry_is_not_labelled_a_repair() -> None:
@@ -1445,7 +1629,7 @@ def test_independence_skips_a_model_of_the_writers_maker_on_another_provider() -
     env = make_env(config=cfg)
     providers, _fakes = provider_set(config=cfg)
     report = run_chains_stage(env, providers)
-    check = report.checks[-1]
+    check = independence(report)
     assert check.status == "PASS"
     assert check.data["writer_maker"] == "google"
     assert check.data["reviewer_maker"] != "google"
