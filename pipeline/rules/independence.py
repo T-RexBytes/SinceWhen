@@ -143,21 +143,8 @@ def tag_republished(
     ]
 
 
-def counted_group(
-    item: Item,
-    known: Mapping[str, Item],
-    wire_credits: Sequence[WireCredit],
-) -> tuple[str, bool, bool]:
-    """The owner group an item counts for, whether it may count as evidence, and whether the
-    group comes from a wire credit line (TRD §7.2).
-
-    A copy counts for its original's owner group (following `republished_of` to the root);
-    an unlinked wire copy counts for the credited wire; anything else for its own group.
-    Only an evidence item whose originals are all evidence may count as evidence: a copy of a
-    discovery item counts for the discovery owner group as a place and never as evidence
-    (discovery sources never confirm, FR-SRC-02). A dropped original is an error: dropped
-    items are never originals.
-    """
+def resolve_original(item: Item, known: Mapping[str, Item]) -> tuple[Item, bool]:
+    """Follow republished links to the original and check every item's evidence role."""
     node = item
     visited = {node.id}
     evidence = item.role == "evidence"
@@ -178,6 +165,25 @@ def counted_group(
         visited.add(original.id)
         evidence = evidence and original.role == "evidence"
         node = original
+    return node, evidence
+
+
+def counted_group(
+    item: Item,
+    known: Mapping[str, Item],
+    wire_credits: Sequence[WireCredit],
+) -> tuple[str, bool, bool]:
+    """The owner group an item counts for, whether it may count as evidence, and whether the
+    group comes from a wire credit line (TRD §7.2).
+
+    A copy counts for its original's owner group (following `republished_of` to the root);
+    an unlinked wire copy counts for the credited wire; anything else for its own group.
+    Only an evidence item whose originals are all evidence may count as evidence: a copy of a
+    discovery item counts for the discovery owner group as a place and never as evidence
+    (discovery sources never confirm, FR-SRC-02). A dropped original is an error: dropped
+    items are never originals.
+    """
+    node, evidence = resolve_original(item, known)
     credited = wire_credit_group(node, wire_credits)
     if credited is not None:
         return credited, evidence, True

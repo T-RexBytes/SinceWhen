@@ -717,7 +717,7 @@
           {"item": "bbc-1", "quote": "Atlas has three million users"}
         ]
       },
-      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": null, "unit": null, "values": []}
     },
     {
       "name": "digits the rules cannot parse in a quote never confirm a fact without a number",
@@ -796,7 +796,7 @@
           {"item": "bbc-1", "quote": "Atlas 2 has 7bn parameters and three million users"}
         ]
       },
-      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
     },
     {
       "name": "unparsed digits are checked even when the fact has a number",
@@ -815,7 +815,7 @@
           {"item": "bbc-1", "quote": "Atlas 2 has 7bn parameters, beating GPT-4"}
         ]
       },
-      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": 7000000000.0, "unit": "parameters", "values": []}
     },
     {
       "name": "ordinals are unread numbers",
@@ -834,7 +834,7 @@
           {"item": "bbc-1", "quote": "Atlas 2 is its third model"}
         ]
       },
-      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": null, "unit": null, "values": []}
     },
     {
       "name": "ordinals by suffix: eleventh against twelfth",
@@ -853,7 +853,7 @@
           {"item": "bbc-1", "quote": "Atlas is the twelfth model this year"}
         ]
       },
-      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": null, "unit": null, "values": []}
     },
     {
       "name": "ordinals of scales: hundredth against thousandth",
@@ -872,7 +872,7 @@
           {"item": "bbc-1", "quote": "Atlas is the thousandth model on the list"}
         ]
       },
-      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": null, "unit": null, "values": []}
     },
     {
       "name": "multipliers by stem: doubling against tripling",
@@ -891,7 +891,7 @@
           {"item": "bbc-1", "quote": "Atlas is tripling its speed"}
         ]
       },
-      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": null, "unit": null, "values": []}
     },
     {
       "name": "multipliers by stem: triples against doubles",
@@ -910,7 +910,7 @@
           {"item": "bbc-1", "quote": "Atlas doubles its speed"}
         ]
       },
-      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": null, "unit": null, "values": []}
     },
     {
       "name": "multipliers by stem: quadruple against quintuple",
@@ -929,7 +929,7 @@
           {"item": "bbc-1", "quote": "Atlas will quintuple its output"}
         ]
       },
-      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1", "bbc-1"], "value": null, "unit": null, "values": []}
+      "expect": {"label": "claim", "claimed_by": "Reuters", "source_items": ["reuters-1"], "value": null, "unit": null, "values": []}
     },
     {
       "name": "a dropped item is never a source",

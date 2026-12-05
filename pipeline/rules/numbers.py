@@ -233,6 +233,9 @@ def _alternation(words: list[str]) -> str:
 _SCALE_WORDS = _alternation([k for k in _SCALES if len(k) > 1])
 _PREFIXES = _alternation([k for k in _CURRENCY_PREFIXES if k != "RS"]) + r"|Rs\.?"
 _POSTFIX_WORDS = _alternation(list(_POSTFIXES))
+# Units that belong to the figure: dropping one changes the quantity ("5" is not "5 km").
+_MEASURE_UNITS = {"kg", "km", "miles", "acres", "hectares", "tonnes", "tons", "barrels", "MW", "GW"}
+_FIGURE_UNITS = {*_CURRENCY_PREFIXES.values(), "%", "pp", "bps", *_MEASURE_UNITS}
 
 _NUMBER = r"\d+(?:,\d+)*(?:\.\d+)?"
 _MINUS = chr(0x2212)  # MINUS SIGN
@@ -280,6 +283,34 @@ _INCLUSIVE_RE = re.compile(
     r"|≤|<=",
     re.IGNORECASE,
 )
+
+
+# Number words matched by stem and suffix, not as a fixed list, so every form is caught.
+_TEENS = r"(?:thir|four|fif|six|seven|eigh|nine)teen"
+_TENS = r"(?:twen|thir|for|fif|six|seven|eigh|nine)t"
+_WORD_SCALES = r"(?:hundred|thousand|million|billion|trillion|lakh|crore|dozen)"
+_NUMBER_WORDS = "|".join(
+    (
+        # Cardinals and their plurals ("two", "tens", "thousands", "eighties").
+        rf"(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|{_TEENS}"
+        rf"|{_WORD_SCALES})s?",
+        rf"{_TENS}(?:y|ies)",
+        # Ordinals, by suffix ("eleventh", "hundredth", "twentieth", "thirds").
+        r"(?:first|second|third|fifth|eighth|ninth|twelfth)s?",
+        rf"(?:four|six|seven|ten|eleven|{_TEENS}|{_WORD_SCALES}|zero)ths?",
+        rf"{_TENS}ieths?",
+        # Multipliers and fractions ("doubling", "triples", "quadrupled", "tenfold", "halved").
+        r"doubl\w*|tripl\w*|quadrupl\w*|quintupl\w*|sextupl\w*|septupl\w*|octupl\w*|\w+fold",
+        r"twice|thrice",
+        r"half|halv\w*",
+    )
+)
+_NUMBER_WORD = re.compile(rf"\b(?:{_NUMBER_WORDS})\b", re.IGNORECASE)
+_SCALE_WORD = re.compile(_WORD_SCALES, re.IGNORECASE)
+_SCALE_BEFORE = re.compile(
+    r"(?:\d|\b(?:hundred|thousand|million|billion|trillion|lakh|lakhs))[\s-]*$", re.IGNORECASE
+)
+_WORD_FIGURE_JOINERS = {" ", "-", "\u2013", "\u2014", " and ", " to "}
 
 
 # ---- parsing --------------------------------------------------------------------------------
@@ -410,15 +441,50 @@ def parse_quantity(text: str) -> Quantity | None:
 
 def find_quantities(text: str) -> list[Quantity]:
     """Every figure in `text`, in order of appearance."""
-    return list(_scan(text))
+    return [quantity for _, quantity in _scan(text)]
 
 
-def _scan(text: str) -> Iterator[Quantity]:
+def figure_spans(text: str) -> Iterator[tuple[int, int]]:
+    """Bounds of whole figures for quote match-back, excluding trailing count nouns."""
+    for match, quantity in _scan(text):
+        atom = 2 if quantity.is_range else 1
+        end = match.end(f"a{atom}")
+        if (
+            match.group(f"post{atom}")
+            and quantity.unit not in _FIGURE_UNITS
+            and not match.group(f"plus{atom}")
+        ):
+            end = match.start(f"post{atom}")
+        yield match.start(), end
+
+
+def word_figure_spans(text: str) -> Iterator[tuple[int, int]]:
+    """Whole figure phrases that use number words, in whitespace-normalised text."""
+    start = end = 0
+    for match in _NUMBER_WORD.finditer(text):
+        joins = bool(end) and text[end : match.start()].casefold() in _WORD_FIGURE_JOINERS
+        # A scale attached to digits is already part of a parsed figure ("7 billion").
+        if (
+            not joins
+            and _SCALE_WORD.fullmatch(match.group())
+            and _SCALE_BEFORE.search(text[: match.start()])
+        ):
+            continue
+        if not joins:
+            if end:
+                yield start, end
+            start = match.start()
+        end = match.end()
+    if end:
+        yield start, end
+
+
+def _scan(text: str) -> Iterator[tuple[re.Match[str], Quantity]]:
     position = 0
     while (match := _PATTERN.search(text, position)) is not None:
         quantity, end = _build(match, text)
         if quantity is not None:
-            yield quantity
+            yield match, quantity
         position = max(end, match.start() + 1)
 
 
