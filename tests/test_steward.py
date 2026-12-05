@@ -6,6 +6,7 @@ import json
 import shutil
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
+from email.utils import format_datetime
 from pathlib import Path
 from typing import Any
 
@@ -23,7 +24,7 @@ from pipeline.config import (
     load_config,
 )
 from pipeline.errors import SinceWhenError, StoreCorrupt
-from pipeline.fetch import SafeFetcher
+from pipeline.fetch import RateLimitedFetchError, SafeFetcher
 from pipeline.log import Logger
 from pipeline.schemas import Registry
 from pipeline.steward import steward
@@ -73,12 +74,17 @@ class Fetching:
     def __init__(self, handler: Handler) -> None:
         self.clock = FrozenClock(START)
         self.requests: list[httpx.Request] = []
+        self.sleeps: list[float] = []
+        # One ordered list of ("request", path, status) and ("sleep", seconds) events.
+        self.timeline: list[tuple[Any, ...]] = []
         self.log_stream = io.StringIO()
         self.log = Logger(self.clock, stream=self.log_stream, min_level="debug")
 
         def record(request: httpx.Request) -> httpx.Response:
             self.requests.append(request)
-            return handler(request)
+            response = handler(request)
+            self.timeline.append(("request", request.url.path, response.status_code))
+            return response
 
         self.fetcher = self._make(CONFIG, record)
 
@@ -92,6 +98,8 @@ class Fetching:
         )
 
     def _sleep(self, seconds: float) -> None:
+        self.sleeps.append(seconds)
+        self.timeline.append(("sleep", seconds))
         self.clock.advance(timedelta(seconds=seconds))
 
     @property
@@ -272,6 +280,230 @@ def test_feed_from_a_homepage_link_is_recorded(tmp_path: Path) -> None:
     assert outcome.feed is not None
     assert outcome.feed.url == "https://news.example.com/feed.xml"
     assert outcome.tried == ("https://news.example.com/feed.xml",)
+
+
+@pytest.mark.parametrize(
+    ("kind", "path"), [("page", "/"), ("rss", "/"), ("rss", "/feed.xml"), ("page", "/robots.txt")]
+)
+def test_rate_limited_request_retries_once_after_retry_after(
+    tmp_path: Path, kind: str, path: str
+) -> None:
+    attempts = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal attempts
+        if request.url.path == path:
+            attempts += 1
+            if attempts == 1:
+                return httpx.Response(429, headers={"Retry-After": "7"})
+            if path == "/robots.txt":
+                return httpx.Response(200, text="")  # an empty robots.txt allows everything
+        if request.url.path == "/":
+            return html("homepage_alternates.html")
+        if request.url.path == "/feed.xml":
+            return feed("feed_good.xml")
+        return gone()
+
+    outcome, fetching = one(handler, tmp_path, seed(kind=kind))
+
+    assert outcome.status == "ok"
+    assert attempts == 2
+    index = fetching.timeline.index(("request", path, 429))
+    assert fetching.timeline[index : index + 3] == [
+        ("request", path, 429),
+        ("sleep", 7.0),
+        ("request", path, 200),
+    ]
+
+
+def test_second_429_fails_source(tmp_path: Path) -> None:
+    url = "https://feeds.example.com/feed.xml"
+    handler = routes(
+        {
+            "feeds.example.com/feed.xml": lambda: httpx.Response(429, headers={"Retry-After": "7"}),
+            "news.example.com/feed": lambda: feed("feed_good.xml"),
+        }
+    )
+
+    result, fetching, _ = setup(config_with([seed(hint=url)]), handler, tmp_path / "data")
+
+    (outcome,) = result.failed
+    assert "rate_limited" in outcome.reason
+    (source,) = result.registry.sources
+    assert source.feed_url is None
+    assert source.health.fail_streak == 1
+    assert "rate_limited" in source.reason_accepted
+    assert fetching.urls == [url, url]
+    assert fetching.sleeps == [7]
+
+
+def test_retry_after_above_cap_fails_without_waiting(tmp_path: Path) -> None:
+    url = "https://feeds.example.com/feed.xml"
+    handler = routes(
+        {"feeds.example.com/feed.xml": lambda: httpx.Response(429, headers={"Retry-After": "31"})}
+    )
+
+    outcome, fetching = one(handler, tmp_path, seed(hint=url))
+
+    assert outcome.status == "failed"
+    assert "rate_limited" in outcome.reason
+    assert fetching.urls == [url]
+    assert fetching.sleeps == []
+
+
+def test_retry_after_http_date_uses_the_clock(tmp_path: Path) -> None:
+    url = "https://feeds.example.com/feed.xml"
+    retry_at = format_datetime(START + timedelta(seconds=11), usegmt=True)
+    replies = iter([httpx.Response(429, headers={"Retry-After": retry_at}), feed("feed_good.xml")])
+
+    outcome, fetching = one(
+        routes({"feeds.example.com/feed.xml": lambda: next(replies)}), tmp_path, seed(hint=url)
+    )
+
+    assert outcome.status == "ok"
+    assert fetching.urls == [url, url]
+    assert fetching.sleeps == [11]
+
+
+@pytest.mark.parametrize(
+    "retry_after", [None, "invalid", "-1", "-5", "1e2", "nan", "inf", "5.5", ""]
+)
+def test_missing_or_invalid_retry_after_uses_default(
+    tmp_path: Path, retry_after: str | None
+) -> None:
+    url = "https://feeds.example.com/feed.xml"
+    headers = {} if retry_after is None else {"Retry-After": retry_after}
+    replies = iter([httpx.Response(429, headers=headers), feed("feed_good.xml")])
+
+    outcome, fetching = one(
+        routes({"feeds.example.com/feed.xml": lambda: next(replies)}), tmp_path, seed(hint=url)
+    )
+
+    assert outcome.status == "ok"
+    assert fetching.urls == [url, url]
+    assert fetching.sleeps == [5]
+
+
+def test_rate_limit_reasons_leave_out_the_redirect_query(tmp_path: Path) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            return httpx.Response(302, headers={"Location": "/rules?signature=SECRET"})
+        if request.url.path == "/rules":
+            return httpx.Response(429, headers={"Retry-After": "7"})
+        return gone()
+
+    with pytest.raises(RateLimitedFetchError) as caught:
+        Fetching(handler).fetcher.fetch("https://news.example.com/", retry_429=lambda _: 7.0)
+    assert "rate_limited" in str(caught.value)
+    assert "SECRET" not in str(caught.value)
+
+    result, fetching, _ = setup(config_with([seed(kind="page")]), handler, tmp_path / "data")
+
+    (outcome,) = result.failed
+    assert "rate_limited" in outcome.reason
+    assert not any("SECRET" in problem for problem in outcome.problems)
+    assert "SECRET" not in result.registry.model_dump_json()
+    assert "SECRET" not in fetching.log_stream.getvalue()
+
+
+def test_two_seeds_on_one_host_make_one_robots_request_and_retry(tmp_path: Path) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            return httpx.Response(429, headers={"Retry-After": "7"})
+        return gone()
+
+    sources = [seed("first", kind="page"), seed("second", kind="page")]
+    result, fetching, _ = setup(config_with(sources), handler, tmp_path / "data")
+
+    robots = [url for url in fetching.urls if url.endswith("/robots.txt")]
+    assert len(robots) == 2  # the first request and its one retry, shared by both seeds
+    assert fetching.sleeps == [7.0]
+    assert len(result.failed) == 2
+    assert all("rate_limited" in outcome.reason for outcome in result.failed)
+
+
+@pytest.mark.parametrize("redirected", [False, True])
+def test_cross_domain_discovered_feed_is_held_for_review(tmp_path: Path, redirected: bool) -> None:
+    url = "https://feeds.other.co.uk/feed.xml"
+    link = "/feed.xml" if redirected else url
+    page = f'<link rel="alternate" type="application/rss+xml" href="{link}">'
+    handler = routes(
+        {
+            "example.co.uk/": lambda: httpx.Response(200, text=page),
+            "example.co.uk/feed.xml": lambda: httpx.Response(302, headers={"Location": url}),
+            "feeds.other.co.uk/feed.xml": lambda: feed("feed_good.xml"),
+        }
+    )
+
+    source = seed(homepage="https://www.example.co.uk")
+    result, fetching, _ = setup(config_with([source]), handler, tmp_path / "data")
+
+    assert result.failed == list(result.outcomes)
+    assert result.registry.sources[0].feed_url is None
+    assert url not in fetching.urls
+    (event,) = fetching.events("steward.source")
+    assert any(
+        url in problem and "held for review" in problem for problem in event["data"]["problems"]
+    )
+
+
+def test_same_registrable_domain_discovered_feed_is_accepted(tmp_path: Path) -> None:
+    url = "https://feeds.example.co.uk/feed.xml"
+    held = "https://other.co.uk/feed.xml"
+    page = (
+        f'<link rel="alternate" type="application/rss+xml" href="{url}">'
+        f'<link rel="alternate" type="application/rss+xml" href="{held}">'
+    )
+    handler = routes(
+        {
+            "example.co.uk/": lambda: httpx.Response(200, text=page),
+            "feeds.example.co.uk/feed.xml": lambda: feed("feed_good.xml"),
+        }
+    )
+
+    outcome, fetching = one(handler, tmp_path, seed(homepage="https://www.example.co.uk"))
+
+    assert outcome.status == "ok"
+    assert outcome.feed is not None
+    assert outcome.feed.url == url
+    assert fetching.urls.count(url) == 1
+    assert held not in fetching.urls
+    assert any(held in p and "held for review" in p for p in outcome.problems)
+
+
+def test_www_homepage_accepts_feed_on_its_subdomain(tmp_path: Path) -> None:
+    url = "https://feeds.x.com/feed.xml"
+    page = f'<link rel="alternate" type="application/rss+xml" href="{url}">'
+    handler = routes(
+        {
+            "x.com/": lambda: httpx.Response(200, text=page),
+            "feeds.x.com/feed.xml": lambda: feed("feed_good.xml"),
+        }
+    )
+
+    outcome, fetching = one(handler, tmp_path, seed(homepage="https://www.x.com"))
+
+    assert outcome.status == "ok"
+    assert outcome.feed is not None
+    assert outcome.feed.url == url
+    assert fetching.urls.count(url) == 1
+
+
+def test_bbc_homepage_holds_feed_on_a_different_registrable_domain(tmp_path: Path) -> None:
+    url = "https://feeds.bbci.co.uk/feed.xml"
+    page = f'<link rel="alternate" type="application/rss+xml" href="{url}">'
+    handler = routes(
+        {
+            "bbc.co.uk/": lambda: httpx.Response(200, text=page),
+            "feeds.bbci.co.uk/feed.xml": lambda: feed("feed_good.xml"),
+        }
+    )
+
+    outcome, fetching = one(handler, tmp_path, seed(homepage="https://www.bbc.co.uk"))
+
+    assert outcome.status == "failed"
+    assert url not in fetching.urls
+    assert any(url in p and "held for review" in p for p in outcome.problems)
 
 
 def test_feed_hint_is_tried_first_and_discovery_is_skipped(tmp_path: Path) -> None:

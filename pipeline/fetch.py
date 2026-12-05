@@ -30,13 +30,14 @@ source, log, count it unreachable" (TRD §3.3). Nothing here judges content.
 
 import io
 import ipaddress
+import math
 import re
 import threading
 import time
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from typing import Self
+from typing import TYPE_CHECKING, Self
 from urllib.parse import SplitResult, quote, unquote, urljoin, urlsplit, urlunsplit
 
 import feedparser
@@ -45,9 +46,11 @@ from defusedxml.ElementTree import ParseError, fromstring
 
 from pipeline.clock import Clock
 from pipeline.config import FetchConfig
-from pipeline.context import RunContext
 from pipeline.errors import SourceFetchError
 from pipeline.log import Logger
+
+if TYPE_CHECKING:  # pipeline.context imports the AI router, which imports this module's users
+    from pipeline.context import RunContext
 
 __all__ = [
     "DomainRateLimiter",
@@ -56,6 +59,7 @@ __all__ = [
     "FetchResponse",
     "HttpStatusError",
     "ParsedFeed",
+    "RateLimitedFetchError",
     "RobotsDisallowedError",
     "RobotsRules",
     "SafeFetcher",
@@ -63,6 +67,7 @@ __all__ = [
     "check_xml_safe",
     "normalise_url",
     "parse_feed",
+    "retry_after_seconds",
     "robots_token",
 ]
 
@@ -85,13 +90,42 @@ class FetchDeadlineError(SourceFetchError):
 class HttpStatusError(SourceFetchError):
     """The server answered with a non-2xx status."""
 
-    def __init__(self, url: str, status: int) -> None:
+    def __init__(self, url: str, status: int, *, retry_after: str | None = None) -> None:
         super().__init__(f"HTTP {status} from {url}")
         self.status = status
+        self.retry_after = retry_after
+
+
+class RateLimitedFetchError(SourceFetchError):
+    """An opted-in 429 retry was declined or also returned 429."""
+
+
+def _rate_limited(parts: SplitResult) -> RateLimitedFetchError:
+    """The reason for a host that answered 429 after our one retry: the host only.
+
+    No path, query or port: a redirect target may carry a signed query string.
+    """
+    return RateLimitedFetchError(f"rate_limited: HTTP 429 from {parts.hostname or ''}")
 
 
 class RobotsDisallowedError(SourceFetchError):
     """robots.txt does not allow this URL for our user agent (FR-LEG-06)."""
+
+
+MAX_RETRY_AFTER_S = 3600.0
+
+
+def retry_after_seconds(value: str | None) -> float | None:
+    """`retry-after` as seconds; None if absent, not finite, negative; capped at 3600."""
+    if value is None:
+        return None
+    try:
+        seconds = float(value.strip())
+    except ValueError:
+        return None
+    if not math.isfinite(seconds) or seconds < 0:
+        return None
+    return min(seconds, MAX_RETRY_AFTER_S)
 
 
 # ---- URL normalisation (TRD §3.5, §4.2, §12) -----------------------------------------------
@@ -177,10 +211,10 @@ class DomainRateLimiter:
         self._next_free: dict[str, datetime] = {}
         self._lock = threading.Lock()
 
-    def wait(self, host: str) -> None:
+    def wait(self, host: str, *, minimum_delay: float = 0) -> None:
         with self._lock:
             now = self._clock.now()
-            start = max(now, self._next_free.get(host, now))
+            start = max(now + timedelta(seconds=minimum_delay), self._next_free.get(host, now))
             self._next_free[host] = start + self._interval
         delay = (start - now).total_seconds()
         if delay > 0:
@@ -499,12 +533,14 @@ class SafeFetcher:
         self._owns_client = client is None
         self._client = client if client is not None else self._make_client(config)
         self._robots: dict[str, RobotsRules] = {}
+        self._robots_host_locks: dict[str, threading.Lock] = {}  # one robots load per host
+        self._limited_hosts: set[str] = set()  # robots.txt ended 429 this run: fail fast
         self._robots_lock = threading.Lock()
 
     @classmethod
     def from_context(
         cls,
-        ctx: RunContext,
+        ctx: "RunContext",
         *,
         client: httpx.Client | None = None,
         sleep: Callable[[float], None] = time.sleep,
@@ -545,33 +581,63 @@ class SafeFetcher:
 
     # -- public API --
 
-    def fetch(self, url: str, *, respect_robots: bool = True) -> FetchResponse:
+    def fetch(
+        self,
+        url: str,
+        *,
+        respect_robots: bool = True,
+        retry_429: Callable[[str | None], float | None] | None = None,
+        check_redirect: Callable[[str], None] | None = None,
+    ) -> FetchResponse:
         """GET `url` and return the capped body of the final 2xx response.
 
         With `respect_robots` (article pages), every hop must be allowed by its host's
         robots.txt, else `RobotsDisallowedError`. The whole call (all hops and the body) must end
         within `timeouts.total_s`, else `FetchDeadlineError`. Any other problem is a
-        `SourceFetchError`.
+        `SourceFetchError`. If supplied, `retry_429` gets Retry-After and returns a delay for
+        one retry of that request, or None to fail. `check_redirect` may reject a redirect.
         """
         current = url
         deadline = self._monotonic() + self._config.timeouts.total_s
         for hop in range(self._config.max_redirects + 1):
             parts = _require_safe_url(current)
-            if respect_robots and not self._robots_for(parts).allows(current):
+            self._raise_if_limited(parts)
+            if respect_robots and not self._robots_for(parts, retry_429).allows(current):
                 self._log.info("fetch.robots_disallowed", host=parts.netloc.lower())
                 raise RobotsDisallowedError(f"robots.txt disallows {current}")
-            waiting_from = self._monotonic()
-            self._limiter.wait(parts.netloc.lower())
-            deadline += self._monotonic() - waiting_from  # our own politeness is not the server's
-            target = self._request(current, hop, deadline)
+            delay: float | None = None
+            while True:
+                waiting_from = self._monotonic()
+                self._limiter.wait(parts.netloc.lower(), minimum_delay=delay or 0)
+                # Our own politeness is not the server's time.
+                deadline += self._monotonic() - waiting_from
+                try:
+                    target = self._request(current, hop, deadline)
+                    break
+                except HttpStatusError as exc:
+                    if exc.status != 429 or retry_429 is None:
+                        raise
+                    delay = retry_429(exc.retry_after) if delay is None else None
+                    if delay is None:
+                        raise _rate_limited(parts) from None
             if isinstance(target, FetchResponse):
                 return target
+            if check_redirect is not None:
+                check_redirect(target)
             current = target
         raise SourceFetchError(f"more than {self._config.max_redirects} redirects from {url}")
 
-    def fetch_feed(self, url: str) -> ParsedFeed:
+    def fetch_feed(
+        self,
+        url: str,
+        *,
+        retry_429: Callable[[str | None], float | None] | None = None,
+        check_redirect: Callable[[str], None] | None = None,
+    ) -> ParsedFeed:
         """Fetch and parse an RSS/Atom feed (no robots check: feeds are for machines)."""
-        response = self.fetch(url, respect_robots=False)
+        response = self.fetch(
+            url, respect_robots=False, retry_429=retry_429, check_redirect=check_redirect
+        )
         return parse_feed(
             response.content,
             max_items=self._config.max_feed_items,
@@ -605,7 +671,9 @@ class SafeFetcher:
                 if response.status_code in _REDIRECT_STATUSES:
                     return self._redirect_target(url, response)
                 if not response.is_success:
-                    raise HttpStatusError(url, response.status_code)
+                    raise HttpStatusError(
+                        url, response.status_code, retry_after=response.headers.get("retry-after")
+                    )
                 declared = response.headers.get("content-length", "")
                 if declared.isdigit() and int(declared) > self._config.max_response_bytes:
                     raise SourceFetchError(f"response from {url} declares {declared} bytes")
@@ -642,20 +710,41 @@ class SafeFetcher:
             self._remaining(url, deadline)
         return bytes(body)
 
-    def _robots_for(self, parts: SplitResult) -> RobotsRules:
-        """The cached robots.txt rules for a host, fetched on first use this run."""
+    def _raise_if_limited(self, parts: SplitResult) -> None:
+        """Fail at once, with no request and no wait, for a host whose robots.txt was 429'd."""
+        with self._robots_lock:
+            limited = parts.netloc.lower() in self._limited_hosts
+        if limited:
+            raise _rate_limited(parts)
+
+    def _robots_for(
+        self, parts: SplitResult, retry_429: Callable[[str | None], float | None] | None
+    ) -> RobotsRules:
+        """The cached robots.txt rules for a host, fetched once per run (per-host lock)."""
         host = parts.netloc.lower()
         with self._robots_lock:
-            cached = self._robots.get(host)
-        if cached is not None:
-            return cached
-        rules = self._load_robots(host)
-        with self._robots_lock:
-            return self._robots.setdefault(host, rules)
+            host_lock = self._robots_host_locks.setdefault(host, threading.Lock())
+        with host_lock:  # a second seed on this host waits here, then reads the result
+            with self._robots_lock:
+                cached = self._robots.get(host)
+            if cached is not None:
+                return cached
+            self._raise_if_limited(parts)
+            rules = self._load_robots(host, retry_429)
+            with self._robots_lock:
+                return self._robots.setdefault(host, rules)
 
-    def _load_robots(self, host: str) -> RobotsRules:
+    def _load_robots(
+        self, host: str, retry_429: Callable[[str | None], float | None] | None
+    ) -> RobotsRules:
         try:
-            response = self.fetch(f"https://{host}/robots.txt", respect_robots=False)
+            response = self.fetch(
+                f"https://{host}/robots.txt", respect_robots=False, retry_429=retry_429
+            )
+        except RateLimitedFetchError:
+            with self._robots_lock:
+                self._limited_hosts.add(host)
+            raise
         except HttpStatusError as exc:
             if 400 <= exc.status < 500 and exc.status not in (401, 403, 429):
                 # No robots.txt: the site sets no rules (RFC 9309 §2.3.1.3).
