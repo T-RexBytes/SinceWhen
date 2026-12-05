@@ -85,6 +85,7 @@ For each provider and each model listed in `config/providers.yaml`:
 5. Record each model's `name` and its `maker` (the company that made it, not the host). The reviewer is always a different company from the writer.
 6. For OpenRouter, pick `:free` models only (the file will not load otherwise) and confirm the account's real daily allowance.
 7. Enter them in `providers.yaml` and commit. `tests/test_capacity.py` then checks that every job still fits; if it fails, fix the chains or the limits, do not loosen the test.
+8. Reasoning models (gpt-oss on Groq, the OpenRouter model) carry a `request` block in `providers.yaml` that caps their reasoning (`reasoning_effort: low`, or OpenRouter's `reasoning` object). Check it against the provider's current parameter names when you change the model; config refuses fields a provider does not take.
 
 Last measured by the owner on 2026-12-05. When limits change, recheck these console pages: AI Studio "Rate limit" page (Gemini) and Groq console Settings → Limits.
 

@@ -24,7 +24,7 @@ fallback_before_cutoff_min: 5
 # Most AI use one edition may plan for (AR §7.1). These caps assume the savings of
 # TRD §6.7 (all on by default).
 edition_caps:
-  max_calls: 130
+  max_calls: 150
   max_tokens: 380000
 
 # Default AI use per job for one edition with the savings of TRD §6.7, up to 40 printed + 5 Forming
@@ -33,7 +33,8 @@ edition_caps:
 # The total must fit edition_caps.
 job_estimates:
   gate_unsure: {calls: 4, tokens: 16000}
-  group_confirm: {calls: 6, tokens: 18000}
+  # 24, not 6: the live smoke run (run 47530733617) produced 24 doubtful A3 groups.
+  group_confirm: {calls: 24, tokens: 18000}
   extract_facts: {calls: 32, tokens: 96000}
   new_facts: {calls: 6, tokens: 9000}
   section_tiebreak: {calls: 2, tokens: 3000}

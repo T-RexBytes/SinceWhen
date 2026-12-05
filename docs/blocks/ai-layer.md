@@ -29,11 +29,14 @@ result = ctx.ai.run(job="write_story", vars={...}, deadline=ctx.step_deadline, e
 ### Client notes (T-M2-01)
 - **One attempt per `complete()`** (`pipeline/ai/base.py`): no retries, backoff or pacing (router, T-M2-03). Clients take an injected `httpx.Client` and their secrets at construction; `pipeline/ai/providers/__init__.py` `build_providers(config, env, http)` builds them and returns a `ProviderSet` (`providers`, `unavailable` with the missing variable NAME, `get(name)` raising `ProviderNotConfigured`).
 - **Results:** `ProviderResult(output, raw_text, usage, provider, model)`; `Usage(input_tokens, output_tokens, latency_ms, rate_limit_headers)` keeps only lower-cased `retry-after` and `x-ratelimit-*` headers.
-- **Errors** (all `ProviderError`): `RateLimited(retry_after)` for 429, `ProviderUnavailable` for 5xx or a connection failure, `ProviderTimeout`, `ProviderRequestError` for other 4xx (not retryable), `InvalidOutput(message, raw_text, usage)` for a bad envelope, bad JSON or a schema failure (message holds field paths only, never reply values). Messages never carry keys, auth headers, URLs or prompts. `parse_model_reply` strips an optional json fence, parses and validates; the repair attempt is T-M2-02.
+- **Errors** (all `ProviderError`): `RateLimited(retry_after)` for 429, `ProviderUnavailable` for 5xx or a connection failure, `ProviderTimeout`, `ProviderRequestError` for other 4xx (not retryable), `InvalidOutput(message, raw_text, usage)` for a bad envelope, bad JSON or a schema failure (message holds field paths only, never reply values), and `OutputTruncated(message, usage)` (a `ProviderUnavailable` subclass, see below). Every error has `status`: the HTTP status of the reply that caused it (for an OpenRouter error inside a 200 reply, that error's code), `null` for a timeout or connection failure. Messages never carry keys, auth headers, URLs or prompts.
+- **OutputTruncated:** an EMPTY reply whose generation stopped at the output-token limit (`finish_reason == "length"` in OpenAI-compatible replies, `finishReason == "MAX_TOKENS"` in Gemini). Reasoning models spend the cap on reasoning and return no text, so a repeat would be cut the same way: the router moves to the next slot at once, with no repair call and no retry. The call's usage is still counted. A non-empty but cut-off reply stays `InvalidOutput` and is repaired as before.
+- **Total wall-time cap:** `timeout_s` (default 60) is the total time of one call, connect, send and the whole streamed reply. httpx's own timeouts are per phase, so `post_json` also checks the clock when the reply headers arrive and after every body chunk, and raises `ProviderTimeout` once the budget is spent. The clock is injectable for tests. A connect or send that stalls is bounded by httpx's per-phase timeout of the same length, so the total can pass the budget by at most one such phase before the check fires.
+- **Request options** (`request` on a model in `providers.yaml`, validated at load, sent only when set): `reasoning_effort: low|medium|high` for Groq's gpt-oss models (top-level field; Groq docs, "Reasoning") and `reasoning: {effort: low|medium|high, exclude: bool}` for OpenRouter (top-level object; OpenRouter docs, "Reasoning tokens"; `exclude` is honoured on chat completions). The shipped values are `reasoning_effort: low` for `groq/gpt-oss-120b` and `groq/gpt-oss-20b`, and `reasoning: {effort: low, exclude: true}` for `openrouter/main`. Config refuses any other key, and a field on the wrong provider. `parse_model_reply` strips an optional json fence, parses and validates; the repair attempt is T-M2-02.
 - **Config:** each provider has `timeout_s` (default 60, TRD §6.4) and `max_response_bytes` (default 1,000,000; replies are untrusted, TRD §12).
 - **Gemini** uses the native `models/{model}:generateContent` (config `base_url` is the native `.../v1beta`; Workers AI likewise uses its native `.../accounts/{CF_ACCOUNT_ID}/ai`, the account id filled from the secret); the key is in `x-goog-api-key`, never the URL. Model ids starting with `gemma` get the system text folded into the user turn and no JSON mime type, because Gemma on the Gemini API has not always accepted `systemInstruction` or JSON mode; this was not verified for Gemma 4 against Google's docs, so recheck at setup and drop the fold if Gemma 4 accepts both.
 - **Groq** uses `providers/_openai_compat.py` (`OpenAICompatClient`; OpenRouter, T-M2-14, is a thin subclass: it refuses any model id not ending in `:free` before any request, maps a 200 reply carrying `{"error": {"code"}}` (top level or in the first choice) like the same HTTP status, and sends no optional attribution headers).
-- **Workers AI** posts to `/accounts/{CF_ACCOUNT_ID}/ai/run/{model}` and reads `result.response` as a string or an already-parsed object.
+- **Workers AI** posts to `/accounts/{CF_ACCOUNT_ID}/ai/run/{model}` with `response_format: {"type": "json_schema", "json_schema": <the reply schema>}` (Cloudflare's JSON mode with a schema) and reads `result.response` as a string or an already-parsed object.
 - **FakeProvider** (`providers/fake.py`): `FakeProvider(name, maker, job=..., fixtures_dir=...)`; `script(ok(..), rate_limited(4), unavailable(), timeout(), invalid_json(), schema_invalid())` queues one outcome per call, then `fixtures/ai/<job>/<fixture_key(system, user)>.json` (`{"text": ...}`) answers; `calls` records model, system and user.
 
 ### Prompt loader and output handling (T-M2-02)
@@ -56,10 +59,11 @@ result = ctx.ai.run(job="write_story", vars={...}, deadline=ctx.step_deadline, e
 | 5xx, connection failure, timeout | retry after 1 s, then after 4 s; then next slot |
 | request error (4xx), not configured, reply too large | next slot, no retry |
 | invalid output | one repair call (T-M2-02); still invalid: next slot |
+| `OutputTruncated` (empty reply at the output limit) | no repair, no retry: next slot at once |
 | any wait that would reach the step deadline (or, with no deadline, pass the 30 s / 60 s caps) | no wait: next slot |
 
 - **Exhaustion:** nothing left raises `DeadlineReached` if the step deadline cut anything short, else `ProviderError` if a call failed, else `NoIndependentReviewer` (a `QuotaExhausted` subclass in `pipeline/errors.py`) if at least one slot was skipped for a provider or maker exclusion and every skip was an exclusion (A8 logs "no independent reviewer" separately from a quota shortage), else `QuotaExhausted` (every slot was skipped: model not chosen, no key, quota, or a mix with exclusions). The message lists `slot: reason` for each slot, never keys, replies or prompt text. A step deadline already passed raises `DeadlineReached` before any call.
-- **Logs:** one `ai.attempt` line per attempt (job, slot, attempt, outcome, latency_ms, input and output tokens, provider calls, `repaired`) plus `ai.skip` and `ai.exhausted`; no prompt or reply text.
+- **Logs:** one `ai.attempt` line per attempt (job, slot, attempt, outcome, latency_ms, input and output tokens, provider calls, `repaired`, `error` and `status`) plus `ai.skip` and `ai.exhausted`; no prompt or reply text. `error` is the exception's class name (`RateLimited`, `ProviderUnavailable`, `OutputTruncated`, `InvalidOutput`, ...; null on success or when the attempt was cut by the deadline). `status` is the HTTP status (null when none). `outcome` gains `truncated` for `OutputTruncated`.
 
 ### Jobs (T-M2-05)
 - **Prompts:** `pipeline/ai/prompts/<job>.md` for the 8 jobs of `PROMPTS.md`, version 1, text word for word. The system prompt is `{{> preamble}}` (+ `{{> house_style}}` for `write_story` and `review_story`) + the task + `{{> compact_output}}`.
@@ -105,7 +109,7 @@ Where each job goes and what it needs (worst case, `budget.yaml`; rewrites count
 | `review_story` | 34 / 68k | gpt-oss-120b 34 (qwen takes over at the 8k-per-minute limit) | 0.1 / 4.2 vs 10 (A8) |
 | `extract_facts` | 32 / 96k | flash-lite-2 32 | 0.4 / 0.2 vs 18 (A4) |
 | `new_facts` | 6 / 9k | gpt-oss-120b 6 | 0.0 / 0.3 vs 4 (A5) |
-| `group_confirm` | 6 / 18k | gpt-oss-20b 6 | 0.0 / 0.6 vs 4 (A3) |
+| `group_confirm` | 24 / 18k | gpt-oss-20b 24 | 0.1 / 0.6 vs 4 (A3) |
 | `gate_unsure` | 4 / 16k | gpt-oss-20b 4 | 0.0 / 0.5 vs 3 (A2) |
 | `section_tiebreak` | 2 / 3k | gpt-oss-20b 2 | 0.0 / 0.1 vs 1 (A6) |
 | `judge_source` (weekly) | 40 / 60k (`steward_weekly`) | gemma 40 | no step budget |
@@ -137,7 +141,7 @@ Principles:
 - Never call an OpenRouter model whose id does not end in `:free`. `providers.yaml` refuses to load otherwise (config validation, with a test).
 
 ## Config
-`providers.yaml`: providers (`resets_at`, `edition_share`), models (`maker`, `limit_kind`, `rpm`/`rpd`/`tpm`/`tpd`/`npd`), chains per job. `budget.yaml`: per-job estimates, edition caps (130 calls / 380k tokens; 90 / 250k with all batching switches on), `max_facts_per_story`, `near_duplicate_paragraphs`, `batching` switches.
+`providers.yaml`: providers (`resets_at`, `edition_share`), models (`maker`, `limit_kind`, `rpm`/`rpd`/`tpm`/`tpd`/`npd`), chains per job. `budget.yaml`: per-job estimates, edition caps (150 calls / 380k tokens; 90 / 250k with all batching switches on; the per-job estimates total 148 calls, checked against the caps at load), `max_facts_per_story`, `near_duplicate_paragraphs`, `batching` switches.
 
 ## Tests
 - Each failure type → correct fallback order

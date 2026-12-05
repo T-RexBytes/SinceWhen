@@ -277,6 +277,24 @@ def _provider_of(model_key: str) -> str:
     return model_key.split("/", 1)[0]
 
 
+def _check_request(key: str, model: "AiModel") -> None:
+    """A `request` block may only set the field its provider's API takes: `reasoning_effort`
+    for Groq's gpt-oss models, `reasoning` for OpenRouter. Anything else is refused at load."""
+    request = model.request
+    assert request is not None
+    provider = _provider_of(key)
+    if request.reasoning_effort is not None:
+        if provider != "groq":
+            raise ValueError(f"models.{key}: request.reasoning_effort is only for Groq models")
+        if model.name is not None and not model.name.startswith("openai/gpt-oss-"):
+            raise ValueError(
+                f"models.{key}: request.reasoning_effort is only for Groq's gpt-oss models, "
+                f"got {model.name!r}"
+            )
+    if request.reasoning is not None and provider != "openrouter":
+        raise ValueError(f"models.{key}: request.reasoning is only for OpenRouter models")
+
+
 class ResetsAt(StrictModel):
     """When a provider's daily limits reset: a clock time in an IANA zone (TRD §6.5)."""
 
@@ -336,6 +354,42 @@ class ModelLimits(StrictModel):
         return self
 
 
+ReasoningEffort = Literal["low", "medium", "high"]
+
+
+class OpenRouterReasoning(StrictModel):
+    """OpenRouter's `reasoning` object. `exclude` true makes the model reason without returning
+    the reasoning text (the reasoning tokens are still billed to the cap)."""
+
+    effort: ReasoningEffort
+    exclude: bool = False
+
+
+class ModelRequest(StrictModel):
+    """Extra request fields for one model (`request` in providers.yaml), sent only when set.
+
+    Only these two exist, and each belongs to one provider (checked by `ProvidersConfig`):
+    `reasoning_effort` for Groq's gpt-oss models (top-level field) and `reasoning` for
+    OpenRouter (top-level object). Reasoning models spend the output cap on reasoning before any
+    text, so these keep the reasoning short (FR-AI-01).
+    """
+
+    reasoning_effort: ReasoningEffort | None = None
+    reasoning: OpenRouterReasoning | None = None
+
+    def body_fields(self) -> dict[str, object]:
+        """The request-body fields this block sets, and nothing for the ones left unset."""
+        fields: dict[str, object] = {}
+        if self.reasoning_effort is not None:
+            fields["reasoning_effort"] = self.reasoning_effort
+        if self.reasoning is not None:
+            fields["reasoning"] = {
+                "effort": self.reasoning.effort,
+                "exclude": self.reasoning.exclude,
+            }
+        return fields
+
+
 class AiModel(StrictModel):
     # The provider's model name; null until chosen at setup (RUNBOOK §3). A model without a
     # name is never called.
@@ -347,6 +401,8 @@ class AiModel(StrictModel):
     # pools (tokens or neurons) take many small ones (TRD §6.4).
     limit_kind: Literal["requests", "tokens"]
     limits: ModelLimits
+    # Optional extra request fields for this model (see ModelRequest). Absent = none sent.
+    request: ModelRequest | None = None
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
@@ -392,6 +448,9 @@ class ProvidersConfig(StrictModel):
                     f"models.{key}: {provider} model names must end in {suffix!r} "
                     f"(free models only), got {model.name!r}"
                 )
+        for key, model in self.models.items():
+            if model.request is not None:
+                _check_request(key, model)
         for job, chain in self.chains:
             for key in chain:
                 if key not in self.models:

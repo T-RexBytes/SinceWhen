@@ -92,16 +92,21 @@ models:
     limit_kind: requests
     limits: {rpm: 30, rpd: 14400, tpm: 16000, tpd: null}
   # Groq (console Settings -> Limits).
+  # `request` (optional, sent only when set; the parameters are checked at load): gpt-oss is a
+  # reasoning model that spent 256 to 600 output tokens on reasoning in the live smoke run
+  # (docs/blocks/ai-layer.md). Groq's `reasoning_effort` (low|medium|high, gpt-oss only).
   groq/gpt-oss-120b:
     name: openai/gpt-oss-120b
     maker: openai
     limit_kind: tokens
     limits: {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000}
+    request: {reasoning_effort: low}
   groq/gpt-oss-20b:
     name: openai/gpt-oss-20b
     maker: openai
     limit_kind: tokens
     limits: {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000}
+    request: {reasoning_effort: low}
   groq/qwen:
     name: qwen/qwen3.8-27b   # preview model: Groq may remove it; then the chains skip to the next
     maker: alibaba
@@ -112,11 +117,15 @@ models:
     maker: meta
     limit_kind: tokens
     limits: {rpm: 300, rpd: null, tpm: null, tpd: null, npd: 10000}
+  # `request`: a reasoning model that spent the whole 1,500-token cap on reasoning in the live
+  # run, so its reply was empty. OpenRouter's `reasoning` object, low effort, reasoning text not
+  # returned (`exclude`); the reasoning tokens are still billed.
   openrouter/main:
     name: nvidia/nemotron-3-ultra-550b-a55b:free
     maker: nvidia
     limit_kind: requests
     limits: {rpm: 20, rpd: 50, tpm: null, tpd: null}
+    request: {reasoning: {effort: low, exclude: true}}
 
 # First model with capacity wins; on failure or an exhausted pool the next one is tried, and
 # when the whole chain is out, the quality ladder steps down (FR-AI-01, FR-AI-03).

@@ -39,7 +39,7 @@ python -m pipeline replay --edition <key>
 3. **Run each step:** check `ctx.now()` against the step budget and cutoff first. Call `agent.run(ctx, input)`. Validate the output schema. Upload the checkpoint artifact (1-day retention). **Never put article text, prompts or secrets in it**: the repository is public and any signed-in GitHub user can download workflow artifacts (TRD §9.1, SEC-06). Write the step's counts to the Run Log.
 4. **Step failure:** retry the step once. If it fails again, exit non-zero (the Watchdog can resume).
 5. **Deadline:** at `cutoff − 5 min`, stop A7/A8 work, mark unwritten stories for plain fallback, and go to A9. `DeadlineReached` is never an error exit.
-6. **Quality level:** after A6, estimate the cost of A7 + A8 for the planned layout (TRD §6.6) against the active edition caps (`budget.yaml`: 130 calls / 380k tokens, or 90 / 250k when all three batching switches are on), pick the lowest level that fits, record it; re-check per story during A7.
+6. **Quality level:** after A6, estimate the cost of A7 + A8 for the planned layout (TRD §6.6) against the active edition caps (`budget.yaml`: 150 calls / 380k tokens, or 90 / 250k when all three batching switches are on), pick the lowest level that fits, record it; re-check per story during A7.
 7. **`--no-ai`:** the router returns `QuotaExhausted` for every job → all AI steps fall back (proves FR-AI-04).
 8. **`--dry-run`:** the Publisher deploys to the test location; stores are written to a dry-run path, not the `data` branch.
 9. **End:** write the Run Log and the ledger; exit 0.

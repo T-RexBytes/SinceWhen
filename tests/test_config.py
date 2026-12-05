@@ -98,7 +98,7 @@ def test_budget_caps_match_design() -> None:
     budget = load_config().budget
     exact = (budget.edition_caps.max_calls, budget.edition_caps.max_tokens)
     batched = (budget.batching.edition_caps.max_calls, budget.batching.edition_caps.max_tokens)
-    assert (exact, batched) == ((130, 380_000), (90, 250_000))
+    assert (exact, batched) == ((150, 380_000), (90, 250_000))
     # Batching is adopted only after the eval harness shows no quality loss (TRD §6.8).
     switches = budget.batching
     assert not switches.review_story
