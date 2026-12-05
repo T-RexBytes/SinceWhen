@@ -1,4 +1,6 @@
 // Server time and IST formatting (TRD §11.3).
+import schedule from "../../config/schedule.yaml?raw";
+import { copy } from "./content";
 
 const MS_MINUTE = 60_000;
 const MS_HOUR = 60 * MS_MINUTE;
@@ -6,6 +8,20 @@ const MS_DAY = 24 * MS_HOUR;
 
 /** IST is UTC+05:30 all year (no daylight saving). */
 const IST_OFFSET_MS = 5.5 * MS_HOUR;
+const IST = "Asia/Kolkata";
+const clockFormat = new Intl.DateTimeFormat("en-US", {
+  timeZone: IST,
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+});
+const weekday = new Intl.DateTimeFormat("en-GB", { timeZone: IST, weekday: "long" });
+const shortWeekday = new Intl.DateTimeFormat("en-GB", { timeZone: IST, weekday: "short" });
+// The schedule's edition release fields use quoted HH:MM values.
+const releases = Array.from(
+  schedule.matchAll(/^ {4}release: "(\d{2}:\d{2})"/gm),
+  (match) => match[1] ?? "",
+).sort();
 
 const MONTHS = [
   "January",
@@ -59,6 +75,36 @@ export function formatIstDate(ms: number): string {
 export function formatIstTime(ms: number): string {
   const d = new Date(ms + IST_OFFSET_MS);
   return `${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}`;
+}
+
+/** The scheduled release to display when the next edition hasn't been staged yet. */
+export function nextScheduledRelease(now: number): number | null {
+  const upcoming = releases.find((time) => time > formatIstTime(now));
+  const time = upcoming ?? releases[0];
+  if (time === undefined) return null;
+  const day = upcoming === undefined ? now + MS_DAY : now;
+  const date = new Date(day + IST_OFFSET_MS).toISOString().slice(0, 10);
+  return Date.parse(`${date}T${time}:00+05:30`);
+}
+
+export function formatIstTime12(ms: number): string {
+  return clockFormat.format(ms);
+}
+
+export function formatIstWeekday(ms: number): string {
+  return weekday.format(ms);
+}
+
+/** Calendar-day cutoffs in IST for the reader-facing card timestamps (Theme.md §8.2). */
+export function formatCardTime(thenMs: number, nowMs: number): string {
+  const minutes = Math.floor(Math.max(0, nowMs - thenMs) / MS_MINUTE);
+  if (minutes === 0) return copy.justNow;
+  const days =
+    Math.floor((nowMs + IST_OFFSET_MS) / MS_DAY) - Math.floor((thenMs + IST_OFFSET_MS) / MS_DAY);
+  if (days === 1) return copy.yesterday(formatIstTime12(thenMs));
+  if (days > 1) return `${shortWeekday.format(thenMs)}, ${formatIstTime12(thenMs)}`;
+  if (minutes < 60) return copy.minutesAgo(minutes);
+  return copy.hoursAgo(Math.floor(minutes / 60));
 }
 
 /** Relative time such as `just now`, `5 min ago`, `3 h ago`, `2 d ago` (never in the future). */
