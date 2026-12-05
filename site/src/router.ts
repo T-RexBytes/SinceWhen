@@ -1,5 +1,6 @@
 // Hash routes (TRD §11.2): #/ · #/story/<id> · #/editions · #/edition/<key> · #/about · #/legal.
 // Unknown routes go to the front page.
+import { copy, sectionLinks } from "./content";
 
 export type Route =
   | { name: "front" }
@@ -9,8 +10,12 @@ export type Route =
   | { name: "about" }
   | { name: "legal" };
 
-const SITE = "Since When";
 const ID = /^[A-Za-z0-9_-]+$/;
+
+/** In-page targets share the URL fragment with the router. */
+export function isFrontAnchor(hash: string): boolean {
+  return hash === "#news" || sectionLinks.some(({ id }) => hash === `#${id}`);
+}
 
 /** Parses a `location.hash` value. Anything unknown (or malformed) is the front page. */
 export function parseRoute(hash: string): Route {
@@ -53,17 +58,17 @@ export function routeHash(route: Route): string {
 export function routeTitle(route: Route): string {
   switch (route.name) {
     case "front":
-      return SITE;
+      return copy.name;
     case "story":
-      return `Story | ${SITE}`;
+      return `Story | ${copy.name}`;
     case "editions":
-      return `Past editions | ${SITE}`;
+      return `${copy.archive} | ${copy.name}`;
     case "edition":
-      return `Edition ${route.key} | ${SITE}`;
+      return `Edition ${route.key} | ${copy.name}`;
     case "about":
-      return `How this paper is made | ${SITE}`;
+      return `${copy.about} | ${copy.name}`;
     case "legal":
-      return `Disclaimer and Privacy | ${SITE}`;
+      return `Disclaimer and Privacy | ${copy.name}`;
   }
 }
 
@@ -86,7 +91,12 @@ export function startRouter(host: RouterHost, onRoute: (route: Route) => void): 
     // Unknown routes are normalised in place: replaceState (no new history entry, so the
     // back button isn't trapped) and a direct render. Known routes keep the reader's address.
     const canonical = routeHash(current);
-    if (current.name === "front" && host.location.hash !== "" && host.location.hash !== canonical) {
+    if (
+      current.name === "front" &&
+      host.location.hash !== "" &&
+      host.location.hash !== canonical &&
+      !isFrontAnchor(host.location.hash)
+    ) {
       host.history.replaceState(null, "", canonical);
     }
     host.document.title = routeTitle(current);

@@ -4,6 +4,7 @@ import {
   formatIstTime,
   isReleased,
   makeClock,
+  nextScheduledRelease,
   parseReleaseAt,
   parseServerTime,
   relativeTime,
@@ -51,6 +52,13 @@ describe("clock", () => {
 });
 
 describe("IST formatting and relative times", () => {
+  it("finds the next daily release across the IST day boundary and Sunday", () => {
+    expect(nextScheduledRelease(RELEASE_MS - 1)).toBe(RELEASE_MS);
+    expect(nextScheduledRelease(RELEASE_MS)).toBe(Date.UTC(2026, 11, 5, 2, 30));
+    expect(nextScheduledRelease(Date.UTC(2026, 11, 4, 13, 30))).toBe(Date.UTC(2026, 11, 5, 2, 30));
+    expect(nextScheduledRelease(Date.UTC(2026, 11, 5, 19))).toBe(Date.UTC(2026, 11, 6, 2, 30));
+    expect(nextScheduledRelease(Date.UTC(2026, 11, 6, 2, 30))).toBe(Date.UTC(2026, 11, 7, 2, 30));
+  });
   it("formats in IST", () => {
     expect(formatIstDate(RELEASE_MS)).toBe("4 December 2026");
     expect(formatIstTime(RELEASE_MS)).toBe("08:00");
