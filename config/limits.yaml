@@ -8,6 +8,7 @@ bullets:
   count: 3          # exactly 3 (FR-CNT-01)
   max_sentences: 1
   max_chars: 140
+  eligible_sentences: 12   # plain fallback: only the first 12 sentences of an article
 
 # Full brief (quality levels 0-1).
 brief:

@@ -14,10 +14,93 @@ words:
   - you won't believe
   - changes everything
 
-# Vague openers: a headline must start with a concrete subject, not these (rule 7).
+# Vague openers: a headline must start with a concrete subject, not these (rule 7). The pronouns
+# are unresolved subjects: a headline stands alone, so "It" or "They" refers to nothing.
 vague_openers:
   - This
   - Here's
   - Why
   - How
   - What
+  - It
+  - It's
+  - Its
+  - They
+  - Their
+  - He
+  - She
+  - His
+  - Her
+  - These
+  - Those
+  - We
+
+# Plain fallback (TRD §7.9): site notices that an article page can hold. A sentence with one of
+# these (whole words, any case) is never a bullet or part of a brief.
+site_notices:
+  - cookie
+  - cookies
+  - tracking
+  - subscribe
+  - subscription
+  - newsletter
+  - this content
+  - enable
+  - disable
+  - ad blocker
+  - adblock
+  - follow us
+  - read more
+  - sign up
+  - sign in
+  - log in
+  - privacy policy
+  - terms of use
+  - all rights reserved
+  - javascript
+  - advertisement
+  - click here
+  - download the app
+  - whatsapp channel
+  - share this
+  - your browser
+  - browser extension
+  - video player
+  - ad-blocker
+
+# Plain fallback: phrases that mark a staff biography ("... has covered ...").
+bio_phrases:
+  - has covered
+  - have covered
+  - years of experience
+  - his career
+  - her career
+  - his time as
+  - her time as
+  - media industry
+  - award-winning
+  - previously worked
+  - has worked
+  - joined the
+  - follow him
+  - follow her
+  - reach him
+  - reach her
+
+# Plain fallback: a journalism role. A sentence with one beside an outlet's name, or with
+# "is a" / "is an" / "was a" / "works as" / "joined", is a staff biography.
+bio_roles:
+  - reporter
+  - correspondent
+  - journalist
+  - editor
+  - producer
+  - columnist
+  - writer
+  - anchor
+  - author
+  - contributor
+  - photographer
+  - content creator
+  - broadcaster
+
