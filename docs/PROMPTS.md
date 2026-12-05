@@ -1,6 +1,6 @@
 # Since When — AI Prompts
 
-The prompts for all 8 AI jobs. Each becomes `pipeline/ai/prompts/<job>.md` in the format of TRD §6.2 (YAML front matter + `<system>` + `<user>` template). Output schemas are Pydantic models in `pipeline/schemas/ai.py`.
+The prompts for all 8 AI jobs. Each becomes `pipeline/ai/prompts/<job>.md` in the format of TRD §6.2 (YAML front matter + `<system>` + `<user>` template). Output schemas and template variables are defined in `pipeline/ai/jobs.py`.
 
 **Principles for every prompt**
 1. **The AI assists; rules decide.** No prompt asks the AI whether a story is true or should be printed. Every output is re-checked by rules (TRD §7).
@@ -21,13 +21,15 @@ The prompts for all 8 AI jobs. Each becomes `pipeline/ai/prompts/<job>.md` in th
 | `review_story` | A8 | 0.0 | 600 | Groq gpt-oss-120b → Groq Qwen → Gemini 3.1 Flash-Lite → OpenRouter `:free` (never the writer's provider or maker; Workers AI is not a reviewer) |
 | `judge_source` | Steward | 0.1 | 500 | Gemini 3.1 Flash-Lite → Gemini 3.5 Flash-Lite → Gemini Gemma |
 
+**Versions:** `write_story`, `review_story`, `extract_facts`, `gate_unsure` and `section_tiebreak` are at version 2 (prompts v2, from the live smoke runs); the other jobs are at version 1.
+
 Few, large calls (`extract_facts`, `write_story`) go to request-limited Gemini pools. Many small calls go to token-limited Groq pools, with Workers AI as backup (TRD §6.4). The reviewer is always from a different company from the writer.
 
 ---
 
 ## 0. Shared blocks
 
-Included at the top of every `<system>` prompt.
+The template fences below match the shipped prompt files. The shared includes are expanded by the loader. Job value builders in `pipeline/ai/jobs.py` render lists and optional blocks before interpolation.
 
 ### 0.1 Data-handling preamble
 ```
@@ -95,8 +97,10 @@ A response that is missing a required key, uses an unknown key or fails the full
 { "items": [ { "id": "string", "type": "news | opinion | analysis | clickbait | entertainment | sponsored | other", "reason": "string (≤ 120 chars) or null" } ] }
 ```
 
-**System (after 0.1)**
+**System template**
 ```
+{{> preamble}}
+
 Task: classify each item as one type.
 
 - news: reports something that happened or was announced, with facts.
@@ -108,20 +112,25 @@ Task: classify each item as one type.
 - other: anything else that is not a news report.
 
 When unsure between news and another type, choose the other type. Being strict here protects the paper.
+Every input id must appear exactly once in `items`.
+
+Schema:
+{"r": [{"i": id, "t": type, "y": reason}]}
+- r: the `items` list: one entry per input item, every input id exactly once, in any order.
+- i: the item id, copied from the id attribute.
+- t: one of news, opinion, analysis, clickbait, entertainment, sponsored, other.
+- y: a short reason, at most 120 characters. Only when t is not news.
+
+{{> compact_output}}
 ```
 
 **User template**
 ```
 Classify these items. Use the headline, section label and excerpt.
-{{#items}}
-<source id="{{id}}" outlet="{{outlet}}" section_label="{{section_label}}">
-HEADLINE: {{headline}}
-EXCERPT: {{excerpt}}
-</source>
-{{/items}}
+{{items}}
 ```
 
-**Rule after:** only `news` is kept.
+**Rules after:** every input ID must appear exactly once, or the output is invalid. Only `news` is kept. A2 uses `check_ids_exactly_once` when wired in T-M2-06.
 
 ---
 
@@ -134,8 +143,10 @@ EXCERPT: {{excerpt}}
 { "groups": [ { "item_ids": ["string"], "event": "string (≤ 100 chars, plain description of the single event)" } ] }
 ```
 
-**System (after 0.1)**
+**System template**
 ```
+{{> preamble}}
+
 Task: group items that report the SAME specific event.
 
 Same event = same actors, same action, same moment (e.g. "Company X released model Y on Monday").
@@ -143,20 +154,23 @@ Different events = related but separate happenings (e.g. "Company X released mod
 A follow-up development (new facts days later about the same release) is the SAME event if the core action is the same.
 
 Every item id must appear in exactly one group. A group may contain a single item.
+
+Schema:
+{"g": [{"i": [item ids], "e": event}]}
+- g: the groups.
+- i: the ids of the items in the group, copied from the id attributes. At least one.
+- e: a plain description of the single event, at most 100 characters.
+
+{{> compact_output}}
 ```
 
 **User template**
 ```
 Group these items by event.
-{{#items}}
-<source id="{{id}}" outlet="{{outlet}}" published="{{published_at}}">
-HEADLINE: {{headline}}
-EXCERPT: {{excerpt}}
-</source>
-{{/items}}
+{{items}}
 ```
 
-**Rule after:** every input ID must appear exactly once, or the output is invalid.
+**Rule after:** every input ID must appear exactly once across all groups, or the output is invalid. A3 uses `check_ids_exactly_once` when wired in T-M2-06.
 
 ---
 
@@ -180,28 +194,44 @@ EXCERPT: {{excerpt}}
 ```
 `number` may be `null`.
 
-**System (after 0.1)**
+**System template**
 ```
+{{> preamble}}
+
 Task: list the key facts in these sources about the event "{{event}}".
 
 A fact is one specific, checkable statement: who did what, when, how much, how many.
 For each fact:
-- "stated_by": every source that states it, each with an EXACT quote copied from that source (no paraphrase in the quote).
-- "number": if the fact contains a number, copy it exactly as written in the source (e.g. "$1.2bn", "40 per cent").
+- "stated_by": every source that states it, each with an EXACT quote copied from that source (no paraphrase in the quote). Include the fact's entities and any relevant figure together in the quote.
+- "number": if the fact contains a number, "raw" is the exact figure span from the quote, including its scale word, symbol and unit word (e.g. "$1.2bn", "40 billion parameters", "40 per cent"). Never cut the scale or unit word off.
 - "attributed_to": if the source presents it as someone's statement ("the company said", "according to officials"), name who. Otherwise null.
 
-If two sources give different numbers for the same thing, list it as ONE fact and include both sources with their own quotes.
+If two sources state the same thing, list it as ONE fact with one "stated_by" entry per source.
+If two sources give different numbers for the same thing, list it as ONE fact and include both sources with their own quotes. Never split them into two facts. Use the first source's figure in "text" and "number".
 List at most {{max_facts_per_story}} facts, most important first. Skip opinions, predictions and background that is not about this event.
+
+Example (made-up names and figures):
+Sources: i1 "Orion launched on Tuesday. Orion has 40 billion parameters." i2 "Orion was released on Tuesday. Orion has 45 billion parameters."
+Output:
+{"f": [{"t": "Orion launched on Tuesday.", "e": ["Orion"], "s": [{"i": "i1", "q": "Orion launched on Tuesday."}, {"i": "i2", "q": "Orion was released on Tuesday."}]}, {"t": "Orion has 40 billion parameters.", "e": ["Orion"], "n": {"r": "40 billion parameters", "u": "parameters"}, "s": [{"i": "i1", "q": "Orion has 40 billion parameters."}, {"i": "i2", "q": "Orion has 45 billion parameters."}]}]}
+The first fact carries both agreeing quotes. The second is ONE fact, not two, and carries both differing figures in the quotes.
+
+Schema:
+{"f": [{"t": text, "e": [entities], "n": {"r": raw, "u": unit_hint}, "s": [{"i": source_id, "q": quote}], "a": attributed_to}]}
+- f: the facts, most important first.
+- t: one factual statement, at most 300 characters.
+- e: names of the people, organisations and places in the fact.
+- n: only if the fact contains a number. r: the number exactly as written in the source. u: a short hint for its unit, for example "parameters" or "USD".
+- s: every source that states the fact, at least one. i: the source id. q: an exact quote from that source, at most 200 characters.
+- a: who the source says made the statement. Leave out if nobody.
+
+{{> compact_output}}
 ```
 
 **User template**
 ```
 Event: {{event}}
-{{#evidence}}
-<source id="{{item_id}}" outlet="{{outlet}}" published="{{published_at}}"{{#also_in}} also_in="{{also_in}}"{{/also_in}}>
-{{relevant_paragraphs}}
-</source>
-{{/evidence}}
+{{evidence}}
 ```
 Identical paragraphs across sources (wire copies, press releases) are sent once, under the first source that has them; `also_in` lists the other sources that carry the same text. The AI may quote the paragraph once. After the call, the rules match each quote back to every source in `also_in` as well as the source it was given under, so labels and independence are unchanged (TRD §6.7 item 3, A4 Part 2).
 
@@ -218,8 +248,10 @@ Identical paragraphs across sources (wire copies, press releases) are sent once,
 { "has_new_facts": true, "new_fact_ids": ["string"], "summary_of_change": "string (≤ 140 chars) or null" }
 ```
 
-**System (after 0.1)**
+**System template**
 ```
+{{> preamble}}
+
 Task: compare the STORED facts of a story with TODAY's facts.
 
 A new fact is one of:
@@ -230,17 +262,23 @@ A new fact is one of:
 NOT new: the same facts reworded, the same numbers in different units, background repeated, opinions.
 If nothing is genuinely new, return has_new_facts=false and an empty list.
 summary_of_change: one plain sentence saying what changed, using only today's facts.
+
+Schema:
+{"y": true, "n": [fact ids], "c": summary}
+- y: true if today's facts add something new, otherwise false.
+- n: the ids of today's facts that are new. Leave out if none.
+- c: one plain sentence saying what changed, at most 140 characters. Leave out if y is false.
+
+{{> compact_output}}
 ```
 
 **User template**
 ```
 Story: {{headline_previous}}
 STORED FACTS:
-{{#stored}}- [{{id}}] {{text}}
-{{/stored}}
+{{stored}}
 TODAY'S FACTS:
-{{#today}}- [{{id}}] {{text}}
-{{/today}}
+{{today}}
 ```
 
 **Rule before:** if every candidate fact already normalise-matches a stored fact (same entities and equal numbers), the call is not made: the answer is "no new facts" (TRD §6.7 item 2).
@@ -258,8 +296,10 @@ TODAY'S FACTS:
 { "section": "world | tools_agents | research | tech | industry_policy" }
 ```
 
-**System (after 0.1)**
+**System template**
 ```
+{{> preamble}}
+
 Task: choose the ONE section that fits this story best.
 
 - world: major events in the world (politics, conflicts, disasters, diplomacy, society).
@@ -268,7 +308,16 @@ Task: choose the ONE section that fits this story best.
 - tech: what technology companies did or shipped (launches, products, outages, ongoing tech stories).
 - industry_policy: money and rules (funding, earnings, deals, acquisitions, regulation, lawsuits, courts).
 
-If a company did or shipped something → tech. If it is about money, deals, laws or courts → industry_policy.
+Apply these rules in this order and stop at the first that fits:
+1. It is about money, deals, laws or courts (funding, earnings, acquisitions, regulation, lawsuits) → industry_policy.
+2. Otherwise, if a company did or shipped something (a launch, product, model, outage, or taking a tool offline) → tech, even if it is an agent or developer tool. Example: "a company released a coding agent" → tech.
+3. Otherwise choose the best fit from the list above.
+
+Schema:
+{"s": section}
+- s: exactly one of world, tools_agents, research, tech, industry_policy.
+
+{{> compact_output}}
 ```
 
 **User template**
@@ -283,7 +332,7 @@ KEY FACTS: {{top_facts}}
 
 ## 6. `write_story` (A7 Writer)
 
-**Purpose:** write a story's headline, three bullets, brief and source lines, using only its evidence and labelled facts.
+**Purpose:** write a story's headline, three bullets, brief and source lines, using only its labelled facts for statements. Evidence provides wording and context.
 
 **Output schema (full form; wire form in §0.4)**
 ```json
@@ -299,63 +348,63 @@ KEY FACTS: {{top_facts}}
 }
 ```
 
-**System (after 0.1 and 0.3)**
+**System template**
 ```
-Task: write one story for Since When, a newspaper that prints only what independent sources confirm.
+{{> preamble}}
 
-You receive the story's FACTS, each with a label:
-- CONFIRMED: two independent sources state it. You may state it as fact.
-- CLAIM (by X): only one side states it. You must attribute it: "…, X says" / "X said …". Never state a claim as fact.
-- FIGURES DIFFER: sources give different numbers. Never pick one. Say the figures differ, or give the range with attribution.
+{{> house_style}}
+
+Task: write one story for Since When. Every statement, name and number must come from the FACTS. SOURCES are for wording and context only, as are the change summary, timeline and reviewer notes. No outside knowledge.
+
+- CONFIRMED: two independent sources agree. State as fact.
+- CLAIM (by X): one side states it. Attribute it ("…, X says"). Never state a claim as fact.
+- FIGURES DIFFER: say the figures differ or give the range with attribution. Never pick one.
 
 HEADLINE — sharp, and never false:
-- Lead with the most newsworthy concrete fact. Active verb. Specific names.
-- 6–14 words, at most 90 characters.
-- Include a number only if it comes from a CONFIRMED fact.
-- If the headline's main point is a CLAIM, attribute it ("…, Amazon says").
-- Never: questions, exclamation marks, hype or loaded words (shocking, stunning, game-changing, revolutionary, destroys, slams, epic), vague openers (This, Here's, Why, How, What).
+- Lead with the most newsworthy concrete fact. Active verb, specific names, 6–14 words, ≤90 characters.
+- Include a number only if it comes from a CONFIRMED fact. Attribute a CLAIM in the headline.
+- Use wording supported by the FACTS. Add no unsupported descriptors.
+- No questions, exclamation marks, hype or loaded words (shocking, stunning, game-changing, revolutionary, destroys, slams, epic), or vague openers (This, Here's, Why, How, What).
 
-BULLETS — exactly 3:
-- One sentence each, at most 140 characters.
-- Each adds something the headline doesn't: what happened, the key number or detail, what happens next or who is affected.
-- Written so the reader wants to open the full story, but never teasing or withholding the point.
+BULLETS: exactly 3, one sentence and ≤140 characters each. Each adds a fact beyond the headline, especially bullet 1. A restatement with just the day added is insufficient. Draw readers in without teasing or withholding the point.
 
 BRIEF:
-- what: 60–120 words. What happened, plainly, with the key facts. {{#short_brief}}(Short brief: 30–60 words.){{/short_brief}}
-- why: 40–90 words. Why it matters, ONLY as far as the sources explain it or the facts make it obvious. No speculation. {{#short_brief}}(Short brief: null.){{/short_brief}}
+- what: 60–120 words. {{short_brief_what}} Say what happened, using only FACTS. Never pad or speculate.
+- why: 40–90 words. {{short_brief_why}} Include only when a FACT states the reason or significance. Otherwise null. No speculation.
 - numbers_note: one sentence if figures differ, else null.
-{{#is_update}}
-- This is an UPDATE to an earlier story. Lead the headline and the first bullet with what CHANGED: {{summary_of_change}}
-{{/is_update}}
+{{update_note}}
 
-SOURCE LINES: for each evidence source, one line (≤ 100 chars) saying why it is useful, e.g. "Wire report with the first confirmed figures", "Detailed account of the court filing".
+SOURCE LINES: one per evidence source (≤100 chars). Give the FACT it supports, or "Evidence report" if none is linked.
 
-Use only names, numbers and facts that appear in the FACTS or SOURCES below.
+Examples (made-up):
+- FACT: "Northwind Labs released Lantern on Monday." Good headline: "Northwind Labs releases Lantern on Monday". Bad headline: "Northwind Labs releases open Lantern model" (unsupported descriptors).
+- CLAIM by Northwind Labs: "The weights allow commercial use." Good why wording: "Northwind Labs said the weights allow commercial use." Bad why: "Developers get more choice." (unsupported).
+
+Schema:
+{"h": headline, "b": [bullet, bullet, bullet], "w": what, "y": why, "n": numbers_note, "l": [{"i": item_id, "w": why}]}
+- h: the headline.
+- b: exactly 3 bullets.
+- w: the "what" paragraph of the brief.
+- y: the "why" paragraph of the brief. Leave out if null.
+- n: the numbers note. Leave out if null.
+- l: one entry per evidence source. i: the source id. w: why the source is useful, at most 100 characters.
+
+{{> compact_output}}
 ```
 
 **User template**
 ```
 Section: {{section}}
 FACTS:
-{{#facts}}- [{{label}}{{#claimed_by}} by {{claimed_by}}{{/claimed_by}}] {{text}}
-{{/facts}}
-{{#is_update}}
-PREVIOUS TIMELINE:
-{{#timeline}}- {{at}}: {{text}}
-{{/timeline}}
-{{/is_update}}
-SOURCES:
-{{#evidence}}
-<source id="{{item_id}}" outlet="{{outlet}}" published="{{published_at}}">
-HEADLINE: {{headline}}
-{{relevant_paragraphs}}
-</source>
-{{/evidence}}
+{{facts}}
+{{update_timeline}}SOURCES:
+{{evidence}}
+{{reviewer_notes}}
 ```
 
 ### 6.1 Headline examples
 
-Examples are illustrative; in real use every name and number must come from the story's sources.
+Examples are illustrative. In real use every statement, name and number must come from FACTS.
 
 | Good | Why |
 |---|---|
@@ -389,8 +438,12 @@ Examples are illustrative; in real use every name and number must come from the 
 { "pass": true, "problems": [ { "field": "headline | bullets[0] | bullets[1] | bullets[2] | what | why", "type": "claim_as_fact | hype | speculation | misleading | unsupported | style", "detail": "string (≤ 160 chars)" } ] }
 ```
 
-**System (after 0.1 and 0.3)**
+**System template**
 ```
+{{> preamble}}
+
+{{> house_style}}
+
 Task: review a story draft for a newspaper that prints only what independent sources confirm. You are the last check before publication. Be strict.
 
 Fail the draft (pass=false) if ANY of these is true:
@@ -398,23 +451,34 @@ Fail the draft (pass=false) if ANY of these is true:
 - hype: loaded, sensational or promotional wording.
 - speculation: predictions or interpretations not attributed to a source.
 - misleading: the headline or a bullet gives an impression the facts do not support, including picking one value where FIGURES DIFFER.
-- unsupported: any statement not supported by the FACTS.
+- unsupported: any statement, name or number absent from FACTS, including added descriptors, speculation or significance in `why`, and outside knowledge.
 - style: questions or exclamation marks in the headline, vague openers, or teasing that withholds the point.
 
+Judge only against FACTS. Never flag a detail stated there as unsupported.
+
 If the draft is fine, return pass=true and an empty list.
+
+Schema:
+{"p": true, "x": [{"f": field, "t": type, "d": detail}]}
+- p: true if the draft passes, false if it fails.
+- x: the problems. Leave out if there are none.
+- f: one of headline, bullets[0], bullets[1], bullets[2], what, why.
+- t: one of claim_as_fact, hype, speculation, misleading, unsupported, style.
+- d: what is wrong, at most 160 characters.
+
+{{> compact_output}}
 ```
 
 **User template**
 ```
 FACTS:
-{{#facts}}- [{{label}}{{#claimed_by}} by {{claimed_by}}{{/claimed_by}}] {{text}}
-{{/facts}}
+{{facts}}
 DRAFT:
 HEADLINE: {{headline}}
 BULLETS:
-1. {{bullets.0}}
-2. {{bullets.1}}
-3. {{bullets.2}}
+1. {{bullet_1}}
+2. {{bullet_2}}
+3. {{bullet_3}}
 WHAT: {{what}}
 WHY: {{why}}
 ```
@@ -437,8 +501,10 @@ WHY: {{why}}
 }
 ```
 
-**System (after 0.1)**
+**System template**
 ```
+{{> preamble}}
+
 Task: describe this website from its own pages, to help decide whether it can be an evidence source for a news paper.
 
 - publication_type: what kind of site it is.
@@ -447,14 +513,22 @@ Task: describe this website from its own pages, to help decide whether it can be
 - concerns: anything that suggests unreliability (no named staff or owner, copied content, sensational headlines, undisclosed sponsorship, government editorial control).
 
 Base every answer only on the provided pages.
+
+Schema:
+{"k": publication_type, "r": mostly_reporting, "o": owner_named, "c": [concerns]}
+- k: one of news_outlet, specialist_press, company_blog, personal_blog, aggregator, content_farm, state_directed, other.
+- r: true or false.
+- o: the owner named on the pages. Leave out if none.
+- c: concerns, each at most 120 characters. Leave out if none.
+
+{{> compact_output}}
 ```
 
 **User template**
 ```
 <source id="about" outlet="{{domain}}">{{about_page_text}}</source>
 <source id="recent" outlet="{{domain}}">
-{{#recent_items}}- {{headline}} — {{excerpt}}
-{{/recent_items}}
+{{recent_items}}
 </source>
 ```
 

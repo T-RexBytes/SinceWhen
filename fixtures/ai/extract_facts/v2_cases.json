@@ -1,0 +1,75 @@
+{
+  "note": "Prompt v2 regressions from the live runs (T-M2-20). Both replies are schema-valid. The input is extract_facts/input.json: i1 says 40 billion, i3 says 45 billion, and i2 carries the same text as i1 (also_in).",
+  "cases": [
+    {
+      "defect": "split_differing_figures",
+      "expect": "one fact with two stated_by entries (i1 and i3); two facts means FIGURES DIFFER can never be detected",
+      "wire": {
+        "f": [
+          {
+            "t": "Lantern has 40 billion parameters.",
+            "e": [
+              "Lantern"
+            ],
+            "n": {
+              "r": "40 billion parameters",
+              "u": "parameters"
+            },
+            "s": [
+              {
+                "i": "i1",
+                "q": "Lantern has 40 billion parameters, the company said."
+              }
+            ],
+            "a": "Northwind Labs"
+          },
+          {
+            "t": "Lantern has 45 billion parameters.",
+            "e": [
+              "Lantern"
+            ],
+            "n": {
+              "r": "45 billion",
+              "u": "parameters"
+            },
+            "s": [
+              {
+                "i": "i3",
+                "q": "Lantern has 45 billion parameters."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "defect": "number_raw_without_scale_word",
+      "expect": "number.raw is the figure as written: \"40 billion\", not \"40\" with the unit in unit_hint",
+      "wire": {
+        "f": [
+          {
+            "t": "Lantern has 40 billion parameters.",
+            "e": [
+              "Lantern"
+            ],
+            "n": {
+              "r": "40",
+              "u": "billion parameters"
+            },
+            "s": [
+              {
+                "i": "i1",
+                "q": "Lantern has 40 billion parameters, the company said."
+              },
+              {
+                "i": "i3",
+                "q": "Lantern has 45 billion parameters."
+              }
+            ],
+            "a": "Northwind Labs"
+          }
+        ]
+      }
+    }
+  ]
+}

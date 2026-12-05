@@ -13,7 +13,7 @@
         },
         {
           "i": "i3",
-          "q": "Lantern was released on Monday"
+          "q": "Lantern launched on Monday, released by Northwind Labs."
         }
       ]
     },
@@ -23,13 +23,17 @@
         "Lantern"
       ],
       "n": {
-        "r": "40 billion",
+        "r": "40 billion parameters",
         "u": "parameters"
       },
       "s": [
         {
           "i": "i1",
-          "q": "The model has 40 billion parameters"
+          "q": "Lantern has 40 billion parameters, the company said."
+        },
+        {
+          "i": "i3",
+          "q": "Lantern has 45 billion parameters."
         }
       ],
       "a": "Northwind Labs"

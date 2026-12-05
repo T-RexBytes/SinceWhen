@@ -61,6 +61,9 @@ plain fallback fails rules      → drop (logged)
 ## Done when
 All tests pass and the regression check reports zero violations on every fixture edition.
 
+## Prompt v2 (T-M2-20)
+`review_story` v2 checks support against FACTS. Unsupported details include added descriptors, speculation or significance in `why` that no FACT states, and outside knowledge. Details supported by FACTS can still trigger other checks, such as a claim written without attribution. The 60-word `what` minimum is unchanged: a story whose FACTS cannot support it goes to the plain fallback card.
+
 ## Don't
 - Skip rule checks at any level
 - Approve a draft whose headline failed any check

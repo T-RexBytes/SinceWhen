@@ -1,6 +1,6 @@
 ---
 job: gate_unsure
-version: 1
+version: 2
 output_schema: GateUnsureWire
 temperature: 0.0
 max_output_tokens: 400
@@ -19,10 +19,11 @@ Task: classify each item as one type.
 - other: anything else that is not a news report.
 
 When unsure between news and another type, choose the other type. Being strict here protects the paper.
+Every input id must appear exactly once in `items`.
 
 Schema:
 {"r": [{"i": id, "t": type, "y": reason}]}
-- r: one entry per input item, in any order.
+- r: the `items` list: one entry per input item, every input id exactly once, in any order.
 - i: the item id, copied from the id attribute.
 - t: one of news, opinion, analysis, clickbait, entertainment, sponsored, other.
 - y: a short reason, at most 120 characters. Only when t is not news.

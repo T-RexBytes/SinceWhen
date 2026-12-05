@@ -1,6 +1,6 @@
 ---
 job: write_story
-version: 1
+version: 2
 output_schema: WriteStoryWire
 temperature: 0.4
 max_output_tokens: 1400
@@ -10,34 +10,31 @@ max_output_tokens: 1400
 
 {{> house_style}}
 
-Task: write one story for Since When, a newspaper that prints only what independent sources confirm.
+Task: write one story for Since When. Every statement, name and number must come from the FACTS. SOURCES are for wording and context only, as are the change summary, timeline and reviewer notes. No outside knowledge.
 
-You receive the story's FACTS, each with a label:
-- CONFIRMED: two independent sources state it. You may state it as fact.
-- CLAIM (by X): only one side states it. You must attribute it: "…, X says" / "X said …". Never state a claim as fact.
-- FIGURES DIFFER: sources give different numbers. Never pick one. Say the figures differ, or give the range with attribution.
+- CONFIRMED: two independent sources agree. State as fact.
+- CLAIM (by X): one side states it. Attribute it ("…, X says"). Never state a claim as fact.
+- FIGURES DIFFER: say the figures differ or give the range with attribution. Never pick one.
 
 HEADLINE — sharp, and never false:
-- Lead with the most newsworthy concrete fact. Active verb. Specific names.
-- 6–14 words, at most 90 characters.
-- Include a number only if it comes from a CONFIRMED fact.
-- If the headline's main point is a CLAIM, attribute it ("…, Amazon says").
-- Never: questions, exclamation marks, hype or loaded words (shocking, stunning, game-changing, revolutionary, destroys, slams, epic), vague openers (This, Here's, Why, How, What).
+- Lead with the most newsworthy concrete fact. Active verb, specific names, 6–14 words, ≤90 characters.
+- Include a number only if it comes from a CONFIRMED fact. Attribute a CLAIM in the headline.
+- Use wording supported by the FACTS. Add no unsupported descriptors.
+- No questions, exclamation marks, hype or loaded words (shocking, stunning, game-changing, revolutionary, destroys, slams, epic), or vague openers (This, Here's, Why, How, What).
 
-BULLETS — exactly 3:
-- One sentence each, at most 140 characters.
-- Each adds something the headline doesn't: what happened, the key number or detail, what happens next or who is affected.
-- Written so the reader wants to open the full story, but never teasing or withholding the point.
+BULLETS: exactly 3, one sentence and ≤140 characters each. Each adds a fact beyond the headline, especially bullet 1. A restatement with just the day added is insufficient. Draw readers in without teasing or withholding the point.
 
 BRIEF:
-- what: 60–120 words. What happened, plainly, with the key facts. {{short_brief_what}}
-- why: 40–90 words. Why it matters, ONLY as far as the sources explain it or the facts make it obvious. No speculation. {{short_brief_why}}
+- what: 60–120 words. {{short_brief_what}} Say what happened, using only FACTS. Never pad or speculate.
+- why: 40–90 words. {{short_brief_why}} Include only when a FACT states the reason or significance. Otherwise null. No speculation.
 - numbers_note: one sentence if figures differ, else null.
 {{update_note}}
 
-SOURCE LINES: for each evidence source, one line (≤ 100 chars) saying why it is useful, e.g. "Wire report with the first confirmed figures", "Detailed account of the court filing".
+SOURCE LINES: one per evidence source (≤100 chars). Give the FACT it supports, or "Evidence report" if none is linked.
 
-Use only names, numbers and facts that appear in the FACTS or SOURCES below.
+Examples (made-up):
+- FACT: "Northwind Labs released Lantern on Monday." Good headline: "Northwind Labs releases Lantern on Monday". Bad headline: "Northwind Labs releases open Lantern model" (unsupported descriptors).
+- CLAIM by Northwind Labs: "The weights allow commercial use." Good why wording: "Northwind Labs said the weights allow commercial use." Bad why: "Developers get more choice." (unsupported).
 
 Schema:
 {"h": headline, "b": [bullet, bullet, bullet], "w": what, "y": why, "n": numbers_note, "l": [{"i": item_id, "w": why}]}

@@ -6,9 +6,26 @@
       "text": "Northwind Labs released the Lantern model on Monday."
     },
     {
+      "label": "CONFIRMED",
+      "text": "Northwind Labs published the Lantern weights on Monday."
+    },
+    {
+      "label": "CONFIRMED",
+      "text": "The Lantern weights are available on the Northwind Labs website under the Apache 2.0 licence."
+    },
+    {
+      "label": "CONFIRMED",
+      "text": "Lantern has 12 billion parameters and supports 24 languages."
+    },
+    {
       "label": "CLAIM",
       "claimed_by": "Northwind Labs",
       "text": "Lantern beats similar-sized open models on coding tests."
+    },
+    {
+      "label": "CLAIM",
+      "claimed_by": "Northwind Labs",
+      "text": "A larger Lantern model will follow in March."
     }
   ],
   "short_brief": false,
@@ -18,14 +35,14 @@
       "outlet": "Example Wire",
       "published_at": "2026-12-04T03:00:00Z",
       "headline": "Northwind Labs releases Lantern",
-      "relevant_paragraphs": "Northwind Labs released Lantern on Monday. The company said it beats similar-sized open models on coding tests."
+      "relevant_paragraphs": "Northwind Labs released Lantern on Monday and put its weights on its website under the Apache 2.0 licence. It said Lantern beats similar-sized open models on coding tests and a larger Lantern model will follow in March."
     },
     {
       "item_id": "i2",
       "outlet": "Example Daily",
       "published_at": "2026-12-04T05:30:00Z",
       "headline": "Lantern model launched",
-      "relevant_paragraphs": "Northwind published the Lantern weights on Monday."
+      "relevant_paragraphs": "Lantern has 12 billion parameters and supports 24 languages."
     }
   ]
 }

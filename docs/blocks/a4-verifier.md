@@ -76,6 +76,9 @@ The bar (Part 1) is decided for every candidate. AI work is done only for storie
 ## Done when
 Every fixture above passes with AI **on and off**, and the Print/Forming decisions are identical at every quality level. The layout is identical with the savings on and off, and the published text is identical with the exact savings (TRD §6.7 items 1, 2, 5, 6) on and off. Paragraph dedupe (item 3) keeps the bar and layout identical, and the eval harness (T-M2-18) checks its effect on text quality.
 
+## Prompt v2 (T-M2-20)
+`extract_facts` v2 asks for one candidate fact with one `stated_by` entry per source, including when sources give different figures. Each quote keeps the entities and its figure together, and `number.raw` is the exact figure span from the quote, including its scale and unit words ("40 billion parameters"), so the rules can parse it. Match-back and the labelling rules decide whether the quotes support the candidate and whether it is labelled Figures differ.
+
 ## Don't
 - Let AI output influence Print/Forming
 - Count discovery items as evidence

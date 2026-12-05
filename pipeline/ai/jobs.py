@@ -17,11 +17,13 @@ through `wrap_source` / `wrap_source_attrs`, which keep it from closing its tag 
 """
 
 import html
+from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from typing import Annotated, Any, Final, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from pipeline.ai.base import InvalidOutput
 from pipeline.ai.output import K, KeyMap, make_decoder
 from pipeline.ai.prompt_loader import (
     SCHEMAS,
@@ -53,6 +55,7 @@ __all__ = [
     "WriteStory",
     "WriteStoryWire",
     "build_jobs",
+    "check_ids_exactly_once",
     "encode_wire",
 ]
 
@@ -366,6 +369,24 @@ def encode_wire(job: str, full: BaseModel) -> dict[str, Any]:
     return _encode_object(full.model_dump(by_alias=True), KEYMAPS[job])
 
 
+def check_ids_exactly_once(output_ids: Sequence[str], input_ids: Sequence[str]) -> None:
+    """Check decoded IDs for gate_unsure and group_confirm (PROMPTS.md §1 and §2).
+
+    T-M2-06 wires this check into the callers. Raise the repair path's `InvalidOutput` without
+    echoing model-supplied IDs.
+    """
+    wanted = dict.fromkeys(input_ids)
+    seen = Counter(output_ids)
+    missing = [item_id for item_id in wanted if item_id not in seen]
+    repeated = sum(seen[item_id] > 1 for item_id in wanted)
+    unknown = len(seen.keys() - wanted.keys())
+    if missing or repeated or unknown:
+        raise InvalidOutput(
+            "ids must each appear exactly once: "
+            f"missing {', '.join(missing) or 'none'}; {repeated} repeated; {unknown} unknown"
+        )
+
+
 # ---- prompt inputs (the `{{#...}}` sections of PROMPTS.md, rendered to variables) ------------
 
 Rows = Sequence[Mapping[str, str]]
@@ -448,7 +469,8 @@ def _fact_lines(facts: Rows) -> str:
     out = []
     for f in facts:
         by = f" by {_esc(f['claimed_by'])}" if f.get("claimed_by") else ""
-        out.append(f"- [{_esc(f['label'])}{by}] {_esc(f['text'])}")
+        values = f" (values: {_esc(f['values'])})" if f.get("values") else ""
+        out.append(f"- [{_esc(f['label'])}{by}] {_esc(f['text'])}{values}")
     return "\n".join(out)
 
 
@@ -462,7 +484,9 @@ def write_story_values(
     timeline: Rows = (),
     reviewer_notes: Sequence[str] = (),
 ) -> dict[str, str]:
-    """facts: label (CONFIRMED / CLAIM / FIGURES DIFFER), optional claimed_by, text.
+    """facts: label (CONFIRMED / CLAIM / FIGURES DIFFER), optional claimed_by, text, and optional
+    values: the verified values with their attribution, e.g. "40 billion parameters (Example
+    Wire); 45 billion parameters (Example Post)" for FIGURES DIFFER or a CLAIM.
     evidence: item_id, outlet, published_at, headline, relevant_paragraphs.
     `summary_of_change` set means this is an UPDATE (then `timeline`: at, text).
     `reviewer_notes` are the Auditor's problems on a rewrite (PROMPTS.md §7, rule after)."""
@@ -470,8 +494,9 @@ def write_story_values(
     update_timeline = ""
     if summary_of_change is not None:
         update_note = (
-            "- This is an UPDATE to an earlier story. Lead the headline and the first bullet "
-            f"with what CHANGED: {_flat(summary_of_change)}"
+            "- This is an UPDATE to an earlier story. If FACTS state what CHANGED, lead the "
+            "headline and the first bullet with it; otherwise ignore this summary. "
+            f"Summary: {_flat(summary_of_change)}"
         )
         update_timeline = "PREVIOUS TIMELINE:\n" + _lines(timeline, "- {at}: {text}") + "\n"
     blocks = [

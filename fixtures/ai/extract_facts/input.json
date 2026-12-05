@@ -6,14 +6,14 @@
       "item_id": "i1",
       "outlet": "Example Wire",
       "published_at": "2026-12-04T03:00:00Z",
-      "relevant_paragraphs": "Northwind Labs released Lantern on Monday. The model has 40 billion parameters, the company said.",
+      "relevant_paragraphs": "Northwind Labs released Lantern on Monday. Lantern has 40 billion parameters, the company said.",
       "also_in": "i2"
     },
     {
       "item_id": "i3",
       "outlet": "Example Post",
       "published_at": "2026-12-04T06:00:00Z",
-      "relevant_paragraphs": "Lantern was released on Monday and has 45 billion parameters, according to the post."
+      "relevant_paragraphs": "Lantern launched on Monday, released by Northwind Labs. Lantern has 45 billion parameters."
     }
   ]
 }
