@@ -8,8 +8,8 @@ and does not fail:
 - skipped (no call made): model not chosen, provider has no client, provider or maker excluded
   (FR-AI-02), quota gate says no, or a pacing wait would cross the step deadline;
 - failed (call made): 429, 5xx, timeout, request error, too-large reply, invalid output after
-  the repair, or an empty reply cut off at the output limit (no repair, no retry). Retries are
-  described in `docs/blocks/ai-layer.md` (Router).
+  the repair, or a reply cut off at the output limit, empty or not (no repair, no retry).
+  Retries are described in `docs/blocks/ai-layer.md` (Router).
 
 Every provider call, including retries, repair calls and failed calls, is told to the quota gate
 and logged without keys or prompt text. When nothing is left: `DeadlineReached` if the step

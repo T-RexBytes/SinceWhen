@@ -20,9 +20,11 @@ from pydantic import BaseModel, ValidationError
 from pipeline import config as config_module
 from pipeline.__main__ import build_parser, main
 from pipeline.ai.base import (
+    OutputTruncated,
     ProviderRequestError,
     ProviderResult,
     ProviderUnavailable,
+    RateLimited,
     Usage,
     parse_model_reply,
 )
@@ -416,10 +418,11 @@ def test_providers_stage_tests_every_slot_once_and_passes() -> None:
 def test_providers_stage_picks_the_job_a_slot_leads() -> None:
     env = make_env()
     assert pick_job(env, "gemini/flash") == "write_story"
-    assert pick_job(env, "gemini/gemma") == "judge_source"
+    # Gemma now leads no chain (judge_source starts on flash-lite-2): the first job it serves.
+    assert pick_job(env, "gemini/gemma") == "gate_unsure"
     assert pick_job(env, "groq/qwen") == "gate_unsure"
     assert pick_job(env, "openrouter/main") == "extract_facts"
-    other = with_chains(CONFIG, gate_unsure=["groq/gpt-oss-20b", "gemini/gemma"])
+    other = with_chains(CONFIG, judge_source=["gemini/gemma", "gemini/flash-lite"])
     assert pick_job(make_env(config=other), "gemini/gemma") == "judge_source"
 
 
@@ -663,7 +666,9 @@ def test_chains_stage_fails_when_a_different_slot_serves() -> None:
     report = run_chains_stage(env, providers, only="groq/gpt-oss-20b")
     check = check_named(report, "gate_unsure: normal")
     assert check.status == "FAIL"
-    assert "served by gemini/gemma, expected groq/gpt-oss-20b" in check.detail
+    # The second slot of the real gate_unsure chain serves once the first one fails.
+    second = CONFIG.providers.chains.gate_unsure[1]
+    assert f"served by {second}, expected groq/gpt-oss-20b" in check.detail
 
 
 def test_chains_stage_fails_when_the_whole_chain_fails() -> None:
@@ -1513,22 +1518,28 @@ def test_chains_trace_lists_every_call_with_its_kind_and_outcome() -> None:
     report = run_chains_stage(env, providers, only="groq/gpt-oss-20b")
     normal = check_named(report, "gate_unsure: normal").data
     assert [(t["slot"], t["kind"], t["outcome"]) for t in normal["trace"]] == [  # type: ignore[attr-defined]
-        ("groq/gpt-oss-20b", "call", "ok"),
+        ("groq/gpt-oss-20b", "call", "failed"),
         ("groq/gpt-oss-20b", "repair", "ok"),
     ]
     assert normal["repaired"] is True
     forced = check_named(report, "gate_unsure: first slot forced to fail").data
     trace = forced["trace"]
     assert isinstance(trace, list)
+    # Trace rows carry the error class and HTTP status, as the attempts do (null on success).
     assert trace[0] == {
         "slot": "groq/gpt-oss-20b",
         "kind": "call",
         "outcome": "forced_failure",
+        "error": "ProviderUnavailable",
+        "status": None,
         "input_tokens": 0,
         "output_tokens": 0,
         "latency_ms": 0,
     }
-    assert trace[-1]["slot"] == "gemini/gemma"
+    assert trace[-1]["slot"] == CONFIG.providers.chains.gate_unsure[1]
+    assert trace[-1]["outcome"] == "ok"
+    assert trace[-1]["error"] is None
+    assert trace[-1]["status"] is None
     assert forced["repaired"] is False
 
 
@@ -1547,7 +1558,7 @@ def test_chains_cases_keep_attempts_with_error_and_status_fields() -> None:
     # A router that does not log `error` and `status` yet leaves them empty; it does not fail.
     assert {"error", "status", "latency_ms", "input_tokens", "output_tokens"} <= set(first)
     served = attempts[-1]
-    assert served["slot"] == "gemini/gemma"
+    assert served["slot"] == CONFIG.providers.chains.gate_unsure[1]
     assert served["outcome"] == "ok"
     assert served["forced"] is False
 
@@ -1603,16 +1614,17 @@ def test_chains_cases_keep_the_decoded_output_of_a_success(tmp_path: Path) -> No
 
 
 def test_a_rate_limit_retry_is_not_labelled_a_repair() -> None:
-    from pipeline.ai.base import RateLimited
-
     env = make_env()
     providers, fakes = provider_set()
-    fakes["groq"].fail_once["openai/gpt-oss-20b"] = RateLimited("slow down", 0.0)
+    fakes["groq"].fail_once["openai/gpt-oss-20b"] = RateLimited("slow down", 0.0, status=429)
     report = run_chains_stage(env, providers, only="groq/gpt-oss-20b")
     data = check_named(report, "gate_unsure: normal").data
     trace = data["trace"]
     assert isinstance(trace, list)
-    assert [(t["kind"], t["outcome"]) for t in trace] == [("call", "failed"), ("retry", "ok")]
+    assert [(t["kind"], t["outcome"], t["status"]) for t in trace] == [
+        ("call", "rate_limited", 429),
+        ("retry", "ok", None),
+    ]
     assert data["repaired"] is False
 
 
@@ -1628,6 +1640,29 @@ def test_the_trace_is_kept_when_a_chain_is_exhausted() -> None:
     assert isinstance(trace, list)
     assert len(trace) == 4
     assert all(t["outcome"] == "failed" for t in trace)
+
+
+def test_chains_trace_records_truncation_with_usage_and_status() -> None:
+    env = make_env()
+    providers, fakes = provider_set()
+    fakes["groq"].fail_once["openai/gpt-oss-20b"] = OutputTruncated(
+        "groq: output limit reached", Usage(100, 300, 5), status=200
+    )
+    report = run_chains_stage(env, providers, only="groq/gpt-oss-20b")
+    trace = check_named(report, "gate_unsure: normal").data["trace"]
+    assert isinstance(trace, list)
+    first = trace[0]
+    assert (first["slot"], first["kind"]) == ("groq/gpt-oss-20b", "call")
+    assert first["outcome"] == "truncated"
+    assert first["error"] == "OutputTruncated"
+    assert first["status"] == 200
+    assert first["output_tokens"] == 300
+    # No repair or retry for a truncated reply: the router moves to the next slot at once.
+    assert [t["kind"] for t in trace] == ["call", "call"]
+    assert trace[1]["slot"] == "groq/qwen"
+    assert trace[1]["outcome"] == "ok"
+    assert trace[1]["error"] is None
+    assert trace[1]["status"] is None
 
 
 def test_independence_skips_a_model_of_the_writers_maker_on_another_provider() -> None:

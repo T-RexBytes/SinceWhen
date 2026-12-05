@@ -63,14 +63,24 @@ CASES: tuple[tuple[str, int], ...] = (
 )
 
 
-class ForcedFailureProvider:
-    """Wraps a provider; the models in `failing` raise `ProviderUnavailable` without any call."""
+# One entry per provider call, in call order: (error class name or None, HTTP status or None).
+# It is shared by every wrapper and read by `_Run.trace`, which pairs it with the gate's records:
+# the router settles exactly one gate record per provider call, so the two lists line up.
+CallOutcomes = list[tuple[str | None, int | None]]
 
-    def __init__(self, inner: Provider) -> None:
+
+class ForcedFailureProvider:
+    """Wraps a provider; the models in `failing` raise `ProviderUnavailable` without any call.
+
+    Every call's outcome (the error class and HTTP status, or none on success) is appended to
+    `outcomes`, so the trace can say how each call ended."""
+
+    def __init__(self, inner: Provider, outcomes: CallOutcomes | None = None) -> None:
         self.name = inner.name
         self._inner = inner
         self.failing: set[str] = set()
         self.forced_calls = 0
+        self._outcomes: CallOutcomes = outcomes if outcomes is not None else []
 
     def complete[T: BaseModel](
         self,
@@ -81,10 +91,19 @@ class ForcedFailureProvider:
         temperature: float,
         max_output_tokens: int,
     ) -> ProviderResult[T]:
-        if model in self.failing:
-            self.forced_calls += 1
-            raise ProviderUnavailable(f"{self.name}: forced failure (smoke test)")
-        return self._inner.complete(model, system, user, schema, temperature, max_output_tokens)
+        try:
+            if model in self.failing:
+                self.forced_calls += 1
+                raise ProviderUnavailable(f"{self.name}: forced failure (smoke test)")
+            result = self._inner.complete(
+                model, system, user, schema, temperature, max_output_tokens
+            )
+        except Exception as exc:
+            status = getattr(exc, "status", None)
+            self._outcomes.append((type(exc).__name__, status if isinstance(status, int) else None))
+            raise
+        self._outcomes.append((None, None))
+        return result
 
 
 class AttemptTap(Logger):
@@ -138,6 +157,8 @@ class _Run:
     outcomes: dict[tuple[str, str], RunOutcome] = field(default_factory=dict)
     reviews: dict[str, Check] = field(default_factory=dict)
     writer_data: dict[str, dict[str, object]] = field(default_factory=dict)
+    # The error and status of every provider call, shared with the wrappers (see CallOutcomes).
+    calls: CallOutcomes = field(default_factory=list)
 
     def usable(self, job: str) -> tuple[list[str], dict[str, str]]:
         """The chain's usable slots in order, and why each of the others is not."""
@@ -181,16 +202,19 @@ class _Run:
 
     def trace(self, mark: int, forced: list[str]) -> list[dict[str, object]]:
         """Every provider call since `mark`, from the gate's records: the slot, the call kind
-        (call, retry or repair) and how it ended. A forced failure is marked as such; a real
-        call that spent no tokens failed (a 429 shows as `rate_limited`)."""
+        (call, retry or repair), how it ended, and the error class and HTTP status the provider
+        raised (both null on success), as the `attempts` rows carry them. The recorded error
+        determines the outcome. A forced failure is marked as such."""
         rows: list[dict[str, object]] = []
-        for rec in self.gate.recorded[mark:]:
-            tokens = rec.usage.input_tokens + rec.usage.output_tokens
+        for index, rec in enumerate(self.gate.recorded[mark:], start=mark):
+            error, status = self.calls[index] if index < len(self.calls) else (None, None)
             if rec.slot in forced:
                 outcome = "forced_failure"
-            elif tokens > 0:
+            elif error is None:
                 outcome = "ok"
-            elif rec.usage.rate_limit_headers:
+            elif error == "OutputTruncated":
+                outcome = "truncated"
+            elif error == "RateLimited" or status == 429:
                 outcome = "rate_limited"
             else:
                 outcome = "failed"
@@ -199,6 +223,8 @@ class _Run:
                     "slot": rec.slot,
                     "kind": rec.kind,
                     "outcome": outcome,
+                    "error": error,
+                    "status": status,
                     "input_tokens": rec.usage.input_tokens,
                     "output_tokens": rec.usage.output_tokens,
                     "latency_ms": rec.usage.latency_ms,
@@ -449,7 +475,8 @@ def run_chains_stage(
 ) -> StageReport:
     started = env.monotonic()
     report = StageReport("chains", 0.0)
-    wrappers = {name: ForcedFailureProvider(p) for name, p in providers.providers.items()}
+    calls: CallOutcomes = []
+    wrappers = {name: ForcedFailureProvider(p, calls) for name, p in providers.providers.items()}
     gate = InMemoryGate()
     tap = AttemptTap(env.log, env.clock, env.sanitizer.text)
     router = Router(
@@ -463,7 +490,7 @@ def run_chains_stage(
         log=tap,
         backoff_s=(),
     )
-    run = _Run(env, router, gate, wrappers, providers, deadline, tap)
+    run = _Run(env, router, gate, wrappers, providers, deadline, tap, calls=calls)
     rows: list[object] = []
     for job in job_names():
         if only is not None and only not in chain_of(env.config, job):

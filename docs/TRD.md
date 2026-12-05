@@ -143,7 +143,7 @@ fixtures/                    Recorded feeds, articles, AI responses, editions
 |---|---|---|
 | `SourceFetchError` | A source couldn't be fetched or parsed | Skip source, log, continue |
 | `ProviderError` | AI call failed (network, 5xx, invalid output) | Next provider in chain |
-| `OutputTruncated` (a `ProviderError`) | Reply empty because the output limit ran out (`length` / `MAX_TOKENS`) | Next provider in chain at once: no repair, no retry (§6.4) |
+| `OutputTruncated` (a `ProviderError`) | Reply stopped at the output limit (`length` / `MAX_TOKENS`), empty or cut off | Next provider in chain at once: no repair, no retry (§6.4) |
 | `QuotaExhausted` | Ledger says no capacity | Next provider; then quality ladder |
 | `NoIndependentReviewer` (a `QuotaExhausted`) | Every remaining model was skipped for a provider or maker exclusion (FR-AI-02) | Same as `QuotaExhausted`; A8 logs "no independent reviewer" |
 | `ValidationError` | Data failed its schema | Fail the step (resume possible) |
@@ -362,17 +362,17 @@ Request-limited Gemini pools take the few large extraction and writing calls. To
 
 | Job | Ordered model slots |
 |---|---|
-| `gate_unsure`, `group_confirm`, `section_tiebreak` | `groq/gpt-oss-20b` → `gemini/gemma` → `groq/qwen` → `workers_ai/main` |
+| `gate_unsure`, `group_confirm`, `section_tiebreak` | `groq/gpt-oss-20b` → `groq/qwen` → `gemini/gemma` → `workers_ai/main` |
 | `extract_facts` | `gemini/flash-lite-2` → `gemini/flash-lite` → `groq/gpt-oss-120b` → `openrouter/main` |
 | `new_facts` | `groq/gpt-oss-120b` → `groq/qwen` → `gemini/gemma` → `workers_ai/main` |
 | `write_story` | `gemini/flash` → `gemini/flash-lite` → `gemini/flash-lite-2` → `groq/gpt-oss-120b` → `openrouter/main` |
-| `review_story` | `groq/gpt-oss-120b` → `groq/qwen` → `workers_ai/main` → `openrouter/main` → `gemini/flash-lite-2` |
-| `judge_source` | `gemini/gemma` → `gemini/flash-lite-2` → `gemini/flash-lite` (Steward, Sunday 09:00 IST, after the morning edition; its calls count against the pool that Saturday evening and Sunday morning shared, so `budget.yaml` `steward_weekly` is checked against what they leave) |
+| `review_story` | `groq/gpt-oss-120b` → `groq/qwen` → `gemini/flash-lite-2` → `openrouter/main` (Workers AI is not a reviewer: it passed a draft with planted defects in smoke run 2) |
+| `judge_source` | `gemini/flash-lite-2` → `gemini/flash-lite` → `gemini/gemma` (Steward, Sunday 09:00 IST, after the morning edition; its calls count against the pool that Saturday evening and Sunday morning shared, so `budget.yaml` `steward_weekly` is checked against what they leave) |
 
 - **Selection:** try the first available model whose call fits every applicable model, shared account and edition limit. When a chain is exhausted, follow the job's fallback and the quality ladder.
 - **Writer independence (FR-AI-02):** exclude both the provider recorded in the draft's `ai_provider` and the maker of its actual writer model. A7 carries the writer model slot in draft state so A8 can apply exclusions, including after a rewrite or resume. Apply both exclusions to every draft in a batch. If writer provenance is missing, A8 skips the review and logs it; the draft stays eligible to print because its rules already passed (`docs/blocks/a8-auditor.md`, AI second review).
-- **Retries:** 429 → honour `retry-after` up to 20 s once, else next provider; 5xx/timeout → 2 retries with exponential backoff (1 s, 4 s), then next provider; a reply that is empty because the output limit ran out → next provider at once (no repair, no retry); timeout is the total wall time of one call, 60 s (connect, send and the whole reply).
-- **Per-model request options:** `request` in `providers.yaml` may set only `reasoning_effort` (Groq gpt-oss) or `reasoning` (OpenRouter), sent only when set; anything else is refused at config load.
+- **Retries:** 429 → honour `retry-after` up to 20 s once, else next provider; 5xx/timeout → 2 retries with exponential backoff (1 s, 4 s), then next provider; a reply that stopped at the output limit, empty or cut off → next provider at once (no repair, no retry); timeout is the total wall time of one call, 60 s (connect, send and the whole reply).
+- **Per-model request options:** `request` in `providers.yaml` may set only `reasoning_effort` (Groq gpt-oss), `reasoning` (OpenRouter) or `thinking_level` (Gemini 3 and later, sent as `generationConfig.thinkingConfig.thinkingLevel`; not Gemma), sent only when set; anything else is refused at config load.
 - **Pacing:** a token bucket per model keeps calls under its RPM and TPM.
 
 ### 6.5 Quota Ledger
