@@ -37,7 +37,7 @@ python -m pipeline replay --edition <key>
 1. **Already staged?** If `archive/index.json` contains the key with a valid edition → log and exit 0.
 2. **Resume:** list artifacts `ckpt-<key>-*` from this repo's recent runs (GitHub API, `actions: read`); load the latest consecutive checkpoint; start at the next step. Checkpoints hold only small state, hashes and bounded excerpts, so any full article text a later step needs is **re-fetched** (SafeFetcher, robots.txt) and checked against the checkpoint's hash; if the page changed or is gone, the affected step runs again with the excerpt fallback. With `--resume` and no checkpoints → start from step 1.
 3. **Run each step:** check `ctx.now()` against the step budget and cutoff first. Call `agent.run(ctx, input)`. Validate the output schema. Upload the checkpoint artifact (1-day retention). **Never put article text, prompts or secrets in it**: the repository is public and any signed-in GitHub user can download workflow artifacts (TRD §9.1, SEC-06). Write the step's counts to the Run Log.
-4. **Step failure:** retry the step once. If it fails again, exit non-zero (the Watchdog can resume).
+4. **Step failure:** retry the step once. If it fails again, commit the stores the run has (pending evidence, Story Memory changes, Run Log with the withheld outcome) to `data`, publish nothing, and exit non-zero (the Watchdog can resume).
 5. **Deadline:** at `cutoff − 5 min`, stop A7/A8 work, mark unwritten stories for plain fallback, and go to A9. `DeadlineReached` is never an error exit.
 6. **Quality level:** after A6, estimate the cost of A7 + A8 for the planned layout (TRD §6.6) against the active edition caps (`budget.yaml`: 150 calls / 380k tokens, or 90 / 250k when all three batching switches are on), pick the lowest level that fits, record it; re-check per story during A7.
 7. **`--no-ai`:** the router returns `QuotaExhausted` for every job → all AI steps fall back (proves FR-AI-04).
@@ -54,7 +54,7 @@ Re-fetching article text on a resume costs build minutes, and a page may have ch
 ## Security notes for the build workflow (`build.yml`, T-M1-20)
 - Triggers: `schedule` and `workflow_dispatch` only. Never `pull_request`, `pull_request_target` or `push`.
 - `environment: production`: the provider and deploy secrets live only there, and only `main` can use it.
-- Dispatch inputs are never interpolated into `run:`. They are passed through `env:` and validated with a regex first (edition key `^[0-9]{4}-[0-9]{2}-[0-9]{2}-(morning|evening)$`, booleans `true`/`false`).
+- Dispatch inputs are never interpolated into `run:`. They are passed through `env:` and validated with a regex first (edition key `^[0-9]{4}-[0-9]{2}-[0-9]{2}-(daily|weekly)$`, calendar date and the scheduled kind for that date, booleans `true`/`false`).
 - `contents: write` only in the job that writes `data`, and that grant is listed in `ALLOWED_WRITE` in `.github/scripts/check_workflows.py` when the workflow is added. `actions: read` for checkpoints.
 - The build job checks out `main` only for code (the `data` branch is store content, never executed).
 

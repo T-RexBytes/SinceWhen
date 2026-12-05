@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Kind** | Agent (rules + AI for "real new facts") |
-| **Implements** | FR-CON-01, FR-CON-02, FR-CON-03, FR-CON-04 |
+| **Implements** | FR-CON-01, FR-CON-02, FR-CON-03, FR-CON-04, FR-CON-05 |
 | **Refs** | PF §6.5 · AR §8.5, §7.4 · TRD §4.4, §6.7 · `PROMPTS.md` §4 |
 | **Code** | `pipeline/agents/a5_historian.py`, `pipeline/stores/memory.py` |
-| **Tasks** | T-M4-01, T-M4-02, T-M4-03, T-M2-16 |
+| **Tasks** | T-M4-01, T-M4-02, T-M4-03, T-M2-16, T-M4-05 |
 
 ## Purpose
 Connect today's stories to stories printed in the last 7 days: mark updates, drop repeats, extend timelines.
@@ -26,10 +26,10 @@ Connect today's stories to stories printed in the last 7 days: mark updates, dro
 6. **Rule check before the AI call:** if every candidate fact normalise-matches a stored fact (same entities and equal numbers), the answer is "no new facts" and **no `new_facts` call is made** (TRD §6.7 item 2). The same check still filters any AI answer: a "new" fact must not match a stored fact; if every new fact fails it → no new facts.
 7. **AI unavailable** → rules only: new if any confirmed fact has a number or entity not in memory, else repeat.
 
-Forming stories are matched too, but never marked as updates; they stay Forming until they pass the bar.
+A4 uses the same event match on pending evidence before applying the bar. An entry that passes the bar for its first print is New. Keep its original first-seen time and start the timeline there. Repeat and Update rules apply to stories with a previously approved printed version.
 
 ## Memory write
-Done after A8 approves (stores.md), not here. `important` is set by A6.
+The build saves approved Story Memory after A8 every day, including withheld days (stores.md). A6 sets `important`. A4's pending evidence is saved separately.
 
 ## Logging
 `history.end {matched, updates, repeats_dropped, new}`.

@@ -30,6 +30,8 @@ Put every story in one section, rank, pick Trending, apply caps, and mark which 
 ## Config
 `sections.yaml`: order, caps (`trending_size: 5`, `section_cap: 8`, `forming_cap: 5`, `important_top_n: 3`), weights, keyword lists.
 
+The Forming cap is for display only. A4 retains bounded pending evidence before layout selection. First prints from carry-over go through the existing ranking and Auditor checks. Sunday uses the same layout for Today and Still forming.
+
 ## Logging
 `edit.end {per_section_counts, trending, forming, over_cap, ai_tiebreaks}`.
 

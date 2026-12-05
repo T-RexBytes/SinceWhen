@@ -159,7 +159,7 @@ fixtures/                    Recorded feeds, articles, AI responses, editions
 ### 3.5 IDs
 - **Item ID:** first 12 hex characters of SHA-256 of the normalised URL.
 - **Story ID:** 10 hex characters, assigned at first sighting and kept for the story's life (updates keep the ID).
-- **Edition key:** `YYYY-MM-DD-morning` / `YYYY-MM-DD-evening`, date in IST.
+- **Edition key:** `<date>-<kind>` with an IST date. Use `daily` Monday–Saturday and `weekly` Sunday. `morning` and `evening` are reserved for a future twice-a-day mode.
 
 ---
 
@@ -170,7 +170,7 @@ Defined as Pydantic models in `pipeline/schemas/` and mirrored as TypeScript typ
 - **Strict.** No type coercion (`"1"` is not `1`, `true` is not `1`), unknown keys rejected, no NaN or infinity. Models are immutable. Stored files are read with `Model.model_validate_json(text)`.
 - **Every key is always present.** An empty value is `null` or `[]`, never a missing key; "omitted" in this section means `null`.
 - **Times** are ISO 8601 text in exactly the form §3.2 gives: UTC as `2026-12-04T02:30:00+00:00` (not `Z`, never naive), IST (`release_at` only) as `2026-12-04T08:00:00+05:30`. Anything else is rejected, so a file round-trips byte for byte.
-- **IDs** follow §3.5: item `^[0-9a-f]{12}$`, story `^[0-9a-f]{10}$`, edition key `YYYY-MM-DD-morning|evening` (a real date); `id` and `owner_group` of sources are lowercase slugs.
+- **IDs** follow §3.5: item `^[0-9a-f]{12}$`, story `^[0-9a-f]{10}$`, edition key `YYYY-MM-DD-<kind>` (a real date and a kind allowed by the schedule); `id` and `owner_group` of sources are lowercase slugs.
 - **`schema_version`.** Every stored JSON file (and each checkpoint) has a top-level `schema_version` (integer, starts at `1`). A reader accepts only the version it was built for; any other value fails validation (a store then goes to recovery, §10.4). Changing a stored shape is a schema change (§0 rule 3) and bumps the version.
 - **TypeScript.** The files the site reads (`index.json`, editions, `status.json`; §11.3) are mirrored in `site/src/types/schemas.ts`, which is **generated** from the models (`uv run python -m pipeline.schemas.typescript`). A test fails when it is out of date, so the two can't drift.
 - Sample documents for every shape are in `fixtures/schemas/`; every model has a round-trip test.
@@ -240,7 +240,7 @@ Defined as Pydantic models in `pipeline/schemas/` and mirrored as TypeScript typ
 | `verified` | bool | `independent_count ≥ 1` (A4) |
 | `bar` | `print` \| `forming` | `print` ⇒ `verified` and `places_found ≥ 2` (FR-BAR-01) |
 | `facts` | list[Fact] | IDs unique within the story |
-| `timeline` | list[`{at: datetime, text: str}`] | newest first; updates only |
+| `timeline` | list[`{at: datetime, text: str}`] | newest first. A story printed as New gets one entry: its first printed date and printed headline. Updates add entries. The week (FR-WK-02) uses whatever timeline exists |
 | `headline` | str | FR-CNT-02/03 |
 | `bullets` | list[str] | exactly 3; FR-CNT-04 |
 | `brief` | Brief \| null | §4.5 |
@@ -261,7 +261,7 @@ Short brief (quality level 2): `what` 30–60 words, `why` = null. Card only (le
 |---|---|
 | `schema_version` | int |
 | `key` | str |
-| `kind` | `morning` \| `evening` |
+| `kind` | `daily` \| `weekly` (`morning` and `evening` reserved) |
 | `date` | date (IST) |
 | `release_at` | datetime (`+05:30`) |
 | `built_at` | datetime |
@@ -269,23 +269,30 @@ Short brief (quality level 2): `what` 30–60 words, `why` = null. Card only (le
 | `trending` | list[Story] (≤ 5) |
 | `sections` | ordered map SectionId → list[Story] (≤ 8 each): an object with all five section keys in FR-SEC-01 order; an empty section is `[]` |
 | `forming` | list[Story] (≤ 5) |
+| `week` | list[Story] for `weekly`; omitted for `daily` |
 | `sections_unreachable` | list[SectionId] (sections whose evidence sources were all unreachable; FR-SEC-06) |
 | `stats` | `{items_collected, items_kept, stories_found, printed, forming, sources_ok, sources_unreachable, ai_calls, ai_tokens}` |
 
 Validation: no story ID appears twice; section order fixed (FR-SEC-01); Trending stories carry their `section`; a story in `sections.<id>` has `section = <id>`; Trending and section stories have `bar = print`, Forming stories `bar = forming`; `key` = `<date>-<kind>`; `release_at` falls on `date`; a section in `sections_unreachable` (no repeats) has no stories. Stories carry every §4.4 field (Story Memory can be rebuilt from editions, §10.4).
 
+**Weekly paper:** `trending` and `sections` make up **Today**, `week` is **The week**, and `forming` is **Still forming**. The week contains only approved `bar = print` stories with their archived timelines, selected as in PF §6.9. A story shown in Today is omitted from The week. Sunday's run counts cover Today and Still forming. The week adds no AI calls.
+
 ### 4.7 Other stores
 | Store | Shape |
 |---|---|
 | `registry/sources.json` | `{schema_version, sources: [Source]}`, source IDs unique. Size bounds (e.g. ≥ 10 sources) are checked by the write protocol (§10.2), and the section evidence rule (FR-STW-03) by the Steward |
+| `archive/withheld/<key>.json` | `{schema_version, key, edition: Edition \| null}` for a day that was withheld. Keep on `data` for 7 days. `edition` holds the validated snapshot if the build produced one |
 | `archive/index.json` | `{schema_version, editions: [{key, kind, release_at, path, printed}]}` newest first (by `release_at`, keys unique), ≤ 7 days. `release_at` is IST (`+05:30`) on the key's date; `path` = `editions/<key>.json`, relative to the index file's folder (`archive/` on the `data` branch, `data/` on the hosts) |
 | `status.json` | `{schema_version, state: "live"\|"delayed", edition_expected: str\|null, message: str\|null, updated_at}`; `delayed` ⇒ `edition_expected` is set |
 | `memory/stories.json` | `{schema_version, stories: [Story without brief text]}`, 7 days. A memory story has every §4.4 field except `brief`; IDs unique |
+| `memory/forming.json` | `{schema_version, stories: [{first_seen, items: [{item: Item, quotes: [str]}]}]}`. Item IDs are unique within each entry. `Item` carries the link, source ID and saved owner group. A republished or wire copy also stores its original's owner group with the copy, not only `republished_of`. If the origin cannot be resolved at re-check, the copy never counts as an independent place or as evidence (fail closed). Quotes are short, source-matched excerpts and may be empty. No full article text |
 | `quota/ledger.json` | `{schema_version, models: {"provider/model": {window_start, requests, tokens, rpd, tpd, rpm, tpm, reset_tz, last_429}}}`. Keys as in `providers.yaml`; counts and limits ≥ 0; `reset_tz` an IANA zone; `last_429` datetime \| null. T-M2-13 is the one task that changes this schema (neuron counts `npd`, the provider's `resets_at` time, per-edition usage; §6.5), with a `schema_version` bump and the schema, type and fixture changes in the same change. Until then `pipeline/schemas/stores.py` and `tests/test_schemas.py` keep `reset_tz` as written here |
 | `logs/<key>.json` | `{schema_version, edition, started_at, staged_at, steps: [{block, started_at, ended_at, counts, drops: {reason: n}, ai: {calls, tokens, by_provider}}], quality_level, errors: []}`. `staged_at` null until staged; `block` is a step name as in `budget.yaml` `steps_min` (`a1_collector` … `publisher`); `counts` `{name: n}`; `by_provider` `{provider: {calls, tokens}}`; `quality_level` 0–4, null until chosen; `errors` `[{at, block\|null, type, msg}]` with `type` the exception name (§3.3) |
 | Checkpoint | `{schema_version, edition, step, created_at, payload}` (artifact `ckpt-<key>-<step>`). `step` is `a1` … `a9`; `payload` holds small state, hashes and bounded excerpts (§9.1). Validate the reconstructed step output before resuming |
 
 ---
+
+Pending Forming evidence uses the original `first_seen` for the 7-day expiry. The store enforces configured caps on entries, items per entry, quotes per item, quote length and total bytes, plus the Item bounds in §4.2. T-M4-05 sets the caps in `stores.yaml` and tests them. Filter expired entries at read time and prune them before writing. Log any capacity drops and keep the prior valid store if validation fails.
 
 ## 5. Block interfaces
 
@@ -300,14 +307,14 @@ def run(ctx: RunContext, inp: InputModel) -> OutputModel: ...
 | Block | Input | Output | AI jobs | Time budget |
 |---|---|---|---|---|
 | A1 Collector | `Registry` | `list[Item]` | — | 8 min |
-| A2 Gatekeeper | `list[Item]` | `list[Item]` (kept + dropped) | `gate_unsure` | 3 min |
-| A3 Grouper | kept items | `list[Candidate]` | `group_confirm` | 4 min |
-| A4 Verifier | candidates | `list[Story]` (bar set, facts labelled) | `extract_facts` | 18 min |
+| A2 Gatekeeper | `list[Item]` | `list[Item]` (kept + dropped) | deferred after launch | 3 min |
+| A3 Grouper | kept items | `list[Candidate]` | deferred after launch | 4 min |
+| A4 Verifier | candidates, registry, pending evidence | `list[Story]` (bar set, facts labelled), pending evidence | `extract_facts` | 18 min |
 | A5 Historian | stories + memory | stories (status, timeline) | `new_facts` | 4 min |
 | A6 Editor | stories | `Layout` (ordered) | `section_tiebreak` | 1 min |
 | A7 Writer | layout | stories with drafts | `write_story` | 18 min |
 | A8 Auditor | drafts | approved stories | `review_story` | 10 min |
-| A9 Assembler | approved + layout + stats | `Edition` | — | 1 min |
+| A9 Assembler | approved + layout + stats + Sunday archive input | `Edition` | — | 1 min |
 | Publisher | edition | staged + deployed | — | 3 min |
 
 Total: 70 minutes, leaving 5 minutes of margin in the 75-minute window. Budgets live in `config/budget.yaml`.
@@ -320,9 +327,16 @@ Total: 70 minutes, leaving 5 minutes of margin in the 75-minute window. Budgets 
 ```python
 class Provider(Protocol):
     name: str
-    def complete(self, model: str, system: str, user: str,
-                 schema: type[BaseModel], temperature: float,
-                 max_output_tokens: int) -> ProviderResult: ...
+
+    def complete(
+        self,
+        model: str,
+        system: str,
+        user: str,
+        schema: type[BaseModel],
+        temperature: float,
+        max_output_tokens: int,
+    ) -> ProviderResult: ...
 ```
 `ProviderResult` = parsed output + `{input_tokens, output_tokens, latency_ms, rate_limit_headers}`.
 
@@ -367,7 +381,7 @@ Request-limited Gemini pools take the few large extraction and writing calls. To
 | `new_facts` | `groq/gpt-oss-120b` → `groq/qwen` → `gemini/gemma` → `workers_ai/main` |
 | `write_story` | `gemini/flash` → `gemini/flash-lite` → `gemini/flash-lite-2` → `groq/gpt-oss-120b` → `openrouter/main` |
 | `review_story` | `groq/gpt-oss-120b` → `groq/qwen` → `gemini/flash-lite-2` → `openrouter/main` (Workers AI is not a reviewer: it passed a draft with planted defects in smoke run 2) |
-| `judge_source` | `gemini/flash-lite-2` → `gemini/flash-lite` → `gemini/gemma` (Steward, Sunday 09:00 IST, after the morning edition; its calls count against the pool that Saturday evening and Sunday morning shared, so `budget.yaml` `steward_weekly` is checked against what they leave) |
+| `judge_source` | `gemini/flash-lite-2` → `gemini/flash-lite` → `gemini/gemma` (Steward, Sunday 09:00 IST, after Sunday's build; the capacity test checks `budget.yaml` `steward_weekly` against quota left after that build) |
 
 - **Selection:** try the first available model whose call fits every applicable model, shared account and edition limit. When a chain is exhausted, follow the job's fallback and the quality ladder.
 - **Writer independence (FR-AI-02):** exclude both the provider recorded in the draft's `ai_provider` and the maker of its actual writer model. A7 carries the writer model slot in draft state so A8 can apply exclusions, including after a rewrite or resume. Apply both exclusions to every draft in a batch. If writer provenance is missing, A8 skips the review and logs it; the draft stays eligible to print because its rules already passed (`docs/blocks/a8-auditor.md`, AI second review).
@@ -378,8 +392,8 @@ Request-limited Gemini pools take the few large extraction and writing calls. To
 ### 6.5 Quota Ledger
 - Track attempts, usage and rate-limit headers per model, and enforce any provider-wide limits alongside per-model limits. Write the ledger at step end and on exit. Count retries and repair calls against the applicable quotas.
 - `limits` holds `rpm`/`rpd` (requests), `tpm`/`tpd` (tokens) and optional `npd` (neurons/day). A null dimension has no configured limit. Zero placeholders and unnamed models leave the configured pool unavailable. `limit_kind: requests` requires `rpd`. `limit_kind: tokens` requires `tpd` or `npd`.
-- `resets_at: {time, tz}` is a quoted local `HH:MM` and IANA zone. Gemini resets at midnight `America/Los_Angeles` (12:30 or 13:30 IST), between editions: the evening edition starts on a fresh pool, but the next morning's edition draws on the same one. Groq and Workers AI reset at 00:00 UTC (05:30 IST), so both builds share a window. The OpenRouter reset is configured provisionally at 00:00 UTC. The owner confirms limits and reset windows at setup.
-- `edition_share` limits each build to a fraction of the daily pool, rounded down per applicable unit and further limited by actual remaining capacity. Every provider resets once a day, so every pool serves two consecutive editions: the share is at most 0.5 for all providers, Gemini included (config validation rejects more). `tests/test_capacity.py` proves each job's planned use fits the chains at the measured limits. Resume continues debiting the same edition allowance.
+- `resets_at: {time, tz}` is a quoted local `HH:MM` and IANA zone. Gemini resets at midnight `America/Los_Angeles` (12:30 or 13:30 IST), after the daily build. Groq and Workers AI reset at 00:00 UTC (05:30 IST), before it. The OpenRouter reset is configured provisionally at 00:00 UTC. The owner confirms limits and reset windows at setup.
+- `edition_share` limits each build to a fraction of the daily pool, rounded down per applicable unit and further limited by actual remaining capacity. One build draws on each daily pool. Config validation caps the share at 0.9 for one build per day and 0.5 if twice-a-day mode returns. T-M2-21 updates `tests/test_capacity.py` to check the full load at 0.9 and the Steward against what Sunday's build leaves. Resume continues debiting the same edition allowance.
 - Runtime limits start from measured config and use rate-limit headers when present. The M2 ledger task owns persisting neuron usage and edition accounting, including any necessary versioned store changes to §4.7.
 
 ### 6.6 Quality ladder selection
@@ -420,7 +434,7 @@ All rules are pure functions in `pipeline/rules/`, with thresholds from `config/
 - URL path patterns: `/opinion/`, `/opinions/`, `/comment/`, `/commentisfree/`, `/analysis/`, `/editorial/`, `/sponsored/`, `/partner/`, `/live/`, `/podcast/`, `/video/`, `/quiz/` (extendable list in `config/exclusions.yaml`).
 - Feed category and section labels (`Item.labels`, set by A1): opinion, analysis, comment, entertainment, lifestyle, sponsored, advertorial, and their plurals (matched as whole words, so plurals are listed in `config/exclusions.yaml`).
 - Headline patterns: ends with `?`; listicle openers ("10 things…"); clickbait phrases list.
-- Any item matching → dropped with reason. Unsure (single weak signal) → `gate_unsure`.
+- Any item matching → dropped with reason. At launch the rules decide unsure items (single weak signal). The `gate_unsure` AI job is deferred after launch.
 - **Duplicate URLs** (clarification): the Item ID is derived from the normalised URL (§3.5), so the same URL from two sources gives two Items with one ID. A2 keeps the **earliest** copy (ties: lowest `source_id`; a copy whose source is no longer in the registry never wins) and *removes* the others from its output, counting them as `duplicate_url` in the Run Log drops, so no ID appears twice downstream (§7.2, A3). It does not prefer the evidence copy.
 
 ### 7.2 Independence (`independence.py`)
@@ -434,7 +448,7 @@ All rules are pure functions in `pipeline/rules/`, with thresholds from `config/
 ### 7.3 Grouping (`grouping.py`)
 - Embedding similarity on `headline + excerpt`, within a 48-hour window.
 - ≥ 0.80 and ≥ 1 shared key entity → same story.
-- 0.65–0.80 → uncertain → `group_confirm` (AI).
+- 0.65–0.80 → uncertain. Rules leave these items separate at launch. The `group_confirm` AI job is deferred after launch.
 - < 0.65 → different stories.
 - ≥ 0.80 with no shared key entity → uncertain too (rules cannot decide it; without the AI it stays separate).
 - Items published more than `window_hours` apart are never linked. Clusters are the connected components of "same story" links; one spanning more than `max_span_hours` is split at its largest time gap, repeatedly (ties: the earliest gap).
@@ -485,7 +499,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 
 | File | Key contents |
 |---|---|
-| `schedule.yaml` | `timezone: Asia/Kolkata`; `editions: {morning: {start: "06:30", cutoff: "07:45", release: "08:00"}, evening: {start: "17:30", cutoff: "18:45", release: "19:00"}}`; `steward: {day: sun, time: "09:00"}`; `watchdog_offset_min: -10`; `retention_days: 7` |
+| `schedule.yaml` | `timezone: Asia/Kolkata`; `editions: {daily: {start: "06:30", cutoff: "07:45", release: "08:00"}}`; the daily slot uses `kind = weekly` on Sunday. A future twice-a-day mode can be enabled by configuration. `steward: {day: sun, time: "09:00"}`; `watchdog_offset_min: -10`; `retention_days: 7` |
 | `sections.yaml` | ordered sections with titles and rule keywords (Tech vs Industry and the others, A6); `trending_size: 5`; `section_cap: 8`; `forming_cap: 5`; `important_top_n: 3`; scoring weights and `recency_hours: 24` (§7.7) |
 | `providers.yaml` | providers (base URL, secret names, `resets_at`, `edition_share`, `timeout_s`, `max_response_bytes`); models (provider name, maker, `limit_kind`, per-model limits); chains per job (§6.4–6.5). Limits were measured by the owner on 2026-12-05 (RUNBOOK §3, T-M0-08) |
 | `budget.yaml` | step timings and margin (§5.2); fallback start; exact and batching edition caps; per-job estimates; the weekly Steward's use (`steward_weekly`); ladder settings; paragraph and fact caps; paragraph-dedupe, near-duplicate and batching switches (§6.6–6.8) |
@@ -496,7 +510,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 | `aliases.yaml` | entity alias map; stop words for capitalised-token entities (§7.5) |
 | `limits.yaml` | text limits (PRD §7) |
 | `seed_sources.yaml` | starting registry (PF §14); optional per seed: `feed_hint` (a hand-checked feed address the Steward tries first), `enabled: false` with `disabled_reason` (kept in the file, left out of the registry) |
-| `stores.yaml` | store size bounds (§10.2): `registry_min_sources: 10`, `edition_max_bytes: 2000000` |
+| `stores.yaml` | store size bounds (§10.2): `registry_min_sources: 10`, `edition_max_bytes: 2000000`; pending Forming limits (§4.7) |
 | `steward.yaml` | Source Steward feed discovery and registry checks: `feed_paths` tried after the homepage's feed links (`/feed`, `/rss`, `/feeds/all`, `/.rss`), `recent_days: 7` and `min_recent_items: 1` for a working feed, `max_feed_candidates: 8`, `max_evidence_shrink: 0.2` (FR-STW-03) |
 | `fetch.yaml` | user agent, per-domain rate (default 1 request / 2 s), timeouts (10 s connect, 20 s read per chunk, 45 s for a whole fetch), max response 5 MB, max feed items 300, max redirects 5, parallel sources 8, A1's window (2 h overlap, 24 h on a first run), api/page limits and the fail streak at which a source is no longer read (6), tracking parameters |
 
@@ -505,16 +519,16 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 ## 9. Workflows and trigger
 
 ### 9.1 `build.yml`
-- **Triggers:** `workflow_dispatch` (input `edition`, `resume: bool`, `dry_run: bool`); `schedule` at `15 1 * * *` and `15 12 * * *` (backup).
+- **Triggers:** `workflow_dispatch` (input `edition`, `resume: bool`, `dry_run: bool`); `schedule` at `15 1 * * *` (backup).
 - **Concurrency:** `group: build-${{ edition }}`, `cancel-in-progress: false`.
 - **Security notes (SEC-01, SEC-04, SEC-05):**
   - `build.yml` triggers only on `schedule` and `workflow_dispatch`: never on `pull_request`, `pull_request_target` or `push`.
   - The job declares `environment: production`. Provider and deploy secrets live only in that environment, and its deployment rule allows only `main`.
   - The job checks out `main` for code and nothing else. The `data` branch is read and written as store content and never run.
-  - Dispatch inputs are never interpolated into `run:`. They reach the shell through `env:` and are validated first: an edition key must match `^[0-9]{4}-[0-9]{2}-[0-9]{2}-(morning|evening)$` and parse as a calendar date; `resume` and `dry_run` must be `true` or `false`.
+  - Dispatch inputs are never interpolated into `run:`. They reach the shell through `env:` and are validated first: an edition key must match `^[0-9]{4}-[0-9]{2}-[0-9]{2}-(daily|weekly)$`, parse as a calendar date and use `weekly` only on Sunday; `resume`, `dry_run` and `no_ai` must be `true` or `false`.
   - `contents: write` is granted only to the job that writes `data`, and that grant is listed in `ALLOWED_WRITE` in `.github/scripts/check_workflows.py` when the workflow is added.
 - **Permissions:** `contents: write` (only where `data` is written, see above), `actions: read` (checkpoints).
-- **Timeout:** 75 minutes.
+- **Timeout:** 75 minutes. The build uses the 7:45 AM IST cutoff even when a backup starts it late.
 - **Steps:** checkout `main` → checkout `data` into `./data` (store content only) → set up uv + Python (cached) → restore model caches (embedding, spaCy) → `python -m pipeline build --edition <key>` (exits 0 early if already staged) → `python -m pipeline publish --edition <key>` → commit `data` (`edition <key>`) → push.
 - An edition key derived from a schedule event is computed in IST from the event time.
 - **Checkpoints (SEC-06):** the repository is public, and any signed-in GitHub user can download workflow artifacts during retention. So a `ckpt-<key>-<step>` artifact (1-day retention) holds only small state: IDs, scores, labels, hashes and bounded excerpts, never full article text.
@@ -523,7 +537,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
   - Links: [artifact downloads](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts) · [cache access](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching)
 
 ### 9.2 `watchdog.yml`
-- **Triggers:** `workflow_dispatch` (input `edition`), `schedule` `25 2 * * *`, `25 13 * * *` (backup); post-release checks `schedule` `40 2 * * *`, `40 13 * * *`.
+- **Triggers:** `workflow_dispatch` (input `edition`), `schedule` `25 2 * * *` (backup); post-release checks `schedule` `40 2 * * *`.
 - **Permissions:** `contents: write`, `actions: write` (to dispatch a resume).
 - Runs `python -m pipeline watchdog --edition <key> [--post-release]` (AR §12 logic).
 
@@ -544,10 +558,10 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 
 ### 9.6 `site.yml`
 - **Trigger:** push to `main` touching `site/**`.
-- Builds the site and deploys it with the current `archive/` to both hosts.
+- Builds the site and deploys it with the editions in `archive/index.json` to both hosts. Withheld or never-released editions stay on `data` and are never deployed.
 
 ### 9.7 Trigger Worker
-- Cron strings: `0 1,12 * * *`, `20 2,13 * * *`, `30 3 * * 0`.
+- Cron strings: `0 1 * * *`, `20 2 * * *`, `30 3 * * 0`.
 - Maps each cron to a workflow + inputs; computes the edition key in IST; `POST /repos/{owner}/{repo}/actions/workflows/{file}/dispatches` with `{ref: "main", inputs}`.
 - Secret: `GH_DISPATCH_TOKEN`. Retries a failed dispatch twice (2 s, 8 s). Logs outcome (no token in logs).
 
@@ -570,17 +584,19 @@ All reads and writes go through `pipeline/stores/`. No other module touches `./d
 4. Validation failure → delete `.new`, keep current, raise `ValidationError`
 
 ### 10.3 Retention
-At commit time: remove editions, logs and memory stories older than 7 days (by `release_at` / `updated`).
+Save Story Memory, the edition archive and pending Forming evidence on `data` every day, including withheld days. Keep a withheld edition or build outcome at `archive/withheld/<key>.json` and leave it out of the public index and deploy folder. Update stores with the data the run produced. If a build fails after A1, the run still commits the stores it has (pending evidence, Story Memory changes and the Run Log with the withheld outcome) to `data`, but publishes nothing.
+
+At commit time remove editions, logs and memory stories older than 7 days (by `release_at` / `updated`). Expire pending evidence at 7 days from `first_seen`, including when restoring a backup.
 
 ### 10.4 Recovery (FR-BAK-04)
-On build start, each store: valid → use; invalid → `.lkg`; invalid → latest snapshot release asset; Story Memory still missing → rebuild from `archive/editions/*.json`. Every recovery is logged as `warn`.
+On build start, each store: valid → use; invalid → `.lkg`; invalid → latest snapshot release asset; Story Memory still missing → rebuild from original story entries in the edition archives, including any validated withheld editions and skipping weekly recap copies. Every recovery is logged as `warn`.
 
 ---
 
 ## 11. Reader site
 
 ### 11.1 Build output
-`site/dist/` = `index.html`, one hashed JS bundle, one hashed CSS file, fonts, manifest, service worker, `_headers`. Editions and index are copied from the `archive/` store at deploy as `/data/…`.
+`site/dist/` = `index.html`, one hashed JS bundle, one hashed CSS file, fonts, `_headers`. Public editions and the public index are copied from the `archive/` store at deploy as `/data/…`. The manifest and service worker are deferred after launch.
 
 **Relative paths everywhere.** The main host serves the site at the root (`https://<project>.pages.dev/`), but the GitHub Pages mirror serves it under a path (`https://t-rexbytes.github.io/SinceWhen/`). So Vite uses `base: './'`, and every asset, data file, manifest and service-worker URL is relative (`data/index.json`, not `/data/index.json`). An end-to-end test runs the built site under a sub-path to prove it.
 
@@ -626,7 +642,7 @@ Checked in CI with Playwright performance traces on the fixture edition.
 
 The mirror host can't set headers, so `index.html` also carries the CSP as a `<meta>` tag.
 
-### 11.8 Offline (FR-SITE-06)
+### 11.8 Offline (FR-SITE-06, deferred after launch)
 A hand-written service worker caches the app shell on install, and caches each edition and the index when they're fetched. Offline: serve the last cached index and edition, with the offline message (TH §11).
 
 ---
@@ -715,7 +731,7 @@ Each row is one gate on the combined line coverage of its paths. `ci.yml` (§9.5
 uv sync                                   # install pipeline deps (incl. the spaCy model)
 uv run python -m pipeline.local_models download   # once: embedding model into .cache/models/ (network)
 uv run pytest                             # all Python tests (the real-model tests skip without the download)
-uv run python -m pipeline build --edition 2026-12-04-morning --fixtures fixtures/ --dry-run --no-ai
+uv run python -m pipeline build --edition 2026-12-04-daily --fixtures fixtures/ --dry-run --no-ai
 cd site && npm ci && npm run dev          # site with a fixture edition
 npm run test && npm run e2e               # site tests
 cd worker/trigger && npm ci && npm test   # worker tests
@@ -736,7 +752,8 @@ The embedding model is pinned (name and revision) in `config/models.yaml`. Nothi
 | FR-BAR | §7.2, §7.4–7.6 |
 | FR-SEC | §4.6, §7.7, §8 |
 | FR-CNT | §6.2, §7.8–7.9 |
-| FR-CON | §5.2 (A5), §10.3 |
+| FR-CON | §4.7, §5.2 (A4–A5), §10.3 |
+| FR-WK | §4.6–4.7, §10.3, PF §6.9 |
 | FR-AI | §6 |
 | FR-PUB | §9.1–9.2, §11.3 |
 | FR-SITE | §11, `Theme.md` |
