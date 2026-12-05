@@ -103,12 +103,12 @@ class ResponseTooLarge(ProviderUnavailable):
 
 
 class OutputTruncated(ProviderUnavailable):
-    """The reply is empty because generation stopped at the output-token limit (`length` in
-    OpenAI-compatible replies, `MAX_TOKENS` in Gemini): the model spent the whole cap on
-    reasoning or text it never returned. Not repairable, and no retry either: a repeat would
-    be cut the same way, so the router moves to the next slot at once. A non-empty but cut-off
-    reply is an `InvalidOutput` instead (it may still be repaired). `usage` is what the call
-    spent, so the Quota Ledger can count it."""
+    """The reply stopped at the output-token limit (`length` in OpenAI-compatible replies,
+    `MAX_TOKENS` in Gemini), whether or not it has text: the model spent the cap on reasoning or
+    on text that was cut off. Not repairable, and no retry either: a repeat with the same cap
+    would be cut the same way, so the router moves to the next slot at once. This is a rule
+    change from PR #21, which kept a non-empty cut-off reply repairable (FR-AI-01). `usage` is
+    what the call spent, so the Quota Ledger can count it."""
 
     def __init__(
         self, message: str, usage: Usage | None = None, *, status: int | None = None

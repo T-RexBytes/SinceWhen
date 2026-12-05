@@ -68,24 +68,33 @@ providers:
 models:
   # Gemini (AI Studio, per project). No daily token cap is shown, so tpd is null.
   # The names are the ids of the console's model labels; recheck them if a call returns 404.
+  # `request` (optional, sent only when set): `thinking_level` is sent as
+  # generationConfig.thinkingConfig.thinkingLevel (Gemini 3 and later; the lowest level the model
+  # documents, docs/blocks/ai-layer.md). Thinking otherwise runs at the model's default level and
+  # spends the output cap (run 47534346115).
   gemini/flash:
     name: gemini-3.8-flash
     maker: google
     limit_kind: requests
     limits: {rpm: 5, rpd: 20, tpm: 250000, tpd: null}
+    request: {thinking_level: low}   # 3.8 Flash documents low|medium|high (no minimal)
   gemini/flash-lite:
     name: gemini-3.5-flash-lite
     maker: google
     limit_kind: requests
     limits: {rpm: 15, rpd: 500, tpm: 250000, tpd: null}
+    request: {thinking_level: minimal}
   # A separate pool from gemini/flash-lite.
   gemini/flash-lite-2:
     name: gemini-3.1-flash-lite
     maker: google
     limit_kind: requests
     limits: {rpm: 15, rpd: 500, tpm: 250000, tpd: null}
+    request: {thinking_level: minimal}
   # Gemma 4 31B, id confirmed in Google's Gemini API docs (ai.google.dev, Gemma 4 overview).
   # Small tpm (16,000): only for small calls. Thinking is on by default, so keep calls small.
+  # No `request` block: the Gemini docs found do not document a thinking control for Gemma, and
+  # the API refuses thinkingConfig on models that do not support it, so nothing is sent.
   gemini/gemma:
     name: gemma-4-31b-it
     maker: google
@@ -133,20 +142,25 @@ models:
 # small ones (TRD §6.4). The per-edition capacity check (tests/test_capacity.py) proves that
 # every job's expected use fits these chains at the measured limits.
 chains:
-  # Small jobs: gemma's 16,000 tokens a minute fits their 1,500-4,000 token calls.
-  gate_unsure: [groq/gpt-oss-20b, gemini/gemma, groq/qwen, workers_ai/main]
-  group_confirm: [groq/gpt-oss-20b, gemini/gemma, groq/qwen, workers_ai/main]
-  section_tiebreak: [groq/gpt-oss-20b, gemini/gemma, groq/qwen, workers_ai/main]
+  # Small jobs. Groq's qwen is the second slot: gemma answered the small jobs unreliably in the
+  # live smoke run 2 (docs/blocks/ai-layer.md), and gemma's 16,000 tokens a minute only fit
+  # their 1,500-4,000 token calls on paper.
+  gate_unsure: [groq/gpt-oss-20b, groq/qwen, gemini/gemma, workers_ai/main]
+  group_confirm: [groq/gpt-oss-20b, groq/qwen, gemini/gemma, workers_ai/main]
+  section_tiebreak: [groq/gpt-oss-20b, groq/qwen, gemini/gemma, workers_ai/main]
   # Starts on the Gemini pool that writing does not use first; never spends 3.8 Flash.
   extract_facts: [gemini/flash-lite-2, gemini/flash-lite, groq/gpt-oss-120b, openrouter/main]
   new_facts: [groq/gpt-oss-120b, groq/qwen, gemini/gemma, workers_ai/main]
   # 3.8 Flash has about 8 calls per edition, so A7 writes the most important stories first.
   write_story: [gemini/flash, gemini/flash-lite, gemini/flash-lite-2, groq/gpt-oss-120b, openrouter/main]
   # Never the writer's provider or maker (FR-AI-02): the router skips those models. When
-  # 120b's per-minute tokens run out the next pool (qwen) takes over.
-  review_story: [groq/gpt-oss-120b, groq/qwen, workers_ai/main, openrouter/main, gemini/flash-lite-2]
+  # 120b's per-minute tokens run out the next pool (qwen) takes over. Workers AI is not a
+  # reviewer: in smoke run 2 it passed a draft with two planted defects (`pass: true`, no
+  # problems, 6 tokens), so it would be the only independent check for a Groq writer.
+  review_story: [groq/gpt-oss-120b, groq/qwen, gemini/flash-lite-2, openrouter/main]
   # Steward, weekly, Sunday 09:00 IST: after the morning edition and before the Gemini reset,
   # so its calls come out of the pool that Saturday's evening and Sunday's morning editions
   # share. It uses the pools the editions barely touch, and budget.yaml `steward_weekly` is
   # checked against what they leave (tests/test_capacity.py).
-  judge_source: [gemini/gemma, gemini/flash-lite-2, gemini/flash-lite]
+  # gemma is not the first slot: it was unreliable as judge_source slot 1 in smoke run 2.
+  judge_source: [gemini/flash-lite-2, gemini/flash-lite, gemini/gemma]

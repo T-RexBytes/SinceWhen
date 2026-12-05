@@ -285,7 +285,9 @@ def test_unknown_job_is_a_provider_error() -> None:
 def test_excluded_provider_is_skipped() -> None:
     router, fake, _ = build()
     out = router.run("review_story", VARS, exclude_providers={"groq"})
-    assert out.slot == "workers_ai/main"
+    # Both Groq slots are skipped; the next slot in the review chain serves (Workers AI is not a
+    # reviewer, smoke run 2).
+    assert out.slot == "gemini/flash-lite-2"
     assert not fake["groq"].models
 
 
@@ -298,10 +300,11 @@ def test_excluded_maker_is_skipped_on_another_host() -> None:
 
 
 def test_maker_is_excluded_even_on_a_provider_that_is_not() -> None:
-    config = with_models(CONFIG, workers_ai__main={"maker": "openai"})
+    config = with_models(CONFIG, **{"gemini/flash-lite-2": {"maker": "openai"}})
     router, _, _ = build(config=config)
     out = router.run("review_story", VARS, exclude_providers={"groq"}, exclude_makers={"openai"})
-    assert out.slot == "openrouter/main"  # workers_ai/main is now an openai model: skipped
+    # gemini/flash-lite-2 is now an openai model on a non-Groq host: skipped by maker alone.
+    assert out.slot == "openrouter/main"
 
 
 @pytest.mark.parametrize("writer", list(CONFIG.chains.write_story))
@@ -357,7 +360,7 @@ def test_no_independent_reviewer_needs_every_skip_to_be_an_exclusion() -> None:
 def test_exclusions_ignore_case_and_spaces() -> None:
     router, fake, _ = build()
     out = router.run("review_story", VARS, exclude_providers={"  GROQ "})
-    assert out.slot == "workers_ai/main"
+    assert out.slot == "gemini/flash-lite-2"
     assert not fake["groq"].models
     out = router.run("review_story", VARS, exclude_makers={" OpenAI", "Alibaba  "})
     assert out.maker not in {"openai", "alibaba"}
