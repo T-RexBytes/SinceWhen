@@ -1,10 +1,14 @@
 """`python -m pipeline smoke`: runs the stages, writes the reports, sets the exit code.
 
     python -m pipeline smoke --stage {providers,chains,collect,all} --out <dir> [--only <slot>]
+                                    [--openrouter-model <id>:free]
 
 Exit 0 only if every check of every stage that ran passed. Any FAIL, BLOCKED or SKIPPED check
 gives exit 1, and all reports are written either way. Exit 2 is a usage or configuration error
-(nothing is run). Nothing a run writes may hold a secret, prompt, header, account-id URL or
+(nothing is run). `--only` and `--openrouter-model` work only with `--stage providers`; any other
+stage exits 2. `--openrouter-model` changes the model name of `openrouter/main` in this run's
+memory and needs `openrouter/main` among the slots tested.
+Nothing a run writes may hold a secret, prompt, header, account-id URL or
 article text (`pipeline.smoke.report`); the written files are read back and checked.
 """
 
@@ -27,6 +31,7 @@ from pipeline.log import SECRET_NAMES, Logger
 from pipeline.smoke.chains_stage import run_chains_stage
 from pipeline.smoke.collect_stage import CollectDeps, default_deps, run_collect_stage
 from pipeline.smoke.common import SmokeEnv, preflight
+from pipeline.smoke.overrides import OPENROUTER_SLOT, apply_openrouter_model, check_only
 from pipeline.smoke.providers_stage import run_providers_stage
 from pipeline.smoke.report import (
     Check,
@@ -77,6 +82,7 @@ def run_smoke(
     providers: ProviderSet | None = None,
     collect_deps: CollectDeps | None = None,
     fixtures_dir: Path | None = None,
+    override: Mapping[str, str | None] | None = None,
 ) -> SmokeResult:
     """Run `stage` (a stage name or `all`), write its reports under `out`, check the files."""
     clock = clock if clock is not None else SystemClock()
@@ -105,8 +111,16 @@ def run_smoke(
             else build_providers(config.providers, environ, client)
         )
         for name in wanted:
-            reports.append(_run_stage(name, env, provider_set, only, collect_deps))
-            written += write_stage(out, reports[-1], sanitizer)
+            report = _run_stage(name, env, provider_set, only, collect_deps)
+            if override is not None:
+                report.data["override"] = dict(override)
+                report.notes.append(
+                    f"Model override for this run applies to slot {override['slot']}. "
+                    f"Configured ID `{override['configured']}`, "
+                    f"override ID `{override['override']}`."
+                )
+            reports.append(report)
+            written += write_stage(out, report, sanitizer)
     finally:
         if owns_http:
             client.close()
@@ -171,8 +185,14 @@ def add_parser(commands: "argparse._SubParsersAction[argparse.ArgumentParser]") 
         "--only",
         metavar="SLOT",
         default=None,
-        help="test one model slot (for example groq/qwen): the providers stage runs only it, "
-        "the chains stage only the jobs whose chain holds it, the collect stage ignores it",
+        help="test one model slot (for example groq/qwen); works only with --stage providers",
+    )
+    parser.add_argument(
+        "--openrouter-model",
+        metavar="ID",
+        default=None,
+        help="use this free OpenRouter model id (vendor/model:free) for the openrouter/main slot "
+        "in this run only; works only with --stage providers; nothing is written to config/",
     )
 
 
@@ -188,12 +208,35 @@ def check_out_dir(out: Path) -> str | None:
 
 
 def run_cli(args: argparse.Namespace) -> int:
+    only: str | None = args.only
+    if (only is not None or args.openrouter_model is not None) and args.stage != "providers":
+        print(
+            "smoke: --only and --openrouter-model work only with --stage providers", file=sys.stderr
+        )
+        return 2
+    if args.openrouter_model is not None and only not in (None, OPENROUTER_SLOT):
+        print(
+            f"smoke: --openrouter-model needs the slot {OPENROUTER_SLOT}: "
+            "leave --only out or set it to that slot",
+            file=sys.stderr,
+        )
+        return 2
+    if only is not None and (problem := check_only(only)) is not None:
+        print(f"smoke: {problem}", file=sys.stderr)
+        return 2
     try:
         config = load_config()
     except SinceWhenError as exc:
         print(f"smoke: configuration error: {exc}", file=sys.stderr)
         return 2
-    only: str | None = args.only
+    override: dict[str, str | None] | None = None
+    candidate: str | None = args.openrouter_model
+    if candidate is not None:
+        try:
+            config, override = apply_openrouter_model(config, candidate)
+        except ValueError as exc:
+            print(f"smoke: {exc}", file=sys.stderr)
+            return 2
     if only is not None and only not in config.providers.models:
         known = ", ".join(sorted(config.providers.models))
         print(f"smoke: unknown model slot {only!r} (known: {known})", file=sys.stderr)
@@ -212,7 +255,9 @@ def run_cli(args: argparse.Namespace) -> int:
     except OSError as exc:
         print(f"smoke: cannot create {out}: {exc.strerror}", file=sys.stderr)
         return 2
-    result = run_smoke(args.stage, out, config=config, environ=os.environ, only=only)
+    result = run_smoke(
+        args.stage, out, config=config, environ=os.environ, only=only, override=override
+    )
     sanitizer = make_sanitizer(config, os.environ)
     summary = (out / "summary.md").read_text(encoding="utf-8")
     print(sanitizer.text_block(summary))
