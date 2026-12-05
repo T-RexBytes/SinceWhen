@@ -30,9 +30,10 @@ result = ctx.ai.run(job="write_story", vars={...}, deadline=ctx.step_deadline, e
 - **One attempt per `complete()`** (`pipeline/ai/base.py`): no retries, backoff or pacing (router, T-M2-03). Clients take an injected `httpx.Client` and their secrets at construction; `pipeline/ai/providers/__init__.py` `build_providers(config, env, http)` builds them and returns a `ProviderSet` (`providers`, `unavailable` with the missing variable NAME, `get(name)` raising `ProviderNotConfigured`).
 - **Results:** `ProviderResult(output, raw_text, usage, provider, model)`; `Usage(input_tokens, output_tokens, latency_ms, rate_limit_headers)` keeps only lower-cased `retry-after` and `x-ratelimit-*` headers.
 - **Errors** (all `ProviderError`): `RateLimited(retry_after)` for 429, `ProviderUnavailable` for 5xx or a connection failure, `ProviderTimeout`, `ProviderRequestError` for other 4xx (not retryable), `InvalidOutput(message, raw_text, usage)` for a bad envelope, bad JSON or a schema failure (message holds field paths only, never reply values), and `OutputTruncated(message, usage)` (a `ProviderUnavailable` subclass, see below). Every error has `status`: the HTTP status of the reply that caused it (for an OpenRouter error inside a 200 reply, that error's code), `null` for a timeout or connection failure. Messages never carry keys, auth headers, URLs or prompts.
-- **OutputTruncated:** an EMPTY reply whose generation stopped at the output-token limit (`finish_reason == "length"` in OpenAI-compatible replies, `finishReason == "MAX_TOKENS"` in Gemini). Reasoning models spend the cap on reasoning and return no text, so a repeat would be cut the same way: the router moves to the next slot at once, with no repair call and no retry. The call's usage is still counted. A non-empty but cut-off reply stays `InvalidOutput` and is repaired as before.
+- **OutputTruncated:** any reply whose generation stopped at the output-token limit, empty or not (`finish_reason == "length"` in OpenAI-compatible replies, `finishReason == "MAX_TOKENS"` in Gemini). A repair call uses the same cap, so it would be cut the same way: the router moves to the next slot at once, with no repair call and no retry. The call's usage is still counted. This is a rule change from PR #21, which kept a non-empty cut-off reply repairable; that reply is now `OutputTruncated`, and only a reply that finished and did not parse or validate is `InvalidOutput` and repaired (FR-AI-01). Smoke run 2: `gemini-3.8-flash` used 1,392 of 1,400 output tokens on thinking, and the repair call then hit the 60 s cap.
 - **Total wall-time cap:** `timeout_s` (default 60) is the total time of one call, connect, send and the whole streamed reply. httpx's own timeouts are per phase, so `post_json` also checks the clock when the reply headers arrive and after every body chunk, and raises `ProviderTimeout` once the budget is spent. The clock is injectable for tests. A connect or send that stalls is bounded by httpx's per-phase timeout of the same length, so the total can pass the budget by at most one such phase before the check fires.
-- **Request options** (`request` on a model in `providers.yaml`, validated at load, sent only when set): `reasoning_effort: low|medium|high` for Groq's gpt-oss models (top-level field; Groq docs, "Reasoning") and `reasoning: {effort: low|medium|high, exclude: bool}` for OpenRouter (top-level object; OpenRouter docs, "Reasoning tokens"; `exclude` is honoured on chat completions). The shipped values are `reasoning_effort: low` for `groq/gpt-oss-120b` and `groq/gpt-oss-20b`, and `reasoning: {effort: low, exclude: true}` for `openrouter/main`. Config refuses any other key, and a field on the wrong provider. `parse_model_reply` strips an optional json fence, parses and validates; the repair attempt is T-M2-02.
+- **Request options** (`request` on a model in `providers.yaml`, validated at load, sent only when set): `reasoning_effort: low|medium|high` for Groq's gpt-oss models (top-level field; Groq docs, "Reasoning") and `reasoning: {effort: low|medium|high, exclude: bool}` for OpenRouter (top-level object; OpenRouter docs, "Reasoning tokens"; `exclude` is honoured on chat completions). The shipped values are `reasoning_effort: low` for `groq/gpt-oss-120b` and `groq/gpt-oss-20b`, and `reasoning: {effort: low, exclude: true}` for `openrouter/main`. `thinking_level: minimal|low|medium|high` for Gemini 3 and later models (below). Config refuses any other key, and a field on the wrong provider. `parse_model_reply` strips an optional json fence, parses and validates; the repair attempt is T-M2-02.
+- **Gemini thinking level:** sent as `generationConfig.thinkingConfig.thinkingLevel` (the REST enum is `MINIMAL`, `LOW`, `MEDIUM`, `HIGH`; the client upper-cases the config value), where the Gemini API reference puts it (`GenerationConfig.thinkingConfig`, [GenerateContent reference](https://aistudio.google.com/api-reference/generate-content); the `ai.google.dev` URLs redirect there). The field is for Gemini 3 and later; the API refuses it on earlier models. The shipped values are the lowest level each model documents ([Thinking guide](https://aistudio.google.com/docs/thinking), per-model level table): `gemini/flash` (3.8 Flash) `low`, since 3.8 Flash documents `low|medium|high` only; `gemini/flash-lite` (3.5 Flash-Lite) and `gemini/flash-lite-2` (3.1 Flash-Lite) `minimal`. The thinking-budget field (`thinkingBudget`) is for older models and is not used. **Gemma: not sent.** No Gemma thinking control was found in the Google docs we could read, and the API errors on `thinkingConfig` for models that do not support it, so `gemini/gemma` has no `request` block. The per-model levels came from the thinking guide's table; recheck them at setup. Smoke run 2: `gemini/flash` spent 1,392 of its 1,400 output tokens on thinking, and `gemini/flash-lite-2` spent about 150 tokens thinking on `extract_facts`.
 - **Config:** each provider has `timeout_s` (default 60, TRD §6.4) and `max_response_bytes` (default 1,000,000; replies are untrusted, TRD §12).
 - **Gemini** uses the native `models/{model}:generateContent` (config `base_url` is the native `.../v1beta`; Workers AI likewise uses its native `.../accounts/{CF_ACCOUNT_ID}/ai`, the account id filled from the secret); the key is in `x-goog-api-key`, never the URL. Model ids starting with `gemma` get the system text folded into the user turn and no JSON mime type, because Gemma on the Gemini API has not always accepted `systemInstruction` or JSON mode; this was not verified for Gemma 4 against Google's docs, so recheck at setup and drop the fold if Gemma 4 accepts both.
 - **Groq** uses `providers/_openai_compat.py` (`OpenAICompatClient`; OpenRouter, T-M2-14, is a thin subclass: it refuses any model id not ending in `:free` before any request, maps a 200 reply carrying `{"error": {"code"}}` (top level or in the first choice) like the same HTTP status, and sends no optional attribution headers).
@@ -59,7 +60,7 @@ result = ctx.ai.run(job="write_story", vars={...}, deadline=ctx.step_deadline, e
 | 5xx, connection failure, timeout | retry after 1 s, then after 4 s; then next slot |
 | request error (4xx), not configured, reply too large | next slot, no retry |
 | invalid output | one repair call (T-M2-02); still invalid: next slot |
-| `OutputTruncated` (empty reply at the output limit) | no repair, no retry: next slot at once |
+| `OutputTruncated` (any reply cut off by the length limit) | no repair, no retry: next slot at once |
 | any wait that would reach the step deadline (or, with no deadline, pass the 30 s / 60 s caps) | no wait: next slot |
 
 - **Exhaustion:** nothing left raises `DeadlineReached` if the step deadline cut anything short, else `ProviderError` if a call failed, else `NoIndependentReviewer` (a `QuotaExhausted` subclass in `pipeline/errors.py`) if at least one slot was skipped for a provider or maker exclusion and every skip was an exclusion (A8 logs "no independent reviewer" separately from a quota shortage), else `QuotaExhausted` (every slot was skipped: model not chosen, no key, quota, or a mix with exclusions). The message lists `slot: reason` for each slot, never keys, replies or prompt text. A step deadline already passed raises `DeadlineReached` before any call.
@@ -82,11 +83,13 @@ Exact models, makers and limits are set in `config/providers.yaml` at setup (the
 | Few, large calls | `extract_facts` | request-limited (Gemini) | flash-lite-2 → flash-lite → groq/gpt-oss-120b → openrouter |
 | | `write_story` | request-limited (Gemini) | flash → flash-lite → flash-lite-2 → groq/gpt-oss-120b → openrouter |
 | Many small calls | `new_facts` | token-limited (Groq) | gpt-oss-120b → qwen → gemma → Workers AI |
-| | `review_story` | token-limited (Groq) | gpt-oss-120b → qwen → Workers AI → openrouter → gemini/flash-lite-2 |
-| | `group_confirm`, `gate_unsure`, `section_tiebreak` | token-limited (Groq) | gpt-oss-20b → gemma → qwen → Workers AI |
-| Weekly | `judge_source` | Gemini pools the editions barely touch | gemma → flash-lite-2 → flash-lite |
+| | `review_story` | token-limited (Groq) | gpt-oss-120b → qwen → gemini/flash-lite-2 → openrouter |
+| | `group_confirm`, `gate_unsure`, `section_tiebreak` | token-limited (Groq) | gpt-oss-20b → qwen → gemma → Workers AI |
+| Weekly | `judge_source` | Gemini pools the editions barely touch | flash-lite-2 → flash-lite → gemma |
 
-The reviewer must be a **different company** from the writer (FR-AI-02): `review_story` is called with the writer's provider and the writer's maker excluded. Config validation checks that every model in the `write_story` chain has at least one independent model in the `review_story` chain. Every chain falls back down the quality ladder when its pools are exhausted.
+The reviewer must be a **different company** from the writer (FR-AI-02): `review_story` is called with the writer's provider and the writer's maker excluded. Config validation checks that every model in the `write_story` chain has at least one independent model in the `review_story` chain; the current chain passes for all five writers: a Google writer can be reviewed by gpt-oss-120b, qwen or openrouter; `groq/gpt-oss-120b` by flash-lite-2 or openrouter; `openrouter/main` by gpt-oss-120b, qwen or flash-lite-2. Every chain falls back down the quality ladder when its pools are exhausted.
+
+**Why Workers AI is not a reviewer.** Smoke run 2: Workers AI `review_story` returned `pass: true, problems: []` (6 tokens) on a fixture with two planted defects. It was also the only independent reviewer for an OpenAI-maker writer on Groq (the Groq provider, and so qwen, is excluded), so that writer got a rubber stamp. Workers AI stays in the small-job chains (`gate_unsure`, `group_confirm`, `section_tiebreak`, `new_facts`), where it returned `{"items": []}` for two inputs in that run; that is a weaker signal than a review and is not used to pass a draft. Gemma is slot 3 of the small-job chains and is not used as `judge_source` slot 1, because it was unreliable there in the same run.
 
 ## Routing at measured limits
 Limits measured by the owner on 2026-12-05 (RUNBOOK §3). Request-limited pools (Gemini) take few, large calls; token-limited pools (Groq) take many small ones.
@@ -106,20 +109,20 @@ Where each job goes and what it needs (worst case, `budget.yaml`; rewrites count
 | Job | Needs (calls / tokens) | Placed on | Minutes at chain rpm / tpm vs step budget |
 |---|---|---|---|
 | `write_story` (+ rewrites) | 46 / 170k | flash 8, flash-lite 38 | 0.5 / 0.2 vs 18 (A7) |
-| `review_story` | 34 / 68k | gpt-oss-120b 34 (qwen takes over at the 8k-per-minute limit) | 0.1 / 4.2 vs 10 (A8) |
+| `review_story` | 34 / 68k | gpt-oss-120b 34 (qwen takes over at the 8k-per-minute limit) | 0.4 / 4.3 vs 10 (A8) |
 | `extract_facts` | 32 / 96k | flash-lite-2 32 | 0.4 / 0.2 vs 18 (A4) |
 | `new_facts` | 6 / 9k | gpt-oss-120b 6 | 0.0 / 0.3 vs 4 (A5) |
 | `group_confirm` | 24 / 18k | gpt-oss-20b 24 | 0.1 / 0.6 vs 4 (A3) |
 | `gate_unsure` | 4 / 16k | gpt-oss-20b 4 | 0.0 / 0.5 vs 3 (A2) |
 | `section_tiebreak` | 2 / 3k | gpt-oss-20b 2 | 0.0 / 0.1 vs 1 (A6) |
-| `judge_source` (weekly) | 40 / 60k (`steward_weekly`) | gemma 40 | no step budget |
+| `judge_source` (weekly) | 40 / 60k (`steward_weekly`) | flash-lite-2 40 | no step budget |
 
 Principles:
 - **Rank order writing (requirement).** Flash has only about 8 calls an edition, so A7 writes in importance order (Trending, then each section by rank, then Forming) and the first stories get Flash.
 - **Extraction starts on the pool writing does not use** (flash-lite-2); 3.8 Flash is never spent on extraction.
 - **Reviews spread over two 8k-per-minute pools** (gpt-oss-120b, then qwen) so they fit A8's time budget. The router skips the writer's provider and maker; the capacity check assumes the worst case, a Google writer, so no Gemini model counts for reviews.
 - **Gemma (16k tokens a minute) only takes small calls** (1,500 to 4,000 tokens each) and the weekly Steward.
-- **The Steward runs after the morning edition on the pool Saturday's evening and Sunday's morning editions shared.** It uses gemma first, which editions barely touch. The capacity check places it on what two full editions leave of each pool.
+- **The Steward runs after the morning edition on the pool Saturday's evening and Sunday's morning editions shared.** It uses flash-lite-2 first, which editions barely touch. The capacity check places it on what two full editions leave of each pool.
 - The check places jobs in priority order against one shared remaining pool per model, so a pool several jobs use is counted once. Per-minute pacing sums rpm and tpm over the chain; a missing limit adds nothing.
 
 ## Call path
@@ -142,6 +145,8 @@ Principles:
 
 ## Config
 `providers.yaml`: providers (`resets_at`, `edition_share`), models (`maker`, `limit_kind`, `rpm`/`rpd`/`tpm`/`tpd`/`npd`), chains per job. `budget.yaml`: per-job estimates, edition caps (150 calls / 380k tokens; 90 / 250k with all batching switches on; the per-job estimates total 148 calls, checked against the caps at load), `max_facts_per_story`, `near_duplicate_paragraphs`, `batching` switches.
+
+Config validation checks `request.thinking_level` against the documented levels for the named Gemini model. Gemini 3.8 Flash accepts `low`, `medium` and `high`. Gemini 3.5 Flash-Lite and 3.1 Flash-Lite also accept `minimal`.
 
 ## Tests
 - Each failure type → correct fallback order

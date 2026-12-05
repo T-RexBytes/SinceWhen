@@ -96,17 +96,14 @@ class OpenAICompatClient:
     def _content(self, envelope: object, usage: Usage, status: int) -> str:
         try:
             choice = envelope["choices"][0]  # type: ignore[index]
+            # A length-limited reply may omit the content. The router skips repair (FR-AI-01).
+            if isinstance(choice, dict) and choice.get("finish_reason") == "length":
+                raise OutputTruncated(f"{self.name}: output limit reached", usage, status=status)
             content = choice["message"]["content"]
         except (KeyError, IndexError, TypeError):
             raise InvalidOutput(
                 f"{self.name}: malformed reply envelope", "", usage, status=status
             ) from None
         if not isinstance(content, str) or not content.strip():
-            # `length`: the output limit ran out before any text (reasoning models do this).
-            # Repeating the call would be cut the same way, so it is not repairable.
-            if isinstance(choice, dict) and choice.get("finish_reason") == "length":
-                raise OutputTruncated(
-                    f"{self.name}: output limit reached with no text", usage, status=status
-                )
             raise InvalidOutput(f"{self.name}: reply has no text", "", usage, status=status)
         return content
