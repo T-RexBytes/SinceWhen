@@ -12,22 +12,22 @@
 Build one finished, self-contained, validated edition.
 
 ## Input → output
-- In: approved stories, layout (A6), run stats, quality level and edition archives on Sunday
+- In: `run(ctx, AssemblyInput)` takes approved stories, the A6 `Layout` (ordered story IDs), Run Log counters and unreachable sections, quality level, evidence item IDs from upstream, and edition archives on Sunday.
 - Out: `Edition` (TRD §4.6) → `editions/<key>.json` (staged by the Publisher)
 
 ## Steps
 1. Re-apply the layout to approved stories only (dropped stories simply disappear; **no back-filling** from over-cap stories, which keeps the run deterministic).
 2. Fill `key`, `kind`, `date` (IST), `release_at` (8:00:00 `+05:30` on the IST date), `built_at`, `quality_level`.
-3. Fill `stats` from the Run Log counters.
+3. Fill `stats` from the Run Log counters and count the stories that actually appear in Print and Forming.
 4. Sections with zero stories stay in the map as empty lists; the site shows the empty-section line. If the Run Log shows every evidence source for that section unreachable, set `sections_unreachable: [SectionId]` (rendered the same way, FR-SEC-06).
-5. Keep the file small (≤ 120 KB gzip, TRD §11.6): stories carry exactly the TRD §4.4 fields (including `item_ids` and `rank_score`, which Story Memory needs when it is rebuilt from editions, TRD §10.4); working data such as article text, paragraphs, embeddings and candidates is not part of `Story` and never enters the edition.
+5. Keep the file small (≤ 120,000 bytes gzipped, TRD §11.6). Measure the JSON with the archive writer's formatting. Stories carry the TRD §4.4 fields, including `item_ids` and `rank_score` for rebuilding Story Memory (TRD §10.4).
 6. **Validate:** schema (`Edition` in `pipeline/schemas/`, which checks no duplicate story IDs, section order, caps, headline + 3 bullets + `written_by` on every story, and the rules in TRD §4.6); caps from `sections.yaml`; every source is evidence. Fail → `ValidationError` (the Orchestrator retries once).
 
 ## Sunday
 Use `weekly` for Sunday's only edition and `daily` on other days. Sunday's layout is **Today**, **The week**, **Still forming** (up to 5 unconfirmed cards). For `week`, read the 7 IST dates ending Sunday. Take the latest approved print version per story ID, rank the important stories by archived score, and copy each with its timeline. Skip any story already in Today and skip prior recap copies. Read only approved stories from validated snapshots, including withheld snapshots. Keep the edition within the existing size budget and each story ID in one part. The week step makes zero AI calls.
 
 ## Logging
-`assemble.end {printed, forming, size_bytes}`.
+`assemble.end {printed, forming, size_bytes}` records the gzipped size in bytes.
 
 ## Tests
 - Fixture layouts → valid edition
