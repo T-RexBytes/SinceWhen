@@ -1,0 +1,484 @@
+{
+  "about": "A4 Verifier fixtures (T-M1-14, FR-BAR-01/02/03/04/05/06/07/08, FR-SRC-09). All text is tiny and synthetic, never real article text. Items: source = a source ID in config/seed_sources.yaml (sets role, owner group, tier, paywall and outlet name); minutes after 06:00 UTC; republished_of = another item's name; excerpt = the feed text; page = body paragraphs of the article page the fetcher returns (null = 404; a string = served as is with status 200 unless status is given); robots = the robots.txt of that source's host. bar_cases give the bar A4 must decide (with the AI off, and identically with it on). fact_cases give the facts an extractor proposes (stated_by quotes by item name) and the labelled facts that must come out: label with claimed_by, source_items, value, unit and values, or \"discarded\".",
+  "bar_cases": [
+    {
+      "name": "found in 1 place",
+      "tags": ["one_place"],
+      "items": [{"name": "r1", "source": "reuters", "minutes": 0}],
+      "expect": {"places_found": 1, "independent_count": 1, "verified": true, "bar": "forming"}
+    },
+    {
+      "name": "2 discovery places, no evidence",
+      "tags": ["no_evidence"],
+      "items": [
+        {"name": "hn1", "source": "hn", "minutes": 0},
+        {"name": "rl1", "source": "r-localllama", "minutes": 10}
+      ],
+      "expect": {"places_found": 2, "independent_count": 0, "verified": false, "bar": "forming"}
+    },
+    {
+      "name": "2 outlets of one owner, no other place",
+      "tags": ["same_owner"],
+      "items": [
+        {"name": "ars1", "source": "arstechnica", "minutes": 0},
+        {"name": "wired1", "source": "wired", "minutes": 20}
+      ],
+      "expect": {"places_found": 1, "independent_count": 1, "verified": true, "bar": "forming"}
+    },
+    {
+      "name": "wire story and 3 republished copies, nothing else",
+      "tags": ["wire_copy"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0},
+        {"name": "bbc1", "source": "bbc", "minutes": 10, "republished_of": "r1"},
+        {"name": "gu1", "source": "guardian", "minutes": 12, "republished_of": "r1"},
+        {"name": "dw1", "source": "dw", "minutes": 14, "republished_of": "r1"}
+      ],
+      "expect": {"places_found": 1, "independent_count": 1, "verified": true, "bar": "forming"}
+    },
+    {
+      "name": "an evidence item crediting a wire, with nothing else",
+      "tags": ["wire_copy"],
+      "items": [{"name": "bbc1", "source": "bbc", "minutes": 0, "headline": "Lantern launched (Reuters)"}],
+      "expect": {"places_found": 1, "independent_count": 1, "verified": true, "bar": "forming"}
+    },
+    {
+      "name": "1 discovery + 1 evidence, different owners",
+      "tags": ["print"],
+      "items": [
+        {"name": "hn1", "source": "hn", "minutes": 0},
+        {"name": "bbc1", "source": "bbc", "minutes": 30}
+      ],
+      "expect": {"places_found": 2, "independent_count": 1, "verified": true, "bar": "print"}
+    },
+    {
+      "name": "2 independent evidence outlets",
+      "tags": ["print"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0},
+        {"name": "bbc1", "source": "bbc", "minutes": 30}
+      ],
+      "expect": {"places_found": 2, "independent_count": 2, "verified": true, "bar": "print"}
+    },
+    {
+      "name": "an evidence copy of a discovery item adds no evidence",
+      "tags": ["discovery_copy"],
+      "items": [
+        {"name": "hn1", "source": "hn", "minutes": 0},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "republished_of": "hn1"}
+      ],
+      "expect": {"places_found": 1, "independent_count": 0, "verified": false, "bar": "forming"}
+    },
+    {
+      "name": "a paywalled evidence outlet counts as found and verified",
+      "tags": ["paywalled", "print"],
+      "items": [
+        {"name": "hn1", "source": "hn", "minutes": 0},
+        {"name": "ft1", "source": "ft", "minutes": 30}
+      ],
+      "expect": {"places_found": 2, "independent_count": 1, "verified": true, "bar": "print"}
+    },
+    {
+      "name": "a dropped item never counts",
+      "tags": ["dropped"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "kept": false}
+      ],
+      "expect": {"places_found": 1, "independent_count": 1, "verified": true, "bar": "forming"}
+    }
+  ],
+  "fact_cases": [
+    {
+      "name": "same figure in 2 independent evidence sources",
+      "tags": ["confirmed"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern launched.", "page": ["Northwind Labs released Lantern on Monday.", "The model has 40 billion parameters."]},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "excerpt": "Lantern launched.", "page": ["Lantern, from Northwind Labs, is out.", "It has 40 billion parameters, say engineers."]}
+      ],
+      "facts": [
+        {
+          "text": "Northwind Labs released Lantern with 40 billion parameters",
+          "entities": ["Northwind Labs", "Lantern"],
+          "number": "40 billion parameters",
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "r1", "quote": "Northwind Labs released Lantern on Monday. The model has 40 billion parameters."},
+            {"item": "bbc1", "quote": "Lantern, from Northwind Labs, is out. It has 40 billion parameters"}
+          ]
+        }
+      ],
+      "expect": [{"label": "confirmed", "claimed_by": null, "source_items": ["r1", "bbc1"], "value": 40000000000.0, "unit": "parameters", "values": []}]
+    },
+    {
+      "name": "an invented name in the fact text is discarded",
+      "tags": ["hallucinated"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern launched.", "page": ["Northwind Labs released Lantern on Monday.", "The model has 40 billion parameters."]},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "excerpt": "Lantern launched.", "page": ["Lantern, from Northwind Labs, is out.", "It has 40 billion parameters, say engineers."]}
+      ],
+      "facts": [
+        {
+          "text": "Northwind Labs released Lantern with 40 billion parameters after buying Globex",
+          "entities": ["Northwind Labs", "Lantern"],
+          "number": "40 billion parameters",
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "r1", "quote": "Northwind Labs released Lantern on Monday. The model has 40 billion parameters."},
+            {"item": "bbc1", "quote": "Lantern, from Northwind Labs, is out. It has 40 billion parameters"}
+          ]
+        }
+      ],
+      "expect": ["discarded"]
+    },
+    {
+      "name": "an invented number in the fact text is discarded",
+      "tags": ["hallucinated"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern launched.", "page": ["Northwind Labs released Lantern on Monday.", "The model has 40 billion parameters."]},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "excerpt": "Lantern launched.", "page": ["Lantern, from Northwind Labs, is out.", "It has 40 billion parameters, say engineers."]}
+      ],
+      "facts": [
+        {
+          "text": "Northwind Labs released Lantern with 40 billion parameters after paying 2 billion dollars",
+          "entities": ["Northwind Labs", "Lantern"],
+          "number": "40 billion parameters",
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "r1", "quote": "Northwind Labs released Lantern on Monday. The model has 40 billion parameters."},
+            {"item": "bbc1", "quote": "Lantern, from Northwind Labs, is out. It has 40 billion parameters"}
+          ]
+        }
+      ],
+      "expect": ["discarded"]
+    },
+    {
+      "name": "a name in a non-stating quote does not support the fact",
+      "tags": ["hallucinated"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern added 40 users. Globex denied involvement."},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "excerpt": "Lantern added 40 users."}
+      ],
+      "facts": [
+        {
+          "text": "Lantern and Globex added 40 users",
+          "entities": ["Lantern"],
+          "number": "40 users",
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "r1", "quote": "Lantern added 40 users."},
+            {"item": "r1", "quote": "Globex denied involvement."},
+            {"item": "bbc1", "quote": "Lantern added 40 users."}
+          ]
+        }
+      ],
+      "expect": ["discarded"]
+    },
+    {
+      "name": "number words require a stating quote",
+      "tags": ["hallucinated", "claim"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern added users. Lantern added two million users."},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "excerpt": "Lantern added three million users."}
+      ],
+      "facts": [
+        {
+          "text": "Lantern added two million users",
+          "entities": ["Lantern"],
+          "number": null,
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "r1", "quote": "Lantern added users."},
+            {"item": "bbc1", "quote": "Lantern added three million users."}
+          ]
+        },
+        {
+          "text": "Lantern added two million users",
+          "entities": ["Lantern"],
+          "number": "two million users",
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "r1", "quote": "Lantern added two million users."},
+            {"item": "bbc1", "quote": "Lantern added three million users."}
+          ]
+        }
+      ],
+      "expect": ["discarded", {"label": "claim", "claimed_by": "Reuters", "source_items": ["r1"], "value": null, "unit": null, "values": []}]
+    },
+    {
+      "name": "each credited quote supports every name in the fact",
+      "tags": ["claim", "hallucinated"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern added 40 users in France."},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "excerpt": "Lantern added 40 users in Germany."}
+      ],
+      "facts": [
+        {
+          "text": "Lantern added 40 users in France",
+          "entities": ["Lantern"],
+          "number": "40 users",
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "r1", "quote": "Lantern added 40 users in France."},
+            {"item": "bbc1", "quote": "Lantern added 40 users in Germany."}
+          ]
+        }
+      ],
+      "expect": [{"label": "claim", "claimed_by": "Reuters", "source_items": ["r1"], "value": 40.0, "unit": "users", "values": []}]
+    },
+    {
+      "name": "a fact in 1 evidence source is a claim",
+      "tags": ["claim"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern launched.", "page": ["Northwind Labs released Lantern on Monday."]},
+        {"name": "hn1", "source": "hn", "minutes": 10, "excerpt": "Lantern thread.", "page": ["Someone says Northwind Labs released Lantern on Monday."]}
+      ],
+      "facts": [
+        {
+          "text": "Northwind Labs released Lantern on Monday",
+          "entities": ["Northwind Labs", "Lantern"],
+          "number": null,
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "r1", "quote": "Northwind Labs released Lantern on Monday."},
+            {"item": "hn1", "quote": "Someone says Northwind Labs released Lantern on Monday."}
+          ]
+        }
+      ],
+      "expect": [{"label": "claim", "claimed_by": "Reuters", "source_items": ["r1"], "value": null, "unit": null, "values": []}]
+    },
+    {
+      "name": "different numbers in 2 independent sources",
+      "tags": ["figures_differ"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern launched.", "page": ["Northwind Labs says Lantern has 40 billion parameters."]},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "excerpt": "Lantern launched.", "page": ["Northwind Labs says Lantern has 45 billion parameters."]}
+      ],
+      "facts": [
+        {
+          "text": "Lantern from Northwind Labs has 40 billion parameters",
+          "entities": ["Northwind Labs", "Lantern"],
+          "number": "40 billion parameters",
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "r1", "quote": "Northwind Labs says Lantern has 40 billion parameters."},
+            {"item": "bbc1", "quote": "Northwind Labs says Lantern has 45 billion parameters."}
+          ]
+        }
+      ],
+      "expect": [{"label": "figures_differ", "claimed_by": null, "source_items": ["r1", "bbc1"], "value": null, "unit": "parameters", "values": [{"item": "r1", "value": 40000000000.0, "unit": "parameters"}, {"item": "bbc1", "value": 45000000000.0, "unit": "parameters"}]}]
+    },
+    {
+      "name": "AI-invented fact with no matching quote",
+      "tags": ["hallucinated"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern launched.", "page": ["Northwind Labs released Lantern on Monday."]},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "excerpt": "Lantern launched.", "page": ["Lantern is out from Northwind Labs."]}
+      ],
+      "facts": [
+        {
+          "text": "Northwind Labs sold Lantern to Contoso for 2 billion dollars",
+          "entities": ["Northwind Labs", "Lantern"],
+          "number": "2 billion dollars",
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "r1", "quote": "Northwind Labs sold Lantern to Contoso for 2 billion dollars."},
+            {"item": "bbc1", "quote": "Contoso bought Lantern."}
+          ]
+        }
+      ],
+      "expect": ["discarded"]
+    },
+    {
+      "name": "a quote with a changed figure is discarded",
+      "tags": ["hallucinated"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern launched.", "page": ["Lantern has 140 billion parameters."]},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "excerpt": "Lantern launched.", "page": ["Lantern is out."]}
+      ],
+      "facts": [
+        {
+          "text": "Lantern has 40 billion parameters",
+          "entities": ["Lantern"],
+          "number": "40 billion parameters",
+          "attributed_to": null,
+          "stated_by": [{"item": "r1", "quote": "Lantern has 40 billion parameters."}]
+        }
+      ],
+      "expect": ["discarded"]
+    },
+    {
+      "name": "a quote that is in another source's text only",
+      "tags": ["hallucinated"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern launched.", "page": ["Northwind Labs released Lantern on Monday."]},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "excerpt": "Lantern launched.", "page": ["Lantern is out."]}
+      ],
+      "facts": [
+        {
+          "text": "Northwind Labs released Lantern on Monday",
+          "entities": ["Northwind Labs", "Lantern"],
+          "number": null,
+          "attributed_to": null,
+          "stated_by": [{"item": "bbc1", "quote": "Northwind Labs released Lantern on Monday."}]
+        }
+      ],
+      "expect": ["discarded"]
+    },
+    {
+      "name": "a quote credited to a discovery item is never used",
+      "tags": ["discovery_only"],
+      "items": [
+        {"name": "hn1", "source": "hn", "minutes": 0, "excerpt": "Lantern thread.", "page": ["Northwind Labs released Lantern on Monday."]},
+        {"name": "r1", "source": "reuters", "minutes": 30, "excerpt": "Lantern launched.", "page": ["Lantern is out."]}
+      ],
+      "facts": [
+        {
+          "text": "Northwind Labs released Lantern on Monday",
+          "entities": ["Northwind Labs", "Lantern"],
+          "number": null,
+          "attributed_to": null,
+          "stated_by": [{"item": "hn1", "quote": "Northwind Labs released Lantern on Monday."}]
+        }
+      ],
+      "expect": ["discarded"],
+      "not_fetched": ["hn1"]
+    },
+    {
+      "name": "a statement from only one side stays a claim however many outlets repeat it",
+      "tags": ["attributed", "claim"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern launched.", "page": ["Northwind Labs said Lantern has 40 billion parameters."]},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "excerpt": "Lantern launched.", "page": ["Northwind Labs said Lantern has 40 billion parameters."]}
+      ],
+      "facts": [
+        {
+          "text": "Lantern has 40 billion parameters, Northwind Labs said",
+          "entities": ["Northwind Labs", "Lantern"],
+          "number": "40 billion parameters",
+          "attributed_to": "Northwind Labs",
+          "stated_by": [
+            {"item": "r1", "quote": "Northwind Labs said Lantern has 40 billion parameters."},
+            {"item": "bbc1", "quote": "Northwind Labs said Lantern has 40 billion parameters."}
+          ]
+        }
+      ],
+      "expect": [{"label": "claim", "claimed_by": "Northwind Labs", "source_items": ["r1", "bbc1"], "value": 40000000000.0, "unit": "parameters", "values": []}]
+    },
+    {
+      "name": "two outlets of one owner: one source is read, the tier 1 one (a paywalled one reads its excerpt)",
+      "tags": ["same_owner", "paywalled"],
+      "items": [
+        {"name": "hindustan1", "source": "hindustantimes", "minutes": 0, "excerpt": "Lantern launched.", "page": ["Northwind Labs released Lantern on Monday."]},
+        {"name": "mint1", "source": "mint", "minutes": 20, "excerpt": "Northwind Labs released Lantern on Monday.", "page": ["Northwind Labs released Lantern on Monday."]},
+        {"name": "hn1", "source": "hn", "minutes": 40, "excerpt": "Lantern thread.", "page": null}
+      ],
+      "facts": [
+        {
+          "text": "Northwind Labs released Lantern on Monday",
+          "entities": ["Northwind Labs", "Lantern"],
+          "number": null,
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "hindustan1", "quote": "Northwind Labs released Lantern on Monday."},
+            {"item": "mint1", "quote": "Northwind Labs released Lantern on Monday."}
+          ]
+        }
+      ],
+      "expect": [{"label": "claim", "claimed_by": "Mint", "source_items": ["mint1"], "value": null, "unit": null, "values": []}],
+      "not_fetched": ["hindustan1", "mint1"],
+      "origins": {"mint1": "excerpt"}
+    },
+    {
+      "name": "a wire copy and its original are one source: only the original is read",
+      "tags": ["wire_copy"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern launched.", "page": ["Northwind Labs released Lantern on Monday."]},
+        {"name": "bbc1", "source": "bbc", "minutes": 20, "republished_of": "r1", "excerpt": "Lantern launched.", "page": ["Northwind Labs released Lantern on Monday."]},
+        {"name": "hn1", "source": "hn", "minutes": 40, "excerpt": "Lantern thread.", "page": null}
+      ],
+      "facts": [
+        {
+          "text": "Northwind Labs released Lantern on Monday",
+          "entities": ["Northwind Labs", "Lantern"],
+          "number": null,
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "r1", "quote": "Northwind Labs released Lantern on Monday."},
+            {"item": "bbc1", "quote": "Northwind Labs released Lantern on Monday."}
+          ]
+        }
+      ],
+      "expect": [{"label": "claim", "claimed_by": "Reuters", "source_items": ["r1"], "value": null, "unit": null, "values": []}],
+      "not_fetched": ["bbc1"],
+      "origins": {"r1": "article"}
+    },
+    {
+      "name": "a fact only behind a paywall is not confirmed from it",
+      "tags": ["paywalled"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern launched.", "page": ["Northwind Labs released Lantern on Monday."]},
+        {"name": "ft1", "source": "ft", "minutes": 30, "excerpt": "Lantern launched. Subscribe to read more.", "page": ["Northwind Labs released Lantern on Monday."]}
+      ],
+      "facts": [
+        {
+          "text": "Northwind Labs released Lantern on Monday",
+          "entities": ["Northwind Labs", "Lantern"],
+          "number": null,
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "r1", "quote": "Northwind Labs released Lantern on Monday."},
+            {"item": "ft1", "quote": "Northwind Labs released Lantern on Monday."}
+          ]
+        }
+      ],
+      "expect": [{"label": "claim", "claimed_by": "Reuters", "source_items": ["r1"], "value": null, "unit": null, "values": []}],
+      "not_fetched": ["ft1"]
+    },
+    {
+      "name": "robots.txt disallows the page: it is not fetched and the excerpt is used",
+      "tags": ["robots"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Lantern launched.", "page": ["Northwind Labs released Lantern on Monday."]},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "excerpt": "Northwind Labs released Lantern on Monday.", "page": ["Northwind Labs released Lantern on Monday."], "robots": "User-agent: *\nDisallow: /"}
+      ],
+      "facts": [
+        {
+          "text": "Northwind Labs released Lantern on Monday",
+          "entities": ["Northwind Labs", "Lantern"],
+          "number": null,
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "r1", "quote": "Northwind Labs released Lantern on Monday."},
+            {"item": "bbc1", "quote": "Northwind Labs released Lantern on Monday."}
+          ]
+        }
+      ],
+      "expect": [{"label": "confirmed", "claimed_by": null, "source_items": ["r1", "bbc1"], "value": null, "unit": null, "values": []}],
+      "not_fetched": ["bbc1"],
+      "origins": {"r1": "article", "bbc1": "excerpt"}
+    },
+    {
+      "name": "the page fails: the excerpt is used",
+      "tags": ["excerpt_fallback"],
+      "items": [
+        {"name": "r1", "source": "reuters", "minutes": 0, "excerpt": "Northwind Labs released Lantern on Monday.", "page": ["Something else."], "status": 500},
+        {"name": "bbc1", "source": "bbc", "minutes": 30, "excerpt": "Northwind Labs released Lantern on Monday.", "page": null}
+      ],
+      "facts": [
+        {
+          "text": "Northwind Labs released Lantern on Monday",
+          "entities": ["Northwind Labs", "Lantern"],
+          "number": null,
+          "attributed_to": null,
+          "stated_by": [
+            {"item": "r1", "quote": "Northwind Labs released Lantern on Monday."},
+            {"item": "bbc1", "quote": "Northwind Labs released Lantern on Monday."}
+          ]
+        }
+      ],
+      "expect": [{"label": "confirmed", "claimed_by": null, "source_items": ["r1", "bbc1"], "value": null, "unit": null, "values": []}],
+      "origins": {"r1": "excerpt", "bbc1": "excerpt"}
+    }
+  ]
+}
