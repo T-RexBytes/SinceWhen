@@ -10,13 +10,13 @@ sections:
     keywords: []
   - id: tools_agents
     title: Tools & Agents
-    keywords: [agents, coding assistants, plugins, skills, SDKs, developer tools]
+    keywords: [agent, agents, coding assistants, plugins, skills, SDKs, developer tools]
   - id: research
     title: Research
     keywords: [paper, study, researchers, preprint, journal]
   - id: tech
     title: Tech News
-    keywords: [launches, releases, ships, unveils, outage, update, rolls out]
+    keywords: [launches, launched, releases, released, ships, shipped, unveils, outage, update, rolls out]
   - id: industry_policy
     title: Industry & Policy
     keywords:
@@ -28,6 +28,7 @@ sections:
       - revenue
       - lawsuit
       - sues
+      - sued
       - court
       - ruling
       - regulation

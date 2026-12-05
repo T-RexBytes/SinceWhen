@@ -12,15 +12,15 @@
 Put every story in one section, rank, pick Trending, apply caps, and mark which stories are important.
 
 ## Input → output
-- In: stories from A5
+- In: A4 `VerifiedCandidate`s and their edition `Item`s in T-M1-15. The earliest item publication supplies `first_seen`. The optional `updates_of_important` set supplies the update score signal until A5 provides continuity.
 - Out: `Layout` = `{trending: [id×≤5], sections: {SectionId: [id×≤8]}, forming: [id×≤5]}` + each story's `section`, `rank_score`, `important`
 
 ## Steps
 1. **Section** for each story:
    - Rules first: `config/sections.yaml` keyword/entity lists. Industry & Policy signals (funding, raises, acquires, acquisition, earnings, revenue, lawsuit, sues, court, ruling, regulation, regulator, fine, antitrust, ban, policy) beat Tech signals (launches, releases, ships, unveils, outage, update, rolls out) when both appear. Tools & Agents: agents, coding assistants, plugins, skills, SDKs, developer tools. Research: paper, study, researchers, preprint, journal. World: everything not tech-related with world-news sources.
-   - Source section hints break ties.
-   - Still tied → `section_tiebreak` AI job; AI unavailable → the section with most evidence-source hints.
-2. **Score** (TRD §7.7): `w1·independent_count + w2·places_found + w3·recency + w4·update_of_important + w5·confirmed_facts`. Ties → earlier `first_seen`. `confirmed_facts` is the only AI-dependent input, so A6 exposes `score_bounds(story)` (lower bound with `confirmed_facts = 0`, upper bound with `confirmed_facts = max_facts_per_story`) and a placement check that A4 uses to decide which stories can still reach a shown slot (TRD §6.7 item 5). Stories with fewer than 2 independent owner groups, including every Forming story, have equal bounds.
+   - Match keywords as whole words or phrases in the event hint and evidence headlines. Source hints break ties between matching sections, or choose a section when no keyword matches. Each source counts once per hint.
+   - Still tied → `section_tiebreak` AI job (T-M2-08). The rule-only fallback chooses the section with most evidence-source hints, then the first in configured section order.
+2. **Score** (TRD §7.7): `w1·independent_count + w2·places_found + w3·recency + w4·update_of_important + w5·confirmed_facts`. Ties → earlier `first_seen`, then candidate ID if the timestamps are equal. T-M2-15 adds score bounds and a placement check that A4 uses to decide which stories can still reach a shown slot (TRD §6.7 item 5).
 3. **Trending:** top 5 printed stories across all sections by score. Removed from their sections; they keep `section` for their label.
 4. **Sections:** remaining printed stories per section, by score, top 8. **No padding.**
 5. **Forming:** Forming stories by score, top 5.

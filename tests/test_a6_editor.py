@@ -1,0 +1,208 @@
+"""Offline A6 layout fixtures (T-M1-15, FR-SEC-01..05)."""
+
+from dataclasses import asdict, replace
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+import pytest
+from ai_stubs import NullRouter
+
+from pipeline.agents.a4_verifier import VerifiedCandidate
+from pipeline.agents.a6_editor import Layout, run
+from pipeline.clock import FrozenClock
+from pipeline.config import SectionId, load_config
+from pipeline.context import RunContext
+from pipeline.rules.bar import decide_bar
+from pipeline.schemas import Edition, Item
+
+NOW = datetime(2026, 12, 4, 1, tzinfo=UTC)
+CONFIG = load_config()
+EXAMPLE = Path(__file__).resolve().parents[1] / "fixtures/schemas/edition.json"
+type Entry = tuple[VerifiedCandidate, list[Item]]
+
+
+@pytest.fixture
+def ctx() -> RunContext:
+    return RunContext.create(
+        "2026-12-04-morning",
+        config=CONFIG,
+        stores=object(),
+        ai=NullRouter(),
+        clock=FrozenClock(NOW),
+        environ={},
+    )
+
+
+def _entry(
+    number: int,
+    headline: str,
+    *,
+    age: int = 0,
+    places: int = 2,
+    independent: int = 2,
+) -> Entry:
+    decision = decide_bar(places, independent)
+    items = [
+        Item(
+            id=f"{number:08x}{i:04x}",
+            source_id=f"source-{i}",
+            owner_group=f"owner-{i}",
+            role="evidence" if i < independent else "discovery",
+            url=f"https://source-{i}.example/{number}",
+            headline=headline,
+            excerpt="",
+            published_at=NOW - timedelta(minutes=age - i),
+            republished_of=None,
+            kept=True,
+            drop_reason=None,
+            section_hints=[],
+            labels=[],
+        )
+        for i in range(places)
+    ]
+    return VerifiedCandidate(
+        candidate_id=f"{number:012x}",
+        event_hint=headline,
+        item_ids=tuple(item.id for item in items),
+        places_found=places,
+        independent_count=independent,
+        verified=decision.verified,
+        bar=decision.bar,
+    ), items
+
+
+def _run(ctx: RunContext, *entries: Entry) -> Layout:
+    return run(ctx, (story for story, _ in entries), (i for _, items in entries for i in items))
+
+
+def _ids(entries: list[Entry]) -> list[str]:
+    return [candidate.candidate_id for candidate, _ in entries]
+
+
+@pytest.mark.parametrize("custom_caps", [False, True])
+def test_layout_caps_no_padding_no_story_twice_and_section_order(
+    ctx: RunContext,
+    custom_caps: bool,
+) -> None:
+    if custom_caps:
+        sections = ctx.config.sections.model_copy(
+            update={"trending_size": 2, "section_cap": 4, "forming_cap": 2, "important_top_n": 1}
+        )
+        ctx = replace(ctx, config=ctx.config.model_copy(update={"sections": sections}))
+    config = ctx.config.sections
+    world = _entry(1, "An election result", age=2, places=3, independent=3)
+    world[1][0].section_hints.append("world")
+    tech = [_entry(i, "Acme releases a model", age=i) for i in range(10, 24)]
+    research = [_entry(i, "Researchers publish a paper", age=i) for i in range(30, 33)]
+    forming = [
+        _entry(i, "Unconfirmed outage", age=i, places=6, independent=0) for i in range(40, 47)
+    ]
+    entries = [world, *tech, *research, *forming]
+    result = _run(ctx, *reversed(entries))
+
+    trending_tech = config.trending_size - 1
+    assert result.trending == _ids([world, *tech[:trending_tech]])
+    assert list(result.sections) == ["world", "tools_agents", "research", "tech", "industry_policy"]
+    assert result.sections["world"] == result.sections["tools_agents"] == []
+    assert result.sections["industry_policy"] == []
+    assert result.sections["tech"] == _ids(tech[trending_tech : trending_tech + config.section_cap])
+    assert result.sections["research"] == _ids(research)
+    assert result.forming == _ids(forming[: config.forming_cap])
+    assert all(result.stories[story_id].section == "tech" for story_id in result.trending[1:])
+    shown = [
+        *result.trending,
+        *(s for ids in result.sections.values() for s in ids),
+        *result.forming,
+    ]
+    assert len(shown) == len(set(shown))
+    assert {key for key, story in result.stories.items() if story.important} == {
+        *result.trending,
+        *(key for ids in result.sections.values() for key in ids[: config.important_top_n]),
+    }
+
+    edition = Edition.model_validate_json(EXAMPLE.read_bytes())
+    template = edition.trending[0]
+    stories = {
+        candidate.candidate_id: template.model_dump()
+        | asdict(result.stories[candidate.candidate_id])
+        | {
+            "id": candidate.candidate_id[-10:],  # A9 publishes StoryIds, which are 10 hex digits.
+            "bar": candidate.bar,
+            "item_ids": list(candidate.item_ids),
+            "independent_count": candidate.independent_count,
+            "places_found": candidate.places_found,
+            "verified": candidate.verified,
+            "facts": [],
+            "sources": [],
+            "brief": None,
+        }
+        for candidate, _ in entries
+    }
+    Edition.model_validate(
+        edition.model_dump()
+        | {
+            "trending": [stories[key] for key in result.trending],
+            "sections": {
+                section: [stories[key] for key in ids] for section, ids in result.sections.items()
+            },
+            "forming": [stories[key] for key in result.forming],
+            "sections_unreachable": [],
+        }
+    )
+
+
+@pytest.mark.parametrize(
+    ("headline", "expected"),
+    [
+        ("Acme raises $50M", "industry_policy"),
+        ("Acme RELEASES a model", "tech"),
+        ("Acme sued over its model", "industry_policy"),
+        ("Court hears a lawsuit as Acme ships a model", "industry_policy"),
+        ("Researchers find a signal", "research"),
+        ("Acme launches a coding agent", "tools_agents"),
+        ("Acme ships a refined model", "tech"),
+    ],
+)
+def test_section_keyword_rules(ctx: RunContext, headline: str, expected: SectionId) -> None:
+    entry = _entry(1, headline)
+    layout = _run(ctx, entry)
+    assert layout.trending == _ids([entry])
+    assert layout.stories[layout.trending[0]].section == expected
+
+
+def test_section_hints_break_ties_then_evidence_hints_win(ctx: RunContext) -> None:
+    entry = _entry(1, "Researchers release a study on developer tools", places=3, independent=1)
+    evidence, discovery, other = entry[1]
+    evidence.section_hints.append("research")
+    discovery.section_hints.append("tools_agents")
+    assert _run(ctx, entry).stories[entry[0].candidate_id].section == "research"
+    other.section_hints.append("tools_agents")
+    assert _run(ctx, entry).stories[entry[0].candidate_id].section == "tools_agents"
+
+
+def test_rank_ties_use_earliest_item_then_candidate_id(ctx: RunContext) -> None:
+    config = ctx.config.sections
+    scoring = config.scoring.model_copy(
+        update={"weights": config.scoring.weights.model_copy(update={"recency": 0.0})}
+    )
+    sections = config.model_copy(update={"scoring": scoring})
+    ctx = replace(ctx, config=ctx.config.model_copy(update={"sections": sections}))
+    later = _entry(1, "Acme releases a model", age=10)
+    first = _entry(2, "Acme releases a model", age=30)
+    second = _entry(3, "Acme releases a model", age=30)
+    first = replace(first[0], item_ids=tuple(reversed(first[0].item_ids))), first[1]
+    assert _run(ctx, later, second, first).trending == _ids([first, second, later])
+
+
+def test_rank_counts_only_confirmed_facts_and_updates_of_important(ctx: RunContext) -> None:
+    template = Edition.model_validate_json(EXAMPLE.read_bytes()).trending[0]
+    entry = _entry(1, "Acme releases a model", age=0)
+    candidate = replace(entry[0], facts=tuple(template.facts))
+    result = run(ctx, [candidate], entry[1], updates_of_important={candidate.candidate_id})
+    assert result.stories[candidate.candidate_id].rank_score == pytest.approx(2 + 2 + 1 + 1 + 2)
+
+
+def test_duplicate_candidate_id_is_rejected(ctx: RunContext) -> None:
+    candidate, items = _entry(1, "Acme releases a model")
+    with pytest.raises(ValueError, match=r"candidate ID.*appears more than once"):
+        run(ctx, [candidate, candidate], items)
