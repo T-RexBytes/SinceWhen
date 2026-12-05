@@ -490,8 +490,10 @@ A headline passes only if **all** hold:
 6. If it states a `claim`, it contains an attribution (`says`, `said`, `claims`, `according to`) with the claimant named
 7. Starts with a concrete subject (not "This", "Here's", "Why", "How", "What")
 
+**Strict readings** (`rules/headlines.py`; each only ever rejects a headline): a name is a run of capitalised words (plus any names the caller passes, e.g. spaCy entities) and must be mentioned in the evidence text; a number is any figure `numbers.py` reads, any number word (`two`, `first`, `half`) and any bare digit token it cannot read, and must agree with a figure in the evidence (check 4) and in a confirmed fact (check 5), so number words and unread digits never pass check 5; tokens mixing letters and digits (`GPT-5`) are names (check 4 only). A headline *states* a `claim` fact when it mentions every entity of the fact and has an agreeing figure for every figure in it (a fact with neither: every word of four letters or more); then check 6 needs an attribution word with the claimant within three words of it. Check 6 cannot fire when there are no facts.
+
 ### 7.9 Text limits (`text_limits.py`)
-Bullets (3, one sentence, ≤ 140 chars), What (60–120 words), Why (40–90 words), source reason (≤ 100 chars); short-brief limits for level 2 (§4.5). Sentence count uses a simple, tested sentence splitter.
+Bullets (3, one sentence, ≤ 140 chars), What (60–120 words), Why (40–90 words), source reason (≤ 100 chars); short-brief limits for level 2 (§4.5). Sentence count uses a simple, tested sentence splitter. A brief with no Why (the plain fallback's) is checked as a short brief (30–60 words).
 
 ---
 
