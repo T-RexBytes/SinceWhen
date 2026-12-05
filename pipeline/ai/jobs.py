@@ -1,12 +1,12 @@
 """The eight AI jobs: output models (wire and full form), decoders and prompt inputs (T-M2-05).
 
 PROMPTS.md §1-§8 give each job's FULL form (what the pipeline validates and the rules use);
-§0.4 gives the WIRE form (short keys, what the model returns). `JOBS[name]` bundles, per job,
-the prompt name, the wire model (sent to the provider as the reply schema), the full model and
-the decoder from wire JSON to the full form:
+§0.4 gives the WIRE form (short keys, what the model returns). `build_jobs()[name]` is the router's
+`JobSpec`: the loaded prompt, the wire model (sent to the provider as the reply schema), the full
+model, the decoder from wire JSON to the full form and the `values` function:
 
-    spec = JOBS["extract_facts"]
-    run_prompt(provider, model, load_prompts()[spec.prompt], spec.values(**inputs),
+    spec = build_jobs()["extract_facts"]
+    run_prompt(provider, model, spec.prompt, spec.values(**inputs),
                wire_schema=spec.wire_schema, full_schema=spec.full_schema, decode=spec.decode)
 
 Importing this module registers each wire model in `prompt_loader.SCHEMAS` under the name the
@@ -18,7 +18,7 @@ through `wrap_source` / `wrap_source_attrs`, which keep it from closing its tag 
 
 import html
 from collections.abc import Callable, Mapping, Sequence
-from typing import Annotated, Any, Final, Literal, NamedTuple
+from typing import Annotated, Any, Final, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -26,13 +26,14 @@ from pipeline.ai.output import K, KeyMap, make_decoder
 from pipeline.ai.prompt_loader import (
     SCHEMAS,
     escape_source_tags,
+    load_prompts,
     wrap_source,
     wrap_source_attrs,
 )
+from pipeline.ai.router import JobSpec
 from pipeline.config import SectionId
 
 __all__ = [
-    "JOBS",
     "KEYMAPS",
     "ExtractFacts",
     "ExtractFactsWire",
@@ -51,6 +52,7 @@ __all__ = [
     "SectionTiebreakWire",
     "WriteStory",
     "WriteStoryWire",
+    "build_jobs",
     "encode_wire",
 ]
 
@@ -532,35 +534,26 @@ def judge_source_values(*, domain: str, about_page_text: str, recent_items: Rows
 # ---- registry -----------------------------------------------------------------------------
 
 
-class JobSpec(NamedTuple):
-    """Everything the router needs to run one job."""
-
-    prompt: str
-    wire_schema: type[BaseModel]
-    full_schema: type[BaseModel]
-    decode: Callable[[object], dict[str, Any]]
-    values: Callable[..., dict[str, str]]
-
-
-def _spec(
-    name: str,
-    wire: type[BaseModel],
-    full: type[BaseModel],
-    values: Callable[..., dict[str, str]],
-) -> JobSpec:
-    SCHEMAS[wire.__name__] = wire
-    return JobSpec(name, wire, full, make_decoder(KEYMAPS[name]), values)
-
-
-JOBS: Final[Mapping[str, JobSpec]] = {
-    "gate_unsure": _spec("gate_unsure", GateUnsureWire, GateUnsure, gate_unsure_values),
-    "group_confirm": _spec("group_confirm", GroupConfirmWire, GroupConfirm, group_confirm_values),
-    "extract_facts": _spec("extract_facts", ExtractFactsWire, ExtractFacts, extract_facts_values),
-    "new_facts": _spec("new_facts", NewFactsWire, NewFacts, new_facts_values),
-    "section_tiebreak": _spec(
-        "section_tiebreak", SectionTiebreakWire, SectionTiebreak, section_tiebreak_values
-    ),
-    "write_story": _spec("write_story", WriteStoryWire, WriteStory, write_story_values),
-    "review_story": _spec("review_story", ReviewStoryWire, ReviewStory, review_story_values),
-    "judge_source": _spec("judge_source", JudgeSourceWire, JudgeSource, judge_source_values),
+_PARTS: Final[dict[str, tuple[type[BaseModel], type[BaseModel], Callable[..., dict[str, str]]]]] = {
+    "gate_unsure": (GateUnsureWire, GateUnsure, gate_unsure_values),
+    "group_confirm": (GroupConfirmWire, GroupConfirm, group_confirm_values),
+    "extract_facts": (ExtractFactsWire, ExtractFacts, extract_facts_values),
+    "new_facts": (NewFactsWire, NewFacts, new_facts_values),
+    "section_tiebreak": (SectionTiebreakWire, SectionTiebreak, section_tiebreak_values),
+    "write_story": (WriteStoryWire, WriteStory, write_story_values),
+    "review_story": (ReviewStoryWire, ReviewStory, review_story_values),
+    "judge_source": (JudgeSourceWire, JudgeSource, judge_source_values),
 }
+
+for _wire, _full, _values in _PARTS.values():
+    SCHEMAS[_wire.__name__] = _wire
+
+
+def build_jobs() -> dict[str, JobSpec]:
+    """The eight real `JobSpec`s, ready for `Router(config, providers, build_jobs())`. Built on
+    call, not at import: `load_prompts()` imports this module to fill `SCHEMAS`."""
+    prompts = load_prompts()
+    return {
+        name: JobSpec(prompts[name], wire, full, make_decoder(KEYMAPS[name]), values)
+        for name, (wire, full, values) in _PARTS.items()
+    }

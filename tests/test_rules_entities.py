@@ -1,7 +1,7 @@
 """Entity keys, alias matching and capitalised names (TRD §7.5, T-M1-11)."""
 
 import pytest
-from hypothesis import HealthCheck, given, settings
+from hypothesis import HealthCheck, assume, given, settings
 from hypothesis import strategies as st
 
 from pipeline.config import AliasesConfig, load_config
@@ -255,11 +255,42 @@ def test_mentions(matcher: EntityMatcher, text: str, name: str, expected: bool) 
     assert matcher.mentions(text, name) is expected
 
 
+# An all-capital alias (`US`, `AWS`) matches case-sensitively by design, so `us` in a text is the
+# pronoun, not a mention. Names that differ from such an alias only in case are not generated.
+ALL_CAPITAL_ALIASES = {
+    alias
+    for aliases in ALIASES.values()
+    for alias in aliases
+    if alias == alias.upper() and alias != alias.lower()
+}
+
+
+@pytest.mark.parametrize(
+    ("text", "name", "expected"),
+    [
+        ("before uS after", "uS", False),
+        ("before us after", "us", False),
+        ("before aws after", "aws", False),
+        ("before US after", "US", True),
+        ("before AWS after", "AWS", True),
+    ],
+)
+def test_all_capital_alias_needs_exact_case(
+    matcher: EntityMatcher, text: str, name: str, expected: bool
+) -> None:
+    assert matcher.mentions(text, name) is expected
+
+
 @PROPERTY
 @given(
     st.text(alphabet=st.characters(codec="ascii", categories=["L", "N"]), min_size=2, max_size=20)
 )
 def test_property_a_name_is_mentioned_in_a_text_that_contains_it(name: str) -> None:
+    assume(
+        not any(
+            name.casefold() == alias.casefold() and name != alias for alias in ALL_CAPITAL_ALIASES
+        )
+    )
     matcher = EntityMatcher(ALIASES, STOP_WORDS)
     assert matcher.mentions(f"before {name} after", name)
     assert matcher.mentions(f"before {name.upper()}, after", name)

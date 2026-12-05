@@ -72,12 +72,15 @@ MAX_TOTAL_WAIT_S = 60.0
 @dataclass(frozen=True)
 class JobSpec:
     """What the router needs to run one job: its prompt, the wire and full output schemas and
-    the decoder from the compact wire form to the full form (None = no decoding)."""
+    the decoder from the compact wire form to the full form (None = no decoding). `values` turns
+    a job's plain inputs into the prompt variables (the eight real jobs set it; see
+    `pipeline.ai.jobs.build_jobs`); `Router.run` itself takes the finished variables."""
 
     prompt: Prompt
     wire_schema: type[BaseModel]
     full_schema: type[BaseModel]
     decode: Callable[[object], object] | None = None
+    values: Callable[..., dict[str, str]] | None = None
 
 
 @dataclass(frozen=True)
