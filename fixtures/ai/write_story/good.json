@@ -1,19 +1,19 @@
 {
-  "h": "Northwind Labs releases Lantern language model",
+  "h": "Northwind Labs releases Lantern model on Monday",
   "b": [
-    "The model is free to download, according to Northwind.",
-    "Northwind says it beats similar-sized open models on coding tests.",
-    "Two outlets reported the release on Monday."
+    "Northwind Labs published the Lantern weights under the Apache 2.0 licence.",
+    "Lantern has 12 billion parameters and supports 24 languages.",
+    "Northwind Labs says Lantern beats similar-sized open models on coding tests."
   ],
-  "w": "Northwind Labs released its Lantern language model on Monday. Two outlets confirm the release. Northwind says it beats similar-sized open models on coding tests.",
+  "w": "Northwind Labs released the Lantern model on Monday and published its weights the same day. The weights are available on the Northwind Labs website under the Apache 2.0 licence. Lantern has 12 billion parameters and supports 24 languages. Northwind Labs says Lantern beats similar-sized open models on coding tests. The company also says a larger Lantern model will follow in March.",
   "l": [
     {
       "i": "i1",
-      "w": "Wire report of the release"
+      "w": "Reports the Lantern release"
     },
     {
       "i": "i2",
-      "w": "Confirms the weights were published"
+      "w": "Reports where the Lantern weights are available"
     }
   ]
 }

@@ -134,12 +134,14 @@ _NUMBER: Final = r"\d[\d,._']*"
 _FIGURE: Final = re.compile(
     rf"(?i:{_CURRENCY}\s*)?{_NUMBER}(?:\s*[-\u2013]\s*{_NUMBER})?"
     rf"(?:\s*(?i:{_SCALE}))*(?:\s*(?i:{_CURRENCY}))?"
+    r"(?:\s+[A-Za-z]{1,20})?"  # one unit word, e.g. "40 billion parameters" (PROMPTS.md §3)
 )
 
 
 def is_figure(value: object) -> bool:
     """True for a short figure string: at most 40 characters, at most 15 digits, and only a
-    number (or a range), currency marks and scale words. Anything else is not a figure."""
+    number (or a range), currency marks, scale words and one unit word.
+    Anything else is not a figure."""
     if not isinstance(value, str) or len(value) > MAX_FIGURE_CHARS:
         return False
     text = value.strip()

@@ -5,17 +5,25 @@
       "text": "Northwind Labs released the Lantern model on Monday."
     },
     {
+      "label": "CONFIRMED",
+      "text": "Northwind Labs published the weights on Monday."
+    },
+    {
+      "label": "CONFIRMED",
+      "text": "The weights are on the Northwind Labs website."
+    },
+    {
       "label": "CLAIM",
       "claimed_by": "Northwind Labs",
       "text": "Lantern beats similar-sized open models on coding tests."
     }
   ],
-  "headline": "Northwind Labs releases Lantern language model",
+  "headline": "Northwind Labs releases open Lantern AI model",
   "bullets": [
-    "The model is free to download, according to Northwind.",
-    "Northwind says it beats similar-sized open models on coding tests.",
-    "Two outlets reported the release on Monday."
+    "Northwind Labs published the weights on Monday.",
+    "Northwind Labs says Lantern beats similar-sized open models on coding tests.",
+    "The weights are on the Northwind Labs website."
   ],
-  "what": "Northwind Labs released its Lantern language model on Monday.",
+  "what": "Northwind Labs released Lantern on Monday and published its weights.",
   "why": null
 }

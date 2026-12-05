@@ -1,6 +1,6 @@
 ---
 job: section_tiebreak
-version: 1
+version: 2
 output_schema: SectionTiebreakWire
 temperature: 0.0
 max_output_tokens: 100
@@ -16,7 +16,10 @@ Task: choose the ONE section that fits this story best.
 - tech: what technology companies did or shipped (launches, products, outages, ongoing tech stories).
 - industry_policy: money and rules (funding, earnings, deals, acquisitions, regulation, lawsuits, courts).
 
-If a company did or shipped something → tech. If it is about money, deals, laws or courts → industry_policy.
+Apply these rules in this order and stop at the first that fits:
+1. It is about money, deals, laws or courts (funding, earnings, acquisitions, regulation, lawsuits) → industry_policy.
+2. Otherwise, if a company did or shipped something (a launch, product, model, outage, or taking a tool offline) → tech, even if it is an agent or developer tool. Example: "a company released a coding agent" → tech.
+3. Otherwise choose the best fit from the list above.
 
 Schema:
 {"s": section}

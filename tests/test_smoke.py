@@ -234,7 +234,17 @@ def test_sanitizer_drops_forbidden_keys(key: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "figure", ["40 billion", "$1.2 trillion", "Rs 5,000 crore", "12%", "3-5 lakh", "1.5bn", "300"]
+    "figure",
+    [
+        "40 billion",
+        "$1.2 trillion",
+        "Rs 5,000 crore",
+        "12%",
+        "3-5 lakh",
+        "1.5bn",
+        "300",
+        "40 billion parameters",
+    ],
 )
 def test_sanitizer_keeps_a_short_figure_under_raw(figure: str) -> None:
     assert Sanitizer().clean({"number": {"raw": figure, "value": 4}}) == {

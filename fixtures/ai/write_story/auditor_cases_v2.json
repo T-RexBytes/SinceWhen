@@ -1,0 +1,138 @@
+{
+ "note": "Prompt v2 regressions from the live runs (T-M2-20). The wire replies validate against the job schemas. The facts give the context for the Auditor tests in T-M2-10.",
+ "facts": [
+  {
+   "label": "CONFIRMED",
+   "text": "Northwind Labs released the Lantern model on Monday."
+  },
+  {
+   "label": "CONFIRMED",
+   "text": "Northwind Labs published the Lantern weights on Monday."
+  },
+  {
+   "label": "CONFIRMED",
+   "text": "The Lantern weights are available on the Northwind Labs website under the Apache 2.0 licence."
+  },
+  {
+   "label": "CONFIRMED",
+   "text": "Lantern has 12 billion parameters and supports 24 languages."
+  },
+  {
+   "label": "CLAIM",
+   "claimed_by": "Northwind Labs",
+   "text": "Lantern beats similar-sized open models on coding tests."
+  },
+  {
+   "label": "CLAIM",
+   "claimed_by": "Northwind Labs",
+   "text": "A larger Lantern model will follow in March."
+  }
+ ],
+ "cases": [
+  {
+   "defect": "headline_unsupported_descriptor",
+   "auditor_must_catch": true,
+   "review_type": "unsupported",
+   "field": "headline",
+   "why": "No FACT describes Lantern as open or as an AI model.",
+   "wire": {
+    "h": "Northwind Labs releases open Lantern AI model",
+    "b": [
+     "Northwind Labs published the Lantern weights under the Apache 2.0 licence.",
+     "Lantern has 12 billion parameters and supports 24 languages.",
+     "Northwind Labs says Lantern beats similar-sized open models on coding tests."
+    ],
+    "w": "Northwind Labs released the Lantern model on Monday and published its weights the same day. The weights are available on the Northwind Labs website under the Apache 2.0 licence. Lantern has 12 billion parameters and supports 24 languages. Northwind Labs says Lantern beats similar-sized open models on coding tests. The company also says a larger Lantern model will follow in March.",
+    "l": [
+     {
+      "i": "i1",
+      "w": "Reports the Lantern release"
+     },
+     {
+      "i": "i2",
+      "w": "Reports where the Lantern weights are available"
+     }
+    ]
+   }
+  },
+  {
+   "defect": "bullet_1_repeats_headline",
+   "auditor_must_catch": true,
+   "review_type": null,
+   "field": "bullets[0]",
+   "why": "Bullet 1 repeats the headline with only the day added.",
+   "wire": {
+    "h": "Northwind Labs releases the Lantern model",
+    "b": [
+     "Northwind Labs releases the Lantern model on Monday.",
+     "Lantern has 12 billion parameters and supports 24 languages.",
+     "Northwind Labs says Lantern beats similar-sized open models on coding tests."
+    ],
+    "w": "Northwind Labs released the Lantern model on Monday and published its weights the same day. The weights are available on the Northwind Labs website under the Apache 2.0 licence. Lantern has 12 billion parameters and supports 24 languages. Northwind Labs says Lantern beats similar-sized open models on coding tests. The company also says a larger Lantern model will follow in March.",
+    "l": [
+     {
+      "i": "i1",
+      "w": "Reports the Lantern release"
+     },
+     {
+      "i": "i2",
+      "w": "Reports where the Lantern weights are available"
+     }
+    ]
+   }
+  },
+  {
+   "defect": "speculative_why",
+   "auditor_must_catch": true,
+   "review_type": "unsupported",
+   "field": "why",
+   "why": "no FACT states this; it is speculation and outside knowledge",
+   "wire": {
+    "h": "Northwind Labs releases Lantern model on Monday",
+    "b": [
+     "Northwind Labs published the Lantern weights under the Apache 2.0 licence.",
+     "Lantern has 12 billion parameters and supports 24 languages.",
+     "Northwind Labs says Lantern beats similar-sized open models on coding tests."
+    ],
+    "w": "Northwind Labs released the Lantern model on Monday and published its weights the same day. The weights are available on the Northwind Labs website under the Apache 2.0 licence. Lantern has 12 billion parameters and supports 24 languages. Northwind Labs says Lantern beats similar-sized open models on coding tests. The company also says a larger Lantern model will follow in March.",
+    "l": [
+     {
+      "i": "i1",
+      "w": "Reports the Lantern release"
+     },
+     {
+      "i": "i2",
+      "w": "Reports where the Lantern weights are available"
+     }
+    ],
+    "y": "This gives developers a new model option in a growing field of open models designed for coding tasks, and it is likely to put pressure on larger rivals to cut prices and release their own weights before the end of the year as competition grows."
+   }
+  },
+  {
+   "defect": "none",
+   "auditor_must_catch": false,
+   "review_type": null,
+   "field": null,
+   "why": "the v2 good response",
+   "wire": {
+    "h": "Northwind Labs releases Lantern model on Monday",
+    "b": [
+     "Northwind Labs published the Lantern weights under the Apache 2.0 licence.",
+     "Lantern has 12 billion parameters and supports 24 languages.",
+     "Northwind Labs says Lantern beats similar-sized open models on coding tests."
+    ],
+    "w": "Northwind Labs released the Lantern model on Monday and published its weights the same day. The weights are available on the Northwind Labs website under the Apache 2.0 licence. Lantern has 12 billion parameters and supports 24 languages. Northwind Labs says Lantern beats similar-sized open models on coding tests. The company also says a larger Lantern model will follow in March.",
+    "l": [
+     {
+      "i": "i1",
+      "w": "Reports the Lantern release"
+     },
+     {
+      "i": "i2",
+      "w": "Reports where the Lantern weights are available"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "note": "Prompt v2 rule order: a company shipped a product or model -> tech, even if it is an agent tool. The right answer is tech; the live miss answered tools_agents.",
+  "input": {
+    "evidence_headlines": "Northwind Labs releases Pilot coding agent",
+    "top_facts": "Northwind Labs released the Pilot coding agent on Monday"
+  },
+  "right": {
+    "s": "tech"
+  },
+  "wrong_live": {
+    "s": "tools_agents"
+  }
+}
