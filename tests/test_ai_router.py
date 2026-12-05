@@ -13,9 +13,11 @@ import pytest
 from pydantic import BaseModel, ConfigDict
 
 from pipeline.ai.base import (
+    OutputTruncated,
     ProviderNotConfigured,
     ProviderRequestError,
     ProviderResult,
+    ProviderUnavailable,
     ResponseTooLarge,
     Usage,
 )
@@ -801,3 +803,55 @@ def test_attempt_line_shows_a_repair() -> None:
     (line,) = [json.loads(x) for x in stream.getvalue().splitlines()]
     assert line["data"]["repaired"] is True
     assert line["data"]["provider_calls"] == 2
+
+
+def test_output_truncated_moves_on_at_once_with_no_repair_and_no_retry() -> None:
+    router, fake, time = build()
+    gate = InMemoryGate()
+    router._gate = gate
+    fake["gemini"].fail["gemini-3.8-flash"] = [OutputTruncated("cut off")]
+    assert router.run("write_story", VARS).slot == "gemini/flash-lite"
+    assert time.sleeps == []  # no backoff: a repeat would be cut the same way
+    assert fake["gemini"].models.count("gemini-3.8-flash") == 1
+    assert gate.kinds("gemini/flash") == {"call": 1}  # the spent call is still counted
+
+
+def test_output_truncated_attempt_is_logged_as_truncated_with_its_error() -> None:
+    stream = io.StringIO()
+    time = Time()
+    router, fake, _ = build(time=time, log=Logger(_WallClock(time), stream=stream))
+    fake["gemini"].fail["gemini-3.8-flash"] = [OutputTruncated("cut off", status=200)]
+    router.run("write_story", VARS)
+    first = next(json.loads(x)["data"] for x in stream.getvalue().splitlines())
+    assert (first["outcome"], first["error"], first["status"]) == (
+        "truncated",
+        "OutputTruncated",
+        200,
+    )
+
+
+def test_attempt_lines_name_the_error_and_its_http_status() -> None:
+    stream = io.StringIO()
+    time = Time()
+    router, fake, _ = build(time=time, log=Logger(_WallClock(time), stream=stream))
+    fake["gemini"].fail["gemini-3.8-flash"] = [ProviderUnavailable("down", status=503)]
+    router.run("write_story", VARS)
+    attempts = [json.loads(x)["data"] for x in stream.getvalue().splitlines()]
+    assert [(a["outcome"], a["error"], a["status"]) for a in attempts] == [
+        ("unavailable", "ProviderUnavailable", 503),
+        ("ok", None, None),
+    ]
+
+
+def test_a_timeout_or_connection_failure_logs_a_null_status() -> None:
+    stream = io.StringIO()
+    time = Time()
+    router, fake, _ = build(time=time, log=Logger(_WallClock(time), stream=stream))
+    fake["gemini"].script(timeout(), ok(REPLY))
+    router.run("write_story", VARS)
+    first = next(json.loads(x)["data"] for x in stream.getvalue().splitlines())
+    assert (first["outcome"], first["error"], first["status"]) == (
+        "timeout",
+        "ProviderTimeout",
+        None,
+    )

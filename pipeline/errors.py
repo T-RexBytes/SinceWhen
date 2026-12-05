@@ -42,7 +42,16 @@ class SourceFetchError(SinceWhenError):
 
 
 class ProviderError(SinceWhenError):
-    """An AI call failed (network, 5xx, invalid output): try the next provider in the chain."""
+    """An AI call failed (network, 5xx, invalid output): try the next provider in the chain.
+
+    `status` is the HTTP status of the reply that caused the error (for an OpenRouter error
+    carried inside a 200 reply, the error's own code). None for timeouts and connection
+    failures. Never carries body text.
+    """
+
+    def __init__(self, message: str = "", *, status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status
 
 
 class QuotaExhausted(SinceWhenError):  # noqa: N818 (TRD §3.3 name)

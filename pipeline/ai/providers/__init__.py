@@ -3,6 +3,7 @@
 import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
+from typing import Any
 
 import httpx
 
@@ -15,6 +16,9 @@ from pipeline.config import Provider as ProviderConfig
 from pipeline.config import ProvidersConfig
 
 __all__ = ["ProviderSet", "build_providers"]
+
+# Extra request-body fields per model name, from each model's `request` block (config).
+RequestFields = Mapping[str, Mapping[str, Any]]
 
 
 @dataclass(frozen=True)
@@ -35,7 +39,9 @@ def _fill(base_url: str, env: Mapping[str, str]) -> str:
     return re.sub(r"\{([^}]*)\}", lambda m: env[m.group(1)], base_url)
 
 
-def _gemini(cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client) -> Provider:
+def _gemini(
+    cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client, _fields: RequestFields
+) -> Provider:
     return GeminiClient(
         base_url=cfg.base_url,
         api_key=env[cfg.secrets[0]],
@@ -45,27 +51,35 @@ def _gemini(cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client) -> 
     )
 
 
-def _groq(cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client) -> Provider:
+def _groq(
+    cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client, fields: RequestFields
+) -> Provider:
     return GroqClient(
         base_url=cfg.base_url,
         api_key=env[cfg.secrets[0]],
         client=http,
         timeout_s=cfg.timeout_s,
         max_response_bytes=cfg.max_response_bytes,
+        request_fields=fields,
     )
 
 
-def _openrouter(cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client) -> Provider:
+def _openrouter(
+    cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client, fields: RequestFields
+) -> Provider:
     return OpenRouterClient(
         base_url=cfg.base_url,
         api_key=env[cfg.secrets[0]],
         client=http,
         timeout_s=cfg.timeout_s,
         max_response_bytes=cfg.max_response_bytes,
+        request_fields=fields,
     )
 
 
-def _workers_ai(cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client) -> Provider:
+def _workers_ai(
+    cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client, _fields: RequestFields
+) -> Provider:
     return WorkersAiClient(
         base_url=_fill(cfg.base_url, env),
         api_token=env[cfg.secrets[0]],
@@ -75,12 +89,24 @@ def _workers_ai(cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client)
     )
 
 
-_BUILDERS: dict[str, Callable[[ProviderConfig, Mapping[str, str], httpx.Client], Provider]] = {
+_BUILDERS: dict[
+    str, Callable[[ProviderConfig, Mapping[str, str], httpx.Client, RequestFields], Provider]
+] = {
     "gemini": _gemini,
     "groq": _groq,
     "openrouter": _openrouter,
     "workers_ai": _workers_ai,
 }
+
+
+def _request_fields(config: ProvidersConfig, provider: str) -> dict[str, dict[str, object]]:
+    """The extra request fields of each named model of one provider (only where a `request`
+    block is set; an empty dict sends nothing extra)."""
+    return {
+        model.name: model.request.body_fields()
+        for key, model in config.models.items()
+        if key.split("/", 1)[0] == provider and model.name and model.request is not None
+    }
 
 
 def build_providers(
@@ -102,5 +128,5 @@ def build_providers(
         if absent:
             missing[name] = f"{name}: missing environment variable {', '.join(absent)}"
             continue
-        built[name] = builder(cfg, env, http)
+        built[name] = builder(cfg, env, http, _request_fields(config, name))
     return ProviderSet(built, missing)

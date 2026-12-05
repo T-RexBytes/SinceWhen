@@ -143,6 +143,7 @@ fixtures/                    Recorded feeds, articles, AI responses, editions
 |---|---|---|
 | `SourceFetchError` | A source couldn't be fetched or parsed | Skip source, log, continue |
 | `ProviderError` | AI call failed (network, 5xx, invalid output) | Next provider in chain |
+| `OutputTruncated` (a `ProviderError`) | Reply empty because the output limit ran out (`length` / `MAX_TOKENS`) | Next provider in chain at once: no repair, no retry (§6.4) |
 | `QuotaExhausted` | Ledger says no capacity | Next provider; then quality ladder |
 | `NoIndependentReviewer` (a `QuotaExhausted`) | Every remaining model was skipped for a provider or maker exclusion (FR-AI-02) | Same as `QuotaExhausted`; A8 logs "no independent reviewer" |
 | `ValidationError` | Data failed its schema | Fail the step (resume possible) |
@@ -370,7 +371,8 @@ Request-limited Gemini pools take the few large extraction and writing calls. To
 
 - **Selection:** try the first available model whose call fits every applicable model, shared account and edition limit. When a chain is exhausted, follow the job's fallback and the quality ladder.
 - **Writer independence (FR-AI-02):** exclude both the provider recorded in the draft's `ai_provider` and the maker of its actual writer model. A7 carries the writer model slot in draft state so A8 can apply exclusions, including after a rewrite or resume. Apply both exclusions to every draft in a batch. If writer provenance is missing, A8 skips the review and logs it; the draft stays eligible to print because its rules already passed (`docs/blocks/a8-auditor.md`, AI second review).
-- **Retries:** 429 → honour `retry-after` up to 20 s once, else next provider; 5xx/timeout → 2 retries with exponential backoff (1 s, 4 s), then next provider; timeout per call 60 s.
+- **Retries:** 429 → honour `retry-after` up to 20 s once, else next provider; 5xx/timeout → 2 retries with exponential backoff (1 s, 4 s), then next provider; a reply that is empty because the output limit ran out → next provider at once (no repair, no retry); timeout is the total wall time of one call, 60 s (connect, send and the whole reply).
+- **Per-model request options:** `request` in `providers.yaml` may set only `reasoning_effort` (Groq gpt-oss) or `reasoning` (OpenRouter), sent only when set; anything else is refused at config load.
 - **Pacing:** a token bucket per model keeps calls under its RPM and TPM.
 
 ### 6.5 Quota Ledger
@@ -400,7 +402,7 @@ Items 1, 2, 5 and 6 are **exact**: the output is provably identical, and they ar
 
 ### 6.8 Evaluated switches and caps
 
-The default caps (the §6.7 savings on, no batching) are **130 calls / 380,000 tokens** per edition. With all three switches enabled, the caps are **90 calls / 250,000 tokens**. Partial activation keeps the default caps. The three switches in `budget.yaml` default off:
+The default caps (the §6.7 savings on, no batching) are **150 calls / 380,000 tokens** per edition. With all three switches enabled, the caps are **90 calls / 250,000 tokens**. Partial activation keeps the default caps. The three switches in `budget.yaml` default off:
 
 - `review_story` (A8) reviews 3–4 rule-passing drafts together, using an independent reviewer for each writer in the batch.
 - `tiebreak_and_new_facts` (A5/A6) sends one batch for remaining continuity decisions and a separate batch for remaining section ties.

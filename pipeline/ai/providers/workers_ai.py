@@ -48,6 +48,9 @@ class WorkersAiClient:
         temperature: float,
         max_output_tokens: int,
     ) -> ProviderResult[T]:
+        # JSON mode with the schema itself (Cloudflare: `response_format` of type
+        # `json_schema`, the JSON Schema under `json_schema`), so the model is asked for the
+        # exact shape the reply is validated against.
         body: dict[str, Any] = {
             "messages": [
                 {"role": "system", "content": system},
@@ -55,7 +58,10 @@ class WorkersAiClient:
             ],
             "temperature": temperature,
             "max_tokens": max_output_tokens,
-            "response_format": {"type": "json_object"},
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": schema.model_json_schema(),
+            },
         }
         reply = post_json(
             self._client,
@@ -66,10 +72,13 @@ class WorkersAiClient:
             self._timeout_s,
             self._max_bytes,
         )
+        status = reply.status
         envelope = reply.body if isinstance(reply.body, dict) else {}
         result = envelope.get("result")
         if envelope.get("success") is False or not isinstance(result, dict):
-            raise InvalidOutput(f"{self.name}: reply reports failure or has no result")
+            raise InvalidOutput(
+                f"{self.name}: reply reports failure or has no result", status=status
+            )
         raw_usage = result.get("usage")
         usage_map = raw_usage if isinstance(raw_usage, dict) else {}
         usage = Usage(
@@ -84,8 +93,8 @@ class WorkersAiClient:
         elif isinstance(response, dict | list):
             text = json.dumps(response)
         else:
-            raise InvalidOutput(f"{self.name}: reply has no response", "", usage)
+            raise InvalidOutput(f"{self.name}: reply has no response", "", usage, status=status)
         if not text.strip():
-            raise InvalidOutput(f"{self.name}: reply has no text", "", usage)
-        output = parse_model_reply(text, schema, usage)
+            raise InvalidOutput(f"{self.name}: reply has no text", "", usage, status=status)
+        output = parse_model_reply(text, schema, usage, status=status)
         return ProviderResult(output, text, usage, self.name, model)

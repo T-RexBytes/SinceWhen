@@ -13,6 +13,7 @@ from pydantic import BaseModel
 
 from pipeline.ai.base import (
     InvalidOutput,
+    OutputTruncated,
     ProviderRequestError,
     ProviderResult,
     Usage,
@@ -90,23 +91,42 @@ class GeminiClient:
             reply.latency_ms,
             reply.headers,
         )
-        text = self._text(envelope, usage)
-        output = parse_model_reply(text, schema, usage)
+        text = self._text(envelope, usage, reply.status)
+        output = parse_model_reply(text, schema, usage, status=reply.status)
         return ProviderResult(output, text, usage, self.name, model)
 
-    def _text(self, envelope: dict[str, Any], usage: Usage) -> str:
+    def _text(self, envelope: dict[str, Any], usage: Usage, status: int) -> str:
         try:
-            parts = envelope["candidates"][0]["content"]["parts"]
+            candidate = envelope["candidates"][0]
+        except (KeyError, IndexError, TypeError):
+            # Blocked (promptFeedback) or no candidates: the same input would be blocked again,
+            # so this is not repairable.
+            raise ProviderRequestError(
+                f"{self.name}: reply blocked or has no candidates", status=status
+            ) from None
+        # `MAX_TOKENS` with no text: the reasoning or the text used the whole output cap. A
+        # repeat would be cut the same way, so it is not repairable (OutputTruncated).
+        truncated = isinstance(candidate, dict) and candidate.get("finishReason") == "MAX_TOKENS"
+        try:
+            parts = candidate["content"]["parts"]
             texts = [
                 p["text"]
                 for p in parts
                 if isinstance(p, dict) and isinstance(p.get("text"), str) and not p.get("thought")
             ]
         except (KeyError, IndexError, TypeError):
-            # Blocked (promptFeedback / finishReason SAFETY) or no candidates: the same input
-            # would be blocked again, so this is not repairable.
-            raise ProviderRequestError(f"{self.name}: reply blocked or has no candidates") from None
+            if truncated:
+                raise OutputTruncated(
+                    f"{self.name}: output limit reached with no text", usage, status=status
+                ) from None
+            raise ProviderRequestError(
+                f"{self.name}: reply blocked or has no candidates", status=status
+            ) from None
         text = "".join(texts)
         if not text.strip():
-            raise InvalidOutput(f"{self.name}: reply has no text", "", usage)
+            if truncated:
+                raise OutputTruncated(
+                    f"{self.name}: output limit reached with no text", usage, status=status
+                )
+            raise InvalidOutput(f"{self.name}: reply has no text", "", usage, status=status)
         return text

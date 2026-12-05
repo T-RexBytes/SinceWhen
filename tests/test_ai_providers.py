@@ -421,7 +421,11 @@ def test_workers_ai_request_shape() -> None:
     body = json.loads(request.content)
     assert body["messages"][0] == {"role": "system", "content": "SYSTEM-TEXT"}
     assert body["max_tokens"] == 300
-    assert body["response_format"] == {"type": "json_object"}
+    # JSON mode with the reply schema itself (Cloudflare `json_schema` response format).
+    assert body["response_format"] == {
+        "type": "json_schema",
+        "json_schema": Verdict.model_json_schema(),
+    }
     assert (result.usage.input_tokens, result.usage.output_tokens) == (7, 2)
 
 

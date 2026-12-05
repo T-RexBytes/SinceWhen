@@ -289,7 +289,7 @@ When every pool in a chain is out, the quality ladder steps down (§5.4). Exact 
 - **Reset windows:** each provider has `resets_at` (a clock time and an IANA zone). Gemini resets at midnight `America/Los_Angeles`, between the 08:00 and 19:00 editions. That reset is useful (the evening edition starts on a fresh pool), but the next morning's edition draws on the same pool, so every Gemini pool still serves two editions. Groq, Workers AI and OpenRouter reset at 00:00 UTC (05:30 IST), before the morning build, so both editions of a day share one pool.
 - **`edition_share`:** the fraction of a daily pool one edition may use. Every provider resets once a day, so every pool serves two consecutive editions and the share is at most 0.5 for all of them, so one edition cannot starve the next. Config validation rejects a share above 0.5.
 - **Before each call**, the router picks the first model in the chain whose pool has enough remaining quota and edition share. **After each call**, it records usage, preferring the provider's own rate-limit headers.
-- **Pacing:** calls are spaced to stay under each model's per-minute limit, which is easy with about 130 calls spread over the build window. OpenRouter's free allowance (about 20 a minute, 50 a day) is small, so it is a backup only.
+- **Pacing:** calls are spaced to stay under each model's per-minute limit, which is easy with about 150 calls spread over the build window. OpenRouter's free allowance (about 20 a minute, 50 a day) is small, so it is a backup only.
 - Limits start from values measured at setup (§17) and correct themselves when a provider reports different numbers.
 
 ---
@@ -310,7 +310,7 @@ These figures assume the savings of §7.4. Four of them are exact; two (paragrap
 | A7 writing | ~40 | ~150k | One call per story returns headline, bullets, brief, source lines together |
 | A8 second review | ~34 | ~68k | Only drafts that already passed the rule checks; sends the draft + only the facts it cites |
 | Rewrites | ~6 | ~20k | About 15% of stories |
-| **Total (savings of §7.4)** | **~130** | **~380k** | Caps in `budget.yaml`: 130 calls / 380k tokens |
+| **Total (savings of §7.4)** | **~148** | **~380k** | Caps in `budget.yaml`: 150 calls / 380k tokens |
 | **Total (with the batching switches, §7.5)** | **~90** | **~250k** | Off by default |
 
 That's about 260 calls and 760,000 tokens a day for two editions, spread over four providers and several model pools. Few, large calls (A4, A7) go to Gemini's request-limited pools; the many small ones go to Groq's token-limited pools (§6.2). Real numbers are measured during the first week and the budget is tuned in `budget.yaml`.

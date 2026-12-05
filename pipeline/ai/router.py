@@ -8,7 +8,8 @@ and does not fail:
 - skipped (no call made): model not chosen, provider has no client, provider or maker excluded
   (FR-AI-02), quota gate says no, or a pacing wait would cross the step deadline;
 - failed (call made): 429, 5xx, timeout, request error, too-large reply, invalid output after
-  the repair. Retries are described in `docs/blocks/ai-layer.md` (Router).
+  the repair, or an empty reply cut off at the output limit (no repair, no retry). Retries are
+  described in `docs/blocks/ai-layer.md` (Router).
 
 Every provider call, including retries, repair calls and failed calls, is told to the quota gate
 and logged without keys or prompt text. When nothing is left: `DeadlineReached` if the step
@@ -24,6 +25,7 @@ from pydantic import BaseModel
 
 from pipeline.ai.base import (
     InvalidOutput,
+    OutputTruncated,
     Provider,
     ProviderNotConfigured,
     ProviderRequestError,
@@ -161,6 +163,9 @@ class _Metered:
                 model, system, user, schema, temperature, max_output_tokens
             )
         except InvalidOutput as exc:
+            used = exc.usage
+            raise
+        except OutputTruncated as exc:
             used = exc.usage
             raise
         except RateLimited as exc:
@@ -306,6 +311,7 @@ class Router:
             started = self._mono()
             outcome = "ok"
             delay = 0.0
+            failure: ProviderError | None = None
             try:
                 run = run_prompt(
                     metered,
@@ -319,24 +325,30 @@ class Router:
             except _Cut as cut:
                 self._log_attempt(job, slot, attempt, "deadline", started, metered)
                 raise _SlotFailed(_cut_reason(cut), cut=cut.deadline) from None
-            except InvalidOutput:
-                self._log_attempt(job, slot, attempt, "invalid_output", started, metered)
+            except InvalidOutput as exc:
+                self._log_attempt(job, slot, attempt, "invalid_output", started, metered, exc)
                 raise _SlotFailed("invalid output after repair") from None
+            except OutputTruncated as exc:
+                # No repair and no retry: the same call would be cut the same way (FR-AI-01).
+                self._log_attempt(job, slot, attempt, "truncated", started, metered, exc)
+                raise _SlotFailed("output truncated") from None
             except RateLimited as exc:
                 outcome = "rate_limited"
+                failure = exc
                 wait = exc.retry_after
                 if rate_retried or wait is None or wait > self._max_retry_after:
-                    self._log_attempt(job, slot, attempt, outcome, started, metered)
+                    self._log_attempt(job, slot, attempt, outcome, started, metered, exc)
                     raise _SlotFailed("rate limited") from None
                 rate_retried = True
                 delay = wait
-            except ResponseTooLarge:
-                self._log_attempt(job, slot, attempt, "too_large", started, metered)
+            except ResponseTooLarge as exc:
+                self._log_attempt(job, slot, attempt, "too_large", started, metered, exc)
                 raise _SlotFailed("reply too large") from None
             except (ProviderUnavailable, ProviderTimeout) as exc:
                 outcome = "timeout" if isinstance(exc, ProviderTimeout) else "unavailable"
+                failure = exc
                 if backoffs >= len(self._backoff):
-                    self._log_attempt(job, slot, attempt, outcome, started, metered)
+                    self._log_attempt(job, slot, attempt, outcome, started, metered, exc)
                     raise _SlotFailed(f"{outcome}, retries used") from None
                 delay = self._backoff[backoffs]
                 backoffs += 1
@@ -348,7 +360,7 @@ class Router:
                     if isinstance(exc, ProviderNotConfigured)
                     else "provider_error"
                 )
-                self._log_attempt(job, slot, attempt, outcome, started, metered)
+                self._log_attempt(job, slot, attempt, outcome, started, metered, exc)
                 raise _SlotFailed(outcome.replace("_", " ")) from None
             else:
                 calls += len(metered.spent)
@@ -357,7 +369,7 @@ class Router:
                     run.output, job, provider.name, slot, model.name, model.maker, run.usages, calls
                 )
             calls += len(metered.spent)
-            self._log_attempt(job, slot, attempt, outcome, started, metered)
+            self._log_attempt(job, slot, attempt, outcome, started, metered, failure)
             try:
                 self._wait(state, delay)
             except _Cut as cut:
@@ -406,8 +418,17 @@ class Router:
             self._log.info(event, job=job, slot=slot, reason=reason)
 
     def _log_attempt(
-        self, job: str, slot: str, attempt: int, outcome: str, started: float, metered: _Metered
+        self,
+        job: str,
+        slot: str,
+        attempt: int,
+        outcome: str,
+        started: float,
+        metered: _Metered,
+        error: ProviderError | None = None,
     ) -> None:
+        """One `ai.attempt` line. `error` is the failure's class name and `status` its HTTP
+        status (null when none: a timeout, a connection failure or a success). Never a message."""
         if self._log is None:
             return
         used = sum_usage(tuple(metered.spent))
@@ -417,6 +438,8 @@ class Router:
             slot=slot,
             attempt=attempt,
             outcome=outcome,
+            error=type(error).__name__ if error is not None else None,
+            status=error.status if error is not None else None,
             latency_ms=int((self._mono() - started) * 1000),
             input_tokens=used.input_tokens,
             output_tokens=used.output_tokens,

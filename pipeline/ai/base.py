@@ -20,6 +20,7 @@ from pipeline.errors import ProviderError
 
 __all__ = [
     "InvalidOutput",
+    "OutputTruncated",
     "Provider",
     "ProviderNotConfigured",
     "ProviderRequestError",
@@ -84,8 +85,10 @@ class RateLimited(ProviderError):  # noqa: N818 (TRD §3.3 style)
         message: str,
         retry_after: float | None = None,
         headers: Mapping[str, str] | None = None,
+        *,
+        status: int | None = None,
     ) -> None:
-        super().__init__(message)
+        super().__init__(message, status=status)
         self.retry_after = retry_after
         # Lower-cased `retry-after` / `x-ratelimit-*` headers of the 429 reply (quota, reset).
         self.headers: Mapping[str, str] = headers if headers is not None else _EMPTY
@@ -99,8 +102,23 @@ class ResponseTooLarge(ProviderUnavailable):
     """The reply body passed the size cap. Not repairable: a repeat would be as large."""
 
 
+class OutputTruncated(ProviderUnavailable):
+    """The reply is empty because generation stopped at the output-token limit (`length` in
+    OpenAI-compatible replies, `MAX_TOKENS` in Gemini): the model spent the whole cap on
+    reasoning or text it never returned. Not repairable, and no retry either: a repeat would
+    be cut the same way, so the router moves to the next slot at once. A non-empty but cut-off
+    reply is an `InvalidOutput` instead (it may still be repaired). `usage` is what the call
+    spent, so the Quota Ledger can count it."""
+
+    def __init__(
+        self, message: str, usage: Usage | None = None, *, status: int | None = None
+    ) -> None:
+        super().__init__(message, status=status)
+        self.usage = usage if usage is not None else Usage()
+
+
 class ProviderTimeout(ProviderError):  # noqa: N818 (TRD §3.3 style)
-    """The call exceeded its timeout."""
+    """The call exceeded its timeout: the total wall time of the call (TRD §6.4)."""
 
 
 class ProviderRequestError(ProviderError):
@@ -118,8 +136,15 @@ class InvalidOutput(ProviderError):  # noqa: N818 (TRD §3.3 style)
     `message` says what was wrong, without echoing the model's values.
     """
 
-    def __init__(self, message: str, raw_text: str = "", usage: Usage | None = None) -> None:
-        super().__init__(message)
+    def __init__(
+        self,
+        message: str,
+        raw_text: str = "",
+        usage: Usage | None = None,
+        *,
+        status: int | None = None,
+    ) -> None:
+        super().__init__(message, status=status)
         self.message = message
         self.raw_text = raw_text
         self.usage = usage if usage is not None else Usage()
@@ -150,19 +175,23 @@ def strip_fence(raw_text: str) -> str:
 
 
 def parse_model_reply[T: BaseModel](
-    raw_text: str, schema: type[T], usage: Usage | None = None
+    raw_text: str,
+    schema: type[T],
+    usage: Usage | None = None,
+    *,
+    status: int | None = None,
 ) -> T:
     """Strip an optional ```json fence, parse JSON, validate against `schema`.
 
     Raises `InvalidOutput` on any failure; the message names the problem and the failing field
-    paths only, never the reply's values.
+    paths only, never the reply's values. `status` is the HTTP status of the reply, if any.
     """
     used = usage if usage is not None else Usage()
     text = strip_fence(raw_text)
     try:
         data = json.loads(text)
     except ValueError:
-        raise InvalidOutput("reply is not valid JSON", raw_text, used) from None
+        raise InvalidOutput("reply is not valid JSON", raw_text, used, status=status) from None
     try:
         return schema.model_validate(data)
     except PydanticValidationError as exc:
@@ -170,5 +199,5 @@ def parse_model_reply[T: BaseModel](
             f"{'.'.join(str(p) for p in e['loc']) or '(root)'}: {e['msg']}" for e in exc.errors()
         )
         raise InvalidOutput(
-            f"reply does not match the schema: {problems}", raw_text, used
+            f"reply does not match the schema: {problems}", raw_text, used, status=status
         ) from None

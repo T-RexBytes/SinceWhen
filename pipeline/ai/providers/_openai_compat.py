@@ -1,14 +1,26 @@
 """OpenAI-compatible chat-completions client, shared by Groq and (T-M2-14) OpenRouter.
 
 Subclasses set `name` and may override `max_tokens_field`. One attempt per call.
+
+`request_fields` maps a model name to the extra top-level body fields configured for it
+(`request` in config/providers.yaml, e.g. Groq's `reasoning_effort`). They are sent only for
+that model and only when configured; nothing else is added.
 """
 
+from collections.abc import Mapping
 from typing import Any
 
 import httpx
 from pydantic import BaseModel
 
-from pipeline.ai.base import InvalidOutput, ProviderResult, Usage, int_or_zero, parse_model_reply
+from pipeline.ai.base import (
+    InvalidOutput,
+    OutputTruncated,
+    ProviderResult,
+    Usage,
+    int_or_zero,
+    parse_model_reply,
+)
 from pipeline.ai.providers._http import post_json
 
 __all__ = ["OpenAICompatClient"]
@@ -26,12 +38,16 @@ class OpenAICompatClient:
         client: httpx.Client,
         timeout_s: float = 60.0,
         max_response_bytes: int = 1_000_000,
+        request_fields: Mapping[str, Mapping[str, Any]] | None = None,
     ) -> None:
         self._url = base_url.rstrip("/") + "/chat/completions"
         self._api_key = api_key
         self._client = client
         self._timeout_s = timeout_s
         self._max_bytes = max_response_bytes
+        self._request_fields: dict[str, dict[str, Any]] = {
+            model: dict(fields) for model, fields in (request_fields or {}).items()
+        }
 
     def __repr__(self) -> str:
         return f"{type(self).__name__}()"
@@ -55,6 +71,7 @@ class OpenAICompatClient:
             self.max_tokens_field: max_output_tokens,
             "response_format": {"type": "json_object"},
         }
+        body.update(self._request_fields.get(model, {}))
         reply = post_json(
             self._client,
             self.name,
@@ -72,15 +89,24 @@ class OpenAICompatClient:
             reply.latency_ms,
             reply.headers,
         )
-        text = self._content(reply.body, usage)
-        output = parse_model_reply(text, schema, usage)
+        text = self._content(reply.body, usage, reply.status)
+        output = parse_model_reply(text, schema, usage, status=reply.status)
         return ProviderResult(output, text, usage, self.name, model)
 
-    def _content(self, envelope: object, usage: Usage) -> str:
+    def _content(self, envelope: object, usage: Usage, status: int) -> str:
         try:
-            content = envelope["choices"][0]["message"]["content"]  # type: ignore[index]
+            choice = envelope["choices"][0]  # type: ignore[index]
+            content = choice["message"]["content"]
         except (KeyError, IndexError, TypeError):
-            raise InvalidOutput(f"{self.name}: malformed reply envelope", "", usage) from None
+            raise InvalidOutput(
+                f"{self.name}: malformed reply envelope", "", usage, status=status
+            ) from None
         if not isinstance(content, str) or not content.strip():
-            raise InvalidOutput(f"{self.name}: reply has no text", "", usage)
+            # `length`: the output limit ran out before any text (reasoning models do this).
+            # Repeating the call would be cut the same way, so it is not repairable.
+            if isinstance(choice, dict) and choice.get("finish_reason") == "length":
+                raise OutputTruncated(
+                    f"{self.name}: output limit reached with no text", usage, status=status
+                )
+            raise InvalidOutput(f"{self.name}: reply has no text", "", usage, status=status)
         return content
