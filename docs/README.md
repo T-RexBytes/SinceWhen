@@ -1,6 +1,6 @@
 # Since When — Documentation
 
-Everything needed to build, run and maintain **Since When**: a free, fully automated newspaper that publishes twice a day (8:00 AM and 7:00 PM IST) and prints only stories that independent sources confirm.
+Everything needed to build, run and maintain **Since When**: a free, fully automated newspaper that publishes once a day at 8:00 AM IST (weekly on Sunday) and prints only stories that independent sources confirm.
 
 This folder is `docs/` in the public repository **`github.com/T-RexBytes/SinceWhen`** (owner: Sourish Panda). `AGENTS.md` is kept at the repository root as well, with identical content. Site: <https://since-when.pages.dev>, mirror <https://t-rexbytes.github.io/SinceWhen/>.
 
@@ -106,7 +106,7 @@ flowchart TD
 | Decision | Where |
 |---|---|
 | Name: Since When | `IDEA.md` |
-| Two editions: 8:00 AM and 7:00 PM IST, built in the 1.5 hours before | `PRD.md` FR-SCH-01/02 |
+| One paper at 8:00 AM IST, built from 6:30 AM and staged by 7:45 AM. Sunday is weekly | `PRD.md` FR-SCH-01/02 |
 | The bar: found in 2+ independent places + reported by an evidence outlet | `PRD.md` FR-BAR-01 |
 | Headlines: sharp, never false | `PRD.md` FR-CNT-02 |
 | 7-day retention | `PRD.md` FR-CON-04 |

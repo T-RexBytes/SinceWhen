@@ -1,6 +1,6 @@
 # Since When
 
-A free, fully automated newspaper. It publishes at **8:00 AM** and **7:00 PM IST** and prints only stories that independent sources confirm: found in two or more independent places and reported by at least one established outlet. Every story has a sharp headline, three bullets, a short brief and its sources.
+A free, fully automated newspaper. It publishes one daily paper at **8:00 AM IST** and a weekly paper on Sunday, and prints only stories that independent sources confirm: found in two or more independent places and reported by at least one established outlet. Every story has a sharp headline, three bullets, a short brief and its sources.
 
 Nothing is printed as fact unless two independent outlets state it. Everything else is labelled as a claim or shown as "figures differ", and stories that don't yet meet the bar appear only in **Forming**.
 

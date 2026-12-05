@@ -1,6 +1,6 @@
 # Since When — Project Idea
 
-> A free, fully automated, twice-daily newspaper that prints only what can be checked.
+> A free, fully automated, daily newspaper that prints only what can be checked.
 
 This document holds the complete idea for Since When: what it is, why it exists, what it prints, the rules for printing it, and how each edition is made. It does not cover visual design (theme, colours, fonts, layout), which is decided separately, or the technology stack, which is chosen during the build phase.
 
@@ -33,9 +33,7 @@ Since When does the searching, checking and summarising automatically and keeps 
 
 ## 4. Schedule
 
-- **Two editions a day:**
-  - **Morning edition: published at exactly 8:00 AM IST**
-  - **Evening edition: published at exactly 7:00 PM IST**
+- **One paper a day at exactly 8:00 AM IST.** Sunday's paper is weekly and takes the same slot. A second daily build is deferred and can return through configuration.
 - Each edition is built **ahead of time** and **released exactly on the hour**. Scheduled jobs can start late, so the work must already be finished when the publish time arrives.
 - Something new happening between editions does not trigger an extra run. It appears in the next scheduled edition.
 
@@ -146,7 +144,7 @@ Before every edition, without anyone doing anything:
 10. **Write:** produce the headline, three bullets and full brief from the collected sources only.
 11. **Check the writing:** treat AI-written text as untrusted (see §12) and re-check it against the sources.
 12. **Assemble the edition:** front page, sections, Forming, and every story's brief and sources.
-13. **Publish exactly at 8:00 AM or 7:00 PM IST.**
+13. **Publish exactly at 8:00 AM IST.**
 14. **Keep history:** store the edition so later editions can link back to it and continue its stories.
 
 If a source can't be reached, the run carries on without it. If something important fails, a late or thin edition is better than a wrong one.
@@ -196,7 +194,7 @@ The AI is a helper that is **never trusted on its own**:
 ## 17. Parked for later updates
 
 - Whether official primary sources count as verification for **Tools & Agents** and **Research** (§6.7).
-- An optional short reminder ("Evening edition is out") through another channel.
+- An optional short reminder ("Today's edition is out") through another channel.
 
 ## 18. Decided separately
 

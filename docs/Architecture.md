@@ -87,7 +87,7 @@ flowchart TD
 | **GitHub** (public repo) | Code, workflows, stores, snapshots, mirror site | Actions is free on standard runners in public repos. In public repos, scheduled workflows switch off after 60 days with no activity, so GitHub's own scheduler is only the backup trigger here. |
 | **Cloudflare Workers** | Primary trigger | Free plan: 100,000 requests a day, 10 ms CPU per run, and 5 cron triggers per account. This design uses 3 (one cron string can hold several times). |
 | **Cloudflare Pages** | Main site host | Static files only, free subdomain `*.pages.dev` |
-| **Google Gemini API** (AI Studio free tier: Flash, two Flash-Lite pools and Gemma) | Extraction and writing: few, large calls | Limited by requests a day. Daily quotas reset at midnight Pacific time, between the two editions (§7.2); each pool still serves two editions. |
+| **Google Gemini API** (AI Studio free tier: Flash, two Flash-Lite pools and Gemma) | Extraction and writing: few, large calls | Limited by requests a day. Daily quotas reset at midnight Pacific time (§7.2). Each pool serves one build. |
 | **Groq** | Many small calls: second review, new-fact checks, grouping, tie-breaks | Free plan needs no card; going over a limit returns a 429 error, not a charge. Each model (gpt-oss-120b, gpt-oss-20b, a Qwen model) has its own pool, limited by tokens a day. Resets at 00:00 UTC. |
 | **Cloudflare Workers AI** | Backup for the small calls | About 10,000 neurons a day on the free plan. Resets at 00:00 UTC. |
 | **OpenRouter** (`:free` models only) | Backup writer or reviewer from a different company | OpenAI-compatible API at `https://openrouter.ai/api/v1`. About 20 requests a minute and 50 a day; 1,000 a day only if the account has bought $10 or more of credits (not assumed). Never a paid model: config rejects any model id that does not end in `:free`. |
@@ -163,10 +163,12 @@ data branch (stores, PF §4)
 │   └── sources.json.lkg          last-known-good
 ├── memory/
 │   ├── stories.json              7-day Story Memory
-│   └── stories.json.lkg
+│   ├── stories.json.lkg
+│   └── forming.json              pending Forming evidence (up to 7 days)
 ├── archive/
 │   ├── index.json                list of editions + release times
-│   └── editions/<edition-key>.json   (7 days)
+│   ├── editions/<edition-key>.json   (7 days)
+│   └── withheld/<edition-key>.json   (7 days, data branch only)
 ├── logs/<edition-key>.json       Run Log (7 days)
 ├── quota/ledger.json             Quota Ledger
 └── status.json                   live / delayed note
@@ -196,27 +198,24 @@ Everything that might need tuning lives in config, not code.
 
 | Event | IST | UTC | Primary | Backup |
 |---|---|---|---|---|
-| Morning build | 6:30 AM | 01:00 | Worker → dispatch `build.yml` | GitHub schedule 01:15 |
-| Morning watchdog | 7:50 AM | 02:20 | Worker → dispatch `watchdog.yml` | GitHub schedule 02:25 |
-| **Morning release** | **8:00 AM** | **02:30** | Time-gated (§11.2) | — |
-| Evening build | 5:30 PM | 12:00 | Worker → dispatch `build.yml` | GitHub schedule 12:15 |
-| Evening watchdog | 6:50 PM | 13:20 | Worker → dispatch `watchdog.yml` | GitHub schedule 13:25 |
-| **Evening release** | **7:00 PM** | **13:30** | Time-gated (§11.2) | — |
+| Daily build | 6:30 AM | 01:00 | Worker → dispatch `build.yml` | GitHub schedule 01:15 |
+| Watchdog | 7:50 AM | 02:20 | Worker → dispatch `watchdog.yml` | GitHub schedule 02:25 |
+| **Release** | **8:00 AM** | **02:30** | Time-gated (§11.2) | — |
 | Source Steward | Sun 9:00 AM | Sun 03:30 | Worker → dispatch `steward.yml` | GitHub schedule Sun 03:45 |
 | Weekly snapshot | Sun 9:45 AM | Sun 04:15 | GitHub schedule | Next run |
 
-The Steward runs Sunday 9:00 AM. That's after the morning release and before the Gemini quota reset (§7.2), so it draws on the pool that Saturday's evening and Sunday's morning editions shared, using the pools they barely touch (Gemini 3.1 Flash-Lite first, then Gemini 3.5 Flash-Lite, then Gemma); the capacity test keeps room for it.
+The build stages by 7:45 AM. Sunday uses the same schedule and releases the weekly paper. The Steward starts Sunday at 9:00 AM, after the 6:30–7:45 AM build. Its AI calls use what Sunday's build leaves in the pools, starting with the pools the build barely touches (Gemini 3.1 Flash-Lite first, then Gemini 3.5 Flash-Lite, then Gemma, §7.2).
 
 ### 4.2 Trigger Worker
-- **3 cron strings:** `0 1,12 * * *` (builds), `20 2,13 * * *` (watchdog), `30 3 * * 0` (Steward).
-- On fire: works out the **edition key** (`2026-12-04-morning`) from UTC time and calls GitHub's `workflow_dispatch` API with it.
+- **3 cron strings:** `0 1 * * *` (build), `20 2 * * *` (watchdog), `30 3 * * 0` (Steward).
+- On fire: works out the **edition key** (`2026-12-04-daily`) from UTC time and calls GitHub's `workflow_dispatch` API with it.
 - Holds one secret: a fine-grained GitHub token limited to *Actions: write* on this one repo.
 - Logs every dispatch. Its CPU use is tiny, since waiting on the network doesn't count toward the 10 ms limit.
 
 ### 4.3 Only one build per edition
 - `build.yml` uses `concurrency: group: build-<edition-key>`, so a second trigger queues behind the first and never runs alongside it.
 - First step: if `<edition-key>` is already **staged** in `archive/index.json`, exit immediately. This makes the backup trigger safe.
-- **Keepalive:** the build commits to the `data` branch twice a day, so the repo never reaches 60 days without activity and GitHub's own schedules stay enabled.
+- **Keepalive:** the build commits to the `data` branch daily, so the repo never reaches 60 days without activity and GitHub's own schedules stay enabled.
 
 ---
 
@@ -224,7 +223,7 @@ The Steward runs Sunday 9:00 AM. That's after the morning release and before the
 
 ### 5.1 The build workflow
 - **Runner:** `ubuntu-latest` (standard, free in public repos).
-- **Timeout:** 75 minutes (6:30 → 7:45, or 5:30 → 6:45).
+- **Timeout:** 75 minutes (6:30 → 7:45 AM IST).
 - **Steps:**
   1. Checkout `main` (code) and `data` (stores)
   2. Restore caches: pip packages, embedding model, spaCy model
@@ -286,8 +285,8 @@ When every pool in a chain is out, the quality ladder steps down (§5.4). Exact 
 ### 6.4 Quota Ledger
 - `quota/ledger.json` tracks, per model pool: requests, tokens and (Workers AI) neurons used in the current window, the window start, and the last 429 seen.
 - Each model's limits can be per minute and per day: requests (`rpm`, `rpd`), tokens (`tpm`, `tpd`) and neurons (`npd`). `limit_kind` says which daily limit runs out first: `requests` pools take few large calls, `tokens` pools take many small ones.
-- **Reset windows:** each provider has `resets_at` (a clock time and an IANA zone). Gemini resets at midnight `America/Los_Angeles`, between the 08:00 and 19:00 editions. That reset is useful (the evening edition starts on a fresh pool), but the next morning's edition draws on the same pool, so every Gemini pool still serves two editions. Groq, Workers AI and OpenRouter reset at 00:00 UTC (05:30 IST), before the morning build, so both editions of a day share one pool.
-- **`edition_share`:** the fraction of a daily pool one edition may use. Every provider resets once a day, so every pool serves two consecutive editions and the share is at most 0.5 for all of them, so one edition cannot starve the next. Config validation rejects a share above 0.5.
+- **Reset windows:** each provider has `resets_at` (a clock time and an IANA zone). Gemini resets at midnight `America/Los_Angeles` after the build. Groq and Workers AI reset at 00:00 UTC (05:30 IST) before the build. OpenRouter is provisionally configured for 00:00 UTC. Each pool serves one build per reset window.
+- **`edition_share`:** the fraction of a daily pool one edition may use. Config validation caps the share at 0.9 with one build per day and 0.5 if twice-a-day mode returns.
 - **Before each call**, the router picks the first model in the chain whose pool has enough remaining quota and edition share. **After each call**, it records usage, preferring the provider's own rate-limit headers.
 - **Pacing:** calls are spaced to stay under each model's per-minute limit, which is easy with about 150 calls spread over the build window. OpenRouter's free allowance (about 20 a minute, 50 a day) is small, so it is a backup only.
 - Limits start from values measured at setup (§17) and correct themselves when a provider reports different numbers.
@@ -302,24 +301,21 @@ These figures assume the savings of §7.4. Four of them are exact; two (paragrap
 
 | Job | Calls | Tokens (approx.) | How it's kept small |
 |---|---|---|---|
-| A2 unsure items | ~4 | ~16k | Only unsure items; 25 per call |
-| A3 confirm/split | ~6 | ~18k | Only doubtful groups; batched |
 | A4 fact extraction | ~32 | ~96k | Unchanged repeats, stories that cannot be shown, and duplicate paragraphs are skipped (§7.4) |
 | A5 new facts | ~6 | ~9k | Only changed stories in memory whose facts do not already match by rule; sends stored facts, not old text |
 | A6 tie-breaks | ~2 | ~3k | Rare |
 | A7 writing | ~40 | ~150k | One call per story returns headline, bullets, brief, source lines together |
 | A8 second review | ~34 | ~68k | Only drafts that already passed the rule checks; sends the draft + only the facts it cites |
 | Rewrites | ~6 | ~20k | About 15% of stories |
-| **Total (savings of §7.4)** | **~148** | **~380k** | Caps in `budget.yaml`: 150 calls / 380k tokens |
+| **Edition caps** | **150** | **380k** | `budget.yaml` |
 | **Total (with the batching switches, §7.5)** | **~90** | **~250k** | Off by default |
 
-That's about 260 calls and 760,000 tokens a day for two editions, spread over four providers and several model pools. Few, large calls (A4, A7) go to Gemini's request-limited pools; the many small ones go to Groq's token-limited pools (§6.2). Real numbers are measured during the first week and the budget is tuned in `budget.yaml`.
+One edition draws on those pools each day. A2 and A3 AI calls and the batching switches are deferred after launch. T-M2-21 updates the launch capacity check. Few, large calls (A4, A7) go to Gemini's request-limited pools; the many small ones go to Groq's token-limited pools (§6.2). Real numbers are measured during the first week and the budget is tuned in `budget.yaml`.
 
 ### 7.2 Scheduling around quota resets
 - Gemini's daily quotas reset at **midnight Pacific**, which is **1:30 PM IST** (12:30 PM during US daylight saving).
-- That reset falls **between the morning and evening builds**, so the evening edition starts on a fresh Gemini quota. The next morning's edition draws on the same quota, so each edition may use at most half of it (`edition_share` 0.5). Measured limits and the per-edition capacity table are in `docs/blocks/ai-layer.md` ("Routing at measured limits").
-- Groq, Workers AI and OpenRouter reset at **00:00 UTC (5:30 AM IST)**, before the morning build, so both editions of a day draw on one pool. Each edition may use at most half of it (`edition_share`, §6.4).
-- The Steward runs Sunday 9:00 AM, after the morning edition and before the Gemini reset, so its calls come out of the pool that Saturday's evening and Sunday's morning editions shared. It uses the pools they barely touch (Gemini 3.1 Flash-Lite first, then Gemini 3.5 Flash-Lite, then Gemma), and the capacity test checks that `steward_weekly` in `budget.yaml` still fits.
+- Gemini resets after the daily build. The UTC reset is before it. Measured limits and the per-edition capacity table are in `docs/blocks/ai-layer.md` ("Routing at measured limits").
+- The Steward runs Sunday 9:00 AM, after Sunday's build and before the Gemini reset, so it uses what that build leaves. It starts with the pools the build barely touches (Gemini 3.1 Flash-Lite first, then Gemini 3.5 Flash-Lite, then Gemma). The capacity test checks that `steward_weekly` in `budget.yaml` fits.
 
 ### 7.3 Free quality that uses no AI quota
 These run **on the GitHub runner itself**, so they cost nothing and have no limits:
@@ -361,19 +357,19 @@ Every agent: reads its input checkpoint → does its job → writes its output c
 | Subreddits | Public subreddit feeds (may be blocked from cloud IPs; discovery only) |
 | GitHub trending | Page read (fragile; discovery only) |
 
-- **Window:** since the previous edition's build start + 2-hour overlap; 24 hours on the first run.
+- **Window:** since the previous staged build's start minus the 2-hour overlap; 24 hours on the first run. A4 reads older pending evidence separately.
 - **Politeness:** an identifying user agent, per-domain rate limit, HTTPS only, response size cap, timeouts.
 - **Output:** `items[]` → checkpoint `a1`.
 
 ### 8.2 A2 Gatekeeper (PF §6.2)
-- **Module:** `a2_gatekeeper.py`. **AI:** Groq for unsure items only, batched.
+- **Module:** `a2_gatekeeper.py`. **AI:** deferred after launch.
 - **Rules:** registry membership, duplicate links (normalised URLs), exclusion patterns from `rules/exclusions.py` (`/opinion/`, `/analysis/`, `/sponsored/`, section labels, outlet type).
 - **Tags:** owner group and republished-copy flag from `rules/independence.py`; role (discovery/evidence) from the registry.
 - **Output:** `kept_items[]` + drop reasons → checkpoint `a2`.
 
 ### 8.3 A3 Grouper (PF §6.3)
-- **Module:** `a3_grouper.py`. **AI:** Groq for doubtful groups only.
-- **Method:** local embeddings of headline + excerpt → similarity clustering within a time window → boosted by shared entities (spaCy). Clusters in the uncertain similarity band go to AI for confirm/split.
+- **Module:** `a3_grouper.py`. **AI:** deferred after launch.
+- **Method:** local embeddings of headline + excerpt → similarity clustering within a time window → boosted by shared entities (spaCy). Rules keep items in the uncertain band separate at launch. AI help is deferred after launch.
 - **Output:** `candidates[]` (each with its items) → checkpoint `a3`.
 
 ### 8.4 A4 Verifier (PF §6.4)
@@ -386,7 +382,8 @@ Every agent: reads its input checkpoint → does its job → writes its output c
 - **Select first:** the bar is decided for every candidate, then A4 skips extraction for unchanged repeats and for stories whose best possible score cannot reach a shown slot (§7.4 items 1 and 5). Forming stories are included: the top 5 Forming (by their fixed score) are extracted, the rest are not.
 - **For each story selected:** download full article text for the evidence items (trafilatura, robots.txt respected; paywalled → visible text only) → pick the most relevant paragraphs with local embeddings → remove identical paragraphs, keeping where each came from (`paragraph_dedupe`, default on) → AI extracts facts and figures into a schema → **every extracted fact is checked against the article text of every source that had the paragraph** (entity and normalised-number match) → anything unmatched is discarded.
 - **Labels (rules):** confirmed = 2 independent evidence sources agree; figures differ = they disagree (all values kept with source); claim = one side.
-- **Output:** `print[]` and `forming[]` with labelled facts → checkpoint `a4`.
+- **Carry-over:** re-check retained Forming items with matching fresh items under the current registry and the same rules (TRD §7.2, §7.6; PF §6.4).
+- **Output:** `print[]` and `forming[]` with labelled facts → checkpoint `a4`. Pending evidence is saved separately.
 
 ### 8.5 A5 Historian (PF §6.5)
 - **Module:** `a5_historian.py`. **AI:** "real new facts?" for matched stories only, and only when the rules cannot answer (§7.4 items 1 and 2).
@@ -425,7 +422,7 @@ Every agent: reads its input checkpoint → does its job → writes its output c
 
 ### 8.9 A9 Assembler (PF §6.9)
 - **Module:** `a9_assembler.py`. **AI:** none.
-- **Builds:** `editions/<edition-key>.json` (schema in §10.2) with edition info, Trending, sections in order, Forming, every story, run numbers, quality-ladder level.
+- **Builds:** `editions/<edition-key>.json` (schema in §10.2) with edition info, Trending, sections in order, Forming, every story, run numbers and quality-ladder level. Sundays add The week from approved archived stories with no AI calls.
 - **Validates** the edition against its schema before handing it to the Publisher.
 
 ---
@@ -451,14 +448,14 @@ A summary for orientation. The exact fields, types and rules are in TRD §4, whi
 **Source** (Source Registry `registry/sources.json` = `{schema_version, sources[]}`)
 `id, name, homepage, feed_url, kind (rss|api|page), role (discovery|evidence), category, sections[], owner_group, tier (1|2, null for discovery), paywalled, language (en), reason_accepted, added_at, health {last_ok, fail_streak, items_7d, corroboration_rate}`
 
-**Item** (A1–A3; checkpoints only)
+**Item** (A1–A4, checkpoints and pending Forming evidence)
 `id, source_id, role, url, headline, excerpt, published_at, owner_group, republished_of, kept, drop_reason, section_hints[], labels[]`
 
 **Story** (A4–A8, editions; Story Memory keeps every field except `brief`)
 `id, section, status (new|update), important, first_seen, updated, item_ids[], independent_count, places_found, verified, bar (print|forming), facts[] {id, text, entities[], value, unit, label (confirmed|figures_differ|claim), claimed_by, values[] {value, unit, source_item_id}, source_item_ids[]}, timeline[] {at, text}, headline, bullets[3], brief {what, why, numbers[], confirmed[], claimed[]} or null, sources[] {outlet, url, title, published_at, why, item_id}, written_by (ai|plain), ai_provider, rank_score, previous_edition`
 
 **Edition**
-`schema_version, key, kind (morning|evening), date, release_at (ISO, IST), built_at, quality_level, trending[], sections {world, tools_agents, research, tech, industry_policy: [story]}, forming[], sections_unreachable[], stats {items_collected, items_kept, stories_found, printed, forming, sources_ok, sources_unreachable, ai_calls, ai_tokens}`
+`schema_version, key, kind (daily|weekly; morning and evening reserved), date, release_at (ISO, IST), built_at, quality_level, trending[], sections {world, tools_agents, research, tech, industry_policy: [story]}, forming[], week[] (weekly only), sections_unreachable[], stats {items_collected, items_kept, stories_found, printed, forming, sources_ok, sources_unreachable, ai_calls, ai_tokens}`
 
 **Archive index**
 `editions[] {key, kind, release_at, path, printed}`, newest first, 7 days only (exact shape: TRD §4.7).
@@ -468,7 +465,8 @@ A summary for orientation. The exact fields, types and rules are in TRD §4, whi
 
 ### 10.4 Writes and the 7-day rule
 - Every store write is **validate-then-swap** with a `.lkg` copy (PF §13.4).
-- At commit time the build also removes stories, editions and logs older than 7 days.
+- Save Story Memory, the day's edition archive and pending Forming evidence even if the edition is withheld. Publish only eligible editions and their public index.
+- At commit time remove stories, editions and logs older than 7 days. Expire pending evidence at 7 days from first sighting.
 - One commit per run, with the message `edition <key>`.
 
 ---
@@ -477,11 +475,11 @@ A summary for orientation. The exact fields, types and rules are in TRD §4, whi
 
 ### 11.1 Deploy
 - After A9, `publisher.py`:
-  1. Writes the edition to `archive/editions/`, adds it to `archive/index.json` with `release_at` = 8:00:00 or 7:00:00 IST
-  2. Removes editions older than 7 days from the index
-  3. Deploys the built site (`site/dist/`) + `archive/` to **Cloudflare Pages** (direct upload with `wrangler`)
+  1. Writes the edition to `archive/editions/`, adds it to `archive/index.json` with `release_at` = 8:00:00 IST
+  2. Removes editions older than 7 days from the index. Withheld or never-released editions stay on `data` and are never copied into the deployed site; only editions in the index are deployed
+  3. Deploys the built site (`site/dist/`) + the indexed editions to **Cloudflare Pages** (direct upload with `wrangler`)
   4. Deploys the same files to **GitHub Pages** (mirror)
-- Deploys finish well before release time (staged by 7:45 / 6:45).
+- Deploys finish well before release time (staged by 7:45 AM IST).
 
 ### 11.2 Exact release: time gating
 - The site loads `archive/index.json` and shows **the newest edition whose `release_at` has passed**.
@@ -493,28 +491,28 @@ A summary for orientation. The exact fields, types and rules are in TRD §4, whi
 ---
 
 ## 12. Watchdog (PF §5.4, §13.2, §13.6)
-- **Workflow:** `watchdog.yml` at 7:50 AM / 6:50 PM (§4.1).
+- **Workflow:** `watchdog.yml` at 7:50 AM (§4.1).
 - **Checks:**
   1. Is `<edition-key>` staged in `index.json`?
-  2. Does the edition validate, with at least 1 printed story?
+  2. Does the edition validate, with at least 1 printed story from the current build (Today on Sunday)?
   3. Is the build still running?
 - **Decisions:**
 
 | Situation | Action |
 |---|---|
 | Staged and valid | Log OK |
-| Build still running | Wait until 7:58 / 6:58, re-check |
+| Build still running | Wait until 7:58 AM, re-check |
 | Build failed, time remains | Dispatch one resume of `build.yml` (checkpoints) |
-| Nothing valid by 7:58 / 6:58 | Write `status.json` = delayed; deploy status only; previous edition stays live with "The morning edition is delayed." |
+| Nothing valid by 7:58 AM | Write `status.json` = delayed; deploy status only; previous edition stays live with "The daily edition is delayed." |
 
-- **After release** (a GitHub schedule at 8:10 / 7:10): fetches both hosts, confirms they serve the new edition, logs the result.
+- **After release** (a GitHub schedule at 8:10 AM): fetches both hosts, confirms they serve the same edition hash, logs the result.
 - **Alerts:** GitHub emails the repo owner when a workflow fails. Free, with no extra setup.
 
 ---
 
 ## 13. Reader site (PF §10)
 - **Static files:** written in TypeScript and built with Vite into plain HTML, CSS and JavaScript. No UI framework, no server code. Visual design: `Theme.md`.
-- **Installable** on a phone (web app manifest + offline cache of the site's own files and recently opened editions).
+- **Deferred after launch:** installable app and offline cache.
 - **Loads:** `archive/index.json` → picks the edition by server time (§11.2) → renders it → `status.json` for a delayed note.
 - **Opt-in device storage only** (`localStorage`, never sent to any server): hidden sections, read story IDs, last-visit time, theme. Validated on read. Nothing is sent anywhere.
 - **Since your last visit:** compares stories' `updated` times with the stored last-visit time, looking back at most 7 days.

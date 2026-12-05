@@ -8,7 +8,7 @@ Related: `IDEA.md`, `ProcessFlow.md`, `Architecture.md`.
 
 ## 1. Direction: a modern broadsheet
 
-A serif-led newspaper made for screens. It is calm, premium and free of distraction, and built for reading twice a day, every day.
+A serif-led newspaper made for screens. It is calm, premium and free of distraction, and built for reading every day.
 
 ### 1.1 Principles
 1. **Typography carries the design.** Hierarchy comes from size, weight and spacing, not boxes or colour.
@@ -257,12 +257,12 @@ Hidden sections (from settings) are removed from both the page and the nav.
 ```
 ──────────────────────────────────────────────────────────────────────
                             Since When
-  MORNING EDITION · FRIDAY, 4 DECEMBER 2026 · 8:00 AM IST     Settings  Dark
-                     Next edition 7:00 PM IST
+  DAILY EDITION · FRIDAY, 4 DECEMBER 2026 · 8:00 AM IST     Settings  Dark
+                     Next edition tomorrow at 8:00 AM IST
 ══════════════════════════════════════════════════════════════════════
  Trending   World   Tools & Agents   Research   Tech   Industry & Policy   Forming
 ──────────────────────────────────────────────────────────────────────
- Since your last visit: 7 new and 2 updates since Tuesday, 7:00 PM    Show
+ Since your last visit: 7 new and 2 updates since Tuesday, 8:00 AM    Show
 ──────────────────────────────────────────────────────────────────────
  TRENDING
 ──────────────────────────────────────────────────────────────────────
@@ -302,11 +302,16 @@ Hidden sections (from settings) are removed from both the page and the nav.
 
 ### 7.4 Masthead
 - **Nameplate:** "Since When", centred, `nameplate` style.
-- **Edition line** under it, `meta` style, uppercase small text: *MORNING EDITION · FRIDAY, 4 DECEMBER 2026 · 8:00 AM IST*
-- **Second line:** *Next edition 7:00 PM IST*
+- **Edition line** under it, `meta` style, uppercase small text: *DAILY EDITION · FRIDAY, 4 DECEMBER 2026 · 8:00 AM IST*
+- **Sunday edition line:** *WEEKLY EDITION · SUNDAY, 6 DECEMBER 2026 · 8:00 AM IST*.
+- **Second line:** *Next edition tomorrow at 8:00 AM IST*
 - **Right side:** text buttons *Settings* and *Dark* / *Light*.
 - **Past edition:** the edition line reads *PAST EDITION · …* and a link *Go to today's edition* appears.
 - Rule under the masthead: 1px `--ink`.
+
+### Weekly paper
+
+Show **Today** (the usual Trending and sections), **The week** (archived stories with their since-when timelines), and **Still forming** (up to 5 cards with the unconfirmed label), in that order. Use the existing section and story styles.
 
 ### 7.5 Section nav
 - `ui` style, `--ink-2`; the current section is shown in `--ink` with a 2px accent underline.
@@ -315,7 +320,7 @@ Hidden sections (from settings) are removed from both the page and the nav.
 
 ### 7.6 Since your last visit
 - Only shown when device storage is on and there are new or updated stories since the last visit (looking back at most 7 days).
-- One `meta` line: *Since your last visit: 7 new and 2 updates since Tuesday, 7:00 PM* with a *Show* text button.
+- One `meta` line: *Since your last visit: 7 new and 2 updates since Tuesday, 8:00 AM* with a *Show* text button.
 - *Show* expands it into a plain list of those headlines (each with its *New* / *Update* label), linking to the stories. *Hide* collapses it.
 - Thin `--rule` above and below. No box.
 
@@ -371,7 +376,7 @@ Amazon releases open-weight model under an open licence
 - **Hover (pointer devices only):** the headline gets a 1px underline in `--ink`. Nothing else changes: no colour shift, no movement.
 - **Focus:** a 2px `--accent` outline 4px outside the card, square.
 - **Read:** once opened (and with device storage on), the headline becomes `--muted` and *READ* is added to the label row.
-- **Relative time:** *Just now* · *25m ago* · *3h ago* · *Yesterday, 7:00 PM* · *Tue, 8:00 AM*. Hovering or long-pressing shows the exact IST time.
+- **Relative time:** *Just now* · *25m ago* · *3h ago* · *Yesterday, 8:00 AM* · *Tue, 8:00 AM*. Hovering or long-pressing shows the exact IST time.
 
 ---
 
@@ -385,7 +390,7 @@ One centred reading column, 66 characters wide, on the same `--bg` as every page
 ──────────────────────────────────────────────
 TECH NEWS · UPDATE
 Headline set large, balanced
-First seen 3 Dec, 7:00 PM · Updated 4 Dec, 8:00 AM · 6 independent sources
+First seen 3 Dec, 8:00 AM · Updated 4 Dec, 8:00 AM · 6 independent sources
 ──────────────────────────────────────────────
 WHAT IT IS
 Body paragraph…
@@ -403,7 +408,7 @@ CLAIMED
 
 TIMELINE
 4 Dec, 8:00 AM   What changed
-3 Dec, 7:00 PM   First reported
+3 Dec, 8:00 AM   First reported
 
 SOURCES
 Reuters — Linked article title
@@ -447,7 +452,7 @@ Next in Tech News: Headline →          ← Back to the front page
 ### 10.1 Past editions (`/#/editions`)
 - Slim masthead, page title *Past editions* (`section-lead` style).
 - A list, newest first, grouped by day:
-  *Friday, 4 December — Morning · 8:00 AM · 34 stories*
+  *Friday, 4 December — Daily · 8:00 AM · 34 stories*
 - Each row is a link; `--rule` dividers between rows.
 - Note at the bottom (`meta`): *Editions are kept for 7 days.*
 
@@ -485,11 +490,11 @@ Slim masthead; one reading column; plain prose with `section-title` sub-heads:
 | State | What the reader sees |
 |---|---|
 | **Loading** | The masthead and nav appear immediately (they're in the HTML); the edition fills in. No spinner and no shimmer skeleton. If loading takes more than 1 second, one `meta` line: *Loading the edition…* |
-| **Delayed edition** | A line under the masthead in `--ink`: *The evening edition is delayed. You're reading the morning edition.* The previous edition shows normally. |
+| **Delayed edition** | A line under the masthead in `--ink`: *The weekly edition is delayed. You're reading the daily edition.* The previous edition shows normally. |
 | **Past edition** | Masthead line *PAST EDITION · …* and a link to today's edition |
 | **Empty section** | *No confirmed stories in this section this edition.* |
 | **Story not found** (older than 7 days) | *This story is no longer in the archive. Stories are kept for 7 days.* with a link to the front page |
-| **Offline** | The last opened edition from the offline cache, with a line: *You're offline. Showing the edition from 8:00 AM.* |
+| **Offline** (deferred after launch) | The last opened edition from the offline cache, with a line: *You're offline. Showing the edition from 8:00 AM.* |
 | **Error** | *The edition couldn't be loaded. Try again* (*Try again* is a text button) |
 
 All state messages are plain sentences in `meta` or `body` style. No icons, no coloured boxes.
@@ -560,7 +565,8 @@ All state messages are plain sentences in `meta` or `body` style. No icons, no c
 | `trending[1..4]` | Trending supporting row |
 | `sections{name}[0]` | Section lead |
 | `sections{name}[1..7]` | Two-column stories |
-| `forming[]` | Forming section |
+| `forming[]` | Forming section (Still forming on Sunday) |
+| `week[]` | The week (weekly paper only) |
 | `status` | *New* / *Update* label |
 | `facts[].label = figures_differ` (any) | *Figures differ* label on the card |
 | `independent_count`, `updated` | Card meta |

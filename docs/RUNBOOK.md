@@ -81,7 +81,7 @@ For each provider and each model listed in `config/providers.yaml`:
 1. Open the provider's console limits page (AI Studio → rate limits; Groq console → Settings → Limits; OpenRouter → docs and credits page; Cloudflare → Workers AI).
 2. Each model has its **own pool**. Record its **requests per minute and per day** (`rpm`, `rpd`) and its **tokens per minute and per day** (`tpm`, `tpd`). Workers AI counts **neurons per day** (`npd`, about 10,000 on the free plan). Use `null` for a limit the provider does not set, but every model needs at least one daily limit.
 3. Set `limit_kind`: `requests` if the requests-per-day limit runs out first (Gemini), `tokens` if the token or neuron limit does (Groq, Workers AI).
-4. Record the **reset**: `resets_at` is a clock time and an IANA zone. Gemini resets at midnight `America/Los_Angeles`, which is 13:30 IST (12:30 IST in US summer time), between the two editions: the evening edition starts on a fresh pool, but the next morning's edition draws on the same one. Groq and Workers AI reset at 00:00 UTC (05:30 IST), before the morning build. Every pool therefore serves two editions, so `edition_share` is 0.5 for every provider (config rejects more).
+4. Record the **reset**: `resets_at` is a clock time and an IANA zone. Gemini resets at midnight `America/Los_Angeles`, which is 13:30 IST (12:30 IST in US summer time), after the build. Groq and Workers AI reset at 00:00 UTC (05:30 IST), before the build. Each pool serves one build. Config allows `edition_share` up to 0.9, or up to 0.5 if twice-a-day mode returns.
 5. Record each model's `name` and its `maker` (the company that made it, not the host). The reviewer is always a different company from the writer.
 6. For OpenRouter, pick `:free` models only (the file will not load otherwise) and confirm the account's real daily allowance.
 7. Enter them in `providers.yaml` and commit. `tests/test_capacity.py` then checks that every job still fits; if it fails, fix the chains or the limits, do not loosen the test.
@@ -99,12 +99,10 @@ Nothing is needed day to day. The paper runs itself.
 
 | Time (IST) | What happens |
 |---|---|
-| 6:30 AM | Morning build starts |
+| 6:30 AM | Daily build starts |
+| 7:45 AM | Staging cutoff |
 | 7:50 AM | Watchdog check |
-| **8:00 AM** | **Morning edition goes live** |
-| 5:30 PM | Evening build starts |
-| 6:50 PM | Watchdog check |
-| **7:00 PM** | **Evening edition goes live** |
+| **8:00 AM** | **Paper goes live (`daily`, or `weekly` on Sunday)** |
 | Sunday 9:00 AM | Source Steward |
 | Sunday 9:45 AM | Weekly backup snapshot |
 
@@ -167,7 +165,7 @@ Builds recover automatically at start (AR §14.2). To restore by hand: Releases 
 | Builds finish too close to the cutoff | `budget.yaml` step budgets, or move build start earlier in `schedule.yaml` |
 | Rankings feel wrong | `sections.yaml` scoring weights |
 
-Change one setting at a time and watch two editions.
+Change one setting at a time and check the following editions.
 
 ### 6.4 Key rotation
 | Key | When |
@@ -216,7 +214,7 @@ Locally: `python -m pipeline smoke --stage all --out smoke-out` with the provide
 | BLOCKED | It could not be made: a slot has no model name, or no key, so there is nothing to fall back to | Set the name in `providers.yaml` or add the secret to the `production` environment |
 | SKIPPED | A slot was not tested because its provider secret is not set; the detail names the variable | Add the secret |
 
-**Quota cost.** A full run makes about 36 provider calls (9 in `providers`, 27 in `chains`, none in `collect`), plus one repair call for each reply that needed it. `summary.md` shows each slot's use as a share of its day pool and of one edition's share (`edition_share` x the daily limit). It stays well inside a day's pool. `gemini/flash` has the smallest pool (20 requests a day, 10 per edition) and a full run uses 2 of them. Run it between editions, not just before one.
+**Quota cost.** A full run makes about 36 provider calls (9 in `providers`, 27 in `chains`, none in `collect`), plus one repair call for each reply that needed it. `summary.md` shows each slot's use as a share of its day pool and of one edition's share (`edition_share` x the daily limit). It stays well inside a day's pool. `gemini/flash` has the smallest pool (20 requests a day) and a full run uses 2 of them. Run the smoke test away from the daily build window.
 
 **What is kept.** The reports are one workflow artifact (`smoke-reports`) deleted after 1 day, and nothing is ever committed. The repository is public and any signed-in GitHub user can download artifacts, so a report holds only item IDs, URLs, titles cut at 280 characters, counts, timings, error class names and AI text written from the synthetic fixtures. Secret values, request headers, prompts, raw provider replies, article text and URLs that contain the account ID are removed before writing, and every written file is read back and removed if it still holds a secret.
 

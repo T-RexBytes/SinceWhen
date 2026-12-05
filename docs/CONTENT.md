@@ -16,12 +16,12 @@ Every piece of fixed text on the site, word for word. The site must use this tex
 |---|---|
 | `site.name` | Since When |
 | `site.motto` | Only what independent sources confirm. |
-| `site.description` (meta) | A twice-daily newspaper of AI, tools, research, tech, industry and world news. Printed only when independent sources confirm it. |
-| `edition.morning` | MORNING EDITION |
-| `edition.evening` | EVENING EDITION |
+| `site.description` (meta) | A daily newspaper of AI, tools, research, tech, industry and world news. Printed only when independent sources confirm it. |
+| `edition.daily` | DAILY EDITION |
+| `edition.weekly` | WEEKLY EDITION |
 | `edition.past` | PAST EDITION |
 | `edition.line` | {{EDITION}} · {{WEEKDAY}}, {{D MONTH YYYY}} · {{H:MM AM/PM}} IST |
-| `edition.next` | Next edition {{H:MM AM/PM}} IST |
+| `edition.next` | Next edition tomorrow at {{H:MM AM/PM}} IST |
 | `edition.today_link` | Go to today's edition |
 | `nav.trending` | Trending |
 | `nav.world` | World |
@@ -41,6 +41,9 @@ TRENDING · WORLD NEWS · TOOLS & AGENTS · RESEARCH · TECH NEWS · INDUSTRY & 
 | Key | Text |
 |---|---|
 | `forming.subtitle` | Reported, not yet verified |
+| `weekly.today` | Today |
+| `weekly.week` | The week |
+| `weekly.forming` | Still forming |
 | `section.empty` | No confirmed stories in this section this edition. |
 
 ### 1.2 Labels
@@ -115,7 +118,7 @@ NEW · UPDATE · CONFIRMED · CLAIM · FIGURES DIFFER · FORMING · READ
 | Key | Text |
 |---|---|
 | `state.loading` | Loading the edition… |
-| `state.delayed` | The {{morning/evening}} edition is delayed. You're reading the {{morning/evening}} edition of {{D Month}}. |
+| `state.delayed` | The {{daily/weekly}} edition is delayed. You're reading the {{daily/weekly}} edition of {{D Month}}. |
 | `state.offline` | You're offline. Showing the edition from {{H:MM AM/PM}}, {{D Month}}. |
 | `state.error` | The edition couldn't be loaded. |
 | `state.retry` | Try again |
@@ -129,7 +132,7 @@ NEW · UPDATE · CONFIRMED · CLAIM · FIGURES DIFFER · FORMING · READ
 | Key | Text |
 |---|---|
 | `editions.title` | Past editions |
-| `editions.row` | {{Weekday}}, {{D Month}} — {{Morning/Evening}} · {{H:MM AM/PM}} · {{N}} stories |
+| `editions.row` | {{Weekday}}, {{D Month}} — {{Daily/Weekly}} · {{H:MM AM/PM}} · {{N}} stories |
 | `editions.note` | Editions are kept for 7 days. |
 
 ---
@@ -139,7 +142,7 @@ NEW · UPDATE · CONFIRMED · CLAIM · FIGURES DIFFER · FORMING · READ
 **Title:** How this paper is made
 
 **WHEN IT'S PUBLISHED**
-Since When is published twice a day, at 8:00 AM and 7:00 PM India time. Each edition is put together automatically in the hour and a half before. News that breaks between editions appears in the next one.
+Since When is published once a day at 8:00 AM India time. Each build starts at 6:30 AM and is staged by 7:45 AM. On Sunday the weekly paper includes Today's news, The week and Still forming. News that breaks between editions goes into the next build.
 
 **WHAT IT COVERS**
 Trending, World News, Tools & Agents, Research, Tech News, and Industry & Policy. Stories that are being reported but aren't yet verified appear at the end, under Forming.

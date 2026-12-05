@@ -1,6 +1,6 @@
 # Since When — Process Flow
 
-This document describes, step by step, how Since When turns the internet into a checked, twice-daily edition. It is written for the people and agents who will build the system. It defines **what each block does, in what order, with what inputs and outputs, and what happens when something fails.** Hosting and tools are covered in `Architecture.md`. Each block will also get its own detailed `.md` file.
+This document describes, step by step, how Since When turns the internet into one checked paper a day. It is written for the people and agents who will build the system. It defines **what each block does, in what order, with what inputs and outputs, and what happens when something fails.** Hosting and tools are covered in `Architecture.md`. Each block will also get its own detailed `.md` file.
 
 Related: `IDEA.md` (the product idea and rules).
 
@@ -22,7 +22,7 @@ Related: `IDEA.md` (the product idea and rules).
 flowchart TD
     SCH["Scheduler"] --> ORC["Orchestrator"]
 
-    subgraph BUILD["Edition build (twice a day)"]
+    subgraph BUILD["Edition build (once a day)"]
         A1["A1 Collector"] --> A2["A2 Gatekeeper"]
         A2 --> A3["A3 Grouper"]
         A3 --> A4["A4 Verifier"]
@@ -50,8 +50,8 @@ flowchart TD
 | — | Scheduler | Automation | Starts each build on time |
 | — | Orchestrator | Automation | Runs agent steps in order, saves checkpoints, manages the AI budget |
 | A1 | Collector | Agent (rules) | Gathers recent items from all sources |
-| A2 | Gatekeeper | Agent (rules + AI) | Keeps only legitimate, news-type items |
-| A3 | Grouper | Agent (rules + AI) | Groups items about the same event into one story |
+| A2 | Gatekeeper | Agent (rules at launch) | Keeps only legitimate, news-type items |
+| A3 | Grouper | Agent (rules at launch) | Groups items about the same event into one story |
 | A4 | Verifier | Agent (rules + AI) | Applies the bar; labels facts and figures |
 | A5 | Historian | Agent (rules + AI) | Connects stories to earlier editions |
 | A6 | Editor | Agent (rules + AI) | Assigns sections, ranks, picks Trending |
@@ -70,11 +70,10 @@ flowchart TD
 
 | Edition | Build starts | Build cutoff | Published |
 |---|---|---|---|
-| Morning | **6:30 AM** | **7:45 AM** | **8:00 AM sharp** |
-| Evening | **5:30 PM** | **6:45 PM** | **7:00 PM sharp** |
-| Source Steward | Once a week, outside both build windows | — | Updates the registry only |
+| Daily build (weekly paper on Sunday) | **6:30 AM** | **7:45 AM** | **8:00 AM sharp** |
+| Source Steward | Sunday 9:00 AM | — | Updates the registry only |
 
-The build window is **1.5 hours** before publishing: 75 minutes to build, 15 minutes of safety margin. This can be tightened or loosened later once real run times are known.
+The build window is **1.5 hours** before publishing: 75 minutes to build, 15 minutes of safety margin. Sunday uses the same window. Twice-a-day mode is deferred and can return through configuration.
 
 ### 2.2 Timeline
 
@@ -84,15 +83,11 @@ gantt
     dateFormat HH:mm
     axisFormat %H:%M
 
-    section Morning
+    section Daily build
     Build            :m1, 06:30, 75m
     Safety margin    :m2, after m1, 15m
     Publish 8:00 AM  :milestone, 08:00, 0m
 
-    section Evening
-    Build            :e1, 17:30, 75m
-    Safety margin    :e2, after e1, 15m
-    Publish 7:00 PM  :milestone, 19:00, 0m
 ```
 
 ### 2.3 Timing rules
@@ -155,13 +150,14 @@ The starting list of sources is in the **Appendix (§14)**. After setup, the Sou
 |---|---|---|---|---|
 | **Source Registry** | Every source: role, type, owner group, sections, tier, paywall flag, reason accepted | Permanent (changes over time) | Source Steward | Collector, Gatekeeper, Verifier |
 | **Story Memory** | Every printed story: ID, facts, sources, importance, timeline | **7 days rolling** | Historian (after Auditor) | Historian |
-| **Edition Archive** | Every published edition, complete | **7 days rolling** | Publisher | Reader site |
+| **Edition Archive** | Each day's edition or withheld outcome | **7 days rolling** | Publisher | A9, reader site (public editions) |
+| **Pending Forming evidence** | Bounded items, owner groups, short quotes and links | **Up to 7 days** | Build after A4 | A4 |
 | **Run Log** | Per-run numbers, failures, rejections, AI usage | 7 days rolling | Every block | Watchdog, maintainer |
 | **Checkpoints** | Each step's output for the current build | Until the edition is published | Orchestrator | Orchestrator |
 
 ### 4.2 The 7-day rule
 - Stories and editions older than **7 days** are removed.
-- A story only stays alive past one edition if it keeps getting important updates.
+- Important printed stories continue as linked Updates when backed by new facts. Pending Forming evidence expires 7 days after first sighting.
 - If a story older than 7 days becomes big again, it comes back as a **new** story because it once again meets the bar on its own.
 
 ### 4.3 How data moves through the stores
@@ -174,9 +170,12 @@ flowchart LR
 
     MEM[("Story Memory")] --> A5["A5 Historian"]
     A8["A8 Auditor"] -->|"approved stories"| MEM
+    PEND[("Pending Forming evidence")] --> A4
+    A4 -->|"still forming"| PEND
 
     A9["A9 Assembler"] --> PUB["Publisher"]
     PUB --> ARC[("Edition Archive")]
+    ARC -->|"approved stories for The week"| A9
     ARC --> SITE["Reader site"]
 
     STW["Source Steward"] --> REG
@@ -190,10 +189,10 @@ flowchart LR
 ## 5. Automation blocks
 
 ### 5.1 Scheduler
-- **Starts:** the morning build at 6:30 AM and the evening build at 5:30 PM IST.
+- **Starts:** the daily build at 6:30 AM IST.
 - **Second check:** about 15 minutes later, confirms the build is running; starts it if not.
-- **Passes:** an **edition key** (e.g. `2026-12-04-morning`) that identifies the run everywhere.
-- **Weekly:** starts the Source Steward outside both build windows.
+- **Passes:** an **edition key** (e.g. `2026-12-04-daily`) that identifies the run everywhere.
+- **Sunday:** uses `kind = weekly`; starts the Steward separately at 9:00 AM IST.
 
 ### 5.2 Orchestrator
 - Runs A1 → A9 **in order**, passing each step's output to the next.
@@ -209,7 +208,7 @@ flowchart LR
 | 3 | The Auditor's AI second review is skipped (its rule checks still run) | The bar, all rule checks |
 | 4 | Plain fallback text for any story still unwritten | The bar, all rule checks |
 - **Provider fallback:** if an AI provider fails or hits its free limit, it switches to the next provider in the chain.
-- **Cutoff:** at 7:45 / 6:45, anything unfinished is dropped and the edition is assembled from the stories that are ready.
+- **Cutoff:** at 7:45 AM IST, anything unfinished is dropped and the edition is assembled from the stories that are ready.
 
 ```mermaid
 sequenceDiagram
@@ -241,13 +240,13 @@ sequenceDiagram
 ```
 
 ### 5.3 Publisher
-- **Hold and release:** the finished edition is staged and goes live **exactly at 8:00 AM / 7:00 PM IST**.
+- **Hold and release:** the finished edition is staged and goes live **exactly at 8:00 AM IST**.
 - **Single switch:** readers see either the old edition or the new one, never a half-updated paper.
-- **Archive:** adds the edition to the Edition Archive and removes editions older than 7 days.
+- **Archive:** saves the day's edition or withheld outcome. The build also saves Story Memory and pending Forming evidence. Only public editions enter the published index.
 
 ### 5.4 Watchdog
 - **After each build, checks:** did it start, did each step finish, is it staged before the publish time, is it a real edition (not empty or broken)?
-- **If the check fails:** the previous edition stays live with a plain note such as *"The evening edition is delayed."*
+- **If the check fails:** the previous edition stays live with a plain note such as *"The daily edition is delayed."*
 - **Run Log:** records sources reached or failed, items collected, items dropped and why, stories found, stories passing the bar, AI calls used per provider, Auditor rejections.
 
 ```mermaid
@@ -277,7 +276,7 @@ stateDiagram-v2
 | | |
 |---|---|
 | **Input** | Source Registry (discovery and evidence sources) |
-| **Time window** | Everything since the previous edition, plus a **2-hour overlap** so nothing falls in a gap. First run ever: last 24 hours. |
+| **Time window** | New feed items since the previous staged build's start, with a **2-hour overlap**. First run: last 24 hours. A4 reads retained evidence from the store. |
 | **Output per item** | headline, link, source, role (discovery or evidence), publish time, short excerpt |
 | **Uses AI** | No |
 | **On failure** | An unreachable source is skipped and logged. The run continues. |
@@ -294,15 +293,14 @@ flowchart TD
     DUP -->|"Yes"| DROP2["Drop"]
     DUP -->|"No"| TYPE{"Excluded type?<br/>opinion, analysis, clickbait,<br/>entertainment, tabloid"}
     TYPE -->|"Clearly yes"| DROP3["Drop"]
-    TYPE -->|"Unsure"| AI["AI check"]
-    AI -->|"Excluded"| DROP4["Drop"]
-    AI -->|"News"| TAG
+    TYPE -->|"Unsure"| RULE["Apply existing rule fallback"]
+    RULE --> TAG
     TYPE -->|"Clearly no"| TAG["Tag: owner group,<br/>republished copy, role"]
     TAG --> OUT["Kept item"]
 ```
 
 - **Rules first:** source type from the registry, link patterns (e.g. `/opinion/`), section labels on the page.
-- **AI only for unsure items**, to keep free quota for writing.
+- **Unsure items:** use the rule-only path at launch. AI help is deferred after launch.
 - Every drop is logged with its reason.
 
 ### 6.3 A3 Grouper
@@ -310,7 +308,7 @@ flowchart TD
 **Job:** one event = one story.
 
 - **Rules first:** items sharing key names, products, organisations and close publish times are grouped.
-- **AI second:** confirms doubtful groups or splits groups that mix two different events.
+- **Doubtful groups:** rules leave uncertain items separate at launch. AI help is deferred after launch.
 - **Output:** candidate stories, each with all its items attached.
 
 ### 6.4 A4 Verifier (the heart of the paper)
@@ -336,7 +334,8 @@ flowchart TD
 - **Verified:** at least 1 evidence outlet reports it.
 - **Fact extraction:** AI pulls facts and numbers out of the text. **Every extracted fact must be found word-for-word or number-for-number in a source**, or it is discarded.
 - **Labels:** *confirmed* (2 independent evidence sources agree), *figures differ* (they disagree; every value kept with its source), *claim* (one side only).
-- **Output:** each story marked **Print** or **Forming**, with its labelled facts.
+- **Carry-over:** match unexpired pending entries with new A3 candidates using A5's event match. Re-check the combined unique items with current registry owners, wire and republished-copy rules, and normal match-back. FR-BAR-01 and the fact labels still apply.
+- **Output:** each story marked **Print** or **Forming**, with its labelled facts. Save pending evidence even for candidates outside the displayed Forming list.
 
 ### 6.5 A5 Historian (continuity)
 
@@ -358,6 +357,7 @@ flowchart TD
 - **Important** = it was in Trending, or in the top 3 of its section.
 - **Real new facts** = new confirmed facts, new figures, or a new development. Rewording doesn't count. AI judges this, and the result is matched against the stored facts.
 - **Updates are always printed** when an important story has real new facts.
+- **First print from Forming:** keep the first-seen date for the timeline. Use New for its first print and apply repeat and Update rules to prior printed versions.
 
 ### 6.6 A6 Editor (placement and ranking)
 
@@ -380,7 +380,7 @@ flowchart TD
 - **Score signals:** independent evidence count, number of places found, recency, whether it updates an important story, number of confirmed facts.
 - **Trending:** the top 5 across all sections. A story in Trending is **not repeated** in its own section; it carries its section label instead.
 - **Per section:** at most 8 stories, aiming for 5–8. **No padding:** if only 3 pass the bar, 3 are printed.
-- **Forming:** at most 5, always last.
+- **Forming:** at most 5 on the page, always last. The display cap does not prune pending evidence.
 
 ### 6.7 A7 Writer
 
@@ -427,12 +427,18 @@ flowchart TD
 
 | Part | Contents |
 |---|---|
-| **Edition info** | Edition key, morning/evening, date, publish time |
+| **Edition info** | Edition key, kind (`daily` or `weekly`), IST date, 8:00 AM release |
 | **Trending** | Top 5 cards |
 | **Sections** | World News, Tools & Agents, Research, Tech News, Industry & Policy, in that order |
 | **Forming** | Up to 5 cards, labelled unconfirmed |
 | **Every story** | ID, card (headline, 3 bullets, source count, new/update), full brief, evidence sources with reasons and links, first-seen and updated times |
 | **Run numbers** | Items collected → stories found → printed → forming, sources unreachable |
+
+On Sunday the same build produces one `weekly` edition, with these parts in order:
+
+1. **Today** has Sunday's newly approved Trending and section stories, including any first print from carry-over.
+2. **The week** uses archived approved Print stories from the 7 IST dates ending Sunday. Take the latest approved version per story ID, select important stories by the archived importance flag and rank score, and copy each with its since-when timeline. Skip stories already in Today and earlier weekly recap copies. Use only approved stories if a withheld edition has a validated snapshot. This step makes zero AI calls.
+3. **Still forming** lists up to 5 current Forming cards, clearly labelled unconfirmed. Each story ID appears in only one part.
 
 Output goes to the **Publisher**.
 
@@ -476,8 +482,8 @@ stateDiagram-v2
     Collected --> Candidate: grouped into a story
     Candidate --> Forming: below the bar
     Candidate --> Printed: passes the bar and Auditor
-    Forming --> Printed: reaches the bar later
-    Forming --> Expired: 7 days
+    Forming --> Candidate: next build re-checks saved and new items
+    Forming --> Expired: pending evidence reaches 7 days
     Printed --> Updated: important and real new facts
     Updated --> Updated: more real new facts
     Printed --> Expired: 7 days without update
@@ -500,7 +506,7 @@ sequenceDiagram
     participant WD as Watchdog
     participant SITE as Reader site
 
-    SCH->>ORC: 6:30 AM start (2026-12-04-morning)
+    SCH->>ORC: 6:30 AM start (2026-12-04-daily)
     ORC->>AG: A1 Collect
     AG->>MEM: Read Source Registry
     ORC->>AG: A2 Filter, A3 Group, A4 Verify
@@ -549,8 +555,8 @@ flowchart TD
 |---|---|---|
 | Scheduler, Orchestrator, Publisher, Watchdog | Everything | Nothing |
 | A1 Collector | Everything | Nothing |
-| A2 Gatekeeper | Source and type filtering | Unsure items only |
-| A3 Grouper | First grouping | Confirm or split doubtful groups |
+| A2 Gatekeeper | Source and type filtering, including unsure items | Deferred after launch |
+| A3 Grouper | Grouping; uncertain items stay separate | Deferred after launch |
 | A4 Verifier | **The bar, counting, labels** | Extract facts (always matched back) |
 | A5 Historian | Matching, importance | Judge "real new facts" |
 | A6 Editor | Scoring, ranking, caps | Section tie-breaks |
@@ -631,7 +637,7 @@ flowchart TD
 ### 13.2 Trigger and build
 | Primary | Backup 1 | Backup 2 |
 |---|---|---|
-| Main trigger starts the build | Second, independent trigger 15 minutes later (does nothing if the build is already running) | Watchdog starts a resume at 7:50 / 6:50 if nothing is staged |
+| Main trigger starts the build | Second, independent trigger 15 minutes later (does nothing if the build is already running) | Watchdog starts a resume at 7:50 AM if nothing is staged |
 | Step runs | Resume from the last checkpoint | One automatic retry of the failed step |
 
 - **Only one build per edition:** if two triggers fire, the second sees the first and stops.
@@ -645,7 +651,7 @@ flowchart TD
 ### 13.4 Stores
 - **Validated writes:** a store is written to a new copy, checked (format, required fields, sensible size), and only then swapped in. A failed check keeps the old copy.
 - **Last-known-good copy:** each store keeps its previous good version beside the current one.
-- **Weekly snapshot:** a full copy of all stores is saved every week; the last **4 weekly snapshots** are kept.
+- **Weekly snapshot:** a full copy of all stores is saved every week; the last **4 weekly snapshots** are kept. Restoring a snapshot does not extend pending evidence's expiry.
 - **Story Memory can be rebuilt** from the Edition Archive if it is lost (every printed story is inside the archived editions).
 
 ```mermaid

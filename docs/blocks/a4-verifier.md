@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Kind** | Agent (rules decide; AI only extracts facts) |
-| **Implements** | FR-BAR-01 … FR-BAR-08, FR-SRC-02, FR-SRC-05, FR-SRC-09, FR-LEG-06 |
+| **Implements** | FR-BAR-01 … FR-BAR-08, FR-SRC-02, FR-SRC-05, FR-SRC-09, FR-LEG-06, FR-CON-05 |
 | **Refs** | PF §6.4 · AR §8.4, §7.4 · TRD §6.7, §7.2, §7.4–7.6, §12 · `PROMPTS.md` §3 |
 | **Code** | `pipeline/agents/a4_verifier.py`, `pipeline/rules/{independence,numbers,entities}.py`, `pipeline/rules/facts.py` |
-| **Tasks** | T-M1-13, T-M1-14, T-M1-14a, T-M2-07, T-M2-15, T-M2-16 |
+| **Tasks** | T-M1-13, T-M1-14, T-M1-14a, T-M2-07, T-M2-15, T-M2-16, T-M4-05 |
 
 **This is the heart of the paper. Changes here need the owner's approval (AGENTS.md §3 rule 2).**
 
@@ -14,8 +14,13 @@
 Decide which candidates are printed and which go to Forming, and label every fact.
 
 ## Input → output
-- In: candidates from A3 (+ their items)
+- In: candidates from A3 (+ their items), current registry and pending Forming evidence
 - Out: `list[Story]` with `bar`, `independent_count`, `places_found`, `verified`, `facts[]`
+
+## Carry-over
+Use the A5 event match to join unexpired pending entries to fresh candidates. Re-check the combined items on every build, including pending entries with no new match. Deduplicate by Item ID. Use current registry owners and roles, exclude sources missing from the registry, and resolve wire credit and republished copies across both sets. A known copy cannot gain independence just because its original expired or was removed.
+
+Keep bounded items with source-linked short quotes on `data` (TRD §4.7). Use normal match-back against eligible source text, re-fetching under FR-LEG-06 and using the normal excerpt fallback. Keep the original `first_seen` on re-check. Keep pending evidence until first approved print or expiry, including entries outside the display cap. Expire it at 7 days.
 
 ## Part 1: the bar (rules only, no AI)
 For each candidate:
@@ -60,6 +65,10 @@ The bar (Part 1) is decided for every candidate. AI work is done only for storie
 | 2 outlets, same owner, no other place | Forming |
 | Wire story + 3 republished copies, nothing else | Counts as 1 place → Forming |
 | 1 discovery + 1 evidence (different owners) | Print |
+| Day 1 Forming, day 3 independent corroboration | Passes the same bar on day 3; first print is New |
+| Carry-over copy, same current owner or missing source | No extra independent place |
+| A saved quote fails match-back | Discard the unmatched quote |
+| Pending evidence reaches 7 days | Exclude it from re-check and prune it |
 | Fact in 2 independent evidence sources | Confirmed |
 | Fact in 1 evidence source | Claim |
 | Different numbers in 2 sources | Figures differ, both values |

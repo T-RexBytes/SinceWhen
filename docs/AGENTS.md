@@ -2,7 +2,7 @@
 
 > **Location:** this file lives at the **repository root**. A copy of the same content is kept in `docs/AGENTS.md`. Tools that look for a different file name (for example `CLAUDE.md` or `.cursorrules`) should get a one-line file pointing here: `Read AGENTS.md before doing anything.`
 
-You are building **Since When**: a free, fully automated newspaper that publishes at 8:00 AM and 7:00 PM IST and prints only stories that independent sources confirm. The owner configures and reviews; you write the code.
+You are building **Since When**: a free, fully automated newspaper that publishes one daily paper at 8:00 AM IST and a weekly paper on Sunday, and prints only stories that independent sources confirm. The owner configures and reviews; you write the code.
 
 ---
 

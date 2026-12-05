@@ -9,7 +9,7 @@
 | **Builders** | AI coding agents, configured and reviewed by the owner |
 | **Related** | `IDEA.md` · `ProcessFlow.md` (PF) · `Architecture.md` (AR) · `Theme.md` (TH) · `TRD.md` |
 
-**How to read this document.** Every requirement has an ID, a statement, an **acceptance check** (how to prove it's met) and a **trace** to the document that explains it. "Must" means required for V1. A requirement is done only when its check passes.
+**How to read this document.** Every requirement has an ID, a statement, an **acceptance check** (how to prove it's met) and a **trace** to the document that explains it. "Must" means required for V1 unless marked deferred. A requirement is done only when its check passes.
 
 ---
 
@@ -21,7 +21,7 @@
 
 ## 2. Goal
 
-A free, fully automated website that publishes a **checked newspaper twice a day**: only stories found in several independent places and verified by established outlets, each with a sharp headline, three bullets, a full brief and its sources.
+A free, fully automated website that publishes a **checked newspaper once a day** (a weekly paper on Sundays): only stories found in several independent places and verified by established outlets, each with a sharp headline, three bullets, a full brief and its sources.
 
 ### 2.1 Goals
 | ID | Goal |
@@ -39,14 +39,14 @@ Accounts; reader-chosen topics or sources; email, bot or push delivery; scraping
 
 | Reader | Needs |
 |---|---|
-| **The owner** (primary) | A twice-daily, trustworthy overview of AI, tools, research, tech, industry and world news, with continuity across days |
+| **The owner** (primary) | A daily, trustworthy overview of AI, tools, research, tech, industry and world news, with continuity across days |
 | **Public visitors** (secondary) | The same paper, readable without sign-up, with the option to hide sections and remember what they've read |
 
 ---
 
 ## 4. Release plan
 
-**V1 is the first public release and contains everything in this document.** The milestones below are internal build stages; nothing is shown publicly until V1's launch criteria (§12) are met.
+**V1 is the first public release.** `TASKS.md` lists work deferred until after launch. The milestones below are internal build stages. The paper goes public when §12 is met.
 
 | Milestone | Delivers | Exit check |
 |---|---|---|
@@ -63,13 +63,16 @@ Accounts; reader-chosen topics or sources; email, bot or push delivery; scraping
 ## 5. Functional requirements
 
 ### 5.1 Schedule (SCH)
+
+Cadence approved by the owner on 2026-12-06.
+
 | ID | Requirement | Acceptance check | Trace |
 |---|---|---|---|
-| FR-SCH-01 | Must publish a **morning edition at 8:00:00 AM IST** and an **evening edition at 7:00:00 PM IST** every day. | Over a test day, the site shows the new edition from 8:00:00 / 7:00:00 IST (server time), not before. | PF §2, AR §11.2 |
-| FR-SCH-02 | Each build must start 1.5 hours before release (6:30 AM / 5:30 PM IST) and be staged by the cutoff (7:45 AM / 6:45 PM IST). | Run Log shows start and staged times inside the window. | PF §2.1 |
+| FR-SCH-01 | Must publish **one paper a day at 8:00:00 AM IST**: the daily paper (`kind = daily`), or on Sunday the weekly paper (`kind = weekly`, FR-WK-01). Twice-a-day mode is deferred and can return through configuration (`morning` and `evening` are reserved). | Over a test day, the site shows the new edition from 8:00:00 IST (server time), not before; one edition a day. | PF §2, AR §11.2 |
+| FR-SCH-02 | The build must start 1.5 hours before release (6:30 AM IST) and be staged by the cutoff (7:45 AM IST). | Run Log shows start and staged times inside the window. | PF §2.1 |
 | FR-SCH-03 | A backup trigger must start the build if the primary trigger didn't, and must do nothing if a build is already running or staged. | Disabling the primary trigger still produces an on-time edition; firing both produces exactly one build. | PF §13.2, AR §4.3 |
-| FR-SCH-04 | News arriving between editions must not cause an extra run. | No build runs outside the two windows (except a Watchdog resume). | IDEA §4 |
-| FR-SCH-05 | The Source Steward must run weekly (Sunday 9:00 AM IST), outside both build windows. | Steward runs appear only in that slot. | AR §4.1 |
+| FR-SCH-04 | News arriving after the build starts must not cause an extra run. | No build runs outside the one daily window (except a Watchdog resume). | IDEA §4 |
+| FR-SCH-05 | The Source Steward must run weekly (Sunday 9:00 AM IST), outside the build window (the weekly paper is released at 8:00 AM, the Steward starts an hour later). | Steward runs appear only in that slot. | AR §4.1 |
 
 ### 5.2 Sources (SRC)
 | ID | Requirement | Acceptance check | Trace |
@@ -122,10 +125,11 @@ Accounts; reader-chosen topics or sources; email, bot or push delivery; scraping
 ### 5.6 Continuity (CON)
 | ID | Requirement | Acceptance check | Trace |
 |---|---|---|---|
-| FR-CON-01 | A story carries over only if it was **important** (in Trending or top 3 of its section). | 3-edition fixture sequence. | PF §6.5 |
+| FR-CON-01 | Only an **important** printed story (in Trending or top 3 of its section) returns as a linked Update. | 3-edition fixture sequence. | PF §6.5 |
 | FR-CON-02 | An important story with **real new facts** is always printed as an **Update**, linked to the earlier version, with its timeline extended. | 3-edition fixture sequence. | PF §6.5 |
 | FR-CON-03 | A repeat with no new facts is not printed again. | Fixture: same facts → dropped. | PF §6.5 |
 | FR-CON-04 | Stories and editions are kept **7 days**; a story that becomes big again after that returns as New. | Clean-up test; re-emergence fixture. | PF §4.2 |
+| FR-CON-05 | Save bounded Forming evidence on the `data` branch for up to **7 days**. Each build re-checks it with new items using the current registry, copy rules and match-back. A story joins that day's confirmed news as soon as a second independent source brings it over the existing bar (FR-BAR-01). | Fixtures: one owner group on day 1, independent corroboration on day 3, first print on day 3. Same-owner and wire copies add no independent place. Uncorroborated evidence expires at 7 days. | PF §6.4, TRD §4.7 |
 
 ### 5.7 AI use (AI)
 | ID | Requirement | Acceptance check | Trace |
@@ -141,9 +145,9 @@ Accounts; reader-chosen topics or sources; email, bot or push delivery; scraping
 | ID | Requirement | Acceptance check | Trace |
 |---|---|---|---|
 | FR-PUB-01 | Readers see either the previous edition or the new one, never a partial edition. | Release test at the switch moment. | PF §5.3 |
-| FR-PUB-02 | If a new edition isn't valid by 7:58 AM / 6:58 PM IST, the previous edition stays live with "The [morning/evening] edition is delayed." | Forced-failure run. | PF §5.4, TH §11 |
+| FR-PUB-02 | If a new edition isn't valid by 7:58 AM IST, the previous edition stays live with "The [daily/weekly] edition is delayed." | Forced-failure run. | PF §5.4, TH §11 |
 | FR-PUB-03 | A failed build resumes from its last checkpoint, not from scratch. | Kill-and-resume test. | PF §5.2 |
-| FR-PUB-04 | The site is served from a main host and a mirror host with identical content. | Both hosts serve the same edition after release. | PF §13.6 |
+| FR-PUB-04 | The site is served from a main host and a mirror host with identical content. | Both hosts serve the same edition hash after release. | PF §13.6 |
 | FR-PUB-05 | The footer shows the edition's run numbers (items read, stories found, printed, forming, sources unreachable). | Render test. | TH §7.10 |
 
 ### 5.9 Reader site (SITE)
@@ -154,7 +158,7 @@ Accounts; reader-chosen topics or sources; email, bot or push delivery; scraping
 | FR-SITE-03 | Story cards follow TH §8; story pages follow TH §9. | Structure tests. | TH §8–9 |
 | FR-SITE-04 | Light and dark themes per TH §3; default follows the device; switch is instant and has no flash on load. | Theme tests. | TH §3.3 |
 | FR-SITE-05 | Past editions lists the last 7 days. | Route test. | TH §10.1 |
-| FR-SITE-06 | The site can be installed on a phone and shows the last opened edition when offline. | Install check; offline test. | TH §11 |
+| FR-SITE-06 | The site can be installed on a phone and shows the last opened edition when offline (deferred after launch). | Install check; offline test. | TH §11 |
 | FR-SITE-07 | All visual rules in TH §1.2 (the banned list) hold. | Style lint: no border-radius, box-shadow, gradients, filters; no icon fonts; no images. | TH §1.2 |
 | FR-SITE-08 | Every story page has a working "Copy link". | Interaction test. | TH §9.4 |
 
@@ -192,13 +196,22 @@ Accounts; reader-chosen topics or sources; email, bot or push delivery; scraping
 | FR-LEG-05 | Code is published under the **MIT licence**; editions carry no open licence; the site says originals belong to their publishers. | LICENSE file; footer and Legal text. | — |
 | FR-LEG-06 | Article text is fetched only where the site's robots.txt allows it; only short summaries and links are published, never full article text. | Collector/Verifier tests; no published field contains more than the brief limits. | AR §8.4 |
 
+### 5.14 Weekly paper (WK)
+| ID | Requirement | Acceptance check | Trace |
+|---|---|---|---|
+| FR-WK-01 | On Sunday the 8:00 AM paper is the **weekly paper** (`kind = weekly`) and replaces the daily. Sunday's normal build still runs. It has three parts in order: **Today** (Sunday's fresh confirmed news, built as a normal daily), **The week**, and **Still forming**. | Sunday fixture build produces one `weekly` edition with the three parts; other days produce `daily`. | PF §6.9 |
+| FR-WK-02 | **The week** holds the most important confirmed stories of the last 7 days, each with its since-when timeline, using the latest approved version of each story from the edition archives. | Fixture archive of 7 days: each week story is important and uses its newest approved version and timeline. | PF §6.9, TRD §4.6 |
+| FR-WK-03 | The week part makes **zero AI calls**. It reuses text that already passed the bar and the Auditor. Every confirmed story must have reached the two independent places required by FR-BAR-01. | For the same archive and Today IDs, the week output matches with AI enabled or disabled and the call log records zero week calls. Only approved Print stories appear in Today and The week. | PF §6.9 |
+| FR-WK-04 | **Still forming** is a short list (max 5), clearly labelled not confirmed. | Schema + render test. | PF §6.9 |
+| FR-WK-05 | Save Story Memory, the day's edition archive and pending Forming evidence on the `data` branch every day, even when the paper is withheld. | Build a withheld edition. Check that all three stores are saved and the withheld archive stays out of the public index. | TRD §4.7, §10 |
+
 ---
 
 ## 6. Non-functional requirements
 
 | ID | Area | Requirement | Acceptance check |
 |---|---|---|---|
-| NFR-01 | Punctuality | ≥ 98% of editions published on the hour over any 30 days | Run Logs |
+| NFR-01 | Punctuality | ≥ 98% of editions published on the hour, measured over the first 30 days after launch | Run Logs |
 | NFR-02 | Independence | Works with the owner's computer and internet off | Burn-in week run with no owner involvement |
 | NFR-03 | Cost | ₹0: free plans only, no card on any account, no custom domain | Account review |
 | NFR-04 | Privacy | No analytics, tracking, ads, third-party scripts or third-party fonts | Network check of a page load: only own-host requests |
@@ -231,9 +244,9 @@ Accounts; reader-chosen topics or sources; email, bot or push delivery; scraping
 
 | Measure | Target |
 |---|---|
-| On time | ≥ 98% of editions on the hour, over 30 days |
+| On time | ≥ 98% of editions on the hour, measured over the first 30 days after launch |
 | Accuracy | 0 published names or numbers missing from the sources |
-| Usefulness | ≥ 15 printed stories per edition (Trending + sections) |
+| Usefulness | ≥ 15 printed stories from that day's build (Trending + sections, carry-over included) on at least 5 of 7 days |
 | Cost | ₹0, always |
 | Owner's test | The owner reads it daily and stops checking HN and Reddit to find out what's new |
 
@@ -271,11 +284,12 @@ Accounts; reader-chosen topics or sources; email, bot or push delivery; scraping
 ## 12. V1 launch criteria
 
 V1 goes public only when **all** of these are true:
-1. Every "must" requirement in §5 passes its acceptance check.
-2. Every NFR in §6 passes.
-3. The 7-day burn-in (M6) had ≥ 13 of 14 editions on time and 0 accuracy violations.
+1. Every launch requirement in §5 passes its acceptance check.
+2. Every pre-launch NFR in §6 passes. NFR-01 is measured over the first 30 days after launch.
+3. The 7-day burn-in (M6) had 7 of 7 editions on time, 0 accuracy violations, $0 spent and no manual fixes.
 4. The Legal page meets FR-LEG-01 to FR-LEG-03 and OPEN-01 is closed.
-5. The owner has read every burn-in edition and approves.
+5. The owner has read every burn-in edition and signs off.
+6. The launch gates in `TASKS.md` (gates 0 to 5) are all passed.
 
 ---
 
@@ -283,12 +297,13 @@ V1 goes public only when **all** of these are true:
 
 | Term | Meaning |
 |---|---|
-| Edition | One published paper (morning or evening) |
+| Edition | One published paper (daily, or weekly on Sunday; `morning`/`evening` reserved) |
 | Discovery source | Where a story is noticed (HN, subreddits, company blogs, GitHub trending, arXiv); never evidence |
 | Evidence source | An established outlet in the registry; can verify stories and confirm facts |
 | The bar | Found in 2+ independent places and reported by at least one evidence outlet |
 | Confirmed / Claim / Figures differ | Fact labels (FR-BAR-04..06) |
-| Forming | Stories below the bar, shown last as unconfirmed |
+| Forming | Stories below the bar, shown last as unconfirmed; their evidence is kept up to 7 days and re-checked each build (FR-CON-05) |
+| Weekly paper | The Sunday 8:00 AM edition: Today, The week, Still forming (FR-WK-01..04) |
 | Important | In Trending or top 3 of its section |
 | Quality ladder | Levels 0–4 of reduced AI writing when free capacity runs short (PF §5.2) |
 | Plain fallback | Headline and bullets taken directly from evidence text, without AI |

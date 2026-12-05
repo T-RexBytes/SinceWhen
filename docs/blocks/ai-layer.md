@@ -13,14 +13,20 @@ One way for every block to call AI: a job name, a prompt, a schema → validated
 
 ## Interface
 ```python
-result = ctx.ai.run(job="write_story", vars={...}, deadline=ctx.step_deadline, exclude_providers={"gemini"} | None, exclude_makers={"google"} | None)
+result = ctx.ai.run(
+    job="write_story",
+    vars={...},
+    deadline=ctx.step_deadline,
+    exclude_providers={"gemini"} | None,
+    exclude_makers={"google"} | None,
+)
 # returns a RunOutcome (validated output model + who served it), or raises QuotaExhausted (NoIndependentReviewer) / ProviderError / DeadlineReached after the whole chain fails
 ```
 
 ## Providers
 | Provider | Client | Auth | Notes |
 |---|---|---|---|
-| Gemini | `providers/gemini.py` | `GEMINI_API_KEY` | Google AI Studio free tier: Flash, two Flash-Lite pools and Gemma 4 31B (`gemma-4-31b-it`, confirmed in Google's Gemini API docs), each its own request-limited pool; resets at midnight `America/Los_Angeles`, between the two editions (each pool still serves two editions) |
+| Gemini | `providers/gemini.py` | `GEMINI_API_KEY` | Google AI Studio free tier: Flash, two Flash-Lite pools and Gemma 4 31B (`gemma-4-31b-it`, confirmed in Google's Gemini API docs), each its own request-limited pool; resets at midnight `America/Los_Angeles`, after the daily build |
 | Groq | `providers/groq.py` | `GROQ_API_KEY` | OpenAI-compatible; each model (gpt-oss-120b, gpt-oss-20b, a Qwen model) is its own token-limited pool; resets 00:00 UTC |
 | Workers AI | `providers/workers_ai.py` | `CF_AI_TOKEN` (Workers AI only) + `CF_ACCOUNT_ID` | Backup for the small calls; about 10,000 neurons/day; resets 00:00 UTC |
 | OpenRouter | `providers/openrouter.py` | `OPENROUTER_API_KEY` | OpenAI-compatible, `https://openrouter.ai/api/v1`. **`:free` models only** (config rejects any other model id). About 20 requests/minute and 50/day (1,000/day only if the account has bought $10+ of credits). Backup writer or reviewer from a different company |
@@ -94,7 +100,7 @@ The reviewer must be a **different company** from the writer (FR-AI-02): `review
 ## Routing at measured limits
 Limits measured by the owner on 2026-12-05 (RUNBOOK §3). Request-limited pools (Gemini) take few, large calls; token-limited pools (Groq) take many small ones.
 
-| Pool | Limits (rpm / rpd / tpm / tpd) | One edition (x 0.5 share x 0.85 safety) |
+| Pool | Limits (rpm / rpd / tpm / tpd) | Previous two-build baseline (0.5 share × 0.85 safety) |
 |---|---|---|
 | gemini/flash (3.8 Flash) | 5 / 20 / 250k / none | 8 calls |
 | gemini/flash-lite (3.5) | 15 / 500 / 250k / none | 212 calls |
@@ -104,7 +110,7 @@ Limits measured by the owner on 2026-12-05 (RUNBOOK §3). Request-limited pools 
 | workers_ai (llama 3.3 70B) | 300 / none / none / 10,000 neurons | not counted (neurons cannot be turned into calls) |
 | openrouter (nemotron, `:free`) | 20 / 50 / none / none | 21 calls |
 
-Where each job goes and what it needs (worst case, `budget.yaml`; rewrites count with `write_story`):
+These tables record the previous 0.5-share capacity baseline. T-M2-21 reruns the capacity check for the launch job mix at 0.9. The `gate_unsure` and `group_confirm` jobs are deferred after launch. Rewrites count with `write_story`.
 
 | Job | Needs (calls / tokens) | Placed on | Minutes at chain rpm / tpm vs step budget |
 |---|---|---|---|
@@ -118,11 +124,11 @@ Where each job goes and what it needs (worst case, `budget.yaml`; rewrites count
 | `judge_source` (weekly) | 40 / 60k (`steward_weekly`) | flash-lite-2 40 | no step budget |
 
 Principles:
-- **Rank order writing (requirement).** Flash has only about 8 calls an edition, so A7 writes in importance order (Trending, then each section by rank, then Forming) and the first stories get Flash.
+- **Rank order writing (requirement).** A7 writes in importance order (Trending, then each section by rank, then Forming) and the first stories get Flash.
 - **Extraction starts on the pool writing does not use** (flash-lite-2); 3.8 Flash is never spent on extraction.
 - **Reviews spread over two 8k-per-minute pools** (gpt-oss-120b, then qwen) so they fit A8's time budget. The router skips the writer's provider and maker; the capacity check assumes the worst case, a Google writer, so no Gemini model counts for reviews.
 - **Gemma (16k tokens a minute) only takes small calls** (1,500 to 4,000 tokens each) and the weekly Steward.
-- **The Steward runs after the morning edition on the pool Saturday's evening and Sunday's morning editions shared.** It uses flash-lite-2 first, which editions barely touch. The capacity check places it on what two full editions leave of each pool.
+- **The Steward runs Sunday at 9:00 AM IST, after Sunday's build.** It uses flash-lite-2 first, which the build barely touches. The capacity check places it on what Sunday's build leaves in each pool.
 - The check places jobs in priority order against one shared remaining pool per model, so a pool several jobs use is counted once. Per-minute pacing sums rpm and tpm over the chain; a missing limit adds nothing.
 
 ## Call path
@@ -135,7 +141,7 @@ Principles:
 7. Decode compact response keys to the full fields (`PROMPTS.md` §0.4), then return the output plus `provider` and model slot (recorded by A7, used by A8 to exclude the writer's provider and maker).
 
 ## Ledger
-`quota/ledger.json` (TRD §4.7; T-M2-13 is the one task that changes its schema, and until then the schema, `pipeline/schemas/stores.py` and `tests/test_schemas.py` keep `reset_tz`). One pool per model. Each model has limits `rpm`, `rpd`, `tpm`, `tpd` and (Workers AI) `npd` neurons/day, any of which may be null (no limit), and a `limit_kind` (`requests` or `tokens`). Day windows follow the provider's `resets_at` (a time and an IANA zone). Gemini's falls between the two editions (the evening edition starts on a fresh pool), but the next morning's edition draws on the same pool; Groq, Workers AI and OpenRouter reset at 00:00 UTC, so both editions of a day share one pool. Every pool serves two editions, so each may use at most `edition_share` (at most 0.5, for every provider) of it. Written at step end and on exit. If the ledger is missing or corrupt → rebuild with zero usage and conservative limits (half of configured) for the run.
+`quota/ledger.json` (TRD §4.7; T-M2-13 is the one task that changes its schema, and until then the schema, `pipeline/schemas/stores.py` and `tests/test_schemas.py` keep `reset_tz`). One pool per model. Each model has limits `rpm`, `rpd`, `tpm`, `tpd` and (Workers AI) `npd` neurons/day, any of which may be null (no limit), and a `limit_kind` (`requests` or `tokens`). Day windows follow the provider's `resets_at` (a time and an IANA zone). Gemini resets after the daily build. Groq and Workers AI reset at 00:00 UTC, as OpenRouter is provisionally configured to do. Each daily pool serves one build. Each build may use up to `edition_share` of that pool (0.9 maximum, or 0.5 in a future twice-a-day mode). Written at step end and on exit. If the ledger is missing or corrupt → rebuild with zero usage and conservative limits (half of configured) for the run.
 
 ## Rules
 - Never send reader data; only source text and story data (FR-AI-05).
@@ -151,9 +157,9 @@ Config validation checks `request.thinking_level` against the documented levels 
 ## Tests
 - Each failure type → correct fallback order
 - Writer exclusion enforced
-- Config rejects `edition_share` above 0.5 for any provider, Gemini included
+- Config rejects `edition_share` above 0.9 with one build a day or above 0.5 with two
 - `tests/test_capacity.py`: every job's planned use fits its chain at the measured limits, and each step's calls and tokens fit its time budget
-- Ledger reset at Pacific midnight (DST and standard time) and UTC midnight; `edition_share` caps one edition's use of a shared pool
+- Ledger reset at Pacific midnight (DST and standard time) and UTC midnight; `edition_share` caps the daily build's use of each pool
 - Writer independence by provider **and** maker (a model by the writer's maker on another host is skipped)
 - An OpenRouter model id without `:free` is rejected at config load
 - Pacing keeps calls under RPM in a burst test

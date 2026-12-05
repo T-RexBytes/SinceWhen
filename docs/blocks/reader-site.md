@@ -6,7 +6,7 @@
 | **Implements** | FR-SITE-01 … FR-SITE-08, FR-PREF-01 … FR-PREF-05, FR-PUB-02, FR-PUB-05, FR-CNT-08, FR-LEG-01 … FR-LEG-03, NFR-04, NFR-05, NFR-06 |
 | **Refs** | PF §10 · AR §13 · TRD §11 · `Theme.md` (all) · `CONTENT.md` (all) |
 | **Code** | `site/` |
-| **Tasks** | T-M3-01 … T-M3-11, T-M4-04 |
+| **Tasks** | T-M3-01 … T-M3-12, T-M4-04 |
 
 ## Purpose
 Show the live edition exactly as `Theme.md` describes, with the text from `CONTENT.md`, fast, private and accessible, from static files.
@@ -21,7 +21,7 @@ Show the live edition exactly as `Theme.md` describes, with the text from `CONTE
 | `prefs.ts` | Consent + `localStorage` (`sw.consent`, `sw.prefs`), validation, pruning, clear |
 | `render/*.ts` | One renderer per component (masthead, nav, card, section, story, editions, about, legal, settings, states) |
 | `content.ts` | All strings from `CONTENT.md` (one place; no literals in renderers) |
-| `sw.ts` | Service worker (offline) |
+| `sw.ts` | Service worker (offline, deferred after launch) |
 | `styles/` | `tokens.css` (TH §14, `@font-face`), `base.css`, `layout.css`, `components.css`, imported from `main.ts` |
 
 ## Rules
@@ -44,7 +44,7 @@ Show the live edition exactly as `Theme.md` describes, with the text from `CONTE
 - "Since your last visit" uses `lastVisit` (capped at 7 days); `lastVisit` updates when the page is hidden or closed
 
 ## Pages and components
-Follow TH §7 (front page), §8 (card), §9 (story page), §10 (other pages), §11 (states) exactly. The Legal page (`#/legal`) holds CONTENT §6 (Disclaimer, Privacy Policy, AI policy) and is linked from the footer.
+Follow TH §7 (front page), §8 (card), §9 (story page), §10 (other pages), §11 (states) exactly. On Sunday the weekly paper renders Today, The week with its story timelines, then Still forming. The Legal page (`#/legal`) holds CONTENT §6 (Disclaimer, Privacy Policy, AI policy) and is linked from the footer.
 
 ## Tests
 - Vitest: time gating, relative times, prefs (consent, validation, pruning, clear), router
@@ -52,7 +52,8 @@ Follow TH §7 (front page), §8 (card), §9 (story page), §10 (other pages), §
 - axe: zero violations on every page, both themes
 - Performance budgets (TRD §11.6) on the fixture edition
 - Sub-path test: built site served under `/SinceWhen/` works
-- Offline test with the service worker
+- Weekly layout, archived timelines and unconfirmed labels
+- Offline test with the service worker (deferred after launch)
 - Network check: only same-origin requests
 
 ## Done when

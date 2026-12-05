@@ -13,25 +13,25 @@ Make sure every edition is staged before release; resume a failed build if there
 
 ## CLI
 ```
-python -m pipeline watchdog --edition <key>                 # 7:50 AM / 6:50 PM IST
-python -m pipeline watchdog --edition <key> --post-release  # 8:10 AM / 7:10 PM IST
+python -m pipeline watchdog --edition <key>                 # 7:50 AM IST
+python -m pipeline watchdog --edition <key> --post-release  # 8:10 AM IST
 ```
 
 ## Pre-release check
 ```
 staged and valid?                         → log ok, exit
-build running (Actions API)?              → wait, re-check every 60 s until 7:58 / 6:58
+build running (Actions API)?              → wait, re-check every 60 s until 7:58 AM
 build failed or never ran, time remains?  → dispatch build.yml {edition, resume: true}; wait, re-check
-nothing valid at 7:58 / 6:58?             → write status.json = delayed; deploy data/status.json to both hosts
+nothing valid at 7:58 AM?             → write status.json = delayed; deploy data/status.json to both hosts
 ```
-- "Valid" = edition file exists, passes schema, ≥ 1 printed story, `release_at` correct.
+- "Valid" = edition file exists, passes schema, ≥ 1 printed story from this build (Today on Sunday), `release_at` correct.
 - At most **one** resume dispatch per edition.
 - Delayed message comes from `CONTENT.md` (`state.delayed`), filled with the expected and the shown editions.
 
 ## Post-release check
-- Fetch `data/index.json` from both hosts; confirm the new key (or the delayed status) is served.
+- Fetch `data/index.json` from both hosts. Confirm the new key and the same edition hash on both, or confirm the delayed status.
 - Record `on_time: true|false` in the Run Log (feeds NFR-01 reporting).
-- If the edition was delayed but later staged by the resume, the next scheduled edition simply replaces it; no extra action.
+- If the edition was delayed but later staged by the resume, keep its data on `data`; the next scheduled paper takes the next public slot.
 
 ## Permissions
 `contents: write` (status.json, Run Log), `actions: write` (dispatch resume).

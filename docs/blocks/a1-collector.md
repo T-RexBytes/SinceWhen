@@ -20,7 +20,7 @@ Gather every recent item from every working source in the registry.
 - From: previous edition's build start − `window.overlap_hours` (2) in `fetch.yaml`. "Previous edition" is the most recent earlier edition whose Run Log (`logs/<key>.json`) has `staged_at` set, looked for over the retention period; an edition that never staged did not reach readers, so the window reaches back past it. The window never starts earlier than `retention_days` before now.
 - First run ever (no such log): now − `window.first_run_hours` (24)
 - To: now (inclusive at both ends)
-- Items outside the window are ignored (counted in `drops` as `outside_window`).
+- Items outside the window are ignored (counted in `drops` as `outside_window`). A4 reads pending Forming evidence from `memory/forming.json` and pairs it with new items after grouping. The feed window applies only to new collection (FR-CON-05).
 
 ## Fetch by kind
 | `kind` | How | Fields |

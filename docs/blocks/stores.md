@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Kind** | Shared service |
-| **Implements** | FR-BAK-01, FR-BAK-04, FR-CON-04 |
+| **Implements** | FR-BAK-01, FR-BAK-04, FR-CON-04/05, FR-WK-05 |
 | **Refs** | PF §4, §13.4 · AR §10 · TRD §4, §10 |
 | **Code** | `pipeline/stores/`, `pipeline/schemas/` |
-| **Tasks** | T-M0-06, T-M1-01, T-M1-03, T-M4-01 |
+| **Tasks** | T-M0-06, T-M1-01, T-M1-03, T-M4-01, T-M4-05, T-M4-06 |
 
 ## Purpose
 The only way any block reads or writes persistent data. Guarantees every write is valid, keeps a last-known-good copy, enforces the 7-day rule, and recovers from corruption.
@@ -16,7 +16,8 @@ The only way any block reads or writes persistent data. Guarantees every write i
 |---|---|---|---|
 | Source Registry | `registry/sources.json` (+ `.lkg`) | Steward | permanent |
 | Story Memory | `memory/stories.json` (+ `.lkg`) | after A8 (approved stories) | 7 days |
-| Edition Archive | `archive/index.json`, `archive/editions/<key>.json` | Publisher | 7 days |
+| Pending Forming evidence | `memory/forming.json` (+ `.lkg`) | Build after A4 | Up to 7 days from `first_seen` |
+| Edition Archive | `archive/index.json`, `archive/editions/<key>.json`, `archive/withheld/<key>.json` | Publisher | 7 days |
 | Status | `status.json` | Publisher, Watchdog | current only |
 | Run Log | `logs/<key>.json` | all blocks via Orchestrator | 7 days |
 | Quota Ledger | `quota/ledger.json` | AI layer | rolling windows |
@@ -38,13 +39,13 @@ prune(now) -> int        # 7-day rule; returns removed count
 4. Fail → delete `.new`, keep current, raise `ValidationError`
 
 ## Recovery (TRD §10.4)
-At build start, `read()` each store: valid → use; invalid → `.lkg`; invalid → latest `snapshot-*` release asset (GitHub API, extract that file); Story Memory still missing → rebuild from `archive/editions/*.json` (every printed story with its facts and timeline). Each recovery logs `warn` with the step used.
+At build start, `read()` each store: valid → use; invalid → `.lkg`; invalid → latest `snapshot-*` release asset (GitHub API, extract that file); Story Memory still missing → rebuild from original story entries in the edition archives (facts and timelines, including validated withheld editions; skip recap copies). Each recovery logs `warn` with the step used.
 
 ## Story Memory write
-After A8: for each approved **printed** story, upsert by ID: facts, timeline, `important`, `first_seen`, `updated`, `section`, headline. Forming stories are stored with `bar = forming` so a later edition can promote them. A memory story is the `Story` without its `brief` (`MemoryStory`, TRD §4.7).
+After A8: for each approved **printed** story, upsert by ID: facts, timeline, `important`, `first_seen`, `updated`, `section`, headline. Approved Forming cards can be stored with `bar = forming`. The pending evidence store also covers candidates outside the display cap and supplies the items for A4's re-check. A memory story is the `Story` without its `brief` (`MemoryStory`, TRD §4.7).
 
 ## Commit
-One commit per run at the end: `edition <key>` (or `steward <date>`, `watchdog <key>`), after `prune()` on every store with retention.
+Save Story Memory, the edition archive or withheld outcome, and pending Forming evidence every day. Only releasable papers go in the public index. One commit per run at the end: `edition <key>` (or `steward <date>`, `watchdog <key>`), after `prune()` on every store with retention.
 
 ## Tests
 - Corrupt-write → old copy kept
