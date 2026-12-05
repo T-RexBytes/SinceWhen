@@ -85,7 +85,7 @@ For each provider and each model listed in `config/providers.yaml`:
 5. Record each model's `name` and its `maker` (the company that made it, not the host). The reviewer is always a different company from the writer.
 6. For OpenRouter, pick `:free` models only (the file will not load otherwise) and confirm the account's real daily allowance.
 7. Enter them in `providers.yaml` and commit. `tests/test_capacity.py` then checks that every job still fits; if it fails, fix the chains or the limits, do not loosen the test.
-8. Reasoning models (gpt-oss on Groq, the OpenRouter model) carry a `request` block in `providers.yaml` that caps their reasoning (`reasoning_effort: low`, or OpenRouter's `reasoning` object). Check it against the provider's current parameter names when you change the model; config refuses fields a provider does not take.
+8. Reasoning models (gpt-oss on Groq, the OpenRouter model) carry a `request` block in `providers.yaml` that caps their reasoning (`reasoning_effort: low`, or OpenRouter's `reasoning` object). Gemini 3 models carry `thinking_level` (the lowest level each documents; not Gemma), sent as `thinkingConfig`. Check these against the provider's current parameter names when you change the model; config refuses fields a provider does not take.
 
 Last measured by the owner on 2026-12-05. When limits change, recheck these console pages: AI Studio "Rate limit" page (Gemini) and Groq console Settings → Limits.
 
@@ -188,7 +188,15 @@ gh run watch                               # wait for it
 gh run download <run-id> -n smoke-reports  # fetch the reports
 ```
 
-Locally: `python -m pipeline smoke --stage all --out smoke-out [--only groq/qwen]` with the provider keys in the environment (`--only` tests one model slot). `--out` must be a new or empty folder, never the repository or one of its parents (exit 2). Time limits are in `config/budget.yaml` under `smoke:`; the Steward's setup run stops between seeds when its limit passes, and seeds not reached are reported as not tried. Every case in the `chains` report lists each provider call and each router attempt (see `chains` below).
+**One slot or a candidate OpenRouter model.** Set `stage=providers` and `only=<slot>` to test a single slot. The `only` and `openrouter_model` inputs work only with the `providers` stage; any other stage exits with code 2 before anything runs. `openrouter_model` also needs `only` to be empty or `openrouter/main`. It replaces the configured name of `openrouter/main` in memory for the smoke run. For example, to try a candidate model:
+
+```
+gh workflow run smoke.yml -f stage=providers -f only=openrouter/main -f openrouter_model=<id>:free
+```
+
+Use a free model ID in the form `vendor/model:free`. Both inputs reach the shell through `env:` and are validated again by the CLI. A malformed value exits with code 2 before any smoke stage runs. Each stage's `report.md` and `report.json` record the slot, configured ID and candidate ID. Locally, use `--stage providers --only openrouter/main --openrouter-model vendor/model:free` with `--out`.
+
+Locally: `python -m pipeline smoke --stage all --out smoke-out` with the provider keys in the environment. To test one model slot, use `python -m pipeline smoke --stage providers --out smoke-out --only groq/qwen` (`--only` and `--openrouter-model` work only with `--stage providers`). `--out` must be a new or empty folder, never the repository or one of its parents (exit 2). Time limits are in `config/budget.yaml` under `smoke:`; the Steward's setup run stops between seeds when its limit passes, and seeds not reached are reported as not tried. Every case in the `chains` report lists each provider call and each router attempt (see `chains` below).
 
 **Stages:**
 - `providers`: every named model slot answers one real job (the job's real prompt, filled from `fixtures/ai/<job>/input.json`), with the one repair call, decoded and checked against the full schema.
@@ -196,7 +204,7 @@ Locally: `python -m pipeline smoke --stage all --out smoke-out [--only groq/qwen
 
   What each `chains` case records in `chains/report.json` (`checks[].data`): `trace`, one row per provider call (`slot`, `kind` call/retry/repair, `outcome` ok/failed/rate_limited/forced_failure, tokens, `latency_ms`); `attempts`, one row per router attempt from its `ai.attempt` log line (`slot`, `attempt`, `kind`, `outcome`, `error` = exception class name, `status` = HTTP status, `latency_ms`, tokens, `repaired`, `forced`; `error` and `status` are null when the router did not log them); and, for a case that succeeded, `output`, the decoded result (AI text written from the synthetic fixtures). Independence checks add `writer_trace` / `writer_attempts` and the reviewer's `output`. Strings are cut at 1000 characters and a report file at 256 000 bytes. The one value kept under a `raw` key is a short figure string such as "40 billion" (at most 40 characters, digits, currency marks and scale words only); anything else under `raw` is dropped.
 
-  To re-run one slot cheaply: `python -m pipeline smoke --stage chains --out <new folder> --only gemini/flash` runs only the jobs whose chain holds that slot, without the independence checks (`--only` is local; the manual workflow has no slot input). `--stage providers --only <slot>` tests just that slot once.
+  To re-run one slot cheaply: `python -m pipeline smoke --stage providers --out <new folder> --only <slot>` tests just that slot once (`--only` works only with the providers stage; the chains stage always runs every job).
 - `collect`: in a throw-away copy of the empty stores, the Steward's setup run builds the registry from the seed list, then A1, A2 and A3 run on the real feeds with no AI. It reports sources tried and working, items per source and section, A2 drops, A3 candidates and doubtful groups (up to 5 titles per section), each step's time against its `budget.yaml` budget, and what would call AI.
 
 **Read `summary.md` first** (one table: stage, check, status, detail; then calls and tokens per slot against each pool). Per-stage detail is in `<stage>/report.md` and `report.json`. Exit code 0 means every check passed; 1 means at least one did not; 2 means a usage or configuration error (nothing ran).

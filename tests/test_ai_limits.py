@@ -23,6 +23,8 @@ from pipeline.ai.base import (
     RateLimited,
     ResponseTooLarge,
 )
+from pipeline.ai.output import run_prompt
+from pipeline.ai.prompt_loader import Prompt
 from pipeline.ai.providers import build_providers
 from pipeline.ai.providers._http import post_json
 from pipeline.ai.providers.gemini import GeminiClient
@@ -162,6 +164,14 @@ def _with_request(tmp_path: Path, key: str, request: Any) -> Path:
     return path
 
 
+def test_review_chain_has_no_workers_ai_and_every_writer_has_a_reviewer() -> None:
+    # Smoke run 2: Workers AI approved a draft with planted defects, so it is not a reviewer.
+    config = load_config().providers
+    assert "workers_ai/main" not in config.chains.review_story
+    for writer in config.chains.write_story:
+        assert any(config.independent(writer, r) for r in config.chains.review_story), writer
+
+
 def test_shipped_request_blocks_are_the_tuned_ones() -> None:
     models = load_config().providers.models
     assert models["groq/gpt-oss-120b"].request == ModelRequest(reasoning_effort="low")
@@ -169,7 +179,12 @@ def test_shipped_request_blocks_are_the_tuned_ones() -> None:
     assert models["openrouter/main"].request == ModelRequest(
         reasoning=OpenRouterReasoning(effort="low", exclude=True)
     )
-    assert models["gemini/flash"].request is None
+    # Gemini 3 models: the lowest thinking level each documents (docs/blocks/ai-layer.md).
+    assert models["gemini/flash"].request == ModelRequest(thinking_level="low")
+    assert models["gemini/flash-lite"].request == ModelRequest(thinking_level="minimal")
+    assert models["gemini/flash-lite-2"].request == ModelRequest(thinking_level="minimal")
+    # Gemma: no documented thinking control, so nothing is configured or sent.
+    assert models["gemini/gemma"].request is None
     assert models["groq/qwen"].request is None
 
 
@@ -178,6 +193,13 @@ def test_body_fields_name_only_what_is_set() -> None:
     assert ModelRequest(reasoning_effort="high").body_fields() == {"reasoning_effort": "high"}
     assert ModelRequest(reasoning=OpenRouterReasoning(effort="low")).body_fields() == {
         "reasoning": {"effort": "low", "exclude": False}
+    }
+    # Gemini's field sits inside generationConfig; the client merges it there.
+    assert ModelRequest(thinking_level="minimal").body_fields() == {
+        "thinkingConfig": {"thinkingLevel": "MINIMAL"}
+    }
+    assert ModelRequest(thinking_level="high").body_fields() == {
+        "thinkingConfig": {"thinkingLevel": "HIGH"}
     }
 
 
@@ -191,6 +213,12 @@ def test_body_fields_name_only_what_is_set() -> None:
         ("groq/qwen", {"reasoning_effort": "low"}, "gpt-oss"),  # Groq, but not gpt-oss
         ("gemini/flash", {"reasoning_effort": "low"}, "only for Groq"),
         ("openrouter/main", {"reasoning": {"exclude": True}}, "effort"),  # effort is required
+        ("gemini/flash", {"thinking_level": "max"}, "thinking_level"),  # not a level
+        ("gemini/flash", {"thinking_level": None, "budget": 0}, "budget"),  # unknown key
+        ("groq/gpt-oss-20b", {"thinking_level": "low"}, "only for Gemini"),
+        ("openrouter/main", {"thinking_level": "low"}, "only for Gemini"),
+        ("gemini/gemma", {"thinking_level": "low"}, "Gemini 3 or later"),  # Gemma, not 3+
+        ("gemini/flash", {"thinking_level": "minimal"}, "not documented"),  # 3.8 Flash: no minimal
     ],
 )
 def test_config_rejects_request_options_it_cannot_send(
@@ -199,6 +227,14 @@ def test_config_rejects_request_options_it_cannot_send(
     path = _with_request(tmp_path, key, options)
     with pytest.raises((ConfigError, ValidationError), match=message):
         load_file(path, ProvidersConfig)
+
+
+@pytest.mark.parametrize("slot", ["gemini/flash-lite", "gemini/flash-lite-2"])
+def test_config_accepts_minimal_on_flash_lite(tmp_path: Path, slot: str) -> None:
+    accepted = load_file(
+        _with_request(tmp_path, slot, {"thinking_level": "minimal"}), ProvidersConfig
+    )
+    assert accepted.models[slot].request == ModelRequest(thinking_level="minimal")
 
 
 # ---- OutputTruncated: empty and cut off by the limit ------------------------------------------
@@ -213,6 +249,36 @@ def test_openai_compat_length_with_no_text_is_truncated_and_not_repairable() -> 
     assert isinstance(caught.value, ProviderUnavailable)  # what the router's retry rule sees
     assert (caught.value.usage.input_tokens, caught.value.usage.output_tokens) == (11, 300)
     assert caught.value.status == 200
+
+
+@pytest.mark.parametrize(
+    "choice",
+    [
+        {"message": {}, "finish_reason": "length"},  # no `content` key at all
+        {"finish_reason": "length"},  # no `message` either
+    ],
+)
+def test_openai_compat_length_with_no_content_skips_repair(
+    choice: dict[str, Any],
+) -> None:
+    body = {"choices": [choice], "usage": {"prompt_tokens": 11, "completion_tokens": 300}}
+    client, seen = capture(json_reply(body))
+    provider = GroqClient(base_url="https://api.groq.com/openai/v1", api_key=KEY, client=client)
+    prompt = Prompt(
+        job="test",
+        version=1,
+        output_schema=Verdict,
+        schema_name="Verdict",
+        temperature=0.2,
+        max_output_tokens=400,
+        system_template="S",
+        user_template="U",
+    )
+    with pytest.raises(OutputTruncated) as caught:
+        run_prompt(provider, GROQ_GPT_OSS, prompt, {}, wire_schema=Verdict, full_schema=Verdict)
+    assert (caught.value.usage.input_tokens, caught.value.usage.output_tokens) == (11, 300)
+    assert caught.value.status == 200
+    assert len(seen) == 1
 
 
 def test_openai_compat_empty_string_at_length_is_truncated() -> None:
@@ -233,13 +299,15 @@ def test_openai_compat_no_text_without_length_stays_invalid_output(
     assert not isinstance(caught.value, OutputTruncated)
 
 
-def test_openai_compat_cut_off_json_with_text_stays_repairable() -> None:
+def test_openai_compat_cut_off_json_with_text_is_truncated_not_repairable() -> None:
+    # Rule change (FR-AI-01): a reply cut at the output limit is never repaired, text or not. A
+    # repair with the same cap would be cut the same way (PR #21 had kept this repairable).
     client, _ = capture(json_reply(groq_choice('{"verdict": "ke', "length")))
     provider = GroqClient(base_url="https://api.groq.com/openai/v1", api_key=KEY, client=client)
-    with pytest.raises(InvalidOutput) as caught:
+    with pytest.raises(OutputTruncated) as caught:
         provider.complete(GROQ_GPT_OSS, "S", "U", Verdict, 0.2, 400)
-    assert not isinstance(caught.value, OutputTruncated)
-    assert caught.value.raw_text == '{"verdict": "ke'
+    assert not isinstance(caught.value, InvalidOutput)
+    assert (caught.value.usage.input_tokens, caught.value.usage.output_tokens) == (11, 300)
 
 
 @pytest.mark.parametrize(
@@ -266,12 +334,64 @@ def test_gemini_blank_text_without_max_tokens_stays_invalid_output() -> None:
     assert not isinstance(caught.value, OutputTruncated)
 
 
-def test_gemini_cut_off_json_with_text_stays_repairable() -> None:
+def test_gemini_cut_off_json_with_text_is_truncated_not_repairable() -> None:
+    # Rule change (FR-AI-01), as for the OpenAI-compatible clients.
     candidate = {"finishReason": "MAX_TOKENS", "content": {"parts": [{"text": '{"verdict": '}]}}
     client, _ = capture(json_reply(gemini_candidate(candidate)))
-    with pytest.raises(InvalidOutput) as caught:
+    with pytest.raises(OutputTruncated) as caught:
         GeminiClient(api_key=KEY, client=client).complete("m", "S", "U", Verdict, 0.2, 1200)
-    assert not isinstance(caught.value, OutputTruncated)
+    assert not isinstance(caught.value, InvalidOutput)
+    assert caught.value.usage.input_tokens == 9
+
+
+# ---- Gemini thinking level (generationConfig.thinkingConfig) ------------------------------------
+
+
+def test_gemini_thinking_level_is_sent_inside_generation_config_when_set() -> None:
+    client, seen = capture(json_reply(gemini_candidate({"content": {"parts": [{"text": GOOD}]}})))
+    provider = GeminiClient(
+        api_key=KEY,
+        client=client,
+        request_fields={"gemini-3.5-flash-lite": {"thinkingConfig": {"thinkingLevel": "MINIMAL"}}},
+    )
+    provider.complete("gemini-3.5-flash-lite", "S", "U", Verdict, 0.2, 300)
+    provider.complete("gemini-3.8-flash", "S", "U", Verdict, 0.2, 300)
+    sent, other = (json.loads(r.content) for r in seen)
+    assert sent["generationConfig"] == {
+        "temperature": 0.2,
+        "maxOutputTokens": 300,
+        "responseMimeType": "application/json",
+        "thinkingConfig": {"thinkingLevel": "MINIMAL"},
+    }
+    # Only at generationConfig: never a top-level field.
+    assert "thinkingConfig" not in sent
+    assert "thinkingConfig" not in other["generationConfig"]
+
+
+def test_gemini_thinking_level_is_not_sent_to_gemma() -> None:
+    client, seen = capture(json_reply(gemini_candidate({"content": {"parts": [{"text": GOOD}]}})))
+    provider = GeminiClient(api_key=KEY, client=client)  # gemma has no configured fields
+    provider.complete("gemma-4-31b-it", "S", "U", Verdict, 0.2, 300)
+    body = json.loads(seen[0].content)
+    assert "thinkingConfig" not in body["generationConfig"]
+
+
+def test_build_providers_sends_each_gemini_model_its_configured_thinking_level() -> None:
+    config = load_config()
+    env = {"GEMINI_API_KEY": KEY}
+    client, seen = capture(json_reply(gemini_candidate({"content": {"parts": [{"text": GOOD}]}})))
+    providers = build_providers(config.providers, env, client)
+    gemini = providers.get("gemini")
+    for model in ("gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"):
+        gemini.complete(model, "S", "U", Verdict, 0.2, 300)
+    gemini.complete("gemma-4-31b-it", "S", "U", Verdict, 0.2, 300)
+    levels = [json.loads(r.content)["generationConfig"].get("thinkingConfig") for r in seen]
+    assert levels == [
+        {"thinkingLevel": "LOW"},
+        {"thinkingLevel": "MINIMAL"},
+        {"thinkingLevel": "MINIMAL"},
+        None,
+    ]
 
 
 # ---- HTTP status on errors --------------------------------------------------------------------

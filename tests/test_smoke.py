@@ -15,13 +15,16 @@ from typing import Any
 import httpx
 import pytest
 import yaml
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
+from pipeline import config as config_module
 from pipeline.__main__ import build_parser, main
 from pipeline.ai.base import (
+    OutputTruncated,
     ProviderRequestError,
     ProviderResult,
     ProviderUnavailable,
+    RateLimited,
     Usage,
     parse_model_reply,
 )
@@ -29,7 +32,7 @@ from pipeline.ai.jobs import build_jobs
 from pipeline.ai.providers import ProviderSet, build_providers
 from pipeline.ai.router import Router, RunOutcome
 from pipeline.clock import FrozenClock
-from pipeline.config import Config, load_config
+from pipeline.config import AiModel, Config, load_config
 from pipeline.errors import ConfigError, ProviderError
 from pipeline.fetch import SafeFetcher
 from pipeline.local_models.fakes import FakeEmbedder, FakeEntityExtractor
@@ -52,6 +55,13 @@ from pipeline.smoke.collect_stage import (
     run_collect_stage,
 )
 from pipeline.smoke.common import SmokeEnv, availability, load_inputs
+from pipeline.smoke.overrides import (
+    ONLY_PATTERN,
+    OPENROUTER_MODEL_PATTERN,
+    apply_openrouter_model,
+    check_only,
+    check_openrouter_model,
+)
 from pipeline.smoke.providers_stage import pick_job, run_providers_stage
 from pipeline.smoke.report import (
     MAX_FILE_BYTES,
@@ -408,10 +418,11 @@ def test_providers_stage_tests_every_slot_once_and_passes() -> None:
 def test_providers_stage_picks_the_job_a_slot_leads() -> None:
     env = make_env()
     assert pick_job(env, "gemini/flash") == "write_story"
-    assert pick_job(env, "gemini/gemma") == "judge_source"
+    # Gemma now leads no chain (judge_source starts on flash-lite-2): the first job it serves.
+    assert pick_job(env, "gemini/gemma") == "gate_unsure"
     assert pick_job(env, "groq/qwen") == "gate_unsure"
     assert pick_job(env, "openrouter/main") == "extract_facts"
-    other = with_chains(CONFIG, gate_unsure=["groq/gpt-oss-20b", "gemini/gemma"])
+    other = with_chains(CONFIG, judge_source=["gemini/gemma", "gemini/flash-lite"])
     assert pick_job(make_env(config=other), "gemini/gemma") == "judge_source"
 
 
@@ -655,7 +666,9 @@ def test_chains_stage_fails_when_a_different_slot_serves() -> None:
     report = run_chains_stage(env, providers, only="groq/gpt-oss-20b")
     check = check_named(report, "gate_unsure: normal")
     assert check.status == "FAIL"
-    assert "served by gemini/gemma, expected groq/gpt-oss-20b" in check.detail
+    # The second slot of the real gate_unsure chain serves once the first one fails.
+    second = CONFIG.providers.chains.gate_unsure[1]
+    assert f"served by {second}, expected groq/gpt-oss-20b" in check.detail
 
 
 def test_chains_stage_fails_when_the_whole_chain_fails() -> None:
@@ -1241,6 +1254,10 @@ def test_workflow_is_manual_read_only_and_uses_the_production_environment() -> N
     assert stage["type"] == "choice"
     assert stage["options"] == ["providers", "chains", "collect", "all"]
     assert stage["default"] == "all"
+    for name in ("only", "openrouter_model"):
+        optional = triggers["workflow_dispatch"]["inputs"][name]
+        assert optional["type"] == "string"
+        assert optional["required"] is False
     assert wf["permissions"] == {"contents": "read"}
     assert wf["concurrency"] == {"group": "smoke", "cancel-in-progress": False}
     job = wf["jobs"]["smoke"]
@@ -1501,22 +1518,28 @@ def test_chains_trace_lists_every_call_with_its_kind_and_outcome() -> None:
     report = run_chains_stage(env, providers, only="groq/gpt-oss-20b")
     normal = check_named(report, "gate_unsure: normal").data
     assert [(t["slot"], t["kind"], t["outcome"]) for t in normal["trace"]] == [  # type: ignore[attr-defined]
-        ("groq/gpt-oss-20b", "call", "ok"),
+        ("groq/gpt-oss-20b", "call", "failed"),
         ("groq/gpt-oss-20b", "repair", "ok"),
     ]
     assert normal["repaired"] is True
     forced = check_named(report, "gate_unsure: first slot forced to fail").data
     trace = forced["trace"]
     assert isinstance(trace, list)
+    # Trace rows carry the error class and HTTP status, as the attempts do (null on success).
     assert trace[0] == {
         "slot": "groq/gpt-oss-20b",
         "kind": "call",
         "outcome": "forced_failure",
+        "error": "ProviderUnavailable",
+        "status": None,
         "input_tokens": 0,
         "output_tokens": 0,
         "latency_ms": 0,
     }
-    assert trace[-1]["slot"] == "gemini/gemma"
+    assert trace[-1]["slot"] == CONFIG.providers.chains.gate_unsure[1]
+    assert trace[-1]["outcome"] == "ok"
+    assert trace[-1]["error"] is None
+    assert trace[-1]["status"] is None
     assert forced["repaired"] is False
 
 
@@ -1535,7 +1558,7 @@ def test_chains_cases_keep_attempts_with_error_and_status_fields() -> None:
     # A router that does not log `error` and `status` yet leaves them empty; it does not fail.
     assert {"error", "status", "latency_ms", "input_tokens", "output_tokens"} <= set(first)
     served = attempts[-1]
-    assert served["slot"] == "gemini/gemma"
+    assert served["slot"] == CONFIG.providers.chains.gate_unsure[1]
     assert served["outcome"] == "ok"
     assert served["forced"] is False
 
@@ -1591,16 +1614,17 @@ def test_chains_cases_keep_the_decoded_output_of_a_success(tmp_path: Path) -> No
 
 
 def test_a_rate_limit_retry_is_not_labelled_a_repair() -> None:
-    from pipeline.ai.base import RateLimited
-
     env = make_env()
     providers, fakes = provider_set()
-    fakes["groq"].fail_once["openai/gpt-oss-20b"] = RateLimited("slow down", 0.0)
+    fakes["groq"].fail_once["openai/gpt-oss-20b"] = RateLimited("slow down", 0.0, status=429)
     report = run_chains_stage(env, providers, only="groq/gpt-oss-20b")
     data = check_named(report, "gate_unsure: normal").data
     trace = data["trace"]
     assert isinstance(trace, list)
-    assert [(t["kind"], t["outcome"]) for t in trace] == [("call", "failed"), ("retry", "ok")]
+    assert [(t["kind"], t["outcome"], t["status"]) for t in trace] == [
+        ("call", "rate_limited", 429),
+        ("retry", "ok", None),
+    ]
     assert data["repaired"] is False
 
 
@@ -1616,6 +1640,29 @@ def test_the_trace_is_kept_when_a_chain_is_exhausted() -> None:
     assert isinstance(trace, list)
     assert len(trace) == 4
     assert all(t["outcome"] == "failed" for t in trace)
+
+
+def test_chains_trace_records_truncation_with_usage_and_status() -> None:
+    env = make_env()
+    providers, fakes = provider_set()
+    fakes["groq"].fail_once["openai/gpt-oss-20b"] = OutputTruncated(
+        "groq: output limit reached", Usage(100, 300, 5), status=200
+    )
+    report = run_chains_stage(env, providers, only="groq/gpt-oss-20b")
+    trace = check_named(report, "gate_unsure: normal").data["trace"]
+    assert isinstance(trace, list)
+    first = trace[0]
+    assert (first["slot"], first["kind"]) == ("groq/gpt-oss-20b", "call")
+    assert first["outcome"] == "truncated"
+    assert first["error"] == "OutputTruncated"
+    assert first["status"] == 200
+    assert first["output_tokens"] == 300
+    # No repair or retry for a truncated reply: the router moves to the next slot at once.
+    assert [t["kind"] for t in trace] == ["call", "call"]
+    assert trace[1]["slot"] == "groq/qwen"
+    assert trace[1]["outcome"] == "ok"
+    assert trace[1]["error"] is None
+    assert trace[1]["status"] is None
 
 
 def test_independence_skips_a_model_of_the_writers_maker_on_another_provider() -> None:
@@ -1634,3 +1681,306 @@ def test_independence_skips_a_model_of_the_writers_maker_on_another_provider() -
     assert check.data["writer_maker"] == "google"
     assert check.data["reviewer_maker"] != "google"
     assert "workers_ai/main" not in [t["slot"] for t in check.data["trace"]]  # type: ignore[attr-defined]
+
+
+# ---- inputs for one slot and a candidate OpenRouter model (SEC-04, SEC-05) -----------------------
+
+INJECTIONS = [
+    "x:free; rm -rf /",
+    "$(id)",
+    "`id`",
+    "vendor/model:free\nextra",
+    "vendor/model:free\n",
+    "vendor/model:free && id",
+    "vendor/model:free --out /etc",
+    "../vendor/model:free",
+    "-vendor/model:free",
+    "",
+    " ",
+]
+
+
+@pytest.mark.parametrize(
+    "value", ["openrouter/main", "groq/qwen", "gemini/flash-lite-2", "a_b/c-d"]
+)
+def test_only_accepts_slot_names(value: str) -> None:
+    assert check_only(value) is None
+
+
+@pytest.mark.parametrize(
+    "value",
+    [*INJECTIONS, "Openrouter/main", "openrouter", "openrouter/main/x", "a/b.c", "a/b;id", "a b/c"],
+)
+def test_only_rejects_anything_else(value: str) -> None:
+    assert check_only(value) is not None
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["vendor/model:free", "meta-llama/llama-3.3-70b-instruct:free", "a1/b.2_c-3:free"],
+)
+def test_openrouter_model_accepts_free_ids(value: str) -> None:
+    assert check_openrouter_model(value) is None
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        *INJECTIONS,
+        "vendor/model",
+        "vendor/model:paid",
+        "vendor/model:free:free",
+        "vendor/model:free ",
+        "vendor/:free",
+        "/model:free",
+        "model:free",
+        "Vendor/Model:free",
+        ":free",
+    ],
+)
+def test_openrouter_model_rejects_anything_else(value: str) -> None:
+    assert check_openrouter_model(value) is not None
+    with pytest.raises(ValueError, match="--openrouter-model"):
+        apply_openrouter_model(CONFIG, value)
+
+
+def test_override_is_in_memory_only_and_recorded() -> None:
+    before = CONFIG.providers.models["openrouter/main"].name
+    new, record = apply_openrouter_model(CONFIG, "vendor/candidate:free")
+    assert new.providers.models["openrouter/main"].name == "vendor/candidate:free"
+    assert CONFIG.providers.models["openrouter/main"].name == before
+    assert load_config().providers.models["openrouter/main"].name == before
+    assert record == {
+        "slot": "openrouter/main",
+        "configured": before,
+        "override": "vendor/candidate:free",
+    }
+    other = {k: v for k, v in new.providers.models.items() if k != "openrouter/main"}
+    assert other == {k: v for k, v in CONFIG.providers.models.items() if k != "openrouter/main"}
+
+
+def test_override_needs_the_openrouter_slot() -> None:
+    models = {k: v for k, v in CONFIG.providers.models.items() if k != "openrouter/main"}
+    config = CONFIG.model_copy(
+        update={"providers": CONFIG.providers.model_copy(update={"models": models})}
+    )
+    with pytest.raises(ValueError, match=r"not in providers\.yaml"):
+        apply_openrouter_model(config, "vendor/candidate:free")
+
+
+def test_override_reuses_providers_config_validation(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The input pattern and the config's free-model rule are two separate checks. Make the
+    # config rule stricter than the pattern: the id passes the pattern, the model stays a valid
+    # AiModel (maker set), and only ProvidersConfig can refuse it.
+    candidate = "vendor/candidate:free"
+    assert check_openrouter_model(candidate) is None
+    slot = CONFIG.providers.models["openrouter/main"]
+    assert slot.maker is not None
+    AiModel.model_validate({**slot.model_dump(), "name": candidate})  # a valid model on its own
+    monkeypatch.setattr(config_module, "FREE_MODEL_SUFFIX", {"openrouter": ":paid-only"})
+    with pytest.raises(ValueError, match=r"--openrouter-model.*openrouter/main") as caught:
+        apply_openrouter_model(CONFIG, candidate)
+    cause = caught.value.__cause__
+    assert isinstance(cause, ValidationError)
+    assert "free models only" in str(cause)
+
+
+def test_run_smoke_with_an_override_calls_the_candidate_and_says_so(tmp_path: Path) -> None:
+    config, record = apply_openrouter_model(CONFIG, "vendor/candidate:free")
+    providers, fakes = provider_set(config=config)
+    result = runner.run_smoke(
+        "providers",
+        tmp_path,
+        config=config,
+        environ=ENVIRON,
+        only="openrouter/main",
+        clock=FrozenClock(NOW),
+        providers=providers,
+        fixtures_dir=FIXTURES,
+        override=record,
+    )
+    assert result.exit_code == 0
+    assert fakes["openrouter"].calls == ["vendor/candidate:free"]
+    assert [c.name for c in result.reports[0].checks] == ["slot openrouter/main"]
+    assert result.reports[0].data["override"] == record
+    report_dir = tmp_path / "providers"
+    markdown = (report_dir / "report.md").read_text(encoding="utf-8")
+    assert "Model override for this run" in markdown
+    assert "slot openrouter/main" in markdown
+    assert "vendor/candidate:free" in markdown
+    assert str(record["configured"]) in markdown
+    payload = json.loads((report_dir / "report.json").read_text(encoding="utf-8"))
+    assert payload["data"]["override"] == record
+
+
+def test_a_run_without_an_override_has_no_note(tmp_path: Path) -> None:
+    providers, _ = provider_set()
+    runner.run_smoke(
+        "providers",
+        tmp_path,
+        config=CONFIG,
+        environ=ENVIRON,
+        only="groq/qwen",
+        clock=FrozenClock(NOW),
+        providers=providers,
+        fixtures_dir=FIXTURES,
+    )
+    assert "override" not in (tmp_path / "providers" / "report.md").read_text(encoding="utf-8")
+    assert "override" not in (tmp_path / "summary.md").read_text(encoding="utf-8")
+
+
+def test_cli_parser_takes_the_openrouter_model() -> None:
+    args = build_parser().parse_args(
+        ["smoke", "--stage", "providers", "--out", "x", "--openrouter-model", "a/b:free"]
+    )
+    assert args.openrouter_model == "a/b:free"
+    plain = build_parser().parse_args(["smoke", "--stage", "providers", "--out", "x"])
+    assert plain.openrouter_model is None
+
+
+@pytest.mark.parametrize(
+    "value", ["x:free; rm -rf /", "$(id)", "vendor/model", "a/b:free\nc", "a/b:free\n"]
+)
+def test_cli_exits_2_for_a_bad_model_id_and_runs_nothing(
+    value: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    out = tmp_path / "o"
+    code = main(["smoke", "--stage", "providers", "--out", str(out), "--openrouter-model", value])
+    assert code == 2
+    assert capsys.readouterr().err == (
+        "smoke: --openrouter-model must be a free OpenRouter id like 'vendor/model:free'\n"
+    )
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("value", ["a/b;id", "$(id)", "x\ny/z", "openrouter/main\n"])
+def test_cli_exits_2_for_a_malformed_slot(
+    value: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    out = tmp_path / "o"
+    assert main(["smoke", "--stage", "providers", "--out", str(out), "--only", value]) == 2
+    error = capsys.readouterr().err
+    assert "--only" in error
+    assert value not in error
+    assert not out.exists()
+
+
+def test_cli_passes_the_override_to_the_run_and_never_to_config_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    seen: dict[str, Any] = {}
+
+    def fake_run(*_a: object, config: Config, override: Any = None, **_k: object) -> Any:
+        seen["name"] = config.providers.models["openrouter/main"].name
+        seen["override"] = override
+        (tmp_path / "o" / "summary.md").write_text("summary", encoding="utf-8")
+        return runner.SmokeResult([StageReport("providers", 0, [Check("a", "PASS")])], [])
+
+    monkeypatch.setattr(runner, "run_smoke", fake_run)
+    argv = ["smoke", "--stage", "providers", "--out", str(tmp_path / "o")]
+    assert main([*argv, "--openrouter-model", "vendor/candidate:free"]) == 0
+    assert seen["name"] == "vendor/candidate:free"
+    assert seen["override"]["override"] == "vendor/candidate:free"
+    assert "candidate" not in (ROOT / "config" / "providers.yaml").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["--stage", "chains", "--only", "x/y"],
+        ["--stage", "all", "--only", "groq/qwen"],
+        ["--stage", "collect", "--only", "groq/qwen"],
+        ["--stage", "all", "--openrouter-model", "a/b:free"],
+        ["--stage", "chains", "--openrouter-model", "a/b:free"],
+        ["--stage", "providers", "--only", "groq/qwen", "--openrouter-model", "a/b:free"],
+        ["--stage", "providers", "--only", "gemini/flash", "--openrouter-model", "a/b:free"],
+    ],
+)
+def test_cli_refuses_the_options_outside_the_providers_stage_and_makes_no_call(
+    argv: list[str],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    calls: list[object] = []
+    monkeypatch.setattr(runner, "run_smoke", lambda *a, **k: calls.append((a, k)))
+    monkeypatch.setattr(runner, "build_providers", lambda *a, **k: calls.append("providers"))
+    out = tmp_path / "o"
+    assert main(["smoke", *argv, "--out", str(out)]) == 2
+    error = capsys.readouterr().err
+    assert error.startswith("smoke: --")
+    assert "a/b" not in error
+    assert "x/y" not in error
+    assert calls == []
+    assert not out.exists()
+
+
+def smoke_step() -> dict[str, Any]:
+    steps = workflow()["jobs"]["smoke"]["steps"]
+    return next(s for s in steps if "pipeline smoke" in str(s.get("run", "")))
+
+
+def test_workflow_passes_the_new_inputs_only_through_env_and_checks_them_first() -> None:
+    step = smoke_step()
+    assert step["env"]["SMOKE_ONLY"] == "${{ inputs.only }}"
+    assert step["env"]["SMOKE_OPENROUTER_MODEL"] == "${{ inputs.openrouter_model }}"
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert text.count("inputs.") == 3  # stage, only, openrouter_model: each once, all in env:
+    for step_ in workflow()["jobs"]["smoke"]["steps"]:
+        assert "inputs." not in str(step_.get("run", ""))
+    run = step["run"]
+    assert "^[a-z0-9_]+/[a-z0-9_-]+$" in run
+    assert "^[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*:free$" in run
+    assert run.count("exit 2") == 6
+    # Every guard, each with its own `exit 2`, comes before the one command that uses the values.
+    smoke = run.index("uv run python -m pipeline smoke")
+    guards = [
+        'echo "::error::stage must be',
+        'echo "::error::only must be a model slot',
+        'echo "::error::only works with the providers stage only"',
+        'echo "::error::openrouter_model works with the providers stage only"',
+        'echo "::error::openrouter_model needs only to be empty or openrouter/main"',
+        'echo "::error::openrouter_model must be a free OpenRouter id',
+    ]
+    for guard in guards:
+        assert run.count(guard) == 1, guard
+        assert run.index(guard) < run.index("exit 2", run.index(guard)) < smoke, guard
+    assert run.count('[[ "$SMOKE_STAGE" != "providers" ]]') == 2
+    assert '[[ -n "$SMOKE_ONLY" && "$SMOKE_ONLY" != "openrouter/main" ]]' in run
+    assert smoke > run.rindex("exit 2")
+    assert '--only "$SMOKE_ONLY"' in run
+    assert '--openrouter-model "$SMOKE_OPENROUTER_MODEL"' in run
+    assert "$SMOKE_ONLY " not in run.replace('"$SMOKE_ONLY"', "")
+
+
+def test_workflow_input_descriptions_say_providers_stage_only() -> None:
+    wf = workflow()
+    inputs = (wf["on"] if "on" in wf else wf[True])["workflow_dispatch"]["inputs"]
+    for name in ("only", "openrouter_model"):
+        assert "providers stage only" in inputs[name]["description"].lower()
+
+
+def test_workflow_regexes_match_the_python_ones() -> None:
+    run = smoke_step()["run"]
+    assert f"^{ONLY_BODY}$" in run
+    assert f"^{MODEL_BODY}$" in run
+    assert ONLY_PATTERN.pattern[1:-1] == ONLY_BODY
+    assert OPENROUTER_MODEL_PATTERN.pattern[1:-1] == MODEL_BODY
+
+
+ONLY_BODY = "[a-z0-9_]+/[a-z0-9_-]+"
+MODEL_BODY = "[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*:free"
+
+
+def test_workflow_file_passes_the_workflow_checker() -> None:
+    import subprocess
+    import sys
+
+    done = subprocess.run(
+        [sys.executable, str(ROOT / ".github" / "scripts" / "check_workflows.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert done.returncode == 0, done.stdout

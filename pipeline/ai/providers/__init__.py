@@ -40,7 +40,7 @@ def _fill(base_url: str, env: Mapping[str, str]) -> str:
 
 
 def _gemini(
-    cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client, _fields: RequestFields
+    cfg: ProviderConfig, env: Mapping[str, str], http: httpx.Client, fields: RequestFields
 ) -> Provider:
     return GeminiClient(
         base_url=cfg.base_url,
@@ -48,6 +48,7 @@ def _gemini(
         client=http,
         timeout_s=cfg.timeout_s,
         max_response_bytes=cfg.max_response_bytes,
+        request_fields=fields,
     )
 
 

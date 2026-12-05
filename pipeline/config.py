@@ -268,6 +268,14 @@ ModelKey = Annotated[str, Field(pattern=r"^[a-z_]+/[A-Za-z0-9._-]+$")]
 FREE_MODEL_SUFFIX: dict[str, str] = {"openrouter": ":free"}
 
 
+# Documented levels by model ID (docs/blocks/ai-layer.md, Gemini thinking levels).
+THINKING_LEVELS: dict[str, frozenset[str]] = {
+    "gemini-3.8-flash": frozenset({"low", "medium", "high"}),
+    "gemini-3.5-flash-lite": frozenset({"minimal", "low", "medium", "high"}),
+    "gemini-3.1-flash-lite": frozenset({"minimal", "low", "medium", "high"}),
+}
+
+
 def _is_free_model(name: str, suffix: str) -> bool:
     """A free model id is a model name followed by the suffix (the bare suffix is no model)."""
     return name.endswith(suffix) and len(name) > len(suffix)
@@ -279,7 +287,8 @@ def _provider_of(model_key: str) -> str:
 
 def _check_request(key: str, model: "AiModel") -> None:
     """A `request` block may only set the field its provider's API takes: `reasoning_effort`
-    for Groq's gpt-oss models, `reasoning` for OpenRouter. Anything else is refused at load."""
+    for Groq's gpt-oss models, `reasoning` for OpenRouter, `thinking_level` for Gemini 3 and
+    later (not Gemma). Anything else is refused at load."""
     request = model.request
     assert request is not None
     provider = _provider_of(key)
@@ -293,6 +302,22 @@ def _check_request(key: str, model: "AiModel") -> None:
             )
     if request.reasoning is not None and provider != "openrouter":
         raise ValueError(f"models.{key}: request.reasoning is only for OpenRouter models")
+    if request.thinking_level is not None:
+        if provider != "gemini":
+            raise ValueError(f"models.{key}: request.thinking_level is only for Gemini models")
+        if model.name is not None:
+            match = re.match(r"gemini-(\d+)", model.name)
+            if match is None or int(match.group(1)) < 3:
+                raise ValueError(
+                    f"models.{key}: request.thinking_level is only for Gemini 3 or later models, "
+                    f"got {model.name!r}"
+                )
+            allowed = THINKING_LEVELS.get(model.name, frozenset())
+            if request.thinking_level not in allowed:
+                raise ValueError(
+                    f"models.{key}: request.thinking_level {request.thinking_level!r} is not "
+                    f"documented for {model.name!r}; documented levels: {sorted(allowed)}"
+                )
 
 
 class ResetsAt(StrictModel):
@@ -365,20 +390,28 @@ class OpenRouterReasoning(StrictModel):
     exclude: bool = False
 
 
+# Gemini's `thinkingLevel` (generationConfig.thinkingConfig). The REST enum is MINIMAL, LOW,
+# MEDIUM, HIGH; the config spells them in lower case like the other options.
+ThinkingLevel = Literal["minimal", "low", "medium", "high"]
+
+
 class ModelRequest(StrictModel):
     """Extra request fields for one model (`request` in providers.yaml), sent only when set.
 
-    Only these two exist, and each belongs to one provider (checked by `ProvidersConfig`):
-    `reasoning_effort` for Groq's gpt-oss models (top-level field) and `reasoning` for
-    OpenRouter (top-level object). Reasoning models spend the output cap on reasoning before any
-    text, so these keep the reasoning short (FR-AI-01).
+    Only these three exist, and each belongs to one provider (checked by `ProvidersConfig`):
+    `reasoning_effort` for Groq's gpt-oss models (top-level field), `reasoning` for OpenRouter
+    (top-level object) and `thinking_level` for Gemini 3 and later (sent inside
+    `generationConfig`, as `thinkingConfig.thinkingLevel`). Reasoning models spend the output cap
+    on reasoning before any text, so these keep the reasoning short (FR-AI-01).
     """
 
     reasoning_effort: ReasoningEffort | None = None
     reasoning: OpenRouterReasoning | None = None
+    thinking_level: ThinkingLevel | None = None
 
     def body_fields(self) -> dict[str, object]:
-        """The request-body fields this block sets, and nothing for the ones left unset."""
+        """The request fields this block sets, and nothing for the ones left unset. The Gemini
+        `thinkingConfig` belongs inside `generationConfig`; the client merges it there."""
         fields: dict[str, object] = {}
         if self.reasoning_effort is not None:
             fields["reasoning_effort"] = self.reasoning_effort
@@ -387,6 +420,8 @@ class ModelRequest(StrictModel):
                 "effort": self.reasoning.effort,
                 "exclude": self.reasoning.exclude,
             }
+        if self.thinking_level is not None:
+            fields["thinkingConfig"] = {"thinkingLevel": self.thinking_level.upper()}
         return fields
 
 
