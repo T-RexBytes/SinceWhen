@@ -28,7 +28,9 @@ import sys
 from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
+from email.utils import parsedate_to_datetime
+from functools import partial
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Literal
@@ -45,7 +47,7 @@ from pipeline.config import (
 )
 from pipeline.errors import ConfigError, SourceFetchError, StoreCorrupt
 from pipeline.errors import ValidationError as PipelineValidationError
-from pipeline.fetch import SafeFetcher
+from pipeline.fetch import RateLimitedFetchError, SafeFetcher
 from pipeline.log import Logger
 from pipeline.schemas import Registry, Source, SourceHealth
 from pipeline.stores import RegistryStore, Stores
@@ -70,6 +72,29 @@ _FEED_TYPES = frozenset({"application/rss+xml", "application/atom+xml", "applica
 _MAX_PAGE_LINKS = 20
 _REASON_MAX = 200  # Source.reason_accepted
 _PROBLEM_MAX = 160
+_DEFAULT_RETRY_AFTER_S = 5.0
+_MAX_RETRY_AFTER_S = 30.0
+
+
+def _retry_delay(value: str | None, clock: Clock) -> float | None:
+    """Return the wait for one 429 retry, or None when the server asks for too long."""
+    delay: float | None = None
+    if value is not None:
+        text = value.strip()
+        if text.isascii() and text.isdecimal():  # delay-seconds: ASCII digits only
+            delay = float(min(int(text), 10**6))  # anything this large fails below anyway
+        else:  # an HTTP-date; "1e2", "nan", "-5", "5.5" and "" are not dates and fall back
+            try:
+                retry_at = parsedate_to_datetime(text)
+            except (TypeError, ValueError, OverflowError):
+                retry_at = None
+            if retry_at is not None:
+                if retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=UTC)
+                delay = max(0.0, (retry_at - clock.now()).total_seconds())
+    if delay is None:
+        delay = _DEFAULT_RETRY_AFTER_S
+    return delay if delay <= _MAX_RETRY_AFTER_S else None
 
 
 # ---- Feed discovery ------------------------------------------------------------------------
@@ -149,12 +174,20 @@ class FeedProbe:
     newest: datetime | None
 
 
-def probe_feed(fetcher: SafeFetcher, url: str, *, now: datetime, recent_days: int) -> FeedProbe:
+def probe_feed(
+    fetcher: SafeFetcher,
+    url: str,
+    *,
+    now: datetime,
+    recent_days: int,
+    retry_429: Callable[[str | None], float | None] | None = None,
+    check_redirect: Callable[[str], None] | None = None,
+) -> FeedProbe:
     """Fetch and parse one feed; count its items and those dated in the last `recent_days`.
 
     Raises `SourceFetchError` (including `UnsafeXmlError`) when it cannot be fetched or parsed.
     """
-    parsed = fetcher.fetch_feed(url)
+    parsed = fetcher.fetch_feed(url, retry_429=retry_429, check_redirect=check_redirect)
     since = now - timedelta(days=recent_days)
     dates = [e.published_at for e in parsed.entries if e.published_at is not None]
     return FeedProbe(
@@ -182,8 +215,30 @@ class SourceOutcome:
         return "; ".join(self.problems)
 
 
+class _FeedHeldForReviewError(SourceFetchError):
+    """A discovered feed or its redirect is not on the homepage's site (see `_site_base`)."""
+
+
+def _site_base(homepage: str) -> str:
+    """The homepage host, lowercased, with one leading `www.` removed."""
+    return (urlsplit(homepage).hostname or "").lower().removeprefix("www.")
+
+
+def _check_feed_domain(url: str, *, base: str) -> None:
+    """Hold the feed unless its host is `base` or under it. Fail safe: no host, no accept."""
+    host = (urlsplit(url).hostname or "").lower()
+    if not base or not host or not (host == base or host.endswith("." + base)):
+        parts = urlsplit(url)
+        address = urlunsplit((parts.scheme, parts.hostname or "", parts.path, "", ""))
+        raise _FeedHeldForReviewError(f"cross-domain feed held for review: {address}")
+
+
 def _discover(
-    fetcher: SafeFetcher, seed: SeedSource, cfg: StewardConfig, now: datetime
+    fetcher: SafeFetcher,
+    seed: SeedSource,
+    cfg: StewardConfig,
+    now: datetime,
+    retry_429: Callable[[str | None], float | None],
 ) -> SourceOutcome:
     """Find a working feed for an `rss` seed: its `feed_hint`, homepage links, the common paths."""
     homepages = [seed.homepage, *seed.extra_homepages]
@@ -193,12 +248,24 @@ def _discover(
     def note(text: str) -> None:
         problems.append(_clip(text, _PROBLEM_MAX))
 
-    def attempt(url: str) -> FeedProbe | None:
+    def attempt(url: str, check_redirect: Callable[[str], None] | None = None) -> FeedProbe | None:
         if url in tried or len(tried) >= cfg.max_feed_candidates:
             return None
         tried.append(url)
         try:
-            probe = probe_feed(fetcher, url, now=now, recent_days=cfg.recent_days)
+            probe = probe_feed(
+                fetcher,
+                url,
+                now=now,
+                recent_days=cfg.recent_days,
+                retry_429=retry_429,
+                check_redirect=check_redirect,
+            )
+        except RateLimitedFetchError:
+            raise
+        except _FeedHeldForReviewError as exc:
+            note(str(exc))
+            return None
         except SourceFetchError as exc:
             note(f"{url}: {exc}")
             return None
@@ -210,33 +277,53 @@ def _discover(
     def found(probe: FeedProbe) -> SourceOutcome:
         return SourceOutcome(seed, "ok", probe, problems=tuple(problems), tried=tuple(tried))
 
-    # Stage 0: the feed address the seed list already knows (checked by hand).
-    if seed.feed_hint is not None and (probe := attempt(seed.feed_hint)) is not None:
-        return found(probe)
-    # Stage 1: feed links the homepage advertises.
-    for homepage in homepages:
-        try:
-            page = fetcher.fetch(homepage)  # robots.txt is respected for pages
-        except SourceFetchError as exc:
-            note(f"homepage {homepage}: {exc}")
-            continue
-        for url in discover_feed_links(page.content, page.url):
-            if (probe := attempt(url)) is not None:
-                return found(probe)
-    # Stage 2: the common feed addresses.
-    for homepage in homepages:
-        for url in guess_feed_urls(homepage, cfg.feed_paths):
-            if (probe := attempt(url)) is not None:
-                return found(probe)
+    try:
+        # Stage 0: the feed address the seed list already knows (checked by hand).
+        if seed.feed_hint is not None and (probe := attempt(seed.feed_hint)) is not None:
+            return found(probe)
+        home_checks = [
+            (home, partial(_check_feed_domain, base=_site_base(home))) for home in homepages
+        ]
+        # Stage 1: feed links the homepage advertises.
+        for homepage, check_domain in home_checks:
+            try:
+                page = fetcher.fetch(homepage, retry_429=retry_429)  # respects robots.txt
+            except RateLimitedFetchError:
+                raise
+            except SourceFetchError as exc:
+                note(f"homepage {homepage}: {exc}")
+                continue
+            local_links = []
+            for url in discover_feed_links(page.content, page.url):
+                try:
+                    check_domain(url)
+                except _FeedHeldForReviewError as exc:
+                    note(str(exc))
+                else:
+                    local_links.append(url)
+            for url in local_links:
+                if (probe := attempt(url, check_domain)) is not None:
+                    return found(probe)
+        # Stage 2: the common feed addresses.
+        for homepage, check_domain in home_checks:
+            for url in guess_feed_urls(homepage, cfg.feed_paths):
+                if (probe := attempt(url, check_domain)) is not None:
+                    return found(probe)
+    except RateLimitedFetchError as exc:
+        problems.insert(0, _clip(str(exc), _PROBLEM_MAX))
     return SourceOutcome(
         seed, "failed", problems=tuple(problems) or ("no feed address found",), tried=tuple(tried)
     )
 
 
-def _check_listing(fetcher: SafeFetcher, seed: SeedSource) -> SourceOutcome:
+def _check_listing(
+    fetcher: SafeFetcher, seed: SeedSource, retry_429: Callable[[str | None], float | None]
+) -> SourceOutcome:
     """`api` and `page` sources have no feed: only check that their homepage answers."""
     try:
-        fetcher.fetch(seed.homepage)
+        fetcher.fetch(seed.homepage, retry_429=retry_429)
+    except RateLimitedFetchError as exc:  # its text names the host only, never a URL
+        return SourceOutcome(seed, "failed", problems=(_clip(str(exc), _PROBLEM_MAX),))
     except SourceFetchError as exc:
         problem = _clip(f"homepage {seed.homepage}: {exc}", _PROBLEM_MAX)
         return SourceOutcome(seed, "failed", problems=(problem,))
@@ -249,15 +336,16 @@ def _outcome(
     cfg: StewardConfig,
     now: datetime,
     log: Logger,
+    retry_429: Callable[[str | None], float | None],
     stop: Callable[[], bool] = lambda: False,
 ) -> SourceOutcome:
     if stop():
         return SourceOutcome(seed, "failed", problems=("not tried: setup time budget used up",))
     try:
         if seed.kind == "rss":
-            outcome = _discover(fetcher, seed, cfg, now)
+            outcome = _discover(fetcher, seed, cfg, now, retry_429)
         else:
-            outcome = _check_listing(fetcher, seed)
+            outcome = _check_listing(fetcher, seed, retry_429)
     except Exception as exc:  # never fatal: the source is recorded as failed (TRD §3.1)
         # SinceWhenError is the expected case; anything else (a hostile URL that trips the
         # standard library, say) must not stop the other sources either.
@@ -429,7 +517,12 @@ def run_setup(
         def over() -> bool:
             return deadline is not None and clock.now() >= deadline
 
-        outcomes = tuple(pool.map(lambda seed: _outcome(fetcher, seed, cfg, now, log, over), seeds))
+        def retry_429(value: str | None) -> float | None:
+            return _retry_delay(value, clock)
+
+        outcomes = tuple(
+            pool.map(lambda seed: _outcome(fetcher, seed, cfg, now, log, retry_429, over), seeds)
+        )
 
     for seed in seeds:
         if seed.confirm_owner:

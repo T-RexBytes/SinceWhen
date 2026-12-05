@@ -6,7 +6,6 @@ phase, so the budget is also checked when the reply headers arrive and after eve
 """
 
 import json
-import math
 import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
@@ -23,8 +22,7 @@ from pipeline.ai.base import (
     ResponseTooLarge,
     keep_rate_limit_headers,
 )
-
-MAX_RETRY_AFTER_S = 3600.0
+from pipeline.fetch import retry_after_seconds
 
 __all__ = ["HttpReply", "post_json", "retry_after_seconds"]
 
@@ -36,19 +34,6 @@ class HttpReply:
     latency_ms: int
     # HTTP status of the reply (always 2xx here: other statuses raise).
     status: int = 200
-
-
-def retry_after_seconds(value: str | None) -> float | None:
-    """`retry-after` as seconds; None if absent, not finite, negative; capped at 3600."""
-    if value is None:
-        return None
-    try:
-        seconds = float(value.strip())
-    except ValueError:
-        return None
-    if not math.isfinite(seconds) or seconds < 0:
-        return None
-    return min(seconds, MAX_RETRY_AFTER_S)
 
 
 def post_json(

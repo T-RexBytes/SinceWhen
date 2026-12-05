@@ -24,6 +24,10 @@ python -m pipeline steward --mode weekly                    # Sundays 9:00 AM IS
 3. Confirm owner groups marked *confirm* (about/legal pages + `judge_source`); unresolved → keep the outlet name as its own owner group and log a warning. **Setup runs without AI** (`judge_source` is M2, T-M2-*): every *confirm* group stays unresolved and is logged as `steward.owner_unconfirmed`.
 4. Validate (below) and write the registry (validate-then-swap). Setup is the first writer of `registry/sources.json`: it works when the file does not exist yet (a fresh `data` branch) because it only writes; a normal build still treats a missing registry as corrupt (`recover_all`, TRD §10.4). If a registry already exists, the shrink rule below applies to it.
 
+- On HTTP 429, wait once using `Retry-After` (seconds or HTTP-date), or 5 seconds if missing or invalid.
+- A wait over 30 seconds fails the source immediately. A second 429 fails it as `rate_limited`. Delay-seconds must be ASCII digits; anything else that is not an HTTP-date uses the 5-second default. If a host's robots.txt ends 429, that host fails as `rate_limited` for the rest of the run with no further request. Reasons name the host only, never the path or query.
+- A discovered feed or feed redirect is accepted only if its host is the homepage host with one leading `www.` removed, or a subdomain of it. Any other host is held for review in the Run Log.
+
 ## Weekly mode
 1. **Health:** from the last 7 days of Run Logs, per source: fetch failures, items collected, **corroboration rate** (share of its stories also reported by another evidence owner group).
    - fail streak ≥ 6 editions → remove
