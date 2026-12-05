@@ -528,6 +528,28 @@ class Batching(StrictModel):
         return self.review_story and self.tiebreak_and_new_facts and self.short_writer_context
 
 
+class SmokeBudget(StrictModel):
+    """Minutes the live smoke test (`python -m pipeline smoke`, T-M2-20) may spend. The smoke
+    workflow times out at 30 minutes, so `total_min` stays below that."""
+
+    providers_min: PositiveInt
+    chains_min: PositiveInt
+    collect_min: PositiveInt
+    # The Steward's setup run has no step in `steps_min`; this limit stops discovery between
+    # seeds, and the seeds not reached are reported as not tried.
+    steward_setup_min: PositiveInt
+    total_min: Annotated[int, Field(ge=1, le=29)]
+
+    @model_validator(mode="after")
+    def _fits(self) -> Self:
+        for name in ("providers_min", "chains_min", "collect_min"):
+            if getattr(self, name) > self.total_min:
+                raise ValueError(f"smoke.{name} must not exceed smoke.total_min")
+        if self.steward_setup_min > self.collect_min:
+            raise ValueError("smoke.steward_setup_min must not exceed smoke.collect_min")
+        return self
+
+
 class BudgetConfig(StrictModel):
     steps_min: StepBudgets
     margin_min: NonNegativeInt
@@ -547,6 +569,7 @@ class BudgetConfig(StrictModel):
     paragraph_dedupe: ParagraphDedupe
     near_duplicate_paragraphs: NearDuplicateParagraphs
     batching: Batching
+    smoke: SmokeBudget
 
     @property
     def active_caps(self) -> EditionCaps:

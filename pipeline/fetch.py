@@ -558,6 +558,7 @@ class SafeFetcher:
         for hop in range(self._config.max_redirects + 1):
             parts = _require_safe_url(current)
             if respect_robots and not self._robots_for(parts).allows(current):
+                self._log.info("fetch.robots_disallowed", host=parts.netloc.lower())
                 raise RobotsDisallowedError(f"robots.txt disallows {current}")
             waiting_from = self._monotonic()
             self._limiter.wait(parts.netloc.lower())

@@ -1,6 +1,6 @@
 """CLI entry: `python -m pipeline <command>` (TRD §2, §15.2).
 
-Commands (build, publish, watchdog, steward, replay) are added by the tasks that implement
+Commands (build, publish, watchdog, steward, smoke, replay) are added by the tasks that implement
 them; see docs/TASKS.md. `record` (T-M1-05) records live feeds and articles into `fixtures/`.
 """
 
@@ -15,6 +15,7 @@ from pipeline.config import load_config
 from pipeline.fetch import SafeFetcher
 from pipeline.log import SECRET_NAMES, Logger, Redactor, secret_values
 from pipeline.record import record_sources
+from pipeline.smoke import runner as smoke_runner
 from pipeline.steward import steward
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -51,6 +52,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="use this feed URL for a source instead of discovering it (repeatable)",
     )
     steward.add_parser(commands)
+    smoke_runner.add_parser(commands)
     return parser
 
 
@@ -97,6 +99,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_record(args)
     if args.command == "steward":
         return steward.run_cli(args)
+    if args.command == "smoke":
+        return smoke_runner.run_cli(args)
     parser.print_help()
     return 0
 

@@ -25,7 +25,7 @@ remove them.
 
 import argparse
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -244,8 +244,15 @@ def _check_listing(fetcher: SafeFetcher, seed: SeedSource) -> SourceOutcome:
 
 
 def _outcome(
-    fetcher: SafeFetcher, seed: SeedSource, cfg: StewardConfig, now: datetime, log: Logger
+    fetcher: SafeFetcher,
+    seed: SeedSource,
+    cfg: StewardConfig,
+    now: datetime,
+    log: Logger,
+    stop: Callable[[], bool] = lambda: False,
 ) -> SourceOutcome:
+    if stop():
+        return SourceOutcome(seed, "failed", problems=("not tried: setup time budget used up",))
     try:
         if seed.kind == "rss":
             outcome = _discover(fetcher, seed, cfg, now)
@@ -386,7 +393,13 @@ class SetupResult:
 
 
 def run_setup(
-    config: Config, store: RegistryStore, fetcher: SafeFetcher, *, clock: Clock, log: Logger
+    config: Config,
+    store: RegistryStore,
+    fetcher: SafeFetcher,
+    *,
+    clock: Clock,
+    log: Logger,
+    deadline: datetime | None = None,
 ) -> SetupResult:
     """Build the registry from the seed list and write it if it passes the checks (FR-STW-01).
 
@@ -412,7 +425,11 @@ def run_setup(
             log.warn("steward.registry_unreadable", str(exc))
 
     with ThreadPoolExecutor(max_workers=config.fetch.max_parallel_sources) as pool:
-        outcomes = tuple(pool.map(lambda seed: _outcome(fetcher, seed, cfg, now, log), seeds))
+
+        def over() -> bool:
+            return deadline is not None and clock.now() >= deadline
+
+        outcomes = tuple(pool.map(lambda seed: _outcome(fetcher, seed, cfg, now, log, over), seeds))
 
     for seed in seeds:
         if seed.confirm_owner:

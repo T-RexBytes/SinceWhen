@@ -67,6 +67,9 @@ result = ctx.ai.run(job="write_story", vars={...}, deadline=ctx.step_deadline, e
 - **Safety:** source text goes through `wrap_source` / `wrap_source_attrs`; text that is not source-wrapped by PROMPTS.md (facts, the draft, the event, the section) has literal `<source` / `</source` neutralised by `escape_source_tags`.
 - **Fixtures:** `fixtures/ai/<job>/` holds `input.json`, `good.json` and three `bad_*.json` replies (wire form); `write_story/auditor_cases.json` has the PROMPTS.md §6.1 headlines for the Auditor tests (T-M2-10).
 
+### Live smoke test (T-M2-20)
+`python -m pipeline smoke --stage {providers,chains,collect,all} --out <dir> [--only <slot>]` (`pipeline/smoke/`, workflow `.github/workflows/smoke.yml`, manual only) checks the layer against the real providers. `providers` runs one real job on every named slot through `run_prompt` (repair included); `chains` runs the 8 real jobs through the real `Router` and an `InMemoryGate` normally, with the first usable slot forced to fail and with the first two forced to fail (a `ForcedFailureProvider` wrapper raises `ProviderUnavailable` before any call), and checks writer independence by provider and maker; `collect` runs the Steward setup and A1 to A3 live without AI. A case that needs more usable slots than are named and keyed is reported BLOCKED, never PASS. Reports (IDs, URLs, titles, counts, AI text from synthetic fixtures; no secrets, prompts, headers or article text) go to a 1-day Actions artifact and are never committed. See RUNBOOK §6.5.
+
 Exact models, makers and limits are set in `config/providers.yaml` at setup (the strongest available on each free tier).
 
 ## Job-to-pool routing (default chains, `providers.yaml`)

@@ -92,3 +92,13 @@ batching:
   edition_caps:
     max_calls: 90
     max_tokens: 250000
+
+# Live smoke test (`python -m pipeline smoke`, TRD §9.8): minutes per stage and in total. The
+# workflow times out at 30 minutes. `steward_setup_min` stops the Steward's setup run between
+# seeds; seeds not reached are reported as not tried.
+smoke:
+  providers_min: 5
+  chains_min: 9
+  collect_min: 15
+  steward_setup_min: 5
+  total_min: 27

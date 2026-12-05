@@ -110,6 +110,7 @@ SinceWhen/                        (main branch: code)
 │   ├── watchdog.yml              Watchdog                        (PF §5.4)
 │   ├── steward.yml               Source Steward                  (PF §7)
 │   ├── backup.yml                Weekly snapshot                 (PF §13.4)
+│   ├── smoke.yml                 Manual live smoke test          (TRD §9.8)
 │   └── site.yml                  Redeploys site when site code changes
 ├── worker/trigger/               Cloudflare Worker: cron → dispatch (PF §5.1)
 ├── pipeline/
