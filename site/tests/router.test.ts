@@ -94,6 +94,15 @@ function fakeHost(hash: string): FakeHost {
 }
 
 describe("startRouter", () => {
+  it("keeps section and skip-link fragments on the front page", () => {
+    const host = fakeHost("#tech");
+    const current = startRouter(host, () => undefined);
+    expect(current()).toEqual({ name: "front" });
+    host.location.hash = "#news";
+    host.fire();
+    expect(current()).toEqual({ name: "front" });
+    expect(host.replaced).toEqual([]);
+  });
   it("routes now and on hash change, setting the title", () => {
     const host = fakeHost("#/about");
     const seen: string[] = [];

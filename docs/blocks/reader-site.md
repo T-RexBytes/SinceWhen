@@ -20,6 +20,7 @@ Show the live edition exactly as `Theme.md` describes, with the text from `CONTE
 | `time.ts` | Server time from the `Date` header; IST formatting; relative times |
 | `prefs.ts` | Consent + `localStorage` (`sw.consent`, `sw.prefs`), validation, pruning, clear |
 | `render/*.ts` | One renderer per component (masthead, nav, card, section, story, editions, about, legal, settings, states) |
+| `render/dom.ts` | DOM construction with `textContent` and validated same-page fragment links |
 | `content.ts` | All strings from `CONTENT.md` (one place; no literals in renderers) |
 | `sw.ts` | Service worker (offline, deferred after launch) |
 | `styles/` | `tokens.css` (TH §14, `@font-face`), `base.css`, `layout.css`, `components.css`, imported from `main.ts` |
@@ -37,6 +38,8 @@ Show the live edition exactly as `Theme.md` describes, with the text from `CONTE
 2. `GET data/index.json` → newest edition with `release_at ≤ now`
 3. `GET data/editions/<key>.json`; `GET data/status.json`
 4. Render route; if a later `release_at` exists in the index, set a timer to swap at that second
+
+The masthead shows the next staged release from the index, or the next release in `config/schedule.yaml` before that edition is staged. Front-page section fragments such as `#tech` keep the reader on the current edition.
 
 ## Preferences (TRD §11.4)
 - Nothing stored until **Yes** on the consent line (CONTENT §2)
