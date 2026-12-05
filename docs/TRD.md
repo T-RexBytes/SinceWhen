@@ -84,6 +84,7 @@ pipeline/
 ├── orchestrator.py
 ├── agents/a1_collector.py … a9_assembler.py
 ├── steward/steward.py
+├── smoke/                   Live smoke test: `python -m pipeline smoke` (§9.8)
 ├── publisher.py
 ├── watchdog.py
 ├── ai/
@@ -547,6 +548,11 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 - Cron strings: `0 1,12 * * *`, `20 2,13 * * *`, `30 3 * * 0`.
 - Maps each cron to a workflow + inputs; computes the edition key in IST; `POST /repos/{owner}/{repo}/actions/workflows/{file}/dispatches` with `{ref: "main", inputs}`.
 - Secret: `GH_DISPATCH_TOKEN`. Retries a failed dispatch twice (2 s, 8 s). Logs outcome (no token in logs).
+
+### 9.8 `smoke.yml`
+- **Trigger:** `workflow_dispatch` only (input `stage`: `providers`, `chains`, `collect` or `all`). Never on push, pull request or schedule.
+- **Permissions:** `contents: read` only. **Environment:** `production` (provider secrets: `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `CF_AI_TOKEN`, `CF_ACCOUNT_ID`, given to the one step that runs the smoke test). **Concurrency:** group `smoke`, no cancel. **Timeout:** 30 minutes.
+- The stage input reaches the shell through `env:` and is checked against `^(providers|chains|collect|all)$` before use (SEC-05). Writes nothing to the repository: the reports are the artifact `smoke-reports` (1-day retention, SEC-06: IDs, URLs, titles, counts, timings, error class names, AI text from synthetic fixtures only). See RUNBOOK §6.5.
 
 ---
 

@@ -176,6 +176,37 @@ Change one setting at a time and watch two editions.
 
 If any secret is exposed: revoke it at the provider first, then create a new one and update the secret.
 
+### 6.5 Live smoke test
+A manual check that the real providers, the AI fallback chains and live collection work (T-M2-20). It uses the real keys of the `production` environment, so it is never run by a pull request or a schedule.
+
+**Run it** from the Actions tab (workflow `smoke`, choose a stage) or:
+
+```
+gh workflow run smoke.yml -f stage=all     # providers, chains, collect or all
+gh run watch                               # wait for it
+gh run download <run-id> -n smoke-reports  # fetch the reports
+```
+
+Locally: `python -m pipeline smoke --stage all --out smoke-out [--only groq/qwen]` with the provider keys in the environment (`--only` tests one model slot). `--out` must be a new or empty folder, never the repository or one of its parents (exit 2). Time limits are in `config/budget.yaml` under `smoke:`; the Steward's setup run stops between seeds when its limit passes, and seeds not reached are reported as not tried. Every case in the `chains` report lists each provider call (slot, kind call/retry/repair, outcome).
+
+**Stages:**
+- `providers`: every named model slot answers one real job (the job's real prompt, filled from `fixtures/ai/<job>/input.json`), with the one repair call, decoded and checked against the full schema.
+- `chains`: each of the 8 jobs runs three times through the real router: normally, with its first usable slot forced to fail, and with its first two forced to fail. The next slot must serve each time. Then a `write_story` result is reviewed by `review_story` with the writer's provider and maker excluded; the reviewer must be a different provider and maker. A slot is forced to fail by a wrapper that raises before any network call.
+- `collect`: in a throw-away copy of the empty stores, the Steward's setup run builds the registry from the seed list, then A1, A2 and A3 run on the real feeds with no AI. It reports sources tried and working, items per source and section, A2 drops, A3 candidates and doubtful groups (up to 5 titles per section), each step's time against its `budget.yaml` budget, and what would call AI.
+
+**Read `summary.md` first** (one table: stage, check, status, detail; then calls and tokens per slot against each pool). Per-stage detail is in `<stage>/report.md` and `report.json`. Exit code 0 means every check passed; 1 means at least one did not; 2 means a usage or configuration error (nothing ran).
+
+| Status | Meaning | What to do |
+|---|---|---|
+| PASS | The check held | Nothing |
+| FAIL | It ran and did not hold: the detail has the error class (a bad model id gives `ProviderRequestError`, a reply that never validates gives `InvalidOutput`, a different slot serving gives "served by X, expected Y") | Fix the model name or limits in `providers.yaml`, or the prompt or provider client, then re-run that stage |
+| BLOCKED | It could not be made: a slot has no model name, or no key, so there is nothing to fall back to | Set the name in `providers.yaml` or add the secret to the `production` environment |
+| SKIPPED | A slot was not tested because its provider secret is not set; the detail names the variable | Add the secret |
+
+**Quota cost.** A full run makes about 34 provider calls (9 in `providers`, 25 in `chains`, none in `collect`), plus one repair call for each reply that needed it. `summary.md` shows each slot's use as a share of its day pool and of one edition's share (`edition_share` x the daily limit). It stays well inside a day's pool. `gemini/flash` has the smallest pool (20 requests a day, 10 per edition) and a full run uses 2 of them. Run it between editions, not just before one.
+
+**What is kept.** The reports are one workflow artifact (`smoke-reports`) deleted after 1 day, and nothing is ever committed. The repository is public and any signed-in GitHub user can download artifacts, so a report holds only item IDs, URLs, titles cut at 280 characters, counts, timings, error class names and AI text written from the synthetic fixtures. Secret values, request headers, prompts, raw provider replies, article text and URLs that contain the account ID are removed before writing, and every written file is read back and removed if it still holds a secret.
+
 ---
 
 ## 7. Where to look
