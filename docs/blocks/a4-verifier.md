@@ -5,7 +5,7 @@
 | **Kind** | Agent (rules decide; AI only extracts facts) |
 | **Implements** | FR-BAR-01 … FR-BAR-08, FR-SRC-02, FR-SRC-05, FR-SRC-09, FR-LEG-06 |
 | **Refs** | PF §6.4 · AR §8.4, §7.4 · TRD §6.7, §7.2, §7.4–7.6, §12 · `PROMPTS.md` §3 |
-| **Code** | `pipeline/agents/a4_verifier.py`, `pipeline/rules/{independence,numbers,entities}.py`, `pipeline/rules/facts.py` |
+| **Code** | `pipeline/agents/a4_verifier.py`, `pipeline/rules/{bar,matchback,independence,numbers,entities}.py`, `pipeline/rules/facts.py` |
 | **Tasks** | T-M1-13, T-M1-14, T-M1-14a, T-M2-07, T-M2-15, T-M2-16 |
 
 **This is the heart of the paper. Changes here need the owner's approval (AGENTS.md §3 rule 2).**
@@ -17,9 +17,21 @@ Decide which candidates are printed and which go to Forming, and label every fac
 - In: candidates from A3 (+ their items)
 - Out: `list[Story]` with `bar`, `independent_count`, `places_found`, `verified`, `facts[]`
 
+**As built (T-M1-14).** A `Story` also needs a section, headline and bullets that later blocks write, so `run` returns `list[VerifiedCandidate]`: `candidate_id`, `event_hint`, `item_ids`, `places_found`, `independent_count`, `verified`, `bar`, `facts` (final `Fact`s), `texts` (item ID → `SourceText`: origin `article` or `excerpt`, SHA-256 of the normalised text, and the text itself in memory only) and `extracted` (an extractor ran and its output was matched and labelled). Signature: `run(ctx, candidates, items, registry, *, fetcher=None, extractor=None)`; `items` is every item of the edition so `republished_of` resolves, `registry` gives tier, name, role and the paywall flag. The bar is `rules/bar.py` (over `independence.py`); quote match-back is `rules/matchback.py` (whole words and whole figures: "40 billion" is not found in "140 billion"); labels are `rules/facts.py`.
+
+**The `extract_facts` seam (T-M2-07).** `FactExtractor.extract(request: ExtractionRequest) -> Sequence[ProposedFact]`. The request holds the candidate ID, the event hint, `max_facts` and one source per counted evidence owner group (item ID, outlet, time, headline, excerpt, origin, text). With no extractor, with `ctx.no_ai`, or when the extractor raises `ProviderError` or `QuotaExhausted`, the story gets no facts and still prints. A4 truncates the result to `max_facts_per_story`, matches every quote to the text of the source it names, and labels with rules; nothing the extractor returns reaches the bar.
+
+**Until T-M2-15:** only Print stories are enriched (article text, then facts); Forming stories carry the bar only. Paragraph ranking, de-duplication, unchanged-repeat reuse and the score-bound selection are not built, and `verify.select` is not logged yet.
+
+**Deadline.** The bar is decided for every candidate first, rules only, and is never gated by the deadline, so no Forming or Print story is lost to it. A4 checks the deadline before each story, before each page fetch and before carrying enrichment. A Print story whose enrichment runs past the deadline carries no texts or facts (`extracted = false`). `verify.deadline` logs the counts.
+
+**Checkpoints.** `VerifiedCandidate.texts` is bulky third-party text and must never be checkpointed or logged: store only `SourceText.sha256` (TRD §9.1).
+
+**Unregistered evidence.** An item marked evidence whose source is not an evidence source in the registry in use now is counted as discovery (a place, never evidence, never a fact source) and logged as `verify.unregistered_evidence`.
+
 ## Part 1: the bar (rules only, no AI)
 For each candidate:
-1. Collapse items by `owner_group`; a republished copy counts for its original's owner group.
+1. Collapse items by `owner_group` from the current registry for every registered source. A republished copy counts for its original's owner group.
 2. `places_found` = distinct owner groups across discovery + evidence items.
 3. `independent_count` = distinct owner groups across **evidence** items.
 4. `verified` = `independent_count ≥ 1`.
@@ -33,10 +45,10 @@ The bar (Part 1) is decided for every candidate. AI work is done only for storie
    - **Score bounds:** `confirmed_facts` is the only AI-dependent score input (TRD §7.7), and A4 truncates the `extract_facts` output to `max_facts_per_story` (`budget.yaml`, most important first), which is what makes the bound sound. For each story compute the score with `confirmed_facts = 0` (lower bound) and with `confirmed_facts = max_facts_per_story` (upper bound). **Update stories:** facts already stored or reused count toward the bound, so the upper bound is the stored count plus `max_facts_per_story`, and a reused repeat has exactly its stored count. Extract only for a story whose upper bound can still reach a shown slot under the Trending cap, the section caps and the Forming cap, taking ties and Trending removal into account (when unsure, extract). A story with no stored facts and fewer than 2 independent owner groups cannot have Confirmed facts, so its bounds are equal.
    - **Unresolved section ties:** the section is AI-dependent when the rules leave a tie that only `section_tiebreak` resolves. For such a story compute the bounds across **every candidate section** and extract if the story could place in **any** of them; skip only if its upper bound cannot reach a shown slot in all of them.
    - **Forming:** a Forming story always has fewer than 2 independent owner groups, so its score is fixed. Rank Forming stories first, then extract for the top `forming_cap` only.
-1. **Article text:** for each evidence item (one per owner group, preferring tier 1, then earliest), fetch the page if robots.txt allows; extract main text with trafilatura. Paywalled or blocked → use headline + excerpt only (FR-SRC-09).
+1. **Article text.** Resolve linked copies to their originals before picking one evidence item per owner group, preferring tier 1, then earliest. A copy with a wire credit and no link remains eligible for its credited wire's group. Skip fetching sources marked `paywalled` and pages disallowed by robots.txt (FR-SRC-09). Decode fetched HTML and reject entity declarations (`<!ENTITY`) before extracting main text with trafilatura. Suppress parser diagnostics that may expose page text. Use headline + excerpt for skipped or failed fetches, non-HTML responses, rejected HTML and pages with no extractable text.
 2. **Relevant paragraphs:** split into paragraphs; rank by embedding similarity to the event hint; **if `paragraph_dedupe.enabled` (default on), remove identical or normalised-identical paragraphs across the sources** (wire copies, press releases), keeping a provenance list of every source that had each; keep the top paragraphs up to ~2,500 tokens total (`paragraph_token_budget`). Near-duplicates by local embeddings are removed too only if `near_duplicate_paragraphs.enabled` (default off; turned on only after the eval harness shows no loss of text quality).
 3. **Extract:** `extract_facts` AI job; **truncate the result to `max_facts_per_story`** facts (the prompt asks for no more; extra facts are dropped, least important last). AI unavailable → no extracted facts (story still printable; A8 uses plain fallback).
-4. **Match back (FR-BAR-07):** each `stated_by.quote` must appear in that source's text (whitespace- and quote-normalised). A quote from a de-duplicated paragraph is matched against **every** source in its provenance list. The labelling rules are unchanged, but this can credit more sources to a fact than the un-deduplicated run did, because the freed paragraph budget changes what the model sees (so deduplication is evaluated, not exact: TRD §6.7 item 3). Unmatched quotes are removed; a fact with no matched quote is discarded. Entities and numbers in the fact text must appear in at least one matched quote.
+4. **Match back (FR-BAR-07):** each `stated_by.quote` must appear in that source's text (whitespace- and quote-normalised). A quote from a de-duplicated paragraph is matched against **every** source in its provenance list. The labelling rules are unchanged, but this can credit more sources to a fact than the un-deduplicated run did, because the freed paragraph budget changes what the model sees (so deduplication is evaluated, not exact: TRD §6.7 item 3). Unmatched quotes are removed and a fact with no matched quote is discarded. A quote must preserve whole words and whole figures, including currency prefixes, signs and ranges (TRD §7.6). A stating quote must support every figure in the proposed fact. For unread figures such as “two million”, it must contain the whole figure as written, and those figures cannot earn confirmation. Every capitalised name in the fact text must appear in a stating quote.
 5. **Normalise numbers** with `rules/numbers.py`.
 6. **Label (TRD §7.6):**
    - **confirmed:** matched quotes from ≥ 2 distinct evidence owner groups, numbers equal

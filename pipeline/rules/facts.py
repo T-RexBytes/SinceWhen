@@ -10,9 +10,9 @@ only from `numbers.py`, names only from `entities.py`.
 FR-SRC-02). Each quote is read on its own: an item *states the fact* when ONE of its quotes
 mentions every entity of the fact (`EntityMatcher.mentions`, so aliases count) and, for every
 figure in the fact (its `number`, and every figure in its text), contains a figure that
-`numbers.compare` calls `AGREE` ("each contain the fact", §7.6; "numbers included", FR-BAR-04).
+`numbers.compare` calls `AGREE` or the whole written form of an unread figure (FR-BAR-04/07).
 Entities in one quote and the figure in another do not add up. A fact no item states is
-discarded (`None`): nothing in the sources supports it as written.
+discarded (`None`). A4 also checks every capitalised name in the fact against the stating quotes.
 
 **Each item's figure** for the fact (in the unit of the fact's `number`; none without one):
 the agreeing figure if the item states the fact; otherwise its only figure in that unit (or
@@ -61,6 +61,7 @@ from itertools import combinations
 
 from pipeline.rules.entities import EntityMatcher
 from pipeline.rules.independence import WireCredit, independent_count
+from pipeline.rules.matchback import normalise_for_match, unsupported_names
 from pipeline.rules.numbers import (
     Comparison,
     Qualifier,
@@ -68,6 +69,7 @@ from pipeline.rules.numbers import (
     compare,
     find_quantities,
     parse_quantity,
+    word_figure_spans,
 )
 from pipeline.schemas.item import Item
 from pipeline.schemas.story import Fact, FactValue
@@ -114,7 +116,7 @@ class LabelRules:
 @dataclass(frozen=True)
 class _Source:
     item: Item
-    states: bool  # the item states the fact (entities and every figure)
+    stating_quotes: tuple[str, ...]  # quotes containing the entities and every figure
     figure: Quantity | None  # its figure in the unit of the fact's number
     unclear: bool  # it has figures in that unit, but they disagree with each other
 
@@ -142,8 +144,8 @@ def _fact_figures(candidate: FactCandidate) -> tuple[Quantity | None, list[Quant
     if main is None:
         found = find_quantities(candidate.number)
         main = found[0] if len(found) == 1 else None
-    if main is None:
-        return None, in_text, False
+        if main is None:
+            return None, [*in_text, *found], False
     required = list(in_text)
     if not any(_agrees(main, figure) for figure in in_text):
         required.append(main)
@@ -155,50 +157,19 @@ def _order_key(item: Item) -> tuple[str, str]:
     return (item.published_at.isoformat(), item.id)
 
 
-# Number words matched by stem and suffix, not as a fixed list, so every form is caught.
-_TEENS = r"(?:thir|four|fif|six|seven|eigh|nine)teen"
-_TENS = r"(?:twen|thir|for|fif|six|seven|eigh|nine)t"
-_SCALES = r"(?:hundred|thousand|million|billion|trillion|lakh|crore|dozen)"
-_NUMBER_WORDS = "|".join(
-    (
-        # Cardinals and their plurals ("two", "tens", "thousands", "eighties").
-        rf"(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|{_TEENS}"
-        rf"|{_SCALES})s?",
-        rf"{_TENS}(?:y|ies)",
-        # Ordinals, by suffix ("eleventh", "hundredth", "twentieth", "thirds").
-        r"(?:first|second|third|fifth|eighth|ninth|twelfth)s?",
-        rf"(?:four|six|seven|ten|eleven|{_TEENS}|{_SCALES}|zero)ths?",
-        rf"{_TENS}ieths?",
-        # Multipliers and fractions ("doubling", "triples", "quadrupled", "tenfold", "halved").
-        r"doubl\w*|tripl\w*|quadrupl\w*|quintupl\w*|sextupl\w*|septupl\w*|octupl\w*|\w+fold",
-        r"twice|thrice",
-        r"half|halv\w*",
-    )
-)
-_NUMBER_WORD = re.compile(rf"\b(?:{_NUMBER_WORDS})\b", re.IGNORECASE)
-# Only a scale word right after a digit or another scale word is part of a figure ("7 billion",
-# "1 lakh crore"), which `numbers.py` reads. Any other number word after a digit is unread:
-# "Atlas 2 doubled" still keeps a Claim.
-_SCALE_WORD = re.compile(_SCALES, re.IGNORECASE)
-_SCALE_BEFORE = re.compile(
-    r"(?:\d|\b(?:hundred|thousand|million|billion|trillion|lakh|lakhs))[\s-]*$", re.IGNORECASE
-)
 _DIGIT_TOKEN = re.compile(r"\S*\d\S*")
 _TOKEN_EDGES = "\"'()[]{}.,;:!?" + chr(0x201C) + chr(0x201D) + chr(0x2018) + chr(0x2019)
 
 
-def _has_unread_number(text: str) -> bool:
-    """Whether `text` holds a number `numbers.py` does not read: a number word ("two million",
-    "one"), or a token with digits that holds no figure it can parse ("1,5", "GPT-5")."""
-    for match in _NUMBER_WORD.finditer(text):
-        is_scale = _SCALE_WORD.fullmatch(match.group()) is not None
-        if not (is_scale and _SCALE_BEFORE.search(text[: match.start()])):
-            return True
+def _unread_numbers(text: str) -> set[str]:
+    """Whole unread figures, including consecutive number words and malformed digit tokens."""
+    text = normalise_for_match(text).casefold()
+    numbers = {text[start:end] for start, end in word_figure_spans(text)}
     for match in _DIGIT_TOKEN.finditer(text):
         token = match.group().strip(_TOKEN_EDGES)
         if any(ch.isdigit() for ch in token) and not find_quantities(token):
-            return True
-    return False
+            numbers.add(token)
+    return numbers
 
 
 def _evidence_quotes(candidate: FactCandidate) -> list[tuple[Item, list[str]]]:
@@ -220,6 +191,7 @@ def _sources(
     evidence: Sequence[tuple[Item, list[str]]],
     main: Quantity | None,
     required: Sequence[Quantity],
+    unread: set[str],
 ) -> list[_Source]:
     """Every item with a quote that mentions all the fact's entities, earliest first.
 
@@ -231,25 +203,29 @@ def _sources(
         named = [q for q in quotes if all(rules.matcher.mentions(q, n) for n in candidate.entities)]
         if not named:
             continue
-        stating: list[list[Quantity]] = []
+        stating_quotes: list[str] = []
+        stating_figures: list[Quantity] = []
         same_unit: list[Quantity] = []
         for quote in named:
+            if unread and not unread.issubset(_unread_numbers(quote)):
+                continue
             figures = find_quantities(quote)
             if all(any(_agrees(f, need) for f in figures) for need in required):
-                stating.append(figures)
+                stating_quotes.append(quote)
+                stating_figures.extend(figures)
             if main is not None:
                 same_unit.extend(f for f in figures if f.unit == main.unit)
         figure: Quantity | None = None
         unclear = False
         if main is not None:
-            agreeing = [f for figures in stating for f in figures if _agrees(f, main)]
+            agreeing = [f for f in stating_figures if _agrees(f, main)]
             if agreeing:
                 figure = agreeing[0]
             elif same_unit and all(_agrees(a, b) for a, b in combinations(same_unit, 2)):
                 figure = same_unit[0]
             elif same_unit:
                 unclear = True
-        sources.append(_Source(item, bool(stating), figure, unclear))
+        sources.append(_Source(item, tuple(stating_quotes), figure, unclear))
     return sources
 
 
@@ -293,15 +269,35 @@ def _fact(
     )
 
 
-def label_fact(candidate: FactCandidate, rules: LabelRules) -> Fact | None:
+def label_fact(
+    candidate: FactCandidate,
+    rules: LabelRules,
+    *,
+    name_stop_words: Iterable[str] | None = None,
+) -> Fact | None:
     """The labelled fact (TRD §7.6), or `None` if no evidence item states it."""
     main, required, readable = _fact_figures(candidate)
     evidence = _evidence_quotes(candidate)
-    texts = [candidate.text, *(q for _, quotes in evidence for q in quotes)]
-    readable = readable and not any(_has_unread_number(text) for text in texts)
-    sources = _sources(candidate, rules, evidence, main, required)
-    stating = [s for s in sources if s.states]
+    unread = _unread_numbers(candidate.text)
+    if candidate.number is not None:
+        unread.update(_unread_numbers(candidate.number))
+    if not readable and not unread and not find_quantities(candidate.number or ""):
+        return None
+    readable = (
+        readable
+        and not unread
+        and not any(_unread_numbers(quote) for _, quotes in evidence for quote in quotes)
+    )
+    sources = _sources(candidate, rules, evidence, main, required, unread)
+    stating = [s for s in sources if s.stating_quotes]
     if not stating:
+        return None
+    if name_stop_words is not None and unsupported_names(
+        candidate.text,
+        (quote for source in stating for quote in source.stating_quotes),
+        rules.matcher,
+        name_stop_words,
+    ):
         return None
 
     with_figure = [s for s in sources if s.figure is not None]

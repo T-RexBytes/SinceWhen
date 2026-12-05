@@ -222,7 +222,13 @@ def test_number_with_extra_words_is_read() -> None:
 
 def test_number_with_two_figures_cannot_be_read() -> None:
     candidate, rules = build(_case(CONFIRMED))
-    fact = label_fact(_with(candidate, number="7bn parameters, up from 3bn parameters"), rules)
+    candidate = _with(candidate, number="7bn parameters, up from 3bn parameters")
+    assert label_fact(candidate, rules) is None
+    statements = tuple(
+        Statement(statement.item, f"{statement.quote}, up from 3bn parameters")
+        for statement in candidate.statements
+    )
+    fact = label_fact(_with(candidate, statements=statements), rules)
     assert fact is not None
     assert fact.label == "claim"
     assert (fact.value, fact.unit) == (None, None)
