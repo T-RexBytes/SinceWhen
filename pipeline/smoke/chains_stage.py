@@ -14,12 +14,19 @@ router's own retry waits are switched off (`backoff_s=()`): a forced slot fails 
 A "usable" slot has a model name and its provider's secrets. If a case needs more usable slots
 than there are, it is reported BLOCKED with the reason, never PASS.
 
-Writer independence (FR-AI-02): the `write_story` result of the normal case is reviewed by
-`review_story` with the writer's provider and maker excluded; the reviewer's provider and maker
-must differ from the writer's.
+Writer independence (FR-AI-02): a `write_story` result is reviewed by `review_story` with the
+writer's provider and maker excluded; the reviewer's provider and maker must differ from the
+writer's. Three writers are tried: whichever serves the normal case, a Google model (provider
+`gemini`, maker `google`) and an OpenAI-maker model on Groq. For the last two the slots before
+the writer are forced to fail so that exactly that model writes. A maker counts across hosts: an
+OpenAI model on OpenRouter is the same maker as one on Groq.
+
+Each case records every attempt the router made (slot, kind, outcome, error class, HTTP status,
+latency, tokens: from the router's `ai.attempt` log lines and the gate's records) and, when a
+case succeeded, the decoded output (AI text written from the synthetic fixture inputs).
 """
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import datetime
 
@@ -29,10 +36,25 @@ from pipeline.ai.base import Provider, ProviderResult, ProviderUnavailable
 from pipeline.ai.gate import InMemoryGate
 from pipeline.ai.providers import ProviderSet
 from pipeline.ai.router import Router, RunOutcome
+from pipeline.clock import Clock
+from pipeline.log import Level, Logger
 from pipeline.smoke.common import SmokeEnv, availability, chain_of, job_names, load_inputs
 from pipeline.smoke.report import Check, StageReport
 
-__all__ = ["ForcedFailureProvider", "run_chains_stage"]
+__all__ = [
+    "GENERIC_INDEPENDENCE",
+    "GOOGLE_INDEPENDENCE",
+    "OPENAI_INDEPENDENCE",
+    "AttemptTap",
+    "ForcedFailureProvider",
+    "run_chains_stage",
+]
+
+GENERIC_INDEPENDENCE = "writer independence: review_story excludes the writer's provider and maker"
+GOOGLE_INDEPENDENCE = "writer independence: a Google writer gets a non-Google reviewer"
+OPENAI_INDEPENDENCE = (
+    "writer independence: an OpenAI-maker writer on Groq gets a non-OpenAI reviewer"
+)
 
 CASES: tuple[tuple[str, int], ...] = (
     ("normal", 0),
@@ -65,6 +87,43 @@ class ForcedFailureProvider:
         return self._inner.complete(model, system, user, schema, temperature, max_output_tokens)
 
 
+class AttemptTap(Logger):
+    """A logger that keeps the router's `ai.attempt` lines (slot, outcome, error class, HTTP
+    status, latency, tokens) for the report and passes every line on to the real logger."""
+
+    def __init__(self, inner: Logger, clock: Clock, clean: Callable[[str], str]) -> None:
+        super().__init__(clock, edition=inner.edition, block=inner.block)
+        self._inner = inner
+        self._clean = clean
+        self.attempts: list[dict[str, object]] = []
+
+    def log(self, level: Level, event: str, msg: str = "", **data: object) -> None:
+        if event == "ai.attempt":
+            # `error` and `status` are read defensively: older routers do not log them.
+            error = data.get("error")
+            status = data.get("status")
+            self.attempts.append(
+                {
+                    "slot": str(data.get("slot", "")),
+                    "attempt": data.get("attempt"),
+                    "kind": "retry" if _positive(data.get("attempt")) else "call",
+                    "outcome": str(data.get("outcome", "")),
+                    "error": self._clean(str(error)) if error else None,
+                    "status": status if isinstance(status, int) else None,
+                    "latency_ms": data.get("latency_ms"),
+                    "input_tokens": data.get("input_tokens"),
+                    "output_tokens": data.get("output_tokens"),
+                    "provider_calls": data.get("provider_calls"),
+                    "repaired": bool(data.get("repaired")),
+                }
+            )
+        self._inner.log(level, event, msg, **data)
+
+
+def _positive(value: object) -> bool:
+    return isinstance(value, int) and value > 0
+
+
 @dataclass
 class _Run:
     """The stage's shared state."""
@@ -75,7 +134,10 @@ class _Run:
     wrappers: dict[str, ForcedFailureProvider]
     providers: ProviderSet
     deadline: datetime | None
+    tap: AttemptTap
     outcomes: dict[tuple[str, str], RunOutcome] = field(default_factory=dict)
+    reviews: dict[str, Check] = field(default_factory=dict)
+    writer_data: dict[str, dict[str, object]] = field(default_factory=dict)
 
     def usable(self, job: str) -> tuple[list[str], dict[str, str]]:
         """The chain's usable slots in order, and why each of the others is not."""
@@ -139,9 +201,24 @@ class _Run:
                     "outcome": outcome,
                     "input_tokens": rec.usage.input_tokens,
                     "output_tokens": rec.usage.output_tokens,
+                    "latency_ms": rec.usage.latency_ms,
                 }
             )
         return rows
+
+    def attempts(self, mark: int, forced: list[str]) -> list[dict[str, object]]:
+        """The router's attempts since `mark` (an index into the tap's lines)."""
+        rows = [dict(a) for a in self.tap.attempts[mark:]]
+        for row in rows:
+            row["forced"] = row["slot"] in forced
+        return rows
+
+    def record(
+        self, row: dict[str, object], gate_mark: int, tap_mark: int, forced: list[str]
+    ) -> None:
+        """Add the trace and attempts since the marks to `row`."""
+        row["trace"] = self.trace(gate_mark, forced)
+        row["attempts"] = self.attempts(tap_mark, forced)
 
 
 def _blocked(name: str, need: int, ok: list[str], why: dict[str, str]) -> Check:
@@ -172,11 +249,13 @@ def _run_case(
     }
     run.force(forced)
     mark = len(run.gate.recorded)
+    tap_mark = len(run.tap.attempts)
     try:
         outcome = run.router.run(job, values, deadline=run.deadline)
     except Exception as exc:
         run.count_real(mark, forced)
-        row.update(served_slot=None, error_class=type(exc).__name__, trace=run.trace(mark, forced))
+        row.update(served_slot=None, error_class=type(exc).__name__)
+        run.record(row, mark, tap_mark, forced)
         detail = f"{type(exc).__name__}: {run.env.sanitizer.text(str(exc))[:300]}"
         return Check(name, "FAIL", detail, row)
     finally:
@@ -195,11 +274,12 @@ def _run_case(
         forced_attempts=forced_calls,
         fallbacks=chain.index(outcome.slot),
         repaired=any(t["kind"] == "repair" for t in trace),
-        trace=trace,
         input_tokens=used.input_tokens,
         output_tokens=used.output_tokens,
         latency_ms=used.latency_ms,
+        output=outcome.output.model_dump(mode="json"),
     )
+    run.record(row, mark, tap_mark, forced)
     if outcome.slot != expected:
         return Check(name, "FAIL", f"served by {outcome.slot}, expected {expected}", row)
     return Check(
@@ -211,27 +291,50 @@ def _run_case(
     )
 
 
-def _independence(run: _Run) -> Check:
-    name = "writer independence: review_story excludes the writer's provider and maker"
+def _write_draft(run: _Run, slot: str | None) -> RunOutcome | Check:
+    """A `write_story` result to review: served by `slot` (the slots before it are forced to
+    fail), or by whichever slot serves a plain run when `slot` is None. A finished case's result
+    is reused. Returns a failed Check when the writing itself fails."""
+    env = run.env
+    for (job, case), outcome in run.outcomes.items():
+        if job != "write_story":
+            continue
+        if (slot is None and case == "normal") or (slot is not None and outcome.slot == slot):
+            return outcome
+    spec = env.jobs["write_story"]
+    assert spec.values is not None
+    chain = chain_of(env.config, "write_story")
+    forced = [s for s in run.usable("write_story")[0] if slot and s in chain[: chain.index(slot)]]
+    mark, tap_mark = len(run.gate.recorded), len(run.tap.attempts)
+    try:
+        values = spec.values(**load_inputs(env.fixtures_dir, "write_story"))
+        run.force(forced)
+        try:
+            written = run.router.run("write_story", values, deadline=run.deadline)
+        finally:
+            run.force([])
+    except Exception as exc:
+        run.count_real(mark, forced)
+        return Check("", "FAIL", f"write_story failed first: {type(exc).__name__}")
+    run.count_real(mark, forced)
+    run.writer_data[written.slot] = {
+        "writer_trace": run.trace(mark, forced),
+        "writer_attempts": run.attempts(tap_mark, forced),
+    }
+    if slot is not None and written.slot != slot:
+        return Check("", "FAIL", f"write_story served by {written.slot}, expected {slot}")
+    return written
+
+
+def _review(run: _Run, name: str, written: RunOutcome) -> Check:
+    """Review `written` with its provider and maker excluded; PASS only if the reviewer's
+    provider and maker both differ from the writer's. One review per writer slot is made."""
     env = run.env
     config = env.config
-    if run.outcomes.get(("write_story", "normal")) is None:
-        # The normal write_story case did not run or raised: write once more.
-        if not run.usable("write_story")[0]:
-            return Check(name, "BLOCKED", "no usable write_story slot to write the draft")
-        spec = env.jobs["write_story"]
-        assert spec.values is not None
-        try:
-            values = spec.values(**load_inputs(env.fixtures_dir, "write_story"))
-            mark = len(run.gate.recorded)
-            written = run.router.run("write_story", values, deadline=run.deadline)
-            run.count_real(mark, [])
-        except Exception as exc:
-            return Check(name, "FAIL", f"write_story failed first: {type(exc).__name__}")
-    else:
-        written = run.outcomes[("write_story", "normal")]
-    draft: BaseModel = written.output
-    dumped = draft.model_dump(mode="json")
+    cached = run.reviews.get(written.slot)
+    if cached is not None:
+        return Check(name, cached.status, cached.detail, dict(cached.data))
+    dumped = written.output.model_dump(mode="json")
     review = env.jobs["review_story"]
     assert review.values is not None
     facts = load_inputs(env.fixtures_dir, "write_story")["facts"]
@@ -253,6 +356,7 @@ def _independence(run: _Run) -> Check:
         "writer_slot": written.slot,
         "writer_provider": written.provider,
         "writer_maker": written.maker,
+        **run.writer_data.get(written.slot, {}),
     }
     if not candidates:
         unusable = "; ".join(f"{s}: {r}" for s, r in why.items()) or "none"
@@ -264,7 +368,7 @@ def _independence(run: _Run) -> Check:
             row,
         )
     run.force([])
-    mark = len(run.gate.recorded)
+    mark, tap_mark = len(run.gate.recorded), len(run.tap.attempts)
     try:
         reviewed = run.router.run(
             "review_story",
@@ -276,22 +380,64 @@ def _independence(run: _Run) -> Check:
     except Exception as exc:
         run.count_real(mark, [])
         row["error_class"] = type(exc).__name__
-        row["trace"] = run.trace(mark, [])
+        run.record(row, mark, tap_mark, [])
         detail = f"{type(exc).__name__}: {env.sanitizer.text(str(exc))[:300]}"
         return Check(name, "FAIL", detail, row)
     run.count_real(mark, [])
     row.update(
-        trace=run.trace(mark, []),
         reviewer_slot=reviewed.slot,
         reviewer_provider=reviewed.provider,
         reviewer_maker=reviewed.maker,
+        output=reviewed.output.model_dump(mode="json"),
     )
+    run.record(row, mark, tap_mark, [])
     same_provider = reviewed.provider.casefold() == written.provider.casefold()
     same_maker = reviewed.maker.casefold() == written.maker.casefold()
     detail = f"writer {written.slot} ({written.maker}), reviewer {reviewed.slot} ({reviewed.maker})"
     if same_provider or same_maker:
-        return Check(name, "FAIL", f"not independent: {detail}", row)
-    return Check(name, "PASS", detail, row)
+        result = Check(name, "FAIL", f"not independent: {detail}", row)
+    else:
+        result = Check(name, "PASS", detail, row)
+    run.reviews[written.slot] = result
+    return result
+
+
+def _independence(run: _Run, name: str = GENERIC_INDEPENDENCE) -> Check:
+    """Whichever model serves the plain `write_story` case, then reviewed."""
+    if ("write_story", "normal") not in run.outcomes and not run.usable("write_story")[0]:
+        return Check(name, "BLOCKED", "no usable write_story slot to write the draft")
+    written = _write_draft(run, None)
+    if isinstance(written, Check):
+        return Check(name, written.status, written.detail, written.data)
+    return _review(run, name, written)
+
+
+def _independence_for(run: _Run, name: str, wanted: Callable[[str, str], bool], who: str) -> Check:
+    """A writer picked by (provider, maker): the first usable `write_story` slot that fits."""
+    config = run.env.config
+    ok, why = run.usable("write_story")
+    slot = next(
+        (
+            s
+            for s in ok
+            if wanted(
+                s.split("/", 1)[0].casefold(), (config.providers.models[s].maker or "").casefold()
+            )
+        ),
+        None,
+    )
+    if slot is None:
+        unusable = "; ".join(f"{s}: {r}" for s, r in why.items()) or "none"
+        return Check(
+            name,
+            "BLOCKED",
+            f"no usable write_story slot for {who} (unusable: {unusable})",
+            {"usable": ok, "unusable": why},
+        )
+    written = _write_draft(run, slot)
+    if isinstance(written, Check):
+        return Check(name, written.status, written.detail, {"writer_slot": slot})
+    return _review(run, name, written)
 
 
 def run_chains_stage(
@@ -305,6 +451,7 @@ def run_chains_stage(
     report = StageReport("chains", 0.0)
     wrappers = {name: ForcedFailureProvider(p) for name, p in providers.providers.items()}
     gate = InMemoryGate()
+    tap = AttemptTap(env.log, env.clock, env.sanitizer.text)
     router = Router(
         env.config.providers,
         ProviderSet(dict(wrappers), providers.unavailable),
@@ -313,10 +460,10 @@ def run_chains_stage(
         clock=env.clock,
         monotonic=env.monotonic,
         sleep=env.sleep,
-        log=env.log,
+        log=tap,
         backoff_s=(),
     )
-    run = _Run(env, router, gate, wrappers, providers, deadline)
+    run = _Run(env, router, gate, wrappers, providers, deadline, tap)
     rows: list[object] = []
     for job in job_names():
         if only is not None and only not in chain_of(env.config, job):
@@ -336,9 +483,25 @@ def run_chains_stage(
             report.checks.append(check)
             rows.append(check.data)
     if only is None:
-        check = _independence(run)
-        report.checks.append(check)
-        rows.append(check.data)
+        # The plain case first: it reuses the normal write_story run when there is one.
+        independence = [
+            _independence(run),
+            _independence_for(
+                run,
+                GOOGLE_INDEPENDENCE,
+                lambda provider, maker: provider == "gemini" and maker == "google",
+                "a Google writer on provider gemini",
+            ),
+            _independence_for(
+                run,
+                OPENAI_INDEPENDENCE,
+                lambda provider, maker: provider == "groq" and maker == "openai",
+                "an OpenAI-maker writer on groq",
+            ),
+        ]
+        for check in independence:
+            report.checks.append(check)
+            rows.append(check.data)
     report.seconds = env.monotonic() - started
     report.data["cases"] = rows
     return report
