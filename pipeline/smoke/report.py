@@ -9,7 +9,8 @@ signed-in GitHub user can download artifacts, so everything that reaches a file 
 - a URL that carries the Cloudflare account id is dropped;
 - a value under a key such as `headers`, `prompt`, `body`, `html`, `raw` or `content` is dropped
   whatever it holds, so request headers, prompts, raw provider replies and article bodies cannot
-  be written even by mistake;
+  be written even by mistake. The one exception: `raw` keeps a short figure string such as
+  "40 billion" (the `raw` field of a fact's number); see `is_figure`;
 - a string is cut at `MAX_STRING` characters, a list at `MAX_ITEMS` entries, and a file at
   `MAX_FILE_BYTES`.
 
@@ -44,6 +45,7 @@ __all__ = [
     "UsageTally",
     "audit_dir",
     "clean_urls",
+    "is_figure",
     "render_stage_markdown",
     "render_summary",
     "title",
@@ -120,12 +122,43 @@ def title(text: str) -> str:
     return flat if len(flat) <= TITLE_CHARS else flat[: TITLE_CHARS - 1].rstrip() + "…"
 
 
+# A short figure string, as extract_facts writes in `number.raw`: "40 billion", "$1.2 trillion",
+# "Rs 5,000 crore", "12%", "3-5 lakh". Digits, separators, %, currency and scale words only.
+MAX_FIGURE_CHARS: Final = 40
+_MAX_FIGURE_DIGITS: Final = 15
+_CURRENCY: Final = r"(?:[$€£¥₹]|US\$|Rs\.?|INR|USD|EUR|GBP|JPY|CNY)"
+_SCALE: Final = (
+    r"(?:thousand|million|billion|trillion|crores?|lakhs?|lakh crores?|[kKmMbB]n?|percent|%)"
+)
+_NUMBER: Final = r"\d[\d,._']*"
+_FIGURE: Final = re.compile(
+    rf"(?i:{_CURRENCY}\s*)?{_NUMBER}(?:\s*[-\u2013]\s*{_NUMBER})?"
+    rf"(?:\s*(?i:{_SCALE}))*(?:\s*(?i:{_CURRENCY}))?"
+)
+
+
+def is_figure(value: object) -> bool:
+    """True for a short figure string: at most 40 characters, at most 15 digits, and only a
+    number (or a range), currency marks and scale words. Anything else is not a figure."""
+    if not isinstance(value, str) or len(value) > MAX_FIGURE_CHARS:
+        return False
+    text = value.strip()
+    if sum(ch.isdigit() for ch in text) > _MAX_FIGURE_DIGITS:
+        return False
+    return _FIGURE.fullmatch(text) is not None
+
+
 def _forbidden_key(key: str) -> bool:
     lowered = key.strip().lower()
     if lowered in _FORBIDDEN_KEYS:
         return True
     words = re.split(r"[^a-z0-9]+", lowered)
     return bool(words) and words[-1] in _FORBIDDEN_WORDS
+
+
+def _figure_key(key: str) -> bool:
+    """Only the key `raw` itself may carry a figure (not `raw_text`, `reply`, `body`...)."""
+    return key.strip().lower() == "raw"
 
 
 class Sanitizer:
@@ -160,7 +193,12 @@ class Sanitizer:
 
     def clean(self, value: object, key: str | None = None, depth: int = 0) -> JsonValue:
         """`value` as JSON-ready data that is safe to write."""
-        if key is not None and _forbidden_key(key) and value is not None:
+        if (
+            key is not None
+            and _forbidden_key(key)
+            and value is not None
+            and not (_figure_key(key) and is_figure(value))
+        ):
             return DROPPED
         if value is None or isinstance(value, bool | int):
             return value
