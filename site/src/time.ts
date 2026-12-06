@@ -17,6 +17,11 @@ const clockFormat = new Intl.DateTimeFormat("en-US", {
 });
 const weekday = new Intl.DateTimeFormat("en-GB", { timeZone: IST, weekday: "long" });
 const shortWeekday = new Intl.DateTimeFormat("en-GB", { timeZone: IST, weekday: "short" });
+const shortDate = new Intl.DateTimeFormat("en-GB", {
+  timeZone: IST,
+  day: "numeric",
+  month: "short",
+});
 // FR-SCH-01 uses the morning slot until T-M1-23 renames it to daily.
 const dailyRelease =
   schedule.match(
@@ -86,6 +91,10 @@ export function nextScheduledRelease(now: number): number {
 
 export function formatIstTime12(ms: number): string {
   return clockFormat.format(ms);
+}
+
+export function formatStoryTime(ms: number): string {
+  return `${shortDate.format(ms)}, ${formatIstTime12(ms)}`;
 }
 
 export function formatIstWeekday(ms: number): string {

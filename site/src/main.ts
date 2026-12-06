@@ -10,10 +10,16 @@ import { copy } from "./content";
 import { loadAll, type Loaded } from "./data";
 import { createRefresher } from "./refresh";
 import { element, fragmentLink } from "./render/dom";
-import { renderFooter, renderMasthead, updateNextRelease } from "./render/masthead";
+import {
+  renderFooter,
+  renderMasthead,
+  renderSlimMasthead,
+  updateNextRelease,
+} from "./render/masthead";
 import { followScroll, renderNav, setNavLocation } from "./render/nav";
 import { renderEditionSections } from "./render/section";
-import { isFrontAnchor, startRouter, type Route } from "./router";
+import { findEditionStory, renderStory } from "./render/story";
+import { isFrontAnchor, routeTitle, startRouter, type Route } from "./router";
 import { formatCardTime } from "./time";
 
 async function boot(): Promise<void> {
@@ -81,6 +87,16 @@ async function boot(): Promise<void> {
     } else {
       nav = null;
       sections = [];
+      if (route.name === "story" && edition !== null) {
+        const entry = findEditionStory(edition, route.id);
+        if (entry !== undefined) {
+          news.append(renderStory(entry.story, entry.next));
+          document.title = entry.story.headline;
+          app.replaceChildren(skip, renderSlimMasthead(), news, renderFooter(edition.stats));
+          return;
+        }
+        document.title = routeTitle(route);
+      }
       // The other route renderers are built in later tasks.
       news.textContent = `${route.name} | ${edition?.key ?? "no edition"}`;
       app.replaceChildren(skip, news, renderFooter(edition?.stats));
@@ -95,6 +111,7 @@ async function boot(): Promise<void> {
     }
     route = r;
     paint();
+    if (r.name === "story") window.scrollTo({ top: 0, behavior: "instant" });
   });
   window.addEventListener(
     "scroll",

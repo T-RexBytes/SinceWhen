@@ -20,7 +20,7 @@ Show the live edition exactly as `Theme.md` describes, with the text from `CONTE
 | `time.ts` | Server time from the `Date` header; IST formatting; relative times |
 | `prefs.ts` | Consent + `localStorage` (`sw.consent`, `sw.prefs`), validation, pruning, clear |
 | `render/*.ts` | One renderer per component (masthead, nav, card, section, story, editions, about, legal, settings, states) |
-| `render/dom.ts` | DOM construction with `textContent` and validated same-page fragment links |
+| `render/dom.ts` | DOM construction with `textContent`, validated fragments and HTTPS source links |
 | `content.ts` | All strings from `CONTENT.md` (one place; no literals in renderers) |
 | `sw.ts` | Service worker (offline, deferred after launch) |
 | `styles/` | `tokens.css` (TH §14, `@font-face`), `base.css`, `layout.css`, `components.css`, imported from `main.ts` |
@@ -48,6 +48,8 @@ The masthead shows the next active daily release from `config/schedule.yaml`, in
 
 ## Pages and components
 Follow TH §7 (front page), §8 (card), §9 (story page), §10 (other pages), §11 (states) exactly. On Sunday the weekly paper renders Today, The week with its story timelines, then Still forming. The Legal page (`#/legal`) holds CONTENT §6 (Disclaimer, Privacy Policy, AI policy) and is linked from the footer.
+
+Story routes read from the edition already loaded. Source titles remain plain text when the URL cannot be used as an HTTPS link. Copy link announces the result, including when clipboard access is unavailable.
 
 ## Tests
 - Vitest: time gating, relative times, prefs (consent, validation, pruning, clear), router
