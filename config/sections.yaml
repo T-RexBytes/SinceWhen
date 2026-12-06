@@ -1,33 +1,34 @@
 # Sections, caps and ranking (PRD FR-SEC-01..05, PF §6.6, TRD §7.7, docs/blocks/a6-editor.md).
 
 # Fixed order (FR-SEC-01); Trending comes first and Forming last, outside this list.
-# `keywords` place a story by rule: when Industry & Policy and Tech keywords both appear,
-# Industry & Policy wins (FR-SEC-05). World has none: it takes stories that are not
-# tech-related and come from world-news sources.
+# `keywords` place a story by rule. Industry & Policy wins over Tech, and Tech actions
+# win over Tools & Agents (FR-SEC-05). World uses source hints and outlet categories.
 sections:
   - id: world
     title: World News
     keywords: []
   - id: tools_agents
     title: Tools & Agents
-    keywords: [agents, coding assistants, plugins, skills, SDKs, developer tools]
+    keywords: [agent, agents, coding assistants, plugins, skills, SDKs, developer tools]
   - id: research
     title: Research
     keywords: [paper, study, researchers, preprint, journal]
   - id: tech
     title: Tech News
-    keywords: [launches, releases, ships, unveils, outage, update, rolls out]
+    keywords: [launches, launched, releases, released, ships, shipped, unveils, unveiled, outage, update, rolls out, rolled out]
   - id: industry_policy
     title: Industry & Policy
     keywords:
       - funding
       - raises
       - acquires
+      - acquired
       - acquisition
       - earnings
       - revenue
       - lawsuit
       - sues
+      - sued
       - court
       - ruling
       - regulation
