@@ -4,6 +4,7 @@ import { renderCard } from "../src/render/card";
 import { renderFooter, renderMasthead } from "../src/render/masthead";
 import { followScroll, renderNav, setNavLocation } from "../src/render/nav";
 import { renderEditionSections } from "../src/render/section";
+import { findEditionStory, renderStory } from "../src/render/story";
 import type { Edition, Story } from "../src/types";
 
 // Vitest runs in Node. Record the DOM operations the renderers use without a browser or DOM package.
@@ -13,6 +14,9 @@ class TestElement {
   className = "";
   id = "";
   href = "";
+  target = "";
+  rel = "";
+  rowSpan = 1;
   dateTime = "";
   title = "";
   top = 0;
@@ -91,6 +95,170 @@ beforeEach(() => {
   vi.stubGlobal("document", {
     createElement: (tag: string) => new TestElement(tag),
     documentElement: { scrollHeight: 1000 },
+  });
+});
+
+describe("story page", () => {
+  const page = (story = trending, next?: Story): TestElement => inspect(renderStory(story, next));
+
+  const headings = (story: TestElement): string[] =>
+    story.descendants("h2").map((node) => node.textContent);
+
+  it("finds Trending, section and Forming stories and skips repeated IDs in Next", () => {
+    const withDuplicate: Edition = {
+      ...edition,
+      sections: { ...edition.sections, tech: [trending, tech] },
+    };
+    expect(findEditionStory(withDuplicate, trending.id)).toEqual({ story: trending, next: tech });
+    expect(findEditionStory(withDuplicate, tech.id)).toEqual({ story: tech, next: undefined });
+    expect(findEditionStory(withDuplicate, forming.id)).toEqual({
+      story: forming,
+      next: undefined,
+    });
+    expect(findEditionStory(withDuplicate, "unknown")).toBeUndefined();
+  });
+
+  it("renders the story header, IST metadata and brief in reading order", () => {
+    const story = page({ ...trending, headline: "<b>Literal headline</b>" });
+    expect(story.descendants("h1").map((node) => node.textContent)).toEqual([
+      "<b>Literal headline</b>",
+    ]);
+    expect(story.textContent).toContain("TECH NEWS · UPDATE");
+    expect(story.textContent).toContain("First seen 3 Dec, 6:40 PM");
+    expect(story.textContent).toContain("Updated 4 Dec, 7:10 AM");
+    expect(story.textContent).toContain("3 independent sources");
+    expect(
+      story
+        .descendants("time")
+        .slice(0, 2)
+        .map((node) => node.dateTime),
+    ).toEqual([trending.first_seen, trending.updated]);
+    expect(story.textContent).toContain(trending.brief?.what);
+    expect(story.textContent).toContain(trending.brief?.why);
+    expect(headings(story)).toEqual([
+      "WHAT IT IS",
+      "WHY IT MATTERS",
+      "KEY NUMBERS",
+      "CONFIRMED",
+      "CLAIMED",
+      "TIMELINE",
+      "SOURCES",
+    ]);
+    expect(story.descendants("button").map((node) => node.textContent)).toEqual(["Copy link"]);
+  });
+
+  it("groups disputed values once and resolves their outlets and units", () => {
+    const table = page().descendants("table")[0];
+    expect(
+      table
+        ?.descendants("thead")[0]
+        ?.descendants("th")
+        .map((node) => node.textContent),
+    ).toEqual(["What", "Value", "Label", "Source"]);
+    const [dispute, confirmed] = table?.descendants("tbody") ?? [];
+    expect(dispute?.descendants("tr")).toHaveLength(2);
+    expect(dispute?.descendants("th")[0]).toMatchObject({ rowSpan: 2 });
+    expect(dispute?.textContent.match(/FIGURES DIFFER/g)).toHaveLength(1);
+    expect(dispute?.textContent).toContain("parameters");
+    expect(dispute?.descendants("tr")[0]?.textContent).toContain("Reuters");
+    expect(dispute?.descendants("tr")[1]?.textContent).toContain("The Verge");
+    expect(confirmed?.textContent).toContain("20");
+    expect(confirmed?.textContent).toContain("%");
+    expect(confirmed?.textContent).toContain("Reuters, Ars Technica");
+  });
+
+  it("labels facts and attributes claims and evidence outlets", () => {
+    const facts = page().descendants("ul").slice(0, 2);
+    expect(facts[0]?.textContent).toContain("CONFIRMED");
+    expect(facts[0]?.textContent).toContain("Reuters, The Verge");
+    expect(facts[1]?.textContent).toContain("CLAIM");
+    expect(facts[1]?.textContent).toContain("(claimed by Acme)");
+    expect(facts[1]?.textContent).toContain("Ars Technica");
+  });
+
+  it("shows update timeline entries newest first with machine-readable IST dates", () => {
+    const story = page({ ...trending, timeline: [...trending.timeline].reverse() });
+    expect(
+      story
+        .descendants("ol")[0]
+        ?.descendants("time")
+        .map((node) => node.dateTime),
+    ).toEqual(trending.timeline.map(({ at }) => at));
+    expect(story.descendants("ol")[0]?.textContent).toContain("4 Dec, 7:10 AM");
+    expect(story.descendants("ol")[0]?.textContent).toContain(trending.timeline[0]?.text);
+  });
+
+  it("prints HTTPS sources with dates and reasons and leaves unsafe URLs as text", () => {
+    const stories = trending.sources.map((source, index) =>
+      index === 0 ? source : { ...source, url: index === 1 ? "http://example.com/" : "#local" },
+    );
+    const story = page({ ...trending, sources: stories });
+    expect(story.descendants("a")[0]).toMatchObject({
+      href: stories[0]?.url,
+      target: "_blank",
+      rel: "noopener noreferrer",
+    });
+    expect(story.descendants("a")).toHaveLength(2); // One source and the back link.
+    for (const source of stories) {
+      expect(story.textContent).toContain(source.outlet);
+      expect(story.textContent).toContain(source.title);
+      expect(story.textContent).toContain(source.why);
+      expect(story.descendants("time").map((node) => node.dateTime)).toContain(source.published_at);
+    }
+  });
+
+  it("prints AI or plain disclosure with next and back navigation", () => {
+    expect(page().textContent).toContain(
+      "Written by AI from the sources above and checked against them.",
+    );
+    const plain = page({ ...trending, written_by: "plain" }, tech);
+    expect(plain.textContent).toContain("Text taken directly from the sources.");
+    expect(
+      plain
+        .descendants("a")
+        .slice(-2)
+        .map((node) => [node.textContent, node.href]),
+    ).toEqual([
+      [`Next in Tech News: ${tech.headline}`, `#/story/${tech.id}`],
+      ["Back to the front page", "#/"],
+    ]);
+    expect(page().textContent).not.toContain("Next in");
+  });
+
+  it("omits brief sections when the story has no brief", () => {
+    expect(headings(page({ ...trending, brief: null }))).toEqual(["TIMELINE", "SOURCES"]);
+  });
+
+  it("omits Why it matters when the brief has no why", () => {
+    expect(headings(page(tech))).toContain("WHAT IT IS");
+    expect(headings(page(tech))).not.toContain("WHY IT MATTERS");
+  });
+
+  it("omits numbers and fact headings when there are no printable rows", () => {
+    expect(headings(page({ ...trending, facts: [] }))).toEqual([
+      "WHAT IT IS",
+      "WHY IT MATTERS",
+      "TIMELINE",
+      "SOURCES",
+    ]);
+  });
+
+  it("omits empty numbers and fact sections independently", () => {
+    const brief = trending.brief;
+    if (brief === null) throw new Error("Expected a full brief fixture");
+    expect(
+      headings(page({ ...trending, brief: { ...brief, confirmed: [], numbers: [] } })),
+    ).toEqual(["WHAT IT IS", "WHY IT MATTERS", "CLAIMED", "TIMELINE", "SOURCES"]);
+    expect(headings(page(tech))).not.toContain("CLAIMED");
+  });
+
+  it("omits the timeline for an update with no entries or a new story", () => {
+    expect(headings(page({ ...trending, timeline: [] }))).not.toContain("TIMELINE");
+    expect(headings(page({ ...trending, status: "new" }))).not.toContain("TIMELINE");
+  });
+
+  it("omits sources when no source references are present", () => {
+    expect(headings(page({ ...trending, sources: [] }))).not.toContain("SOURCES");
   });
 });
 

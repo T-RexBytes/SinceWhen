@@ -1,6 +1,6 @@
 import type { EditionStats, SectionId } from "./types";
 
-// Fixed reader copy for the front page (CONTENT.md §1).
+// Fixed reader copy (CONTENT.md §1).
 export const copy = {
   name: "Since When",
   morning: "MORNING EDITION",
@@ -19,6 +19,8 @@ export const copy = {
   new: "NEW",
   update: "UPDATE",
   figuresDiffer: "FIGURES DIFFER",
+  confirmed: "CONFIRMED",
+  claim: "CLAIM",
   forming: "FORMING",
   separator: " · ",
   justNow: "Just now",
@@ -33,13 +35,40 @@ export const copy = {
   originals: "Original reporting belongs to its publishers. Every story links to its sources.",
 };
 
+export const storyCopy = {
+  firstSeen: "First seen ",
+  updated: "Updated ",
+  independentSources: (n: number): string => `${String(n)} independent sources`,
+  what: "WHAT IT IS",
+  why: "WHY IT MATTERS",
+  numbers: "KEY NUMBERS",
+  claimed: "CLAIMED",
+  timeline: "TIMELINE",
+  sources: "SOURCES",
+  claimedBy: (name: string): string => `(claimed by ${name})`,
+  numberColumns: ["What", "Value", "Label", "Source"],
+  disclosure: {
+    ai: "Written by AI from the sources above and checked against them.",
+    plain: "Text taken directly from the sources.",
+  },
+  next: (section: string, headline: string): string => `Next in ${section}: ${headline}`,
+  back: "Back to the front page",
+  copy: "Copy link",
+  copied: "Copied",
+  copyFailed: "Could not copy the link.",
+};
+
 export const sectionNames = {
-  world: { nav: "World", title: "WORLD NEWS" },
-  tools_agents: { nav: "Tools & Agents", title: "TOOLS & AGENTS" },
-  research: { nav: "Research", title: "RESEARCH" },
-  tech: { nav: "Tech", title: "TECH NEWS" },
-  industry_policy: { nav: "Industry & Policy", title: "INDUSTRY & POLICY" },
-} satisfies Record<SectionId, { nav: string; title: string }>;
+  world: { nav: "World", title: "WORLD NEWS", name: "World News" },
+  tools_agents: { nav: "Tools & Agents", title: "TOOLS & AGENTS", name: "Tools & Agents" },
+  research: { nav: "Research", title: "RESEARCH", name: "Research" },
+  tech: { nav: "Tech", title: "TECH NEWS", name: "Tech News" },
+  industry_policy: {
+    nav: "Industry & Policy",
+    title: "INDUSTRY & POLICY",
+    name: "Industry & Policy",
+  },
+} satisfies Record<SectionId, { nav: string; title: string; name: string }>;
 
 export const sectionOrder = [
   "world",

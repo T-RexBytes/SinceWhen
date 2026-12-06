@@ -19,3 +19,22 @@ export function fragmentLink(hash: string, className = "", text = ""): HTMLAncho
   link.href = hash;
   return link;
 }
+
+/** An external source title stays readable when its URL cannot be used. */
+export function sourceLink(href: string, text: string): HTMLElement {
+  let url: URL;
+  try {
+    url = new URL(href);
+  } catch {
+    return element("span", "", text);
+  }
+  if (url.protocol !== "https:" || url.username !== "" || url.password !== "") {
+    return element("span", "", text);
+  }
+  const link = element("a", "", text);
+  // eslint-disable-next-line no-restricted-syntax -- only an absolute HTTPS URL reaches here.
+  link.href = url.href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}

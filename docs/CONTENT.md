@@ -75,6 +75,9 @@ NEW · UPDATE · CONFIRMED · CLAIM · FIGURES DIFFER · FORMING · READ
 | `story.back` | Back to the front page |
 | `story.copy` | Copy link |
 | `story.copied` | Copied |
+| `story.copy_failed` | Could not copy the link. |
+
+In `story.next`, use the full section name in title case, such as Tech News.
 
 ### 1.4 Since your last visit
 | Key | Text |
