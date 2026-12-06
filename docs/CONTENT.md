@@ -22,6 +22,7 @@ Every piece of fixed text on the site, word for word. The site must use this tex
 | `edition.past` | PAST EDITION |
 | `edition.line` | {{EDITION}} · {{WEEKDAY}}, {{D MONTH YYYY}} · {{H:MM AM/PM}} IST |
 | `edition.next` | Next edition tomorrow at {{H:MM AM/PM}} IST |
+| `edition.next` (before the day's release) | Next edition today at {{H:MM AM/PM}} IST |
 | `edition.today_link` | Go to today's edition |
 | `nav.trending` | Trending |
 | `nav.world` | World |

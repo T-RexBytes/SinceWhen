@@ -304,7 +304,7 @@ Hidden sections (from settings) are removed from both the page and the nav.
 - **Nameplate:** "Since When", centred, `nameplate` style.
 - **Edition line** under it, `meta` style, uppercase small text: *DAILY EDITION · FRIDAY, 4 DECEMBER 2026 · 8:00 AM IST*
 - **Sunday edition line:** *WEEKLY EDITION · SUNDAY, 6 DECEMBER 2026 · 8:00 AM IST*.
-- **Second line:** *Next edition tomorrow at 8:00 AM IST*
+- **Second line:** *Next edition tomorrow at 8:00 AM IST*, or *Next edition today at 8:00 AM IST* before the day's release.
 - **Right side:** text buttons *Settings* and *Dark* / *Light*.
 - **Past edition:** the edition line reads *PAST EDITION · …* and a link *Go to today's edition* appears.
 - Rule under the masthead: 1px `--ink`.
@@ -349,6 +349,7 @@ Show **Today** (the usual Trending and sections), **The week** (archived stories
 - **Run numbers** (`meta`): *This edition: 2,140 items read · 312 stories found · 34 printed · 5 forming · 1 source unreachable*
 - Links: *How this paper is made · Past editions · Disclaimer & Privacy*
 - One line: *No accounts, ads or tracking.*
+- One line: *Original reporting belongs to its publishers. Every story links to its sources.*
 
 ---
 
@@ -376,7 +377,7 @@ Amazon releases open-weight model under an open licence
 - **Hover (pointer devices only):** the headline gets a 1px underline in `--ink`. Nothing else changes: no colour shift, no movement.
 - **Focus:** a 2px `--accent` outline 4px outside the card, square.
 - **Read:** once opened (and with device storage on), the headline becomes `--muted` and *READ* is added to the label row.
-- **Relative time:** *Just now* · *25m ago* · *3h ago* · *Yesterday, 8:00 AM* · *Tue, 8:00 AM*. Hovering or long-pressing shows the exact IST time.
+- **Relative time:** *Just now* · *25m ago* · *3h ago* · *Yesterday, 8:00 AM* · *Tue, 8:00 AM*. Hover the timestamp or open its disclosure by tapping, long-pressing or pressing Enter or Space to see the exact IST time.
 
 ---
 

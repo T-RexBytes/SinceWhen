@@ -1,1 +1,279 @@
-/* components.css: Theme.md tokens and styles. Built in T-M3-01. */
+﻿/* Front-page components (Theme.md §7–8). */
+
+.skip-link {
+  z-index: 2;
+}
+
+.masthead {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+  padding-block: var(--s-3) var(--s-4);
+  text-align: center;
+}
+
+.masthead-controls {
+  display: flex;
+  justify-self: end;
+  gap: var(--s-2);
+}
+
+.masthead-controls button {
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding-inline: var(--s-1);
+}
+
+.masthead-controls button:disabled {
+  color: var(--ink-2);
+}
+
+.edition-line {
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.section-nav {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  gap: var(--s-2);
+  overflow-x: auto;
+  padding-block: var(--s-1);
+  background-color: var(--bg);
+  border-block-end: var(--rule-w) solid var(--rule);
+  white-space: nowrap;
+}
+
+.section-nav a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding: var(--s-2);
+  color: var(--ink-2);
+  text-decoration-line: none;
+}
+
+.section-nav a[aria-current="location"] {
+  color: var(--ink);
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: var(--s-1);
+}
+
+@media (hover: hover) {
+  .section-nav a:hover {
+    text-decoration-line: underline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(main section:target) {
+    scroll-behavior: smooth;
+  }
+}
+
+#news,
+main section {
+  scroll-margin-top: calc(2.75rem + var(--s-6));
+}
+
+main section:first-child {
+  margin-block-start: var(--s-5);
+}
+
+main section > .t-section-title {
+  margin-block: var(--s-2) var(--s-5);
+}
+
+main section > .t-meta {
+  color: var(--muted);
+}
+
+#forming .t-section-title {
+  margin-block-end: var(--s-2);
+}
+
+#forming .columns {
+  margin-block-start: var(--s-5);
+}
+
+#forming h3 {
+  color: var(--ink-2);
+}
+
+.story-card {
+  position: relative;
+  isolation: isolate;
+  overflow-wrap: anywhere;
+}
+
+.story-card > a {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Stretch the story link to the card edges, below the timestamp disclosure. */
+.story-card > a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  outline-offset: var(--s-1);
+}
+
+.story-card > a:focus-visible {
+  outline: none;
+}
+
+.story-card > a:focus-visible::after {
+  outline: 2px solid var(--accent);
+}
+
+@media (hover: hover) {
+  .story-card > a:hover h3 {
+    text-decoration: underline var(--rule-w) var(--ink);
+    text-underline-offset: 3px;
+  }
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-2);
+  margin-block-end: var(--s-2);
+  color: var(--muted);
+}
+
+.card-meta .update {
+  color: var(--accent);
+}
+
+.card-meta .figures-differ {
+  color: var(--label-differ);
+}
+
+.card-time {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
+.card-time summary {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  user-select: none;
+}
+
+.card-time summary::-webkit-details-marker {
+  display: none;
+}
+
+.card-time > span {
+  display: block;
+}
+
+.story-card ul {
+  margin-block-start: var(--s-3);
+  padding-inline-start: var(--s-4);
+  color: var(--ink-2);
+  list-style-type: "·  ";
+}
+
+.story-card li + li {
+  margin-block-start: calc(var(--s-3) / 2);
+}
+
+.story-card li::marker {
+  color: var(--muted);
+}
+
+.story-card + .rule {
+  margin-block: var(--s-4);
+}
+
+.columns > .story-card {
+  padding-block: var(--s-4);
+}
+
+.columns > .story-card + .story-card > .card-meta {
+  position: relative;
+}
+
+.columns > .story-card + .story-card > .card-meta::before {
+  position: absolute;
+  inset: calc(-1 * var(--s-4)) 0 auto;
+  border-block-start: var(--rule-w) solid var(--rule);
+  content: "";
+}
+
+.footer {
+  color: var(--muted);
+  padding-block-end: var(--s-6);
+}
+
+.footer p {
+  margin-block-start: var(--s-2);
+}
+
+@media (width < 720px) {
+  .card-time summary {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+  }
+
+  .footer a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (width >= 720px) {
+  .masthead {
+    position: relative;
+    padding-block-start: var(--s-5);
+  }
+
+  .masthead-controls {
+    position: absolute;
+    inset-block-start: var(--s-3);
+    inset-inline-end: 0;
+  }
+
+  .columns > .story-card:nth-child(2) > .card-meta::before {
+    content: none;
+  }
+}
+
+@media (width >= 1080px) {
+  #trending .columns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #trending .columns > .story-card {
+    padding-inline: calc(var(--gutter) / 2);
+    border-inline-end: var(--rule-w) solid var(--rule);
+  }
+
+  #trending .columns > .story-card:first-child {
+    padding-inline-start: 0;
+  }
+
+  #trending .columns > .story-card:last-child {
+    padding-inline-end: 0;
+    border-inline-end: 0;
+  }
+
+  #trending .columns > .story-card > .card-meta::before {
+    content: none;
+  }
+}
