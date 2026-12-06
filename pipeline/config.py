@@ -692,6 +692,8 @@ class MemoryMatch(StrictModel):
 
     similarity: Similarity
     min_shared_entities: PositiveInt
+    # Or: this share of today's evidence articles was already printed with the stored story.
+    same_articles: Annotated[float, Field(gt=0, le=1)]
 
 
 class WireCreditConfig(StrictModel):

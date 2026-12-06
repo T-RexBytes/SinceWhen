@@ -379,7 +379,7 @@ def test_corrupt_current_and_lkg_recover_from_the_snapshot(tmp_path: Path, confi
 
 
 def _memory_with_only(tmp_path: Path, **steps: Any) -> MemoryStore:
-    store = MemoryStore(tmp_path, retention_days=7, **steps)
+    store = MemoryStore(tmp_path, retention_days=7, max_facts=84, **steps)
     store.path.parent.mkdir(parents=True)
     store.path.write_bytes(GARBAGE)
     return store

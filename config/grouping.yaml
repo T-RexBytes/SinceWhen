@@ -81,7 +81,9 @@ agency_copies:
   same_text_containment: 0.5
 
 # A5 Historian: a story matches one in Story Memory at this similarity with at least
-# this many shared key entities.
+# this many shared key entities, or when at least the share same_articles of today's evidence
+# articles was already printed with it.
 memory_match:
   similarity: 0.80
   min_shared_entities: 2
+  same_articles: 0.5

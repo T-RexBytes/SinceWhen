@@ -46,7 +46,11 @@ class Stores:
                 data_dir, min_sources=bounds.registry_min_sources, snapshot=snapshot
             ),
             memory=MemoryStore(
-                data_dir, retention_days=days, snapshot=snapshot, rebuild=rebuild_memory
+                data_dir,
+                retention_days=days,
+                max_facts=days * config.budget.max_facts_per_story,
+                snapshot=snapshot,
+                rebuild=rebuild_memory,
             ),
             archive=ArchiveStore(
                 data_dir,
