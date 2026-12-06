@@ -31,6 +31,7 @@ from pydantic_core import PydanticSerializationError
 
 from pipeline.errors import StoreCorrupt, ValidationError
 from pipeline.schemas import Contract
+from pipeline.schemas.common import EDITION_KEY_PATTERN
 
 log = logging.getLogger(__name__)
 
@@ -210,14 +211,14 @@ def retention_cutoff(now: datetime, retention_days: int) -> datetime:
     return now - timedelta(days=retention_days)
 
 
-_KEYED_NAME = re.compile(r"^(\d{4}-\d{2}-\d{2}-(?:morning|evening))\.json(?:\.lkg)?$")
+_KEYED_NAME = re.compile(rf"({EDITION_KEY_PATTERN})\.json(?:\.lkg)?")
 
 
 def stored_keys(folder: Path) -> list[str]:
     """Edition keys with a file (current or `.lkg`) in a per-edition folder, sorted."""
     if not folder.is_dir():
         return []
-    keys = {m.group(1) for p in folder.iterdir() if (m := _KEYED_NAME.match(p.name))}
+    keys = {m.group(1) for p in folder.iterdir() if (m := _KEYED_NAME.fullmatch(p.name))}
     return sorted(keys)
 
 

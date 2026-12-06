@@ -128,49 +128,66 @@ def test_ist_date_at_the_day_boundary(moment: datetime, expected: date) -> None:
 @pytest.mark.parametrize(
     ("moment", "key"),
     [
-        # Worker crons (docs/blocks/scheduler.md): 01:00 UTC = 06:30 IST, 12:00 UTC = 17:30 IST.
-        (utc(2026, 12, 4, 1, 0), "2026-12-04-morning"),
-        (utc(2026, 12, 4, 12, 0), "2026-12-04-evening"),
-        # Backup schedules 15 minutes later.
-        (utc(2026, 12, 4, 1, 15), "2026-12-04-morning"),
-        (utc(2026, 12, 4, 12, 15), "2026-12-04-evening"),
-        # Scheduler test boundaries: 00:30 UTC, 06:29 UTC, 18:30 UTC (= next IST day).
-        (utc(2026, 12, 4, 0, 30), "2026-12-04-morning"),
-        (utc(2026, 12, 4, 6, 29), "2026-12-04-morning"),
-        (utc(2026, 12, 4, 6, 30), "2026-12-04-evening"),
-        (utc(2026, 12, 4, 18, 30), "2026-12-05-morning"),
-        # 18:29 UTC = 23:59 IST: still that day's evening; 23:59 UTC is the next IST morning.
-        (utc(2026, 12, 4, 18, 29), "2026-12-04-evening"),
-        (utc(2026, 12, 4, 23, 59), "2026-12-05-morning"),
-        # Given in IST directly.
-        (datetime(2026, 12, 4, 11, 59, 59, tzinfo=IST), "2026-12-04-morning"),
-        (datetime(2026, 12, 4, 12, 0, tzinfo=IST), "2026-12-04-evening"),
+        (utc(2026, 12, 5, 18, 29, 59), "2026-12-05-daily"),
+        (utc(2026, 12, 5, 18, 30), "2026-12-06-weekly"),
+        (utc(2026, 12, 6, 18, 29, 59), "2026-12-06-weekly"),
+        (utc(2026, 12, 6, 18, 30), "2026-12-07-daily"),
     ],
 )
-def test_edition_key_at_uses_the_ist_date_and_hour(moment: datetime, key: str) -> None:
+def test_edition_key_at_the_ist_sunday_boundaries(moment: datetime, key: str) -> None:
+    assert edition_key_at(moment) == key
+
+
+@pytest.mark.parametrize(
+    ("day", "kind"), [(date(2026, 12, 6), "daily"), (date(2026, 12, 7), "weekly")]
+)
+def test_edition_key_rejects_the_wrong_kind_for_the_date(day: date, kind: EditionKind) -> None:
+    with pytest.raises(ValueError, match="scheduled kind"):
+        edition_key(day, kind)
+
+
+@pytest.mark.parametrize(
+    ("moment", "key"),
+    [
+        # Primary at 06:30 IST and backup 15 minutes later.
+        (utc(2026, 12, 4, 1, 0), "2026-12-04-daily"),
+        (utc(2026, 12, 4, 1, 15), "2026-12-04-daily"),
+        # The key stays the same throughout the IST day.
+        (utc(2026, 12, 4, 0, 30), "2026-12-04-daily"),
+        (utc(2026, 12, 4, 6, 29), "2026-12-04-daily"),
+        (utc(2026, 12, 4, 6, 30), "2026-12-04-daily"),
+        (utc(2026, 12, 4, 18, 29), "2026-12-04-daily"),
+        (utc(2026, 12, 4, 18, 30), "2026-12-05-daily"),
+        (utc(2026, 12, 4, 23, 59), "2026-12-05-daily"),
+        # Given in IST directly.
+        (datetime(2026, 12, 4, 11, 59, 59, tzinfo=IST), "2026-12-04-daily"),
+        (datetime(2026, 12, 6, 12, 0, tzinfo=IST), "2026-12-06-weekly"),
+    ],
+)
+def test_edition_key_at_uses_the_ist_date(moment: datetime, key: str) -> None:
     assert edition_key_at(moment) == key
 
 
 def test_edition_kind_at() -> None:
-    assert edition_kind_at(utc(2026, 12, 4, 6, 29, 59)) == "morning"
-    assert edition_kind_at(utc(2026, 12, 4, 6, 30)) == "evening"
+    assert edition_kind_at(utc(2026, 12, 5, 18, 29, 59)) == "daily"
+    assert edition_kind_at(utc(2026, 12, 5, 18, 30)) == "weekly"
 
 
 def test_edition_key_from_date_and_kind() -> None:
-    assert edition_key(date(2026, 12, 4), "morning") == "2026-12-04-morning"
-    assert edition_key(date(2027, 1, 1), "evening") == "2027-01-01-evening"
+    assert edition_key(date(2026, 12, 4), "daily") == "2026-12-04-daily"
+    assert edition_key(date(2026, 12, 6), "weekly") == "2026-12-06-weekly"
 
 
 def test_edition_key_refuses_a_datetime() -> None:
     with pytest.raises(TypeError, match="edition_key_at"):
-        edition_key(utc(2026, 12, 4, 20, 0), "morning")
+        edition_key(utc(2026, 12, 4, 20, 0), "daily")
 
 
 @pytest.mark.parametrize(
     ("key", "day", "kind"),
     [
-        ("2026-12-04-morning", date(2026, 12, 4), "morning"),
-        ("2028-02-29-evening", date(2028, 2, 29), "evening"),
+        ("2026-12-06-weekly", date(2026, 12, 6), "weekly"),
+        ("2028-02-29-daily", date(2028, 2, 29), "daily"),
     ],
 )
 def test_parse_edition_key(key: str, day: date, kind: EditionKind) -> None:
@@ -183,11 +200,15 @@ def test_parse_edition_key(key: str, day: date, kind: EditionKind) -> None:
     [
         ("2026-12-04-noon", "is not YYYY-MM-DD"),
         ("2026-12-04", "is not YYYY-MM-DD"),
-        ("2026-12-4-morning", "is not YYYY-MM-DD"),
-        ("2026-12-04-morning ", "is not YYYY-MM-DD"),
-        ("2026-12-04-Morning", "is not YYYY-MM-DD"),
-        ("2026-02-30-morning", "real date"),
-        ("2027-02-29-evening", "real date"),
+        ("2026-12-4-daily", "is not YYYY-MM-DD"),
+        ("2026-12-04-daily ", "is not YYYY-MM-DD"),
+        ("2026-12-04-Daily", "is not YYYY-MM-DD"),
+        ("2026-12-04-morning", "is not YYYY-MM-DD"),
+        ("2026-12-04-evening", "is not YYYY-MM-DD"),
+        ("2026-02-30-daily", "real date"),
+        ("2027-02-29-weekly", "real date"),
+        ("2026-12-06-daily", "scheduled kind"),
+        ("2026-12-07-weekly", "scheduled kind"),
     ],
 )
 def test_parse_edition_key_rejects_bad_keys(key: str, message: str) -> None:
@@ -198,11 +219,11 @@ def test_parse_edition_key_rejects_bad_keys(key: str, message: str) -> None:
 # ---- Edition windows (schedule.yaml) ----------------------------------------------------------
 
 
-def test_morning_window_from_schedule() -> None:
-    window = edition_window("2026-12-04-morning", load_config().schedule)
+def test_daily_window_from_schedule() -> None:
+    window = edition_window("2026-12-04-daily", load_config().schedule)
     assert window == EditionWindow(
-        key="2026-12-04-morning",
-        kind="morning",
+        key="2026-12-04-daily",
+        kind="daily",
         date=date(2026, 12, 4),
         start=utc(2026, 12, 4, 1, 0),  # 06:30 IST
         cutoff=utc(2026, 12, 4, 2, 15),  # 07:45 IST
@@ -212,16 +233,16 @@ def test_morning_window_from_schedule() -> None:
     assert window.cutoff.isoformat() == "2026-12-04T02:15:00+00:00"
 
 
-def test_evening_window_from_schedule() -> None:
-    window = edition_window("2026-12-04-evening", load_config().schedule)
-    assert window.start == utc(2026, 12, 4, 12, 0)  # 17:30 IST
-    assert window.cutoff == utc(2026, 12, 4, 13, 15)  # 18:45 IST
-    assert window.release_at.isoformat() == "2026-12-04T19:00:00+05:30"
+def test_weekly_window_uses_the_daily_slot() -> None:
+    window = edition_window("2026-12-06-weekly", load_config().schedule)
+    assert window.start == utc(2026, 12, 6, 1, 0)  # 06:30 IST
+    assert window.cutoff == utc(2026, 12, 6, 2, 15)  # 07:45 IST
+    assert window.release_at.isoformat() == "2026-12-06T08:00:00+05:30"
 
 
 def test_window_release_at_fits_the_archive_schema() -> None:
     # release_at must be IST on the key's date (TRD §4.7): the window gives exactly that.
-    window = edition_window("2026-12-31-morning", load_config().schedule)
+    window = edition_window("2026-12-31-daily", load_config().schedule)
     entry = ArchiveEntry(
         key=window.key,
         kind=window.kind,
@@ -234,7 +255,7 @@ def test_window_release_at_fits_the_archive_schema() -> None:
 
 def test_key_of_the_build_start_matches_its_window() -> None:
     schedule = load_config().schedule
-    for key in ("2026-12-04-morning", "2026-12-04-evening"):
+    for key in ("2026-12-04-daily", "2026-12-06-weekly"):
         window = edition_window(key, schedule)
         assert edition_key_at(window.start) == key
         assert edition_key_at(window.cutoff) == key

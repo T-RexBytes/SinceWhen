@@ -35,7 +35,7 @@ Stage by 7:45 AM and release at 8:00 AM IST, including Sunday. IST has no daylig
 - The build exits successfully at once if the key is already **staged** (`archive/index.json`) or a build for it is running (`concurrency` group `build-<key>`).
 
 ## Config
-`config/schedule.yaml` (times are documented there; the cron strings in the Worker and workflows must match it; a CI test compares them).
+`config/schedule.yaml` defines one `editions.daily` slot for every IST date. Sunday's weekly uses the same times. The cron strings in the Worker and workflows must match the slot.
 
 ## Failure handling
 | Failure | Result |

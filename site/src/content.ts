@@ -3,8 +3,8 @@ import type { EditionStats, SectionId } from "./types";
 // Fixed reader copy (CONTENT.md §1).
 export const copy = {
   name: "Since When",
-  morning: "MORNING EDITION",
-  evening: "EVENING EDITION",
+  daily: "DAILY EDITION",
+  weekly: "WEEKLY EDITION",
   past: "PAST EDITION",
   nextEditionToday: "Next edition today at ",
   nextEditionTomorrow: "Next edition tomorrow at ",

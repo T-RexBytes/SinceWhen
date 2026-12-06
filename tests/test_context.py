@@ -13,8 +13,8 @@ from pipeline.config import Config, load_config
 from pipeline.context import RunContext
 from pipeline.errors import DeadlineReached
 
-KEY = "2026-12-04-morning"
-START = datetime(2026, 12, 4, 1, 0, tzinfo=UTC)  # 06:30 IST: the morning build starts
+KEY = "2026-12-04-daily"
+START = datetime(2026, 12, 4, 1, 0, tzinfo=UTC)  # 06:30 IST: the daily build starts
 CUTOFF = datetime(2026, 12, 4, 2, 15, tzinfo=UTC)  # 07:45 IST
 FAKE_KEY = "fake-groq-key-0123456789"  # a stand-in value, not a real secret
 
@@ -61,7 +61,7 @@ def test_create_fills_every_trd_field(config: Config) -> None:
         environ={},
     )
     assert ctx.edition_key == KEY
-    assert ctx.kind == "morning"
+    assert ctx.kind == "daily"
     assert ctx.now() == START
     assert ctx.deadline == CUTOFF
     assert ctx.step_deadline == CUTOFF
@@ -80,10 +80,10 @@ def test_defaults(config: Config) -> None:
     assert (ctx.dry_run, ctx.no_ai) == (False, False)
 
 
-def test_evening_deadline_is_the_evening_cutoff(config: Config) -> None:
-    ctx, _, _ = make_ctx(config, key="2026-12-04-evening")
-    assert ctx.kind == "evening"
-    assert ctx.deadline == datetime(2026, 12, 4, 13, 15, tzinfo=UTC)  # 18:45 IST
+def test_weekly_deadline_is_the_daily_cutoff(config: Config) -> None:
+    ctx, _, _ = make_ctx(config, key="2026-12-06-weekly")
+    assert ctx.kind == "weekly"
+    assert ctx.deadline == datetime(2026, 12, 6, 2, 15, tzinfo=UTC)  # 07:45 IST
 
 
 def test_deadline_can_be_overridden_and_is_kept_in_utc(config: Config) -> None:
@@ -102,7 +102,7 @@ def test_bad_edition_key_is_rejected(config: Config) -> None:
 def test_kind_must_match_the_key(config: Config) -> None:
     ctx, _, _ = make_ctx(config)
     with pytest.raises(ValueError, match="does not match edition key"):
-        replace(ctx, kind="evening")
+        replace(ctx, kind="weekly")
 
 
 def test_naive_deadline_is_rejected(config: Config) -> None:

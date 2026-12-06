@@ -24,26 +24,26 @@ const index = {
   schema_version: 1,
   editions: [
     {
-      key: "2020-01-01-morning",
-      kind: "morning",
+      key: "2020-01-01-daily",
+      kind: "daily",
       release_at: "2020-01-01T08:00:00+05:30",
-      path: "editions/2020-01-01-morning.json",
+      path: "editions/2020-01-01-daily.json",
       printed: 9,
     },
     {
-      key: "2099-01-01-morning",
-      kind: "morning",
+      key: "2099-01-01-daily",
+      kind: "daily",
       release_at: "2099-01-01T08:00:00+05:30",
-      path: "editions/2099-01-01-morning.json",
+      path: "editions/2099-01-01-daily.json",
       printed: 2,
     },
   ],
 };
 const data: Record<string, unknown> = {
   "data/index.json": index,
-  "data/editions/2020-01-01-morning.json": {
+  "data/editions/2020-01-01-daily.json": {
     ...sample,
-    key: "2020-01-01-morning",
+    key: "2020-01-01-daily",
     date: "2020-01-01",
     release_at: "2020-01-01T08:00:00+05:30",
     stats: { ...sample.stats, printed: 9 },
@@ -63,9 +63,9 @@ const data: Record<string, unknown> = {
       ],
     },
   },
-  "data/editions/2099-01-01-morning.json": {
+  "data/editions/2099-01-01-daily.json": {
     ...sample,
-    key: "2099-01-01-morning",
+    key: "2099-01-01-daily",
     date: "2099-01-01",
     release_at: "2099-01-01T08:00:00+05:30",
   },
@@ -132,7 +132,7 @@ test("the built site loads its data and routes under /SinceWhen/", async ({ page
     "2020-01-01T08:00:00+05:30",
   );
   await page.goto(`${origin}${PREFIX}#/about`);
-  await expect(page.getByRole("main")).toHaveText("about | 2020-01-01-morning");
+  await expect(page.getByRole("main")).toHaveText("about | 2020-01-01-daily");
   await page.goto(`${origin}${PREFIX}#/no-such-page`);
   await expect(page.locator("header time").first()).toHaveAttribute(
     "datetime",
@@ -161,7 +161,7 @@ async function expectTechBelowStickyNav(page: Page): Promise<void> {
 
 test("jumps to Tech after mounting the front page from a story route", async ({ page }) => {
   await page.goto(`${origin}${PREFIX}#/story/example`);
-  await expect(page.getByRole("main")).toHaveText("story | 2020-01-01-morning");
+  await expect(page.getByRole("main")).toHaveText("story | 2020-01-01-daily");
   await page.goto(`${origin}${PREFIX}#tech`);
   await expectTechBelowStickyNav(page);
 });

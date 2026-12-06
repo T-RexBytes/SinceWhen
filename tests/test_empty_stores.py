@@ -80,7 +80,7 @@ def test_empty_store_is_lf_terminated_utf8(rel: str) -> None:
         ("archive/index.json", {"schema_version": "1"}),
         ("archive/index.json", {"extra": 1}),
         ("archive/index.json", {"editions": {}}),
-        ("archive/index.json", {"editions": [{"key": "2026-12-04-morning"}]}),
+        ("archive/index.json", {"editions": [{"key": "2026-12-04-daily"}]}),
         ("status.json", {"state": "down"}),
         ("status.json", {"message": 3}),
         ("status.json", {"updated_at": "2026-12-04T02:30:00"}),
@@ -111,10 +111,10 @@ def test_models_reject_missing_keys(rel: str) -> None:
 
 def test_models_accept_well_formed_entries() -> None:
     entry = {
-        "key": "2026-12-04-morning",
-        "kind": "morning",
+        "key": "2026-12-04-daily",
+        "kind": "daily",
         "release_at": "2026-12-04T08:00:00+05:30",
-        "path": "editions/2026-12-04-morning.json",
+        "path": "editions/2026-12-04-daily.json",
         "printed": 12,
     }
     _validate("archive/index.json", _load("archive/index.json") | {"editions": [entry]})
@@ -130,5 +130,5 @@ def test_models_accept_well_formed_entries() -> None:
         "last_429": None,
     }
     _validate("quota/ledger.json", _load("quota/ledger.json") | {"models": {"groq/llama": usage}})
-    status = {"state": "delayed", "edition_expected": "2026-12-04-morning", "message": "Late."}
+    status = {"state": "delayed", "edition_expected": "2026-12-04-daily", "message": "Late."}
     _validate("status.json", _load("status.json") | status)

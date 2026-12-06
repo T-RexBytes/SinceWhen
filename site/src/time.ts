@@ -22,11 +22,19 @@ const shortDate = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
 });
-// FR-SCH-01 uses the morning slot until T-M1-23 renames it to daily.
 const dailyRelease =
-  schedule.match(
-    /^ {2}(?:daily|morning):\r?\n(?: {4}.*\r?\n)*? {4}release: "(\d{2}:\d{2})"/m,
-  )?.[1] ?? "08:00";
+  schedule.match(/^ {2}daily:[^\r\n]*\r?\n(?: {4}.*\r?\n)*? {4}release: "(\d{2}:\d{2})"/m)?.[1] ??
+  "08:00";
+
+/** A calendar date followed by its scheduled kind (TRD §3.5). */
+export function isEditionKey(key: string): boolean {
+  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}-(?:daily|weekly)$/.test(key)) return false;
+  const day = key.slice(0, 10);
+  if (day.startsWith("0000")) return false;
+  const date = new Date(`${day}T00:00:00Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== day) return false;
+  return key.slice(11) === (date.getUTCDay() === 0 ? "weekly" : "daily");
+}
 
 const MONTHS = [
   "January",

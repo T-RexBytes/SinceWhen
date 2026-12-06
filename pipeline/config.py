@@ -156,14 +156,7 @@ class EditionTimes(StrictModel):
 
 
 class Editions(StrictModel):
-    morning: EditionTimes
-    evening: EditionTimes
-
-    @model_validator(mode="after")
-    def _no_overlap(self) -> Self:
-        if not self.morning.release < self.evening.start:
-            raise ValueError("the morning edition must be released before the evening build starts")
-        return self
+    daily: EditionTimes
 
 
 class StewardSlot(StrictModel):
@@ -187,20 +180,16 @@ class ScheduleConfig(StrictModel):
                 f"timezone must be {IST_ZONE_NAME!r} (TRD §3.2: edition times are IST), "
                 f"got {self.timezone!r}"
             )
-        for kind in ("morning", "evening"):
-            times: EditionTimes = getattr(self.editions, kind)
-            watchdog = _minutes(times.release) + self.watchdog_offset_min
-            if watchdog < _minutes(times.cutoff):
-                raise ValueError(
-                    f"watchdog_offset_min {self.watchdog_offset_min} puts the {kind} watchdog "
-                    "before the build cutoff; it must run between cutoff and release"
-                )
-            # FR-SCH-05: the Steward runs outside both build windows.
-            if times.start <= self.steward.time <= times.release:
-                raise ValueError(
-                    f"steward.time falls inside the {kind} build window "
-                    "(FR-SCH-05: the Steward runs outside both build windows)"
-                )
+        times = self.editions.daily
+        watchdog = _minutes(times.release) + self.watchdog_offset_min
+        if watchdog < _minutes(times.cutoff):
+            raise ValueError(
+                f"watchdog_offset_min {self.watchdog_offset_min} puts the watchdog "
+                "before the build cutoff; it must run between cutoff and release"
+            )
+        # FR-SCH-05: the Steward runs outside the daily build window.
+        if times.start <= self.steward.time <= times.release:
+            raise ValueError("steward.time falls inside the daily build window (FR-SCH-05)")
         return self
 
 
@@ -651,8 +640,7 @@ class BudgetConfig(StrictModel):
     edition_caps: EditionCaps
     job_estimates: JobEstimates
     ladder: Ladder
-    # The weekly Source Steward's `judge_source` use (TRD §6.4). It runs Sunday after the
-    # morning edition, on the same daily Gemini pool, so the capacity check leaves room for it.
+    # The Source Steward's weekly `judge_source` use (TRD §6.4), from Sunday's Gemini pool.
     steward_weekly: JobEstimate
     paragraph_token_budget: PositiveInt
     # Most facts A4 keeps from one `extract_facts` call (A4 truncates the output to this many,
@@ -1104,19 +1092,18 @@ class Config(StrictModel):
     @model_validator(mode="after")
     def _files_agree(self) -> Self:
         needed = self.budget.steps_min.total + self.budget.margin_min
-        for kind in ("morning", "evening"):
-            window = getattr(self.schedule.editions, kind).build_minutes
-            if needed > window:
-                raise ValueError(
-                    f"budget.yaml steps_min total ({self.budget.steps_min.total} min) plus "
-                    f"margin_min ({self.budget.margin_min} min) exceeds the {kind} build window "
-                    f"in schedule.yaml ({window} min)"
-                )
-            if self.budget.fallback_before_cutoff_min >= window:
-                raise ValueError(
-                    f"budget.yaml fallback_before_cutoff_min must be shorter than the {kind} "
-                    f"build window in schedule.yaml ({window} min)"
-                )
+        window = self.schedule.editions.daily.build_minutes
+        if needed > window:
+            raise ValueError(
+                f"budget.yaml steps_min total ({self.budget.steps_min.total} min) plus "
+                f"margin_min ({self.budget.margin_min} min) exceeds the daily build window "
+                f"in schedule.yaml ({window} min)"
+            )
+        if self.budget.fallback_before_cutoff_min >= window:
+            raise ValueError(
+                "budget.yaml fallback_before_cutoff_min must be shorter than the daily "
+                f"build window in schedule.yaml ({window} min)"
+            )
         if self.budget.ladder.short_brief_from_rank > self.sections.section_cap:
             raise ValueError(
                 "budget.yaml ladder.short_brief_from_rank must not exceed section_cap in "

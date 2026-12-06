@@ -37,7 +37,7 @@ SITE_MODELS: tuple[type[BaseModel], ...] = (ArchiveIndex, Edition, Status)
 # Literal types that get a named TypeScript alias, with its doc comment.
 NAMED_LITERALS: tuple[tuple[str, object, str], ...] = (
     ("SectionId", SectionId, "Section IDs; the fixed order is FR-SEC-01."),
-    ("EditionKind", EditionKind, "Morning (8:00 AM IST) or evening (7:00 PM IST) edition."),
+    ("EditionKind", EditionKind, "Daily or Sunday weekly edition, released at 8:00 AM IST."),
     ("StoryStatus", StoryStatus, "New story, or an update of an important earlier story."),
     ("Bar", Bar, "Printed in a section or Trending, or held in Forming (FR-BAR-01/02)."),
     ("FactLabel", FactLabel, "Fact labels (FR-BAR-04/05/06)."),
@@ -114,7 +114,8 @@ class _Renderer:
             if size is not None and get_origin(field.annotation) is list:
                 # A list of exactly n items (e.g. 3 bullets) becomes a tuple type.
                 ts = "[" + ", ".join([self.type_of(get_args(field.annotation)[0])] * size) + "]"
-            lines.append(_fit(f"  {name}: {ts};"))
+            optional = "" if field.is_required() else "?"
+            lines.append(_fit(f"  {name}{optional}: {ts};"))
         lines.append("}")
         return "\n".join(line for line in lines if line)
 

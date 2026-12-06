@@ -52,7 +52,10 @@ def _interface_fields(text: str, name: str) -> list[str]:
 
 @pytest.mark.parametrize("model", [ArchiveIndex, Edition, Status, Story])
 def test_interfaces_list_every_field_in_order(model: type[BaseModel]) -> None:
-    assert _interface_fields(render(), model.__name__) == list(model.model_fields)
+    expected = [
+        name if field.is_required() else f"{name}?" for name, field in model.model_fields.items()
+    ]
+    assert _interface_fields(render(), model.__name__) == expected
 
 
 def test_lines_fit_prettier_width() -> None:

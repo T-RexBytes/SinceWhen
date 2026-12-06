@@ -281,7 +281,7 @@ def test_sanitizer_raw_figure_exception_is_only_for_the_key_raw_and_strings() ->
 
 
 def test_sanitizer_keeps_token_counts_and_edition_keys() -> None:
-    data = {"input_tokens": 5, "output_tokens": 7, "key": "2026-12-04-morning", "text": "fact"}
+    data = {"input_tokens": 5, "output_tokens": 7, "key": "2026-12-04-daily", "text": "fact"}
     assert Sanitizer().clean(data) == data
 
 
@@ -898,7 +898,7 @@ def test_collect_stage_runs_setup_then_a1_a2_a3(tmp_path: Path) -> None:
         "no AI call made",
     ]
     data = report.data
-    assert data["edition_key"] == "2026-12-04-morning"
+    assert data["edition_key"] == "2026-12-04-daily"
     steward = data["steward"]
     assert isinstance(steward, dict)
     assert steward["failures_by_reason"] == {"http_403": 1}

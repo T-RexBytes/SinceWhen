@@ -14,9 +14,9 @@ describe("parseRoute (TRD §11.2)", () => {
     expect(parseRoute("#/")).toEqual({ name: "front" });
     expect(parseRoute("#/story/abc123def0")).toEqual({ name: "story", id: "abc123def0" });
     expect(parseRoute("#/editions")).toEqual({ name: "editions" });
-    expect(parseRoute("#/edition/2026-12-04-morning")).toEqual({
+    expect(parseRoute("#/edition/2026-12-04-daily")).toEqual({
       name: "edition",
-      key: "2026-12-04-morning",
+      key: "2026-12-04-daily",
     });
     expect(parseRoute("#/about")).toEqual({ name: "about" });
     expect(parseRoute("#/legal")).toEqual({ name: "legal" });
@@ -29,6 +29,10 @@ describe("parseRoute (TRD §11.2)", () => {
       "#/story/<x>",
       "#/about/x",
       "#/edition/",
+      "#/edition/2026-12-06-daily",
+      "#/edition/2026-12-07-weekly",
+      "#/edition/2026-12-04-morning",
+      "#/edition/2026-02-30-daily",
       "#foo",
     ]) {
       expect(parseRoute(h)).toEqual({ name: "front" });
@@ -39,7 +43,7 @@ describe("parseRoute (TRD §11.2)", () => {
       { name: "front" },
       { name: "story", id: "abc" },
       { name: "editions" },
-      { name: "edition", key: "k-1" },
+      { name: "edition", key: "2026-12-06-weekly" },
       { name: "about" },
       { name: "legal" },
     ];
@@ -47,7 +51,13 @@ describe("parseRoute (TRD §11.2)", () => {
   });
   it("gives each route a title", () => {
     expect(routeTitle({ name: "front" })).toBe("Since When");
-    for (const h of ["#/story/a", "#/editions", "#/edition/k", "#/about", "#/legal"]) {
+    for (const h of [
+      "#/story/a",
+      "#/editions",
+      "#/edition/2026-12-04-daily",
+      "#/about",
+      "#/legal",
+    ]) {
       expect(routeTitle(parseRoute(h))).toContain("Since When");
     }
   });

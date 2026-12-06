@@ -58,18 +58,14 @@ def test_config_files_cover_every_config_field() -> None:
 def test_schedule_matches_trd() -> None:
     schedule = load_config().schedule
     assert schedule.timezone == "Asia/Kolkata"
-    morning, evening = schedule.editions.morning, schedule.editions.evening
-    assert [str(t)[:5] for t in (morning.start, morning.cutoff, morning.release)] == [
+    assert set(schedule.editions.model_dump()) == {"daily"}
+    daily = schedule.editions.daily
+    assert [str(t)[:5] for t in (daily.start, daily.cutoff, daily.release)] == [
         "06:30",
         "07:45",
         "08:00",
     ]
-    assert [str(t)[:5] for t in (evening.start, evening.cutoff, evening.release)] == [
-        "17:30",
-        "18:45",
-        "19:00",
-    ]
-    assert morning.build_minutes == evening.build_minutes == 75
+    assert daily.build_minutes == 75
     assert (schedule.steward.day, str(schedule.steward.time)[:5]) == ("sun", "09:00")
     assert (schedule.watchdog_offset_min, schedule.retention_days) == (-10, 7)
 
@@ -362,19 +358,19 @@ INVALID_CASES = [
     ("schedule.yaml", set_(("colour",), "red"), ["colour", "Extra inputs are not permitted"]),
     (
         "schedule.yaml",
-        set_(("editions", "morning", "start"), 390),
-        ["editions.morning.start", "HH:MM"],
+        set_(("editions", "daily", "start"), 390),
+        ["editions.daily.start", "HH:MM"],
     ),
-    ("schedule.yaml", set_(("editions", "morning", "cutoff"), "7:45"), ["editions.morning.cutoff"]),
+    ("schedule.yaml", set_(("editions", "daily", "cutoff"), "7:45"), ["editions.daily.cutoff"]),
     (
         "schedule.yaml",
-        set_(("editions", "morning", "cutoff"), "08:30"),
-        ["editions.morning", "start < cutoff < release"],
+        set_(("editions", "daily", "cutoff"), "08:30"),
+        ["editions.daily", "start < cutoff < release"],
     ),
     (
         "schedule.yaml",
-        set_(("editions", "evening", "start"), "07:55"),
-        ["editions", "before the evening build"],
+        set_(("editions", "evening"), {"start": "17:30", "cutoff": "18:45", "release": "19:00"}),
+        ["editions.evening", "Extra inputs are not permitted"],
     ),
     ("schedule.yaml", set_(("timezone",), "Mars/Olympus"), ["timezone", "unknown time zone"]),
     ("schedule.yaml", set_(("timezone",), "UTC"), ["timezone must be 'Asia/Kolkata'", "TRD §3.2"]),
@@ -840,13 +836,13 @@ CROSS_FILE_CASES = [
     ),
     (
         "schedule.yaml",
-        set_(("editions", "evening", "cutoff"), "18:30"),
-        ["exceeds the evening build window", "(60 min)"],
+        set_(("editions", "daily", "cutoff"), "07:30"),
+        ["exceeds the daily build window", "(60 min)"],
     ),
     (
         "budget.yaml",
         set_(("fallback_before_cutoff_min",), 75),
-        ["fallback_before_cutoff_min must be shorter than the morning build window"],
+        ["fallback_before_cutoff_min must be shorter than the daily build window"],
     ),
     (
         "sections.yaml",

@@ -4,7 +4,7 @@ Agents are called as `run(ctx, inp)` (TRD §5.2) and take all they need from `ct
 global and there are no singletons. The orchestrator builds one context per run with
 `RunContext.create()` and a step-scoped copy per step with `ctx.for_step()`:
 
-    ctx = RunContext.create("2026-12-04-morning", config=config, stores=stores, ai=router)
+    ctx = RunContext.create("2026-12-04-daily", config=config, stores=stores, ai=router)
     step = ctx.for_step("a4_verifier")      # step_deadline from budget.yaml, log bound to a4
     step.check_deadline()                   # raises DeadlineReached once time is up
     step.log.info("step.start")

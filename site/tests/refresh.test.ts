@@ -22,7 +22,7 @@ function loadedWith(releaseAt: string | null): Loaded {
           : [
               {
                 key: "k",
-                kind: "morning",
+                kind: "daily",
                 release_at: releaseAt,
                 path: "editions/k.json",
                 printed: 1,

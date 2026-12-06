@@ -16,14 +16,11 @@
 #
 # `resets_at`: the clock time and IANA zone at which the provider's daily limits reset.
 #   Gemini resets at midnight America/Los_Angeles (13:30 IST; 12:30 IST in US summer time).
-#   That falls between the 08:00 and 19:00 editions, so the evening edition starts on a fresh
-#   pool, but the NEXT morning edition draws on that same pool, so every Gemini pool still
-#   serves two editions. Groq, Workers AI and OpenRouter reset at 00:00 UTC (05:30 IST), before
-#   the morning build, so both editions of a day share one pool.
+#   That falls after the 08:00 IST edition. Groq, Workers AI and OpenRouter reset at
+#   00:00 UTC (05:30 IST), before the daily build.
 # `timeout_s`: per-call timeout (TRD §6.4). `max_response_bytes`: a client refuses a longer reply.
 # `edition_share`: the fraction of each model's daily pool one edition may use (TRD §6.5).
-#   Every provider resets once a day, so every pool serves two consecutive editions and the
-#   share is at most 0.5 for all of them (checked when this file loads).
+#   The share is capped at 0.5 until T-M2-21 updates the two-allocation capacity model.
 
 providers:
   gemini:
@@ -158,9 +155,7 @@ chains:
   # reviewer: in smoke run 2 it passed a draft with two planted defects (`pass: true`, no
   # problems, 6 tokens), so it would be the only independent check for a Groq writer.
   review_story: [groq/gpt-oss-120b, groq/qwen, gemini/flash-lite-2, openrouter/main]
-  # Steward, weekly, Sunday 09:00 IST: after the morning edition and before the Gemini reset,
-  # so its calls come out of the pool that Saturday's evening and Sunday's morning editions
-  # share. It uses the pools the editions barely touch, and budget.yaml `steward_weekly` is
-  # checked against what they leave (tests/test_capacity.py).
+  # Steward, weekly, Sunday 09:00 IST: after the weekly edition and before the Gemini reset.
+  # Its use (budget.yaml `steward_weekly`) is checked against the remaining capacity.
   # gemma is not the first slot: it was unreliable as judge_source slot 1 in smoke run 2.
   judge_source: [gemini/flash-lite-2, gemini/flash-lite, gemini/gemma]

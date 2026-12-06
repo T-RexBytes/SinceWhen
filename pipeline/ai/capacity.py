@@ -211,8 +211,7 @@ def steward_result(
 ) -> JobResult:
     """Place the weekly `judge_source` use on what two full editions leave of each daily pool.
 
-    The Steward runs after the morning edition, so its pool also served the previous evening
-    edition: the day's whole pool, less twice one edition's placed use.
+    The two-allocation capacity model reserves twice one edition's placed use until T-M2-21.
     """
     used_calls: dict[str, int] = {}
     used_tokens: dict[str, float] = {}

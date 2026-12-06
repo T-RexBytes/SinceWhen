@@ -14,24 +14,24 @@ const index: ArchiveIndex = {
   schema_version: 1,
   editions: [
     {
-      key: "2026-12-04-evening",
-      kind: "evening",
-      release_at: "2026-12-04T19:00:00+05:30",
-      path: "editions/2026-12-04-evening.json",
+      key: "2026-12-06-weekly",
+      kind: "weekly",
+      release_at: "2026-12-06T08:00:00+05:30",
+      path: "editions/2026-12-06-weekly.json",
       printed: 3,
     },
     {
-      key: "2026-12-04-morning",
-      kind: "morning",
+      key: "2026-12-04-daily",
+      kind: "daily",
       release_at: "2026-12-04T08:00:00+05:30",
-      path: "editions/2026-12-04-morning.json",
+      path: "editions/2026-12-04-daily.json",
       printed: 5,
     },
     {
-      key: "2026-12-03-evening",
-      kind: "evening",
-      release_at: "2026-12-03T19:00:00+05:30",
-      path: "editions/2026-12-03-evening.json",
+      key: "2026-12-03-daily",
+      kind: "daily",
+      release_at: "2026-12-03T08:00:00+05:30",
+      path: "editions/2026-12-03-daily.json",
       printed: 4,
     },
   ],
@@ -39,23 +39,23 @@ const index: ArchiveIndex = {
 
 describe("time gating (FR-SCH-01, TRD §11.3)", () => {
   it("shows the previous edition one second before release_at", () => {
-    expect(newestReleased(index, T0 - 1000)?.key).toBe("2026-12-03-evening");
+    expect(newestReleased(index, T0 - 1000)?.key).toBe("2026-12-03-daily");
   });
   it("shows the new edition at the exact release second", () => {
-    expect(newestReleased(index, T0)?.key).toBe("2026-12-04-morning");
+    expect(newestReleased(index, T0)?.key).toBe("2026-12-04-daily");
   });
   it("never shows a staged future edition", () => {
     expect(releasedEditions(index, T0).map((e) => e.key)).toEqual([
-      "2026-12-04-morning",
-      "2026-12-03-evening",
+      "2026-12-04-daily",
+      "2026-12-03-daily",
     ]);
   });
   it("returns null when nothing is released", () => {
     expect(newestReleased(index, T0 - 10 * 86_400_000)).toBeNull();
   });
   it("finds the next release for the swap timer", () => {
-    expect(nextReleaseMs(index, T0)).toBe(Date.UTC(2026, 11, 4, 13, 30, 0));
-    expect(nextReleaseMs(index, Date.UTC(2026, 11, 5))).toBeNull();
+    expect(nextReleaseMs(index, T0)).toBe(Date.UTC(2026, 11, 6, 2, 30, 0));
+    expect(nextReleaseMs(index, Date.UTC(2026, 11, 6, 2, 30))).toBeNull();
   });
 });
 
@@ -70,8 +70,8 @@ function fakeFetch(
 ): Fetcher {
   const bodies: Record<string, unknown> = {
     "data/index.json": index,
-    "data/editions/2026-12-04-morning.json": { key: "2026-12-04-morning" },
-    "data/editions/2026-12-03-evening.json": { key: "2026-12-03-evening" },
+    "data/editions/2026-12-04-daily.json": { key: "2026-12-04-daily" },
+    "data/editions/2026-12-03-daily.json": { key: "2026-12-03-daily" },
     "data/status.json": {
       schema_version: 1,
       state: "live",
@@ -101,18 +101,18 @@ describe("loadAll", () => {
     const server = new Date(T0 - 1000).toUTCString();
     const loaded = await loadAll(fakeFetch(server, calls), () => T0 + 86_400_000);
     expect(loaded.clock.fromServer).toBe(true);
-    expect(loaded.entry?.key).toBe("2026-12-03-evening");
+    expect(loaded.entry?.key).toBe("2026-12-03-daily");
     expect(calls.urls).toEqual([
       "HEAD data/index.json",
       "GET data/index.json",
-      "GET data/editions/2026-12-03-evening.json",
+      "GET data/editions/2026-12-03-daily.json",
       "GET data/status.json",
     ]);
   });
   it("falls back to the device clock when the Date header is missing", async () => {
     const loaded = await loadAll(fakeFetch(null, { urls: [] }), () => T0);
     expect(loaded.clock.fromServer).toBe(false);
-    expect(loaded.entry?.key).toBe("2026-12-04-morning");
+    expect(loaded.entry?.key).toBe("2026-12-04-daily");
   });
   it("falls back to the device clock when the HEAD request fails", async () => {
     const failing: Fetcher = (input, init) =>
@@ -129,15 +129,31 @@ describe("loadAll", () => {
       () => T0,
     );
     expect(loaded.status).toBeNull();
-    expect(loaded.edition?.key).toBe("2026-12-04-morning");
+    expect(loaded.edition?.key).toBe("2026-12-04-daily");
   });
   it("rejects an index that is not an archive index", async () => {
     const bad = { "data/index.json": new Response(JSON.stringify({ editions: [1] })) };
     await expect(loadAll(fakeFetch(null, { urls: [] }, bad), () => T0)).rejects.toThrow();
   });
+  it("rejects a Sunday edition keyed as daily", async () => {
+    const wrongKindIndex = {
+      editions: [
+        {
+          key: "2026-12-06-daily",
+          kind: "daily",
+          path: "editions/2026-12-06-daily.json",
+          release_at: "2026-12-06T08:00:00+05:30",
+          printed: 1,
+        },
+      ],
+      schema_version: 1,
+    };
+    const bad = { "data/index.json": new Response(JSON.stringify(wrongKindIndex)) };
+    await expect(loadAll(fakeFetch(null, { urls: [] }, bad), () => T0)).rejects.toThrow();
+  });
   it("rejects an edition whose key doesn't match the index entry", async () => {
     const bad = {
-      "data/editions/2026-12-04-morning.json": new Response(JSON.stringify({ key: "other" })),
+      "data/editions/2026-12-04-daily.json": new Response(JSON.stringify({ key: "other" })),
     };
     await expect(loadAll(fakeFetch(null, { urls: [] }, bad), () => T0)).rejects.toThrow();
   });

@@ -9,21 +9,19 @@ Rules (AGENTS.md §7):
   stored timestamp uses (TRD §3.2, §4).
 - **Show IST.** IST (`Asia/Kolkata`, `+05:30`) appears only in `release_at` and display text:
   use `to_ist()` for those.
-- **Edition keys use the IST date** (TRD §3.5): `YYYY-MM-DD-morning|evening`. A moment's kind
-  is `morning` before 12:00 IST and `evening` from 12:00 IST (docs/blocks/scheduler.md), so
-  18:30 UTC is already the next IST day's morning edition.
+- **Edition keys use the IST date** (TRD §3.5): `YYYY-MM-DD-daily` Monday through Saturday
+  and `YYYY-MM-DD-weekly` on Sunday. At 18:30 UTC the next IST day starts.
 
 Everything except `SystemClock.now()` is pure: no I/O and no hidden clock.
 """
 
-import re
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 from typing import Final, Protocol
 from zoneinfo import ZoneInfo
 
 from pipeline.config import IST_ZONE_NAME, ScheduleConfig
-from pipeline.schemas.common import EditionKind
+from pipeline.schemas.common import EditionKind, edition_kind_on, parse_edition_key
 
 __all__ = [
     "IST",
@@ -43,11 +41,6 @@ __all__ = [
 ]
 
 IST: Final = ZoneInfo(IST_ZONE_NAME)
-
-# A moment at or after this IST hour belongs to the evening edition (scheduler.md step 3).
-_EVENING_FROM_IST_HOUR: Final = 12
-_KEY: Final = re.compile(r"(\d{4}-\d{2}-\d{2})-(morning|evening)")
-
 
 # ---- Clocks ---------------------------------------------------------------------------------
 
@@ -114,34 +107,24 @@ def ist_date(value: datetime) -> date:
 # ---- Edition keys (TRD §3.5) ------------------------------------------------------------------
 
 
-def edition_key(day: date, kind: EditionKind) -> str:
-    """`YYYY-MM-DD-<kind>` for an IST date."""
+def edition_key(day: date, kind: EditionKind | None = None) -> str:
+    """The key for an IST date. If a kind is supplied it must match the schedule."""
     if isinstance(day, datetime):
         raise TypeError("edition_key takes an IST date; use edition_key_at() for a moment")
-    return f"{day.isoformat()}-{kind}"
+    scheduled_kind = edition_kind_on(day)
+    if kind is not None and kind != scheduled_kind:
+        raise ValueError(f"kind {kind!r} does not match the scheduled kind {scheduled_kind!r}")
+    return f"{day.isoformat()}-{scheduled_kind}"
 
 
 def edition_kind_at(moment: datetime) -> EditionKind:
-    """`morning` before 12:00 IST, `evening` from 12:00 IST."""
-    return "morning" if to_ist(moment).hour < _EVENING_FROM_IST_HOUR else "evening"
+    """The scheduled edition kind on the moment's IST date."""
+    return edition_kind_on(ist_date(moment))
 
 
 def edition_key_at(moment: datetime) -> str:
     """The key of the edition a build started at `moment` is for (IST date and kind)."""
-    return edition_key(ist_date(moment), edition_kind_at(moment))
-
-
-def parse_edition_key(key: str) -> tuple[date, EditionKind]:
-    """Split a key into its IST date and kind; `ValueError` if it is not a valid key."""
-    match = _KEY.fullmatch(key)
-    if match is None:
-        raise ValueError(f"edition key {key!r} is not YYYY-MM-DD-morning or YYYY-MM-DD-evening")
-    try:
-        day = date.fromisoformat(match.group(1))
-    except ValueError:
-        raise ValueError(f"edition key {key!r} does not start with a real date") from None
-    kind: EditionKind = "morning" if match.group(2) == "morning" else "evening"
-    return day, kind
+    return edition_key(ist_date(moment))
 
 
 # ---- Edition times (schedule.yaml) ------------------------------------------------------------
@@ -171,7 +154,7 @@ def _ist_moment(day: date, at: time) -> datetime:
 def edition_window(key: str, schedule: ScheduleConfig) -> EditionWindow:
     """The start, cutoff and release of edition `key`; `schedule.yaml` times are IST."""
     day, kind = parse_edition_key(key)
-    times = schedule.editions.morning if kind == "morning" else schedule.editions.evening
+    times = schedule.editions.daily
     return EditionWindow(
         key=key,
         kind=kind,

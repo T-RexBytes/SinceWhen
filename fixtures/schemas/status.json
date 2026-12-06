@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "state": "delayed",
-  "edition_expected": "2026-12-04-morning",
+  "edition_expected": "2026-12-04-daily",
   "message": "The morning edition is delayed.",
   "updated_at": "2026-12-04T02:28:00+00:00"
 }

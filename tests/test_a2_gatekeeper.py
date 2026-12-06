@@ -49,7 +49,7 @@ REGISTRY = REGISTRY.model_copy(
 )
 EVIDENCE_OWNERS = frozenset(s.owner_group for s in REGISTRY.sources if s.role == "evidence")
 CREDITS = compile_wire_credits(CONFIG.grouping.wire_credits)
-KEY = "2026-12-04-morning"
+KEY = "2026-12-04-daily"
 NOW = datetime(2026, 12, 4, 1, 0, tzinfo=UTC)
 T0 = datetime(2026, 12, 3, 20, 0, tzinfo=UTC)
 # The source each fixture role is read from.
