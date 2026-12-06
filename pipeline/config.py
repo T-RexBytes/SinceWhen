@@ -700,6 +700,34 @@ class WireCreditConfig(StrictModel):
     owner_group: Slug
 
 
+class AgencyConfig(StrictModel):
+    """A news agency whose copies must count once: the owner group they merge into, and the
+    names it is credited under in an article page."""
+
+    owner_group: Slug
+    names: Annotated[list[Text], Field(min_length=1)]
+
+
+class AgencyCopiesConfig(StrictModel):
+    """A4: detecting agency copies in downloaded article pages (TRD §7.2; rules/copies.py)."""
+
+    agencies: Annotated[list[AgencyConfig], Field(min_length=1)]
+    head_chars: PositiveInt
+    tail_chars: PositiveInt
+    max_credit_line_chars: PositiveInt
+    shingle_words: Annotated[int, Field(ge=3)]
+    min_words: PositiveInt
+    same_text_containment: Annotated[float, Field(gt=0, le=1)]
+
+    @model_validator(mode="after")
+    def _unique(self) -> Self:
+        _require_unique((a.owner_group for a in self.agencies), "agencies owner_group")
+        _require_unique((n for a in self.agencies for n in a.names), "agencies names")
+        if self.min_words < self.shingle_words:
+            raise ValueError("min_words must be at least shingle_words")
+        return self
+
+
 class GroupingConfig(StrictModel):
     same_story: Similarity
     uncertain_min: Similarity
@@ -708,6 +736,7 @@ class GroupingConfig(StrictModel):
     max_span_hours: PositiveInt
     republished_similarity: Similarity
     wire_credits: Annotated[list[WireCreditConfig], Field(min_length=1)]
+    agency_copies: AgencyCopiesConfig
     memory_match: MemoryMatch
 
     @model_validator(mode="after")
@@ -1137,6 +1166,14 @@ class Config(StrictModel):
                 raise ValueError(
                     f"grouping.yaml wire_credits: owner_group {credit.owner_group!r} "
                     f"({credit.text!r}) has only discovery sources in seed_sources.yaml"
+                )
+        # A credited wire is also an agency whose page copies count once (TRD §7.2).
+        agencies = {agency.owner_group for agency in self.grouping.agency_copies.agencies}
+        for credit in self.grouping.wire_credits:
+            if credit.owner_group not in agencies:
+                raise ValueError(
+                    f"grouping.yaml wire_credits: owner_group {credit.owner_group!r} "
+                    f"({credit.text!r}) is not in agency_copies.agencies"
                 )
         return self
 

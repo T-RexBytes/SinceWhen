@@ -21,7 +21,7 @@ Decide which candidates are printed and which go to Forming, and label every fac
 
 **The `extract_facts` seam (T-M2-07).** `FactExtractor.extract(request: ExtractionRequest) -> Sequence[ProposedFact]`. The request holds the candidate ID, the event hint, `max_facts` and one source per counted evidence owner group (item ID, outlet, time, headline, excerpt, origin, text). With no extractor, with `ctx.no_ai`, or when the extractor raises `ProviderError` or `QuotaExhausted`, the story gets no facts and still prints. A4 truncates the result to `max_facts_per_story`, matches every quote to the text of the source it names, and labels with rules; nothing the extractor returns reaches the bar. `proposer` takes non-AI stub proposals (tests): it runs even with `ctx.no_ai`, through the same truncation, match-back and labels.
 
-**Until T-M2-15:** only Print stories are enriched (article text, then facts); Forming stories carry the bar only. Paragraph ranking, de-duplication, unchanged-repeat reuse and the score-bound selection are not built, and `verify.select` is not logged yet.
+**Until T-M2-15:** only Print stories are enriched (article text, then facts); Forming stories carry the bar only. A story is first read for agency copies (Part 1), and one that drops to Forming there is not enriched. Paragraph ranking, de-duplication, unchanged-repeat reuse and the score-bound selection are not built, and `verify.select` is not logged yet.
 
 **Deadline.** The bar is decided for every candidate first, rules only, and is never gated by the deadline, so no Forming or Print story is lost to it. A4 checks the deadline before each story, before each page fetch and before carrying enrichment. A Print story whose enrichment runs past the deadline carries no texts or facts (`extracted = false`). `verify.deadline` logs the counts.
 
@@ -40,6 +40,7 @@ For each candidate:
 2. `places_found` = distinct owner groups across discovery + evidence items.
 3. `independent_count` = distinct owner groups across **evidence** items.
    Both counts are taken after a merge-only step (TRD §7.2): counted groups of two items with identical normalised headlines are joined, and an item's group is joined with the wire it explicitly credits. The unions are built from all the story's items (discovery and evidence) and serve both counts, so the counts can only be lower than the plain distinct-group counts, never below 1 when those are at least 1. The same counts decide fact labels.
+   **Agency copies in article pages (merge-only, rules only).** A story that passes this count is read again with what its downloaded pages say (`rules/copies.py`, config `agency_copies` in `grouping.yaml`). Two signals add unions to the same merge step: (1) an item whose page credits an agency for the whole report, in a dateline (`PARIS (AFP) -`), a byline line (`By Reuters Staff`) or a closing credit line (`(FRANCE 24 with AFP)`, `- PTI`), is joined with that agency's owner group; a passing attribution ("told Reuters", "Reuters reported", "according to AFP", "Photo: Reuters", "The Associated Press contributed to this report") is never a credit, because a name must open a dateline or be the whole of a short line in the first 1,500 or last 400 characters; (2) two items whose pages have substantially the same text are joined: both pages at least 100 words, and at least half of the shorter page's 8-word sequences also occur in the other (case, punctuation and spacing ignored). Independent reports of one event shared at most 15% in the 2026-12-06 sample; reprints with a new headline share most of it. Agency names, zones and thresholds are in `grouping.yaml` `agency_copies`; every `wire_credits` owner group must be listed there. An item crediting several agencies joins only the one most named in the story, so two agencies never merge through an outlet that cites both. The pages are the ones fetched for the story's evidence picks (one per counted owner group), read once: nothing extra is downloaded, and plain Forming stories are not fetched. A source that is paywalled, blocked by robots.txt or could not be downloaded gives only its excerpt, which is never compared, and counting stays as before; the same holds for stories left unread when the deadline passes. **The evidence can only merge owner groups, so a count can only fall: a Forming story never becomes Print and a Claim never becomes Confirmed** (property tests in `tests/test_rules_copies.py` and `tests/test_a4_verifier.py`). `VerifiedCandidate.copies` carries the evidence (item IDs and agency owner groups, never text) so fact labels (`LabelRules.copies`) and A8's headline-number check count independence the same way.
 4. `verified` = `independent_count ≥ 1`.
 5. **Print** if `places_found ≥ 2` **and** `verified`; else **Forming**.
 
@@ -65,10 +66,10 @@ The bar (Part 1) is decided for every candidate. AI work is done only for storie
 7. Discovery items are never used as fact sources.
 
 ## Config
-`fetch.yaml` (article fetching); in `budget.yaml`: `paragraph_token_budget`, `max_facts_per_story`, `near_duplicate_paragraphs`.
+`fetch.yaml` (article fetching); `grouping.yaml` `agency_copies` (agency names with owner groups, credit zones, same-text threshold); in `budget.yaml`: `paragraph_token_budget`, `max_facts_per_story`, `near_duplicate_paragraphs`.
 
 ## Logging
-`verify.story {candidate_id, places_found, independent_count, bar}`, `verify.select {extracted, skipped_repeat, skipped_cannot_place}`, `verify.facts {extracted, matched, discarded, labels, paragraphs_deduped}`, `verify.fetch {allowed, blocked_robots, paywalled, failed}`.
+`verify.story {candidate_id, places_found, independent_count, bar}`, `verify.select {extracted, skipped_repeat, skipped_cannot_place}`, `verify.facts {extracted, matched, discarded, labels, paragraphs_deduped}`, `verify.fetch {allowed, blocked_robots, paywalled, failed}`, `verify.copies {checked, with_evidence, lowered, forming}` (stories read for copies, those with a credit or same-text finding, those whose count fell, those that dropped from Print to Forming).
 
 ## Required fixtures (one test each)
 | Fixture | Expected |
@@ -79,6 +80,11 @@ The bar (Part 1) is decided for every candidate. AI work is done only for storie
 | Wire story + 3 republished copies, nothing else | Counts as 1 place → Forming |
 | Two outlets, one headline, different excerpts | Counts as 1 place → Forming |
 | Wire original + its credited copy, with the wire's first item an unrelated reprint of another agency | Counts as 1 place → Forming |
+| Two outlets, different headlines, each page credits one agency in its dateline, byline or closing line | Counts as 1 place → Forming |
+| Two outlets, different headlines and credits, substantially the same page text | Counts as 1 place → Forming |
+| Pages that say "told Reuters" or "Reuters reported" inside their own text | No merge: Print |
+| A page that could not be downloaded, is paywalled or blocked by robots.txt | Counted as before |
+| Fact stated only by two copies of one agency report | Claim, never Confirmed |
 | 1 discovery + 1 evidence (different owners) | Print |
 | Day 1 Forming, day 3 independent corroboration | Passes the same bar on day 3; first print is New |
 | Carry-over copy, same current owner or missing source | No extra independent place |

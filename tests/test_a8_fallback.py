@@ -18,6 +18,7 @@ from pipeline.agents.a8_auditor import FallbackResult, FallbackRules, PlainText,
 from pipeline.config import Config, load_config
 from pipeline.rules.entities import normalise_name
 from pipeline.rules.headlines import check_headline, unconfirmed_numbers, unsupported_terms
+from pipeline.rules.independence import CopyEvidence
 from pipeline.rules.text_limits import (
     check_brief,
     check_bullets,
@@ -120,6 +121,7 @@ def candidate(
     *,
     hint: str = "Nepal raises flood death toll",
     texts: dict[str, SourceText] | None = None,
+    copies: CopyEvidence | None = None,
 ) -> VerifiedCandidate:
     evidence = {i.owner_group for i in items if i.role == "evidence"}
     return VerifiedCandidate(
@@ -132,6 +134,7 @@ def candidate(
         bar="print" if len(evidence) >= 2 else "forming",
         facts=tuple(facts),
         texts=texts or {},
+        copies=copies or CopyEvidence(),
     )
 
 
@@ -979,6 +982,21 @@ def test_outlets_under_one_identical_headline_are_one_place() -> None:
     one = numbered("k1", "reuters", headline, "Search on.", 5)
     two = numbered("k2", "aljazeera", headline, "Search on.")
     assert run((one, two), (), hint=TOPIC).dropped
+
+
+def test_two_copies_of_one_agency_page_are_one_place_for_a_headline_number() -> None:
+    """A4's page evidence (rules/copies.py) counts here exactly as it counts for a fact."""
+    one = numbered(
+        "k1", "reuters", "Nepal flood death toll climbs to 312 as rescuers search", "Search on.", 5
+    )
+    two = numbered(
+        "k2", "aljazeera", "Nepal flood death toll reaches 312 after landslides", "Search on."
+    )
+    assert not run((one, two), (), hint=TOPIC).dropped
+    copies = CopyEvidence(same_text=((one.id, two.id),))
+    result = run((one, two), (), hint=TOPIC, copies=copies)
+    assert result.dropped
+    assert any("[5]" in why for why in result.reasons)
 
 
 def test_a_year_tied_to_another_event_is_no_support() -> None:

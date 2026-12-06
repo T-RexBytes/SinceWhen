@@ -62,9 +62,11 @@ from pipeline.context import RunContext
 from pipeline.errors import DeadlineReached, ProviderError, QuotaExhausted, SourceFetchError
 from pipeline.fetch import RobotsDisallowedError, SafeFetcher
 from pipeline.rules.bar import BarDecision, assess_bar
+from pipeline.rules.copies import AgencyRules, find_copies
 from pipeline.rules.entities import EntityMatcher
 from pipeline.rules.facts import FactCandidate, LabelRules, Statement, label_fact
 from pipeline.rules.independence import (
+    CopyEvidence,
     WireCredit,
     compile_wire_credits,
     evidence_groups,
@@ -201,6 +203,7 @@ class VerifiedCandidate:
     facts: tuple[Fact, ...] = ()
     texts: Mapping[str, SourceText] = field(default_factory=dict, repr=False)
     extracted: bool = False
+    copies: CopyEvidence = field(default_factory=CopyEvidence)
 
     def __post_init__(self) -> None:
         # The same invariant the Story schema checks (FR-BAR-01): a Print story is verified and
@@ -286,6 +289,7 @@ class _Env:
     """Everything the rules need, built once per run from the config and the registry."""
 
     credits: tuple[WireCredit, ...]
+    agency: AgencyRules
     evidence_owners: frozenset[str]
     sources: Mapping[str, Source]
     known: Mapping[str, Item]
@@ -345,6 +349,7 @@ def _build_env(ctx: RunContext, items: Iterable[Item], registry: Registry) -> _E
     )
     return _Env(
         credits=credits,
+        agency=AgencyRules.from_config(ctx.config.grouping.agency_copies, merged_groups),
         evidence_owners=evidence_owners,
         sources=registered,
         known=known,
@@ -359,6 +364,7 @@ class _Decided:
     candidate: Candidate
     items: tuple[Item, ...]
     decision: BarDecision
+    copies: CopyEvidence = field(default_factory=CopyEvidence)
 
 
 def _decide(candidate: Candidate, env: _Env) -> _Decided:
@@ -394,6 +400,7 @@ def _carry(
         facts=facts,
         texts=texts or {},
         extracted=extracted,
+        copies=decided.copies,
     )
 
 
@@ -411,6 +418,11 @@ class _Tally:
     extracted: int = 0
     matched: int = 0
     labels: Counter[str] = field(default_factory=Counter)
+    # verify.copies: stories whose pages were read for copies.
+    checked: int = 0
+    with_evidence: int = 0
+    lowered: int = 0
+    now_forming: int = 0
 
 
 def _evidence_picks(items: Sequence[Item], env: _Env) -> list[Item]:
@@ -480,9 +492,16 @@ def _clean(proposal: ProposedFact) -> tuple[str, tuple[str, ...], str | None, st
 
 
 def _match_and_label(
-    proposals: Sequence[ProposedFact], texts: Mapping[str, SourceText], env: _Env
+    proposals: Sequence[ProposedFact],
+    texts: Mapping[str, SourceText],
+    env: _Env,
+    copies: CopyEvidence,
 ) -> list[Fact]:
-    """FR-BAR-07 and the labels for the proposals already cut to `max_facts_per_story`."""
+    """FR-BAR-07 and the labels for the proposals already cut to `max_facts_per_story`.
+
+    A fact is counted with the same copy evidence as the bar (TRD §7.2), so two copies of one
+    agency report never confirm a fact."""
+    labels = replace(env.labels, copies=copies)
     facts: list[Fact] = []
     for index, proposal in enumerate(proposals, start=1):
         text, entities, number, attributed_to = _clean(proposal)
@@ -502,7 +521,7 @@ def _match_and_label(
             f"f{index}", text, entities, number, attributed_to, tuple(statements)
         )
         try:
-            fact = label_fact(candidate, env.labels, name_stop_words=env.stop_words)
+            fact = label_fact(candidate, labels, name_stop_words=env.stop_words)
         except pydantic.ValidationError:
             continue  # a proposal the Fact schema cannot hold is not a fact
         if fact is not None:
@@ -532,18 +551,53 @@ def _request(
     )
 
 
+def _read_pages(
+    ctx: RunContext, decided: _Decided, env: _Env, fetcher: SafeFetcher, tally: _Tally
+) -> tuple[list[Item], dict[str, SourceText], _Decided]:
+    """The article text of every evidence pick of a Print story, and the bar counted again with
+    what the pages say about agency copies (TRD §7.2, rules/copies.py).
+
+    The pages are the ones the story needs anyway, so nothing is fetched twice. Only article
+    pages are read for copies: a source that is paywalled, blocked by robots.txt or could not be
+    downloaded gives its excerpt, which says nothing here, and counting stays as it was. The
+    evidence only merges owner groups, so the new bar can be lower than the old one and never
+    higher. All or nothing: a deadline raised while fetching leaves the story as decided."""
+    picks = _evidence_picks(decided.items, env)
+    texts = {item.id: _source_text(ctx, item, env, fetcher, tally) for item in picks}
+    tally.checked += 1
+    copies = find_copies({i: t.text for i, t in texts.items() if t.origin == "article"}, env.agency)
+    if copies.empty:
+        return picks, texts, decided
+    tally.with_evidence += 1
+    counted = assess_bar(
+        decided.items,
+        wire_credits=env.credits,
+        evidence_owners=env.evidence_owners,
+        lookup=env.known,
+        copies=copies,
+    )
+    before = decided.decision
+    if (counted.places_found, counted.independent_count) != (
+        before.places_found,
+        before.independent_count,
+    ):
+        tally.lowered += 1
+    if counted.bar != before.bar:
+        tally.now_forming += 1
+    return picks, texts, replace(decided, decision=counted, copies=copies)
+
+
 def _enrich(
     ctx: RunContext,
     decided: _Decided,
     env: _Env,
-    fetcher: SafeFetcher,
+    picks: Sequence[Item],
+    texts: Mapping[str, SourceText],
     extractor: FactExtractor | None,
     tally: _Tally,
 ) -> VerifiedCandidate:
-    """Texts, then facts, for one Print story. All or nothing: a deadline raised anywhere in
-    here leaves the story as the bar decided it, with no texts and no facts."""
-    picks = _evidence_picks(decided.items, env)
-    texts = {item.id: _source_text(ctx, item, env, fetcher, tally) for item in picks}
+    """Facts for one Print story whose pages `_read_pages` fetched. All or nothing: a deadline
+    raised anywhere in here leaves the story as the bar decided it, with no texts and no facts."""
     facts: list[Fact] = []
     extracted = False
     if extractor is not None:
@@ -562,7 +616,7 @@ def _enrich(
             extracted = True
             tally.extracted += len(proposals)
             # Cut before match-back, most important first (a4-verifier.md Part 2 step 3).
-            facts = _match_and_label(proposals[: env.max_facts], texts, env)
+            facts = _match_and_label(proposals[: env.max_facts], texts, env, decided.copies)
     ctx.check_deadline()
     tally.matched += len(facts)
     tally.labels.update(fact.label for fact in facts)
@@ -632,7 +686,11 @@ def run(
             for position, n in enumerate(selected):
                 try:
                     ctx.check_deadline()
-                    result[n] = _enrich(ctx, decided[n], env, used, active, tally)
+                    picks, texts, refined = _read_pages(ctx, decided[n], env, used, tally)
+                    decided[n] = refined  # page evidence can only lower the bar
+                    result[n] = _carry(refined)
+                    if refined.decision.bar == "print":
+                        result[n] = _enrich(ctx, refined, env, picks, texts, active, tally)
                 except DeadlineReached:
                     unenriched = len(selected) - position
                     break
@@ -646,6 +704,13 @@ def run(
         blocked_robots=tally.blocked_robots,
         paywalled=tally.paywalled,
         failed=tally.failed,
+    )
+    ctx.log.info(
+        "verify.copies",
+        checked=tally.checked,
+        with_evidence=tally.with_evidence,
+        lowered=tally.lowered,
+        forming=tally.now_forming,
     )
     ctx.log.info(
         "verify.facts",

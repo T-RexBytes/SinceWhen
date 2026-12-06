@@ -78,7 +78,12 @@ from pipeline.rules.headlines import (
     states_fact,
     unconfirmed_numbers,
 )
-from pipeline.rules.independence import WireCredit, compile_wire_credits, independent_count
+from pipeline.rules.independence import (
+    CopyEvidence,
+    WireCredit,
+    compile_wire_credits,
+    independent_count,
+)
 from pipeline.rules.text_limits import (
     check_brief,
     check_bullets,
@@ -397,13 +402,15 @@ def _corroborated(
     registry: Registry,
     rules: FallbackRules,
     known: Mapping[str, Item],
+    copies: CopyEvidence,
 ) -> bool:
     """Whether every number of `headline` is stated, for the same thing, by evidence items of at
     least two independent owner groups, and no item gives another figure for it.
 
     Owner decision 2026-12-06 for check 5 when the AI is off. The independence is A4's
     (`independent_count`, the count that backs a fact): a copy counts for its original, a wire
-    credit for the wire, and outlets under one identical headline are one place.
+    credit for the wire, outlets under one identical headline are one place, and so are outlets
+    whose pages A4 found to be copies of one agency report (`copies`).
     """
     outlets = [source.name for source in registry.sources]
     support = number_support(
@@ -414,7 +421,11 @@ def _corroborated(
     for number in support:
         stating = [by_id[item_id] for item_id in number.supporters]
         backing = independent_count(
-            stating, wire_credits=rules.wire_credits, evidence_owners=owners, lookup=known
+            stating,
+            wire_credits=rules.wire_credits,
+            evidence_owners=owners,
+            lookup=known,
+            copies=copies,
         )
         if number.conflicts or backing < _MIN_OUTLETS:
             return False
@@ -447,7 +458,7 @@ def _headline(
         if verdict.passed or (
             corroborate
             and verdict.failed == (_NUMBER_CHECK,)
-            and _corroborated(headline, evidence, registry, rules, known)
+            and _corroborated(headline, evidence, registry, rules, known, candidate.copies)
         ):
             return (headline, entry.item.id), []
         failed.update(verdict.failed)
