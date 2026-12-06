@@ -7,6 +7,7 @@ never count as evidence.
 
 import hashlib
 import itertools
+import random
 from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -656,3 +657,179 @@ def test_permutations_of_a_mixed_story_agree() -> None:
     tagged = tag_republished(items, similarity=by_text, threshold=THRESHOLD)
     assert independent_count(tagged) == 2  # Reuters (with its copies) + Condé Nast
     assert places_found(tagged) == 3  # + Hacker News
+
+
+# ---- Merge-only counting: identical headlines and wire credits (TRD §7.2, FR-SRC-05) ----------
+
+
+def plain_groups(items: Sequence[Item], *, evidence_only: bool) -> set[str]:
+    """The distinct counted owner groups, as counted before the merge (the upper bound)."""
+    known = {i.id: i for i in items}
+    groups: set[str] = set()
+    for i in items:
+        if i.kept:
+            group, evidence, credited = independence.counted_group(i, known, CREDITS)
+            if not evidence_only or (evidence and (not credited or group in SEED_EVIDENCE_OWNERS)):
+                groups.add(group)
+    return groups
+
+
+def test_identical_headlines_from_different_owners_count_once_whatever_the_excerpts() -> None:
+    """Each outlet wrote its own excerpt, so the text similarity stays low; the headline decides."""
+    first = make("a", "outlet-a", headline="Harbour closes as storm nears", excerpt="Alpha text.")
+    second = make(
+        "b", "outlet-b", minutes=5, headline="Harbour closes as storm nears", excerpt="Beta words."
+    )
+    tagged = tag_republished([first, second], similarity=lambda x, y: 0.0, threshold=THRESHOLD)
+    assert links(tagged) == {first.id: None, second.id: None}  # A2's links are unchanged
+    assert places_found(tagged) == 1
+    assert independent_count(tagged) == 1
+
+
+@pytest.mark.parametrize(
+    "variant",
+    [
+        "HARBOUR CLOSES AS STORM NEARS",
+        "  Harbour   closes\tas storm  nears  ",
+        "Harbour closes as storm nears.",
+        "\u2018Harbour\u2019 closes as \u201cstorm\u201d nears!",
+        "Harbour closes as 'storm' nears",
+        "Harbour closes, as storm nears",
+        "Harbour closes \u2013 as storm nears",
+    ],
+)
+def test_headline_comparison_ignores_case_space_quote_style_and_punctuation(variant: str) -> None:
+    first = make("a", "outlet-a", headline="Harbour closes as 'storm' nears")
+    second = make("b", "outlet-b", minutes=5, headline=variant)
+    assert places_found([first, second]) == 1
+    assert independent_count([first, second]) == 1
+
+
+def test_different_headlines_still_count_separately() -> None:
+    first = make("a", "outlet-a", headline="Harbour closes as storm nears")
+    second = make("b", "outlet-b", minutes=5, headline="Harbour reopens as storm passes")
+    assert places_found([first, second]) == 2
+    assert independent_count([first, second]) == 2
+
+
+def test_identical_headlines_of_one_owner_change_nothing() -> None:
+    first = make("a", "outlet-a", headline="Harbour closes")
+    second = make("b", "outlet-a", minutes=5, headline="Harbour closes")
+    assert places_found([first, second]) == 1
+
+
+def test_a_dropped_item_never_merges_anything() -> None:
+    dropped = make("a", "outlet-a", headline="Harbour closes", kept=False)
+    kept = make("b", "outlet-b", minutes=5, headline="Harbour closes")
+    other = make("c", "outlet-c", minutes=6, headline="Port reopens")
+    assert places_found([dropped, kept, other]) == 2
+
+
+def test_identical_headlines_merge_through_a_chain() -> None:
+    a = make("a", "outlet-a", headline="Harbour closes")
+    b = make("b", "outlet-b", minutes=1, headline="Harbour closes")
+    c = make("c", "outlet-b", minutes=2, headline="Port reopens")
+    d = make("d", "outlet-c", minutes=3, headline="Port reopens")
+    assert places_found([a, b, c, d]) == 1
+
+
+def test_an_identical_discovery_headline_merges_with_the_evidence_place() -> None:
+    post = make("post", "company-blog", "discovery", headline="Atlas 2 is here")
+    news = make("news", "outlet-a", minutes=5, headline="Atlas 2 is here!")
+    assert places_found([post, news]) == 1
+    assert independent_count([post, news]) == 1
+
+
+def test_credited_copy_joined_through_an_unrelated_link_is_merged_with_the_wire() -> None:
+    """A wire's first item is an unrelated reprint of another agency's story (AP). A credited
+    copy (Reuters) linked to it counts for AP; the explicit credit merges AP with Reuters."""
+    agency = make("agency", "associated-press", headline="Dam bursts in the north")
+    reprint = make(
+        "reprint",
+        "thomson-reuters",
+        minutes=1,
+        headline="Dam bursts in the north",
+        excerpt="(AP) - A dam burst.",
+    )
+    original = make("original", "thomson-reuters", minutes=2, headline="Harbour shut as storm")
+    copy = make(
+        "copy",
+        "cnbc",
+        minutes=3,
+        headline="Harbour closes as storm nears",
+        excerpt="(Reuters) - The harbour closed.",
+    )
+    tagged = tag_republished(
+        [agency, reprint, original, copy], similarity=lambda x, y: 0.0, threshold=THRESHOLD
+    )
+    by_id = {i.id: i for i in tagged}
+    assert by_id[copy.id].republished_of == agency.id  # the link on main, unchanged
+    story = [by_id[original.id], by_id[copy.id]]
+    assert places_found(story, by_id) == 1
+    assert independent_count(story, by_id) == 1
+
+
+def test_a_wire_credit_merges_only_the_credited_wire() -> None:
+    copy = make("copy", "cnbc", excerpt="(Reuters) - Prices rose.")
+    other = make("other", "bbc", minutes=3, headline="Something else")
+    assert places_found([copy, other]) == 2
+
+
+_GROUPS = ["g1", "g2", "g3", "thomson-reuters", "associated-press", "d1"]
+_HEADLINES = ["Harbour closes", "harbour closes!", "Port reopens", "Dam bursts"]
+_EXCERPTS = ["", "", "(Reuters) - x", "(AP) - x", "AFP report"]
+
+
+@st.composite
+def stories(draw: st.DrawFn) -> list[Item]:
+    count = draw(st.integers(min_value=1, max_value=7))
+    items: list[Item] = []
+    for n in range(count):
+        owner = draw(st.sampled_from(_GROUPS))
+        original = draw(st.one_of(st.none(), st.integers(min_value=0, max_value=max(n - 1, 0))))
+        items.append(
+            make(
+                f"p{n}",
+                owner,
+                "discovery" if owner == "d1" else "evidence",
+                minutes=n,
+                headline=draw(st.sampled_from(_HEADLINES)),
+                excerpt=draw(st.sampled_from(_EXCERPTS)),
+                republished_of=item_id(f"p{original}") if original is not None and n > 0 else None,
+                kept=draw(st.booleans()) if n else True,
+            )
+        )
+    # A copy of a dropped item is an error (dropped items are never originals): relink those.
+    kept = {i.id for i in items if i.kept}
+    return [
+        i.model_copy(update={"republished_of": None})
+        if i.republished_of is not None and (i.republished_of not in kept or not i.kept)
+        else i
+        for i in items
+    ]
+
+
+@settings(max_examples=400, deadline=None)
+@given(stories())
+def test_merging_never_counts_more_and_never_reaches_zero(items: list[Item]) -> None:
+    """The merged counts are <= the plain distinct-group counts, and >= 1 when those are."""
+    lookup = {i.id: i for i in items}
+    plain_places = len(plain_groups(items, evidence_only=False))
+    plain_evidence = len(plain_groups(items, evidence_only=True))
+    merged_places = places_found(items, lookup)
+    merged_evidence = independent_count(items, lookup)
+    assert merged_places <= plain_places
+    assert merged_evidence <= plain_evidence
+    assert (merged_places >= 1) == (plain_places >= 1)
+    assert (merged_evidence >= 1) == (plain_evidence >= 1)
+    assert merged_evidence <= merged_places
+
+
+@settings(max_examples=200, deadline=None)
+@given(stories(), st.randoms(use_true_random=False))
+def test_merged_counts_do_not_depend_on_item_order(items: list[Item], rnd: random.Random) -> None:
+    lookup = {i.id: i for i in items}
+    shuffled = list(items)
+    rnd.shuffle(shuffled)
+    assert places_found(shuffled, lookup) == places_found(items, lookup)
+    assert independent_count(shuffled, lookup) == independent_count(items, lookup)

@@ -14,7 +14,7 @@ from hypothesis import strategies as st
 
 from pipeline.config import WireCreditConfig
 from pipeline.rules.bar import BarDecision, assess_bar, decide_bar
-from pipeline.rules.independence import compile_wire_credits
+from pipeline.rules.independence import compile_wire_credits, tag_republished
 from pipeline.schemas import Item
 
 T0 = datetime(2026, 12, 3, 6, 0, tzinfo=UTC)
@@ -30,7 +30,7 @@ def item(
     minutes: int = 0,
     copy_of: str | None = None,
     kept: bool = True,
-    headline: str = "Headline",
+    headline: str | None = None,
 ) -> Item:
     return Item.model_validate(
         {
@@ -38,7 +38,7 @@ def item(
             "source_id": f"source-{name}",
             "role": role,
             "url": f"https://{name}.example/story",
-            "headline": headline,
+            "headline": headline or f"Headline {name}",
             "excerpt": "",
             "published_at": T0 + timedelta(minutes=minutes),
             "owner_group": owner,
@@ -163,3 +163,46 @@ def test_dropped_items_never_count() -> None:
 def test_nothing_kept_is_refused() -> None:
     with pytest.raises(ValueError, match="at least one place"):
         assess(item("a", "bbc-group", kept=False))
+
+
+def test_credited_copy_never_makes_two_places_with_its_wire_original() -> None:
+    """The wire group's first item is an unrelated reprint of another agency's story. A credited
+    copy is linked to it, so it counts for that agency; the explicit credit merges it back with
+    the wire, so the original plus its own copy are one place: Forming, not Print."""
+    credits = compile_wire_credits(
+        [
+            WireCreditConfig(text="(Reuters)", owner_group="reuters-group"),
+            WireCreditConfig(text="(AP)", owner_group="ap-group"),
+        ]
+    )
+    owners = frozenset({"reuters-group", "ap-group", "bbc-group"})
+    agency = item("agency", "ap-group", headline="Dam bursts in the north")
+    reprint = item("reprint", "reuters-group", minutes=1, headline="Dam bursts in the north")
+    original = item("original", "reuters-group", minutes=2, headline="Harbour shut as storm")
+    copy = item("copy", "bbc-group", minutes=3, headline="Harbour closes as storm nears")
+    reprint = reprint.model_copy(update={"excerpt": "(AP) - A dam burst."})
+    copy = copy.model_copy(update={"excerpt": "(Reuters) - The harbour closed."})
+
+    tagged = tag_republished(
+        [agency, reprint, original, copy],
+        similarity=lambda a, b: 0.0,
+        threshold=0.92,
+        wire_credits=credits,
+    )
+    by_id = {i.id: i for i in tagged}
+    assert by_id[copy.id].republished_of == agency.id  # A2's link on main, unchanged
+
+    d = assess_bar(
+        [by_id[original.id], by_id[copy.id]],
+        wire_credits=credits,
+        evidence_owners=owners,
+        lookup=by_id,
+    )
+    assert (d.places_found, d.independent_count, d.bar) == (1, 1, "forming")
+
+
+def test_identical_headlines_from_two_owners_are_forming() -> None:
+    first = item("a", "bbc-group", headline="Harbour closes as storm nears")
+    second = item("b", "ft-group", minutes=5, headline="HARBOUR CLOSES, as storm nears")
+    d = assess(first, second)
+    assert (d.places_found, d.independent_count, d.bar) == (1, 1, "forming")

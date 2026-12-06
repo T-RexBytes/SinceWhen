@@ -17,6 +17,7 @@ url_path_patterns:
   - /live/
   - /podcast/
   - /video/
+  - /videos/
   - /quiz/
 
 # Feed category or section labels. Each matches as a whole word, ignoring case, so plurals

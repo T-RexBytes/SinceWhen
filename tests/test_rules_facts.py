@@ -359,3 +359,17 @@ def test_unread_numbers_in_quotes_block_confirmation(quote: str, label: str) -> 
     fact = label_fact(_with(candidate, statements=(first, Statement(second.item, quote))), rules)
     assert fact is not None
     assert fact.label == label
+
+
+def test_two_outlets_with_one_headline_do_not_confirm_a_fact() -> None:
+    """Identical headlines are one place (TRD §7.2): the fact stays a claim."""
+    case = next(c for c in CASES if c["name"].startswith("two independent evidence sources, same"))
+    assert label_fact(*build(case)) is not None
+    assert label_fact(*build(case)).label == "confirmed"  # type: ignore[union-attr]
+    same = {
+        **case,
+        "items": [{**spec, "headline": "Acme opens Atlas 2!"} for spec in case["items"]],
+    }
+    fact = label_fact(*build(same))
+    assert fact is not None
+    assert fact.label == "claim"

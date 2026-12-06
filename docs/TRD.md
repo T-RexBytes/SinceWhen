@@ -433,7 +433,7 @@ The M2 evaluation harness uses about 30 fixed fixture stories, `FakeProvider` an
 All rules are pure functions in `pipeline/rules/`, with thresholds from `config/`.
 
 ### 7.1 Exclusions (`exclusions.py`)
-- URL path patterns: `/opinion/`, `/opinions/`, `/comment/`, `/commentisfree/`, `/analysis/`, `/editorial/`, `/sponsored/`, `/partner/`, `/live/`, `/podcast/`, `/video/`, `/quiz/` (extendable list in `config/exclusions.yaml`).
+- URL path patterns: `/opinion/`, `/opinions/`, `/comment/`, `/commentisfree/`, `/analysis/`, `/editorial/`, `/sponsored/`, `/partner/`, `/live/`, `/podcast/`, `/video/`, `/videos/`, `/quiz/` (extendable list in `config/exclusions.yaml`).
 - Feed category and section labels (`Item.labels`, set by A1): opinion, analysis, comment, entertainment, lifestyle, sponsored, advertorial, and their plurals (matched as whole words, so plurals are listed in `config/exclusions.yaml`).
 - Headline patterns: ends with `?`; listicle openers ("10 things…"); clickbait phrases list.
 - Any item matching → dropped with reason. At launch the rules decide unsure items (single weak signal). The `gate_unsure` AI job is deferred after launch.
@@ -442,8 +442,9 @@ All rules are pure functions in `pipeline/rules/`, with thresholds from `config/
 ### 7.2 Independence (`independence.py`)
 - `owner_group` from the registry merges same-owner outlets.
 - **Republished copy:** wire credit in text (`(Reuters)`, `— AP`, `AFP`), or headline + excerpt similarity ≥ 0.92 with an earlier item → `republished_of` = earliest item; counts for the original.
-- `independent_count` = number of distinct owner groups among evidence items after merging.
-- `places_found` = distinct owner groups across discovery + evidence items.
+- `independent_count` = number of distinct owner groups among evidence items after merging (the merge step below).
+- `places_found` = distinct owner groups across discovery + evidence items, after the same merging.
+- **Merge step (counting only; A2's `republished_of` links are not changed):** within one story's items, a union-find over the counted owner groups joins (1) the counted groups of any two kept items whose **normalised headlines are identical** (case, whitespace, quote style and punctuation ignored; whatever the excerpts say), since two outlets that each wrote their own excerpt under one headline are copies, and (2) an item's counted group with the wire it **explicitly credits**, so a credited copy that was linked through an unrelated wire item to another agency is still one place with its wire. The unions are built from all kept items, discovery and evidence, and both counts use the same components. The step only merges: every count is at most the plain distinct-group count and at least 1 whenever that is. The same counts serve fact labels (§7.6), over the items that state the fact.
 - **Wire credit lines** are an extendable list in `config/grouping.yaml` (`wire_credits`); besides `(Reuters)`, `— AP` and `AFP` it includes `(AP)`, `– AP` and `- AP`. More entries only make counting stricter.
 - **Copy of a discovery item** (clarification; keeps the bar strict): an evidence item that republishes a discovery item (e.g. a company blog post) counts for the discovery owner group in `places_found` only. It adds nothing to `independent_count` and does not count for its publisher either, since discovery sources never confirm (FR-SRC-02). A wire credit may name only an owner group with evidence sources (checked when `grouping.yaml` loads).
 
