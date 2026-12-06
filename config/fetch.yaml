@@ -19,7 +19,7 @@ max_redirects: 5
 max_parallel_sources: 8
 
 # A1's time window: from the previous edition's build start minus the overlap; with no
-# previous edition, the last first_run_hours.
+# previous edition, the last first_run_hours. The window is never shorter than first_run_hours.
 window:
   overlap_hours: 2
   first_run_hours: 24
