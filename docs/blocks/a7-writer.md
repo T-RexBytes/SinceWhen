@@ -13,7 +13,7 @@ Write each story's headline, 3 bullets, brief and source lines. Labelled facts s
 
 ## Input → output
 - In: layout + stories (facts, evidence items, timelines), quality level
-- Out: stories with a **draft** (`headline`, `bullets`, `brief`, `sources[].why`), `ai_provider`, `written_by = ai`
+- Out: drafts keyed by story ID (`headline`, `bullets`, `brief`, `sources[].why`, `ai_provider`, `writer_slot`, `writer_maker`, `written_by = ai`) and the IDs marked for plain fallback. A8 decides what can be published.
 
 ## Order
 Trending → each section in order by rank → Forming. The best quota goes to the most important stories. **This order is a requirement:** the top Gemini model (3.8 Flash) has only about 8 calls per edition (`docs/blocks/ai-layer.md`, "Routing at measured limits"), so A7 must write in importance order and never in arrival or ID order, so those calls reach the first stories.
@@ -30,6 +30,7 @@ Trending → each section in order by rank → Forming. The best quota goes to t
 | 4 | plain fallback for anything not yet written | | |
 
 2. Build vars for `write_story`: section, facts with labels (`CONFIRMED` / `CLAIM by X` / `FIGURES DIFFER`), timeline (updates), evidence sources with relevant paragraphs (from A4), `short_brief`, `is_update`, `summary_of_change`, `reviewer_notes` (rewrites only).
+   - A story with no labelled facts, or whose fact citations cannot be resolved to eligible evidence, goes straight to plain fallback.
 3. Call `ctx.ai.run("write_story", vars)`; record `ai_provider` and the writer's model slot (A8 excludes the writer's provider and maker).
    - Default context: the full paragraph budget. With `batching.short_writer_context` on (default off), send the verified facts plus the best `writer_context_tokens` (~900) of the de-duplicated paragraphs. Turn it on only if the eval harness scores it at or above the baseline.
 4. Map output to the story: `headline`, `bullets`, `brief.what/why`, `sources[].why` by `item_id`. `brief.numbers/confirmed/claimed` are filled from the facts by label (not by the AI).
@@ -40,7 +41,7 @@ Trending → each section in order by rank → Forming. The best quota goes to t
 A8 may send a story back once with `reviewer_notes` (a rule failure sends it back without a review call). The rewrite uses the same job; the router may choose any provider in the chain, and the new writer's provider and maker are recorded again.
 
 ## Logging
-`write.story {id, level, provider, tokens, ms}`, `write.end {written, fallback_marked}`.
+`write.story {id, quality_level, provider, tokens, ms}`, `write.end {written, fallback_marked}`.
 
 ## Tests
 - FakeProvider responses → correct mapping into the story
