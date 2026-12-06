@@ -108,6 +108,35 @@ Nothing is needed day to day. The paper runs itself.
 
 GitHub emails you when a workflow fails. That's the only alert.
 
+### 4.1 Running the live paper
+First live version (2026-12-06): the paper is built without AI by the workflow **build** (`.github/workflows/build.yml`). It reads the sources, prints only stories that independent outlets confirm, and puts them on `https://since-when.pages.dev` (main) and `https://t-rexbytes.github.io/SinceWhen/` (mirror). Every command below can be done in the browser; the `gh` lines do the same from a terminal.
+
+**Switch publishing on and off.** The schedule (6:17, 6:47 and 7:47 AM IST) does nothing until the repository variable `PUBLISH_ENABLED` is `true`.
+- On: GitHub → the repository → Settings → Secrets and variables → Actions → *Variables* → *New repository variable* → name `PUBLISH_ENABLED`, value `true`. Terminal: `gh variable set PUBLISH_ENABLED --body true --repo T-RexBytes/SinceWhen`
+- Off: delete the variable, or set its value to `false`. Terminal: `gh variable delete PUBLISH_ENABLED --repo T-RexBytes/SinceWhen`
+- Off stops new papers only. The paper already on the site stays until you take it down (below).
+
+**Run a build by hand.** GitHub → Actions → **build** → *Run workflow*. Leave *edition* empty.
+- *dry_run* ticked (the default): a **preview**. Nothing is written to `data` and the real site is not touched. Terminal: `gh workflow run build.yml --repo T-RexBytes/SinceWhen -f dry_run=true`
+- *dry_run* unticked: a **real publish now** (it also works when `PUBLISH_ENABLED` is off). Terminal: `gh workflow run build.yml --repo T-RexBytes/SinceWhen -f dry_run=false`
+- A build takes about 10 to 20 minutes. The first one also builds the source registry, which takes a few minutes more.
+
+**Preview it.** Open the finished run. The *Summary* shows how many stories each section has, which stories were dropped and why, which sources failed and how long each step took. The preview is at `https://preview.since-when.pages.dev`. Check the front page, one story page and the sources of a story before a real publish. The site hides an edition until its release time (8:00 AM IST on its date), so a preview built before 8:00 shows nothing new. To preview earlier, give *edition* yesterday's key (for example `2026-12-06-weekly` for a Sunday, otherwise `-daily`) with *dry_run* ticked: it collects up to now and shows as already released. Terminal: `gh workflow run build.yml --repo T-RexBytes/SinceWhen -f dry_run=true -f edition=2026-12-06-weekly`.
+
+**When a morning fails.** GitHub emails you. Nothing wrong is ever published: a failed build leaves the site showing the last paper.
+1. Actions → **build** → open the failed run → read the red step and the Summary.
+2. A single failed source is normal and does not fail the build. A failure with "nothing printed" means no story had enough independent sources: it is rare, wait for the next run. A failure in "Deploy to Cloudflare Pages" is usually the `CF_API_TOKEN` (Settings → Environments → production).
+3. Run it again: Actions → **build** → *Run workflow* with *dry_run* unticked. A late paper is better than none, and a run for an edition that is already live ends at once without changing anything. The two later schedule runs (6:47 and 7:47) do this automatically.
+4. If the Cloudflare deploy worked but a later job failed:
+   - the `data` commit failed: run it again the plain way (step 3). It rebuilds and commits.
+   - the GitHub Pages mirror failed: once the `data` commit has succeeded, a plain rerun only says "already staged" and does not repair the mirror. Run **build** with **redeploy** ticked and *dry_run* unticked instead. Terminal: `gh workflow run build.yml --repo T-RexBytes/SinceWhen -f dry_run=false -f redeploy=true`
+
+**Take a story or the site down.** Readers ask for removal on the GitHub Issues page: `https://github.com/T-RexBytes/SinceWhen/issues`. To act:
+- *One story:* GitHub → branch `data` → `archive/editions/<edition-key>.json` → pencil → delete that story's whole `{ ... }` block (and the comma next to it) from `trending`, its section or `forming` → *Commit*. Then Actions → **build** → *Run workflow* → tick **redeploy**, untick *dry_run*. Terminal: `gh workflow run build.yml --repo T-RexBytes/SinceWhen -f dry_run=false -f redeploy=true`. A file that is no longer valid JSON is refused and nothing is deployed. Never leave the edit half done: if the run fails, the old paper stays.
+- *A whole edition:* on the `data` branch edit `archive/index.json` and delete that edition's entry; then run **redeploy** as above. The site falls back to the newest edition left.
+- *The whole site:* switch publishing off (above), set `archive/index.json` on `data` to `{"schema_version": 1, "editions": []}`, then run **redeploy**. The site then shows that no edition is out yet. To bring it back, switch publishing on, or run **build** with *dry_run* unticked.
+- *Fastest, whole site:* Cloudflare → Workers & Pages → `since-when` → Deployments → open an older deployment → *Rollback*. This hides the newest paper for a moment but the next build puts it back, so also switch publishing off.
+
 ---
 
 ## 5. When something goes wrong

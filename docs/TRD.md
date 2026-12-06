@@ -520,7 +520,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 | `limits.yaml` | text limits (PRD §7) |
 | `seed_sources.yaml` | starting registry (PF §14); optional per seed: `feed_hint` (a hand-checked feed address the Steward tries first), `enabled: false` with `disabled_reason` (kept in the file, left out of the registry) |
 | `stores.yaml` | store size bounds (§10.2): `registry_min_sources: 10`, `edition_max_bytes: 2000000`; pending Forming limits (§4.7) |
-| `steward.yaml` | Source Steward feed discovery and registry checks: `feed_paths` tried after the homepage's feed links (`/feed`, `/rss`, `/feeds/all`, `/.rss`), `recent_days: 7` and `min_recent_items: 1` for a working feed, `max_feed_candidates: 8`, `max_evidence_shrink: 0.2` (FR-STW-03) |
+| `steward.yaml` | Source Steward feed discovery and registry checks: `feed_paths` tried after the homepage's feed links (`/feed`, `/rss`, `/feeds/all`, `/.rss`), `recent_days: 7` and `min_recent_items: 1` for a working feed, `max_feed_candidates: 8`, `max_evidence_shrink: 0.2` (FR-STW-03), `registry_max_age_days: 7` (a build re-runs setup when the registry is older) |
 | `fetch.yaml` | user agent, per-domain rate (default 1 request / 2 s), timeouts (10 s connect, 20 s read per chunk, 45 s for a whole fetch), max response 5 MB, max feed items 300, max redirects 5, parallel sources 8, A1's window (2 h overlap, 24 h on a first run), api/page limits and the fail streak at which a source is no longer read (6), tracking parameters |
 
 ---
@@ -544,6 +544,8 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
   - **Bulky article text** (A4 input) is not in artifacts. On a resume it is **re-fetched** under §12 and its hash is checked against the one in the checkpoint. If the page has changed or gone, the affected step and the steps after it run again, using the excerpt fallback (FR-SRC-09) when needed.
   - **Trade-off:** re-fetching costs build minutes and a page may have changed. The alternative is the GitHub Actions **cache** (`actions/cache`, key `articles-<key>-<step>`), which has no public download link and avoids the re-fetch. It is not used by default because a pull-request run, including one from a fork, can restore caches saved on the base branch, so anyone who can open a PR could read the text. Adopt it only if resume time proves too costly, and only with the owner's approval (SEC-05).
   - Links: [artifact downloads](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts) · [cache access](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching)
+
+- **First live version (2026-12-06):** the first `build.yml` follows `docs/blocks/orchestrator.md` and `publisher.md` ("First live version"): no checkpoints or resume, `--no-ai` only, schedule at 00:47, 01:17 and 02:17 UTC behind the repository variable `PUBLISH_ENABLED`, a `dry_run` input (default true) that deploys only to the Cloudflare preview branch, and separate jobs so only the one that pushes `data` has `contents: write` and only the mirror job has `pages: write` and `id-token: write`.
 
 ### 9.2 `watchdog.yml`
 - **Triggers:** `workflow_dispatch` (input `edition`), `schedule` `25 2 * * *` (backup); post-release checks `schedule` `40 2 * * *`.

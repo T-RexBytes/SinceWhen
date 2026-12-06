@@ -1,7 +1,8 @@
 """CLI entry: `python -m pipeline <command>` (TRD §2, §15.2).
 
-Commands (build, publish, watchdog, steward, smoke, replay) are added by the tasks that implement
-them; see docs/TASKS.md. `record` (T-M1-05) records live feeds and articles into `fixtures/`.
+Commands (publish, watchdog, replay) are added by the tasks that implement them; see
+docs/TASKS.md. `record` (T-M1-05) records live feeds and articles into `fixtures/`. `build`
+(T-M1-18/19, first live version) builds and stages one edition without AI.
 """
 
 import argparse
@@ -12,8 +13,10 @@ from pathlib import Path
 
 from pipeline.clock import SystemClock
 from pipeline.config import load_config
+from pipeline.errors import ConfigError
 from pipeline.fetch import SafeFetcher
 from pipeline.log import SECRET_NAMES, Logger, Redactor, secret_values
+from pipeline.orchestrator import BuildResult, run_build, run_redeploy
 from pipeline.record import record_sources
 from pipeline.smoke import runner as smoke_runner
 from pipeline.steward import steward
@@ -50,6 +53,33 @@ def build_parser() -> argparse.ArgumentParser:
         default=[],
         metavar="ID=URL",
         help="use this feed URL for a source instead of discovering it (repeatable)",
+    )
+    build = commands.add_parser(
+        "build",
+        help="build and stage one edition (first live version: --no-ai only)",
+        description="Build one edition with A1-A4, A6, the plain writer and A9, stage it in the "
+        "stores and lay out the deploy folder (site + data). Nothing is deployed from here. "
+        "A failed build publishes nothing and exits non-zero.",
+    )
+    build.add_argument(
+        "--edition",
+        default=None,
+        metavar="KEY",
+        help="edition key (YYYY-MM-DD-<kind>); default: the edition of the current moment",
+    )
+    build.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="write nothing to the data folder (works on a scratch copy)",
+    )
+    build.add_argument("--no-ai", action="store_true", help="build without AI (required for now)")
+    build.add_argument("--data-dir", type=Path, default=Path("data"), help="the data branch folder")
+    build.add_argument("--site-dir", type=Path, default=Path("site/dist"), help="the built site")
+    build.add_argument("--deploy-dir", type=Path, default=Path("deploy"), help="folder to deploy")
+    build.add_argument(
+        "--redeploy",
+        action="store_true",
+        help="build nothing: lay out the editions now in the data folder (after a hand edit)",
     )
     steward.add_parser(commands)
     smoke_runner.add_parser(commands)
@@ -92,11 +122,59 @@ def _run_record(args: argparse.Namespace) -> int:
     return 0 if report.recorded else 1
 
 
+def _write_ci_outputs(result: BuildResult) -> None:
+    """Hand the result to GitHub Actions (job summary and step outputs), if running there."""
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as handle:
+            handle.write(result.summary)
+    outputs = os.environ.get("GITHUB_OUTPUT")
+    if outputs:
+        with open(outputs, "a", encoding="utf-8") as handle:
+            handle.write(f"staged={'true' if result.staged else 'false'}\n")
+            handle.write(f"edition={result.key}\n")
+
+
+def _run_build(args: argparse.Namespace) -> int:
+    if args.redeploy:
+        if args.edition or args.dry_run:
+            print("--redeploy takes no --edition and no --dry-run", file=sys.stderr)
+            return 2
+        result = run_redeploy(
+            data_dir=args.data_dir, site_dir=args.site_dir, deploy_dir=args.deploy_dir
+        )
+        print(result.summary)
+        _write_ci_outputs(result)
+        return result.exit_code
+    if not args.no_ai:
+        print(
+            "build with AI is not built yet: use --no-ai (the AI writer and reviewer come with M2)",
+            file=sys.stderr,
+        )
+        return 2
+    try:
+        result = run_build(
+            data_dir=args.data_dir,
+            site_dir=args.site_dir,
+            deploy_dir=args.deploy_dir,
+            key=args.edition,
+            dry_run=args.dry_run,
+        )
+    except (ValueError, ConfigError) as exc:
+        print(exc, file=sys.stderr)
+        return 2
+    print(result.summary)
+    _write_ci_outputs(result)
+    return result.exit_code
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.command == "record":
         return _run_record(args)
+    if args.command == "build":
+        return _run_build(args)
     if args.command == "steward":
         return steward.run_cli(args)
     if args.command == "smoke":

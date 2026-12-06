@@ -95,6 +95,14 @@ class StoreFile[M: Contract]:
         except StoreCorrupt as exc:
             return self._recover([str(exc)])
 
+    def read_strict(self) -> M:
+        """The current document, validated, with no recovery: `StoreCorrupt` if it is not valid.
+
+        For a reader that must see exactly what is on disk (a hand edit must never be replaced
+        by an older copy that still holds what was removed).
+        """
+        return self._load(self.path, "current")
+
     def recover(self) -> M:
         """Walk current → `.lkg` → snapshot → rebuild and return the first valid copy."""
         return self.read()

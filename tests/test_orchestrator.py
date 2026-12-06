@@ -1,0 +1,659 @@
+"""The orchestrator and publisher, first live version: a full no-AI build over a pretend web.
+
+T-M1-18, T-M1-19 and as far as it goes T-M1-21. Nothing here reaches the network (tests/conftest.py
+blocks sockets): feeds and article pages are served by an `httpx.MockTransport` to the real
+`SafeFetcher`, the local models are the fakes, and the data folder is a copy of
+`fixtures/stores/empty`.
+"""
+
+import io
+import json
+import shutil
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
+from email.utils import format_datetime
+from pathlib import Path
+from typing import Any
+
+import httpx
+import pytest
+
+from pipeline.__main__ import main
+from pipeline.agents import a8_auditor
+from pipeline.agents.a4_verifier import VerifiedCandidate
+from pipeline.agents.a8_auditor import FallbackResult
+from pipeline.clock import FrozenClock, edition_key_at
+from pipeline.config import SECTION_ORDER, Config, load_config
+from pipeline.fetch import SafeFetcher
+from pipeline.local_models.fakes import FakeEmbedder, FakeEntityExtractor
+from pipeline.log import Logger
+from pipeline.orchestrator import BuildDeps, BuildResult, run_build, run_redeploy
+from pipeline.schemas import Edition, Registry, Source
+from pipeline.schemas.source import SourceHealth
+from pipeline.steward.steward import SetupResult
+from pipeline.stores import Stores
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG: Config = load_config()
+NOW = datetime(2026, 12, 7, 1, 0, tzinfo=UTC)  # 06:30 IST
+KEY = edition_key_at(NOW)
+FEEDS = {  # source id -> its feed
+    "bbc": "https://feeds.test/bbc.xml",
+    "guardian": "https://feeds.test/guardian.xml",
+    "npr": "https://feeds.test/npr.xml",
+}
+SENTINEL = "ZEBRAQUILL"  # a word that only article pages contain
+
+
+def make_registry(*, added_at: datetime = NOW) -> Registry:
+    """The enabled seed sources; only the three world sources have a feed here."""
+    sources = [
+        Source(
+            id=s.id,
+            name=s.name,
+            homepage=s.homepage,
+            feed_url=FEEDS.get(s.id),
+            kind=s.kind,
+            role=s.role,
+            category=s.category,
+            sections=s.sections,
+            owner_group=s.owner_group,
+            tier=s.tier,
+            paywalled=s.paywalled,
+            language=s.language,
+            reason_accepted="fixture",
+            added_at=added_at,
+            health=SourceHealth(last_ok=None, fail_streak=0, items_7d=0, corroboration_rate=0),
+        )
+        for s in CONFIG.seed_sources.sources
+        if s.enabled
+    ]
+    return Registry(schema_version=1, sources=sources)
+
+
+def rss(items: list[tuple[str, str, str]], published: datetime) -> bytes:
+    """A feed of (title, link, description) entries, all published at `published`."""
+    entries = "".join(
+        f"<item><title>{title}</title><link>{link}</link><description>{text}</description>"
+        f"<pubDate>{format_datetime(published)}</pubDate></item>"
+        for title, link, text in items
+    )
+    head = "<?xml version='1.0'?><rss version='2.0'><channel><title>T</title>"
+    return f"{head}{entries}</channel></rss>".encode()
+
+
+# Events: (place, hazard, team). Three outlets report each in different words: alike enough to be
+# grouped, but not so alike that they count as copies (A2 treats a 0.92 similarity as a copy).
+EVENTS = (
+    ("Chile", "earthquake", "rescue teams"),
+    ("Kenya", "flood", "relief workers"),
+    ("Nepal", "landslide", "search crews"),
+)
+PLACES = {place.lower(): (place, hazard, team) for place, hazard, team in EVENTS}
+
+
+def event_entry(index: int, source_id: str) -> tuple[str, str, str]:
+    """The (title, link, description) of event `index` as `source_id` reports it."""
+    place, hazard, team = EVENTS[index]
+    if source_id == "bbc":
+        title = f"Strong {hazard} hits northern {place}, {team} deployed"
+        text = f"A strong {hazard} struck northern {place} and {team} were sent to the region."
+    elif source_id == "guardian":
+        title = f"Strong {hazard} strikes northern {place}, {team} deployed"
+        text = f"A strong {hazard} hit northern {place} and {team} were deployed to coastal towns."
+    else:
+        title = f"{team.capitalize()} sent after strong {hazard} in northern {place}"
+        text = f"A strong {hazard} struck northern {place} on Monday and {team} were sent."
+    return title, f"https://{source_id}.test/story/{source_id}-{place.lower()}", text
+
+
+TEMPLATES = (
+    "{a} rescue crews reached the mountain villages of northern {p} early on Monday.",
+    "Local radio said the {h} blocked several roads near the {a} coast of {p}.",
+    "Hospitals in northern {p} said they were treating people hurt in the {h}.",
+    "Officials said the {a} government would send tents and food to the {h} zone in {p}.",
+    "Schools in the {h} zone of {p} will stay closed until engineers check them.",
+    "Residents of northern {p} spent the night outside as small {h} tremors went on.",
+    "The {a} navy said {p} issued no warning after the strong {h}.",
+    "Power returned to most homes in northern {p} by the afternoon after the {h}.",
+    "Mining companies in the {a} desert of {p} paused work after the {h}.",
+    "Volunteers in northern {p} handed out water and bread to families after the {h}.",
+    "Engineers will study a bridge damaged by the {h} in {p} before it reopens.",
+    "{p} announced a day of support for the families hit by the {h} this weekend.",
+    "The {a} weather office said northern {p} would stay dry while crews work.",
+    f"This last paragraph about the {{p}} {{h}} holds the marker word {SENTINEL}.",
+)
+OUTLET_WORD = {"bbc": "Chilean", "guardian": "Andean", "npr": "regional"}
+
+
+def body(source_id: str, slug: str) -> str:
+    place, hazard, _team = PLACES[slug]
+    word = OUTLET_WORD[source_id]
+    return "".join(f"<p>{line.format(a=word, p=place, h=hazard)}</p>" for line in TEMPLATES)
+
+
+@dataclass
+class Web:
+    """The pretend internet: feeds and article pages, and every request made."""
+
+    feeds: dict[str, bytes] = field(default_factory=dict)
+    requests: list[str] = field(default_factory=list)
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        self.requests.append(url)
+        if url in self.feeds:
+            return httpx.Response(200, content=self.feeds[url])
+        if request.url.path.startswith("/story/"):
+            source_id, _, slug = request.url.path.removeprefix("/story/").partition("-")
+            if slug in PLACES:
+                article = body(source_id, slug)
+                html = f"<html><body><article>{article}</article></body></html>"
+                return httpx.Response(200, text=html, headers={"content-type": "text/html"})
+        return httpx.Response(404)
+
+
+def event_web(*, events: int = 1) -> Web:
+    """Three outlets, three owner groups: each reports every event, plus one unrelated item."""
+    web = Web()
+    for source_id, url in FEEDS.items():
+        entries = [
+            (
+                f"Local council opens {source_id} library branch",
+                f"https://{source_id}.test/story/{source_id}-library",
+                f"The {source_id} branch opens on Tuesday.",
+            ),
+            *(event_entry(i, source_id) for i in range(events)),
+        ]
+        web.feeds[url] = rss(entries, NOW - timedelta(hours=1))
+    return web
+
+
+def make_deps(
+    web: Callable[[httpx.Request], httpx.Response],
+    *,
+    setup: Callable[..., SetupResult] | None = None,
+    embedder: Callable[[Config], FakeEmbedder] | None = None,
+) -> BuildDeps:
+    def fetcher(config: Config, clock: FrozenClock, log: Logger) -> SafeFetcher:
+        client = httpx.Client(transport=httpx.MockTransport(web))
+        return SafeFetcher(config.fetch, clock=clock, log=log, client=client, sleep=lambda _s: None)
+
+    def extractor(config: Config) -> FakeEntityExtractor:
+        return FakeEntityExtractor({place: "GPE" for place, _h, _t in EVENTS})
+
+    def no_setup(*args: object, **kwargs: object) -> SetupResult:
+        raise AssertionError("setup must not run: the registry is fresh")
+
+    return BuildDeps(
+        fetcher=fetcher,  # type: ignore[arg-type]
+        embedder=embedder if embedder is not None else (lambda config: FakeEmbedder()),
+        extractor=extractor,
+        setup=setup if setup is not None else no_setup,
+    )
+
+
+@dataclass
+class Workspace:
+    root: Path
+    web: Web
+    clock: FrozenClock
+    log: io.StringIO = field(default_factory=io.StringIO)
+
+    @property
+    def data(self) -> Path:
+        return self.root / "data"
+
+    @property
+    def site(self) -> Path:
+        return self.root / "site-dist"
+
+    @property
+    def deploy(self) -> Path:
+        return self.root / "deploy"
+
+    def stores(self) -> Stores:
+        return Stores.open(self.data, CONFIG)
+
+    def build(
+        self,
+        *,
+        dry_run: bool = False,
+        deps: BuildDeps | None = None,
+        key: str | None = None,
+        config: Config = CONFIG,
+    ) -> BuildResult:
+        return run_build(
+            data_dir=self.data,
+            site_dir=self.site,
+            deploy_dir=self.deploy,
+            key=key,
+            dry_run=dry_run,
+            deps=deps if deps is not None else make_deps(self.web),
+            clock=self.clock,
+            config=config,
+            log_stream=self.log,
+            environ={},
+        )
+
+    def snapshot(self) -> dict[str, bytes]:
+        """Every file under the data folder, by relative path."""
+        return {
+            str(p.relative_to(self.data)): p.read_bytes()
+            for p in sorted(self.data.rglob("*"))
+            if p.is_file()
+        }
+
+
+@pytest.fixture
+def ws(tmp_path: Path) -> Workspace:
+    work = Workspace(tmp_path, event_web(), FrozenClock(NOW))
+    shutil.copytree(ROOT / "fixtures" / "stores" / "empty", work.data)
+    work.stores().registry.write(make_registry())
+    work.site.mkdir()
+    (work.site / "index.html").write_text("<!doctype html><title>Since When</title>")
+    (work.site / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n")
+    return work
+
+
+def files(folder: Path) -> list[str]:
+    return sorted(
+        str(p.relative_to(folder)).replace("\\", "/") for p in folder.rglob("*") if p.is_file()
+    )
+
+
+# ---- A full build ----------------------------------------------------------------------------
+
+
+def test_a_full_build_stages_the_edition_and_lays_out_the_deploy_folder(ws: Workspace) -> None:
+    result = ws.build()
+    assert result.status == "staged", result.summary
+    assert result.exit_code == 0
+    edition = result.edition
+    assert edition is not None
+    assert edition.key == KEY
+    assert edition.quality_level == 4
+    assert edition.stats.printed >= 1
+    stories = [
+        *edition.trending,
+        *(s for sec in edition.sections.model_dump().values() for s in sec),
+    ]
+    assert stories or edition.trending
+    stored = ws.stores()
+    assert stored.archive.read_edition(KEY).stats.printed == edition.stats.printed
+    index = stored.archive.read_index()
+    assert [e.key for e in index.editions] == [KEY]
+    assert index.editions[0].printed == edition.stats.printed
+    assert stored.status.read().state == "live"
+    run_log = stored.logs.read(KEY)
+    assert run_log.staged_at is not None
+    assert run_log.quality_level == 4
+    assert [s.block for s in run_log.steps] == [
+        "a1_collector",
+        "a2_gatekeeper",
+        "a3_grouper",
+        "a4_verifier",
+        "a8_auditor",
+        "a6_editor",
+        "a9_assembler",
+        "publisher",
+    ]
+    assert all(s.ai.calls == 0 and s.ai.tokens == 0 for s in run_log.steps)
+    deployed = files(ws.deploy)
+    assert "index.html" in deployed
+    assert "_headers" in deployed
+    assert sorted(f for f in deployed if f.startswith("data/")) == [
+        "data/editions/" + KEY + ".json",
+        "data/index.json",
+        "data/status.json",
+    ]
+    assert (
+        ws.deploy / "data" / "index.json"
+    ).read_bytes() == stored.archive.index.path.read_bytes()
+
+
+def test_every_story_is_new_and_written_by_the_plain_writer(ws: Workspace) -> None:
+    edition = ws.build().edition
+    assert edition is not None
+    placed = [
+        *edition.trending,
+        *(s for name in SECTION_ORDER for s in edition.sections.get(name)),
+        *edition.forming,
+    ]
+    assert placed
+    assert all(
+        s.status == "new" and s.written_by == "plain" and s.ai_provider is None for s in placed
+    )
+    assert all(len(s.timeline) == 1 and s.previous_edition is None for s in placed)
+
+
+def test_the_summary_has_counts_timings_and_failed_sources_and_no_article_text(
+    ws: Workspace,
+) -> None:
+    result = ws.build()
+    assert "## Since When build " + KEY in result.summary
+    assert "| Trending |" in result.summary
+    assert "Items collected" in result.summary
+    assert "Failed sources" in result.summary  # the seed sources with no feed in this world
+    assert "Timings (seconds)" in result.summary
+    assert SENTINEL not in result.summary
+
+
+def test_no_article_text_reaches_a_store_a_log_or_the_summary(ws: Workspace) -> None:
+    result = ws.build()
+    assert result.staged
+    assert any("/story/" in r for r in ws.web.requests)  # and A4 did read them
+    for rel, raw in ws.snapshot().items():
+        assert SENTINEL.encode() not in raw, rel
+    for path in ws.deploy.rglob("*"):
+        if path.is_file():
+            assert SENTINEL.encode() not in path.read_bytes(), path
+    assert SENTINEL not in ws.log.getvalue()
+
+
+def test_the_default_key_is_the_edition_of_the_moment(ws: Workspace) -> None:
+    assert ws.build(key=None).key == KEY
+
+
+def test_a_build_after_the_cutoff_still_publishes(ws: Workspace) -> None:
+    ws.clock.set(datetime(2026, 12, 7, 3, 30, tzinfo=UTC))  # 09:00 IST, an hour after release
+    for source_id, url in FEEDS.items():
+        entry = event_entry(0, source_id)
+        ws.web.feeds[url] = rss([entry], ws.clock.now() - timedelta(hours=1))
+    result = ws.build(key=KEY)
+    assert result.staged, result.summary
+
+
+# ---- The writer runs before the layout --------------------------------------------------------
+
+
+def tight_config() -> Config:
+    """One Trending slot and one slot per section, so three confirmed stories cannot all fit."""
+    sections = CONFIG.sections.model_copy(update={"trending_size": 1, "section_cap": 1})
+    return CONFIG.model_copy(update={"sections": sections})
+
+
+def printed_places(edition: Edition) -> list[str]:
+    """The place each printed story is about (every event headline names one)."""
+    stories = [
+        *edition.trending,
+        *(s for name in SECTION_ORDER for s in edition.sections.get(name)),
+    ]
+    return sorted(p for s in stories for p, _h, _t in EVENTS if p in s.headline)
+
+
+def test_a_story_the_writer_drops_does_not_cost_another_confirmed_story_its_slot(
+    ws: Workspace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ws.web = event_web(events=3)
+    config = tight_config()
+    first = ws.build(config=config, dry_run=True).edition
+    assert first is not None
+    assert len(printed_places(first)) == 2  # three confirmed stories, room for two
+    top = first.trending[0].headline
+    place = next(p for p, _h, _t in EVENTS if p in top)
+
+    real = a8_auditor.write_plain
+
+    def fails_for_the_top_story(candidate: VerifiedCandidate, *args: Any, **kwargs: Any) -> Any:
+        if place in candidate.event_hint:
+            return FallbackResult(None, ("headline: forced by the test",))
+        return real(candidate, *args, **kwargs)
+
+    monkeypatch.setattr(a8_auditor, "write_plain", fails_for_the_top_story)
+    result = ws.build(config=config, dry_run=True)
+    assert result.edition is not None
+    assert result.edition.stats.printed == 2  # the dropped story's slot went to the next one
+    assert place not in " ".join(printed_places(result.edition))
+    assert sorted(printed_places(result.edition)) == sorted(p for p, _h, _t in EVENTS if p != place)
+    assert "headline (print)" in result.summary
+
+
+def test_the_writer_stops_after_the_forming_cap_instead_of_writing_every_forming_story(
+    ws: Workspace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ws.web = event_web(events=1)
+    calls: list[str] = []
+    real = a8_auditor.write_plain
+
+    def counting(candidate: VerifiedCandidate, *args: Any, **kwargs: Any) -> Any:
+        calls.append(candidate.bar)
+        return real(candidate, *args, **kwargs)
+
+    monkeypatch.setattr(a8_auditor, "write_plain", counting)
+    assert ws.build(dry_run=True).staged
+    # One printed story and three one-outlet stories that stay Forming: all written, none extra.
+    assert calls.count("print") == 1
+    assert calls.count("forming") <= CONFIG.sections.forming_cap
+
+
+# ---- Already staged, nothing printed, failures -----------------------------------------------
+
+
+def test_a_staged_edition_is_not_built_again(ws: Workspace) -> None:
+    assert ws.build().staged
+    before = ws.snapshot()
+    ws.web.requests.clear()
+    shutil.rmtree(ws.deploy)
+    again = ws.build()
+    assert again.status == "already_staged"
+    assert again.exit_code == 0
+    assert ws.web.requests == []
+    assert ws.snapshot() == before
+    assert not ws.deploy.exists()
+
+
+def test_a_build_with_no_printed_story_publishes_nothing_and_fails(ws: Workspace) -> None:
+    ws.web = event_web(events=0)
+    before = ws.snapshot()
+    result = ws.build()
+    assert result.status == "nothing_printed"
+    assert result.exit_code == 1
+    assert ws.snapshot() == before
+    assert not ws.deploy.exists()
+
+
+def test_a_failed_build_publishes_nothing_and_leaves_the_stores_as_they_were(
+    ws: Workspace,
+) -> None:
+    def broken(config: Config) -> FakeEmbedder:
+        raise RuntimeError("the embedding model is gone")
+
+    before = ws.snapshot()
+    result = ws.build(deps=make_deps(ws.web, embedder=broken))
+    assert result.status == "failed"
+    assert result.exit_code == 1
+    assert result.error is not None
+    assert "RuntimeError" in result.error
+    assert ws.snapshot() == before
+    assert not ws.deploy.exists()
+
+
+def test_a_missing_site_fails_before_anything_is_fetched(ws: Workspace) -> None:
+    (ws.site / "index.html").unlink()
+    result = ws.build()
+    assert result.status == "failed"
+    assert ws.web.requests == []
+    assert not ws.deploy.exists()
+
+
+def test_a_malformed_key_is_refused(ws: Workspace) -> None:
+    with pytest.raises(ValueError, match="edition key"):
+        ws.build(key="tomorrow")
+
+
+# ---- The registry ----------------------------------------------------------------------------
+
+
+@dataclass
+class FakeSetup:
+    calls: int = 0
+    accept: bool = True
+
+    def __call__(
+        self, config: Config, store: object, fetcher: object, **kwargs: object
+    ) -> SetupResult:
+        self.calls += 1
+        registry = make_registry()
+        problems = () if self.accept else ("section world has too few owner groups",)
+        if self.accept:
+            store.write(registry)  # type: ignore[attr-defined]
+        return SetupResult(registry, (), problems)
+
+
+def test_a_registry_older_than_the_limit_is_rebuilt_first(ws: Workspace) -> None:
+    ws.stores().registry.write(make_registry(added_at=NOW - timedelta(days=8)))
+    setup = FakeSetup()
+    result = ws.build(deps=make_deps(ws.web, setup=setup))
+    assert result.staged
+    assert setup.calls == 1
+    assert "registry was rebuilt" in result.summary
+
+
+def test_a_missing_registry_is_built_by_setup(ws: Workspace) -> None:
+    for path in ws.data.glob("registry/*"):
+        path.unlink()
+    setup = FakeSetup()
+    assert ws.build(deps=make_deps(ws.web, setup=setup)).staged
+    assert setup.calls == 1
+    assert (ws.data / "registry" / "sources.json").is_file()
+
+
+def test_a_rejected_setup_keeps_the_old_registry(ws: Workspace) -> None:
+    ws.stores().registry.write(make_registry(added_at=NOW - timedelta(days=30)))
+    setup = FakeSetup(accept=False)
+    assert ws.build(deps=make_deps(ws.web, setup=setup)).staged
+    assert setup.calls == 1
+
+
+def test_a_rejected_setup_with_no_registry_fails_the_build(ws: Workspace) -> None:
+    for path in ws.data.glob("registry/*"):
+        path.unlink()
+    before = ws.snapshot()
+    result = ws.build(deps=make_deps(ws.web, setup=FakeSetup(accept=False)))
+    assert result.status == "failed"
+    assert ws.snapshot() == before
+
+
+# ---- Dry run ---------------------------------------------------------------------------------
+
+
+def test_a_dry_run_never_touches_the_data_folder(ws: Workspace) -> None:
+    before = ws.snapshot()
+    result = ws.build(dry_run=True)
+    assert result.staged
+    assert result.dry_run
+    assert ws.snapshot() == before  # not even a Run Log or a .lkg copy
+    assert "(dry run)" in result.summary
+    assert f"data/editions/{KEY}.json" in files(ws.deploy)  # the preview still has the edition
+
+
+def test_a_dry_run_builds_even_when_the_edition_is_already_staged(ws: Workspace) -> None:
+    assert ws.build().staged
+    assert ws.build(dry_run=True).staged
+
+
+def test_a_missing_data_folder_is_refused(ws: Workspace) -> None:
+    shutil.rmtree(ws.data)
+    with pytest.raises(ValueError, match="data folder"):
+        ws.build(dry_run=True)
+
+
+def test_a_preview_with_yesterdays_key_collects_up_to_now_and_shows_as_released(
+    ws: Workspace,
+) -> None:
+    yesterday = edition_key_at(NOW - timedelta(days=1))
+    result = ws.build(key=yesterday, dry_run=True)
+    assert result.staged, result.summary
+    assert result.edition is not None
+    assert result.edition.key == yesterday
+    assert result.edition.release_at < NOW  # the site shows it at once
+    assert result.edition.stats.items_collected >= 6  # the feeds' items from the last hour
+    assert (ws.deploy / "data" / "editions" / f"{yesterday}.json").is_file()
+
+
+# ---- Redeploy: lay out the stored editions again, after a hand edit of the data branch -------
+
+
+def test_a_redeploy_lays_out_what_is_in_the_data_folder_and_builds_nothing(ws: Workspace) -> None:
+    assert ws.build().staged
+    edition_file = ws.data / "archive" / "editions" / f"{KEY}.json"
+    document = json.loads(edition_file.read_text("utf-8"))
+    taken_down = document["trending"].pop(0)["headline"]  # the owner removed a story by hand
+    edition_file.write_text(json.dumps(document), encoding="utf-8")
+    before = ws.snapshot()
+    ws.web.requests.clear()
+    shutil.rmtree(ws.deploy)
+    result = run_redeploy(
+        data_dir=ws.data, site_dir=ws.site, deploy_dir=ws.deploy, config=CONFIG, clock=ws.clock
+    )
+    assert result.staged
+    assert result.key == KEY
+    assert ws.web.requests == []
+    assert ws.snapshot() == before  # nothing written to the data folder
+    placed = (ws.deploy / "data" / "editions" / f"{KEY}.json").read_text("utf-8")
+    assert taken_down not in placed
+
+
+def test_a_redeploy_with_no_editions_gives_a_site_with_an_empty_index(ws: Workspace) -> None:
+    result = run_redeploy(
+        data_dir=ws.data, site_dir=ws.site, deploy_dir=ws.deploy, config=CONFIG, clock=ws.clock
+    )
+    assert result.staged
+    assert result.key == ""
+    assert json.loads((ws.deploy / "data" / "index.json").read_text("utf-8"))["editions"] == []
+
+
+def test_a_redeploy_refuses_a_broken_edition_file_and_never_brings_the_story_back(
+    ws: Workspace,
+) -> None:
+    assert ws.build().staged
+    edition_file = ws.data / "archive" / "editions" / f"{KEY}.json"
+    document = json.loads(edition_file.read_text("utf-8"))
+    taken_down = document["trending"][0]["headline"]
+    # An earlier valid copy that still holds the story, as the last-known-good file would.
+    edition_file.with_name(edition_file.name + ".lkg").write_text(json.dumps(document), "utf-8")
+    edition_file.write_text("{ not json", encoding="utf-8")
+    shutil.rmtree(ws.deploy)
+    result = run_redeploy(
+        data_dir=ws.data, site_dir=ws.site, deploy_dir=ws.deploy, config=CONFIG, clock=ws.clock
+    )
+    assert result.status == "failed"
+    assert not ws.deploy.exists()
+    assert edition_file.read_text("utf-8") == "{ not json"  # not repaired from the old copy
+    assert taken_down in edition_file.with_name(edition_file.name + ".lkg").read_text("utf-8")
+
+
+def test_the_redeploy_command_takes_no_edition(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["build", "--redeploy", "--edition", KEY]) == 2
+    assert "--redeploy" in capsys.readouterr().err
+
+
+# ---- The command line ------------------------------------------------------------------------
+
+
+def test_build_without_no_ai_says_it_is_not_built_yet(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["build", "--edition", KEY]) == 2
+    assert "not built yet" in capsys.readouterr().err
+
+
+def test_build_with_a_bad_key_exits_2(capsys: pytest.CaptureFixture[str], tmp_path: Path) -> None:
+    code = main(["build", "--no-ai", "--edition", "tomorrow", "--data-dir", str(tmp_path)])
+    assert code == 2
+    assert "edition key" in capsys.readouterr().err
+
+
+def test_ci_outputs_are_written_for_the_workflow(
+    ws: Workspace, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from pipeline.__main__ import _write_ci_outputs
+
+    summary, outputs = tmp_path / "summary.md", tmp_path / "output.txt"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    monkeypatch.setenv("GITHUB_OUTPUT", str(outputs))
+    result = ws.build()
+    _write_ci_outputs(result)
+    assert outputs.read_text() == f"staged=true\nedition={KEY}\n"
+    assert KEY in summary.read_text()
+    json.loads((ws.data / "status.json").read_text())  # still valid JSON

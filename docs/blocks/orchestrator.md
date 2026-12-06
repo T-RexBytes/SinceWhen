@@ -17,6 +17,20 @@ python -m pipeline build --edition <key> [--resume] [--dry-run] [--no-ai] [--fix
 python -m pipeline replay --edition <key>
 ```
 
+## First live version (2026-12-06)
+These decisions override the rest of this page until the AI steps and checkpoints exist. `pipeline/orchestrator.py` builds one edition, `pipeline/publisher.py` stages it, `.github/workflows/build.yml` runs it and deploys.
+1. **No checkpoints and no resume.** A failed build is simply run again. On failure it publishes nothing, writes nothing to `data` (the workflow commits only after a good build), leaves the live site as it was and exits non-zero. This replaces "commit the stores and the withheld Run Log" in Behaviour step 4.
+2. **Command:** `python -m pipeline build [--edition <key>] [--dry-run] --no-ai [--data-dir data] [--site-dir site/dist] [--deploy-dir deploy]`. Steps: A1, A2, A3, A4, the plain writer (A8), A6, A9, then the Publisher. A5 and A7 do not exist: every story is `new` and the quality level is 4 (plain fallback text, TRD §6.6). Without `--no-ai` it exits with "not built yet". The default key is the edition of the moment the build starts (`clock.edition_key_at`); the kind and times come from `schedule.yaml`, never from the code. `--redeploy` builds nothing and lays out the editions now in the data folder again (used after a hand edit of `data`).
+3. **Order of the writer and the layout.** The plain writer runs before A6, so a story with no usable text never holds a slot that another confirmed story could have had: every Print candidate is written, Forming candidates in rank order until `forming_cap` of them succeed, then A6 lays out only the candidates that have text. The bar, A6's rules and A9's no-backfill rule are unchanged.
+4. **Registry:** if `data` has none, or its newest source entry is older than `steward.yaml` `registry_max_age_days` (7), the Steward's `run_setup` runs first and its result is stored. If setup is rejected and an older registry exists, the old one is used.
+5. **Already staged:** a real run whose key is in the index with a valid edition logs it and exits 0, building nothing. A dry run still builds. If no story printed, nothing is published and the exit code is 1.
+6. **Late is better than missing:** the run deadline is the later of the cutoff and the start plus the step budgets, so a build that finishes after 8:00 still publishes.
+7. **Dry run:** works on a scratch copy of the data folder, so `data` is never touched; the deploy folder is still produced, for the Cloudflare preview.
+8. **Not built yet:** Story Memory and pending Forming evidence are not saved (no A5), the weekly paper, `replay`, a separate `publish` command, and the `--fixtures` option.
+9. **Job summary:** counts per section, dropped stories with reasons, failed sources and timings. Article text never goes into a store, a log or an artifact; the only text of an article that is stored is the sentences the plain writer prints in an edition.
+
+`build.yml` (first live version): `workflow_dispatch` (inputs `edition`, `dry_run` default true, `redeploy`) and `schedule` at 00:47, 01:17 and 02:17 UTC (06:17, 06:47, 07:47 IST); the later runs exit early once the edition is staged. The schedule runs only when the repository variable `PUBLISH_ENABLED` is `true`. Jobs: build (read-only) → deploy to Cloudflare Pages → commit `data` (`contents: write`) and the GitHub Pages mirror (`pages: write`, `id-token: write`). Only the Cloudflare deploy step reads secrets (`CF_API_TOKEN`, `CF_ACCOUNT_ID`).
+
 ## Steps
 | # | Step | Checkpoint name |
 |---|---|---|

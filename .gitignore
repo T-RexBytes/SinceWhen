@@ -39,3 +39,6 @@ Thumbs.db
 
 # Claude Code local state
 .claude/
+
+# Local notes
+/improvements.md
