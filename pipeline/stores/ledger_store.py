@@ -14,4 +14,10 @@ LEDGER_FILE = "quota/ledger.json"
 
 class LedgerStore(StoreFile[QuotaLedger]):
     def __init__(self, data_dir: Path, *, snapshot: SnapshotSource | None = None) -> None:
-        super().__init__(data_dir, LEDGER_FILE, QuotaLedger, snapshot=snapshot)
+        super().__init__(
+            data_dir, LEDGER_FILE, QuotaLedger, snapshot=snapshot, rebuild=_empty_ledger
+        )
+
+
+def _empty_ledger() -> QuotaLedger:
+    return QuotaLedger(schema_version=2, models={})

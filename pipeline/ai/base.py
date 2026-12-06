@@ -48,6 +48,8 @@ class Usage:
     output_tokens: int = 0
     latency_ms: int = 0
     rate_limit_headers: Mapping[str, str] = field(default_factory=lambda: _EMPTY)
+    neurons: int | None = None
+    rate_limited: bool = False
 
 
 @dataclass(frozen=True)

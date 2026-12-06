@@ -3,6 +3,7 @@
 # unquoted 06:30 as a number. The Worker and workflow cron strings must match these.
 
 timezone: Asia/Kolkata
+builds_per_day: 1     # Used to validate the per-edition quota share
 
 editions:
   daily:             # Sunday uses this same slot for the weekly edition

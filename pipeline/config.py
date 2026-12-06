@@ -25,6 +25,7 @@ from pydantic import (
     BeforeValidator,
     ConfigDict,
     Field,
+    PlainSerializer,
     ValidationError,
     model_validator,
 )
@@ -77,6 +78,8 @@ _HHMM = re.compile(r"([01]\d|2[0-3]):([0-5]\d)")
 
 
 def _parse_clock_time(value: object) -> time:
+    if isinstance(value, time) and value.tzinfo is None and not (value.second or value.microsecond):
+        return value
     # YAML reads an unquoted 06:30 as the base-60 integer 390, so times must be quoted strings.
     if not isinstance(value, str) or not _HHMM.fullmatch(value):
         raise ValueError(f'expected a quoted 24-hour "HH:MM" time such as "06:30", got {value!r}')
@@ -84,7 +87,11 @@ def _parse_clock_time(value: object) -> time:
     return time(int(hours), int(minutes))
 
 
-ClockTime = Annotated[time, BeforeValidator(_parse_clock_time)]
+ClockTime = Annotated[
+    time,
+    BeforeValidator(_parse_clock_time),
+    PlainSerializer(lambda value: value.isoformat(timespec="minutes"), when_used="json"),
+]
 
 
 def _check_time_zone(value: str) -> str:
@@ -170,6 +177,7 @@ class ScheduleConfig(StrictModel):
     steward: StewardSlot
     watchdog_offset_min: Annotated[int, Field(lt=0)]
     retention_days: PositiveInt
+    builds_per_day: Annotated[int, Field(ge=1, le=2)] = 1
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
@@ -321,23 +329,12 @@ class Provider(StrictModel):
     # The first secret is the API token; others are extra values such as an account ID.
     secrets: Annotated[list[SecretName], Field(min_length=1)]
     resets_at: ResetsAt
-    # The fraction of each model's daily pool one edition may use (TRD §6.5). Every pool
-    # resets once a day, so it always serves two consecutive editions; each may use at most half.
-    edition_share: Annotated[float, Field(gt=0, le=1)] = 0.5
+    # The fraction of each model's daily pool one edition may use (TRD §6.5).
+    edition_share: Annotated[float, Field(gt=0, le=0.9)] = 0.5
     # Per-call timeout in seconds (TRD §6.4) and the largest reply body a client reads, in bytes:
     # provider replies are untrusted input (TRD §12).
     timeout_s: Annotated[float, Field(gt=0)] = 60.0
     max_response_bytes: PositiveInt = 1_000_000
-
-    @model_validator(mode="after")
-    def _share_is_at_most_half(self) -> Self:
-        if self.edition_share > 0.5:
-            raise ValueError(
-                f"edition_share {self.edition_share} is above 0.5: a daily pool resets once a "
-                "day, so it always serves two consecutive editions and each may use at most half "
-                "(TRD §6.5)"
-            )
-        return self
 
     @model_validator(mode="after")
     def _placeholders_are_secrets(self) -> Self:
@@ -1093,6 +1090,13 @@ class Config(StrictModel):
 
     @model_validator(mode="after")
     def _files_agree(self) -> Self:
+        if self.schedule.builds_per_day == 2:
+            for name, provider in self.providers.providers.items():
+                if provider.edition_share > 0.5:
+                    raise ValueError(
+                        f"providers.{name}: edition_share {provider.edition_share} is above 0.5 "
+                        "with two builds per day (TRD §6.5)"
+                    )
         needed = self.budget.steps_min.total + self.budget.margin_min
         window = self.schedule.editions.daily.build_minutes
         if needed > window:

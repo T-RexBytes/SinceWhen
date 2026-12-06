@@ -36,7 +36,7 @@ from pipeline.ai.base import (
     ResponseTooLarge,
     Usage,
 )
-from pipeline.ai.gate import CallKind, QuotaGate, UnlimitedGate
+from pipeline.ai.gate import CallKind, PacingGate, QuotaGate, UnlimitedGate
 from pipeline.ai.output import run_prompt, sum_usage
 from pipeline.ai.pacing import Entry, Pacer
 from pipeline.ai.prompt_loader import Prompt
@@ -131,6 +131,10 @@ class _SlotFailed(Exception):  # noqa: N818
         self.cut = cut
 
 
+class _NoQuota(Exception):  # noqa: N818
+    """The next provider call would exceed quota."""
+
+
 class _Metered:
     """The provider as the prompt layer sees it: paces each call, then tells the gate."""
 
@@ -155,8 +159,8 @@ class _Metered:
         max_output_tokens: int,
     ) -> ProviderResult[T]:
         kind: CallKind = "repair" if self.spent else ("retry" if self._attempt else "call")
-        estimate = (len(system) + len(user)) // 4 + 1 + max_output_tokens
-        entry = self._router._pace(self._run, self._slot, estimate)
+        est_input = (len(system) + len(user)) // 4 + 1
+        entry = self._router._pace(self._run, self._slot, est_input, max_output_tokens)
         used = Usage()
         try:
             result = self._inner.complete(
@@ -169,7 +173,7 @@ class _Metered:
             used = exc.usage
             raise
         except RateLimited as exc:
-            used = Usage(rate_limit_headers=exc.headers)
+            used = Usage(rate_limit_headers=exc.headers, rate_limited=True)
             raise
         else:
             used = result.usage
@@ -252,6 +256,10 @@ class Router:
                 failed = failed or not exc.cut
                 cut = cut or exc.cut
                 skips.append(f"{slot}: {exc.reason}")
+            except _NoQuota:
+                other = True
+                skips.append(f"{slot}: quota")
+                self._log_line("ai.skip", job, slot, "quota")
         summary = f"job {job}: no model could serve it ({'; '.join(skips) or 'empty chain'})"
         self._log_line("ai.exhausted", job, "", "; ".join(skips))
         if cut:
@@ -322,6 +330,10 @@ class Router:
                     full_schema=spec.full_schema,
                     decode=spec.decode,
                 )
+            except _NoQuota:
+                if calls or metered.spent:
+                    raise _SlotFailed("quota") from None
+                raise
             except _Cut as cut:
                 self._log_attempt(job, slot, attempt, "deadline", started, metered)
                 raise _SlotFailed(_cut_reason(cut), cut=cut.deadline) from None
@@ -402,9 +414,17 @@ class Router:
             pacer = self._pacers[slot] = Pacer(limits.rpm, limits.tpm, self._mono)
         return pacer
 
-    def _pace(self, state: _Run, slot: str, tokens: int) -> Entry:
+    def _pace(self, state: _Run, slot: str, est_input: int, est_output: int) -> Entry:
+        tokens = est_input + est_output
+        if not self._gate.allows(slot, est_input, est_output):
+            raise _NoQuota
         pacer = self._pacer(slot)
-        self._wait(state, pacer.wait_for(tokens))
+        seconds = pacer.wait_for(tokens)
+        if isinstance(self._gate, PacingGate):
+            seconds = max(seconds, self._gate.wait_for(slot, tokens))
+        self._wait(state, seconds)
+        if seconds > 0 and not self._gate.allows(slot, est_input, est_output):
+            raise _NoQuota
         return pacer.take(tokens)
 
     def _settle(self, slot: str, entry: Entry, used: Usage, kind: CallKind) -> None:

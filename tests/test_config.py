@@ -127,10 +127,9 @@ def test_provider_resets_and_edition_shares() -> None:
     providers = load_config().providers.providers
     gemini = providers["gemini"]
     assert (str(gemini.resets_at.time)[:5], gemini.resets_at.tz) == ("00:00", "America/Los_Angeles")
-    # Its reset falls between the editions, but each pool still serves two of them.
-    assert gemini.edition_share == 0.5
+    assert gemini.edition_share == 0.9
     for name in ("groq", "workers_ai", "openrouter"):
-        assert (providers[name].resets_at.tz, providers[name].edition_share) == ("UTC", 0.5)
+        assert (providers[name].resets_at.tz, providers[name].edition_share) == ("UTC", 0.9)
 
 
 def test_every_writer_has_an_independent_reviewer() -> None:
@@ -512,16 +511,10 @@ INVALID_CASES = [
     ),
     ("providers.yaml", set_(("providers", "groq", "edition_share"), 0), ["groq.edition_share"]),
     ("providers.yaml", set_(("providers", "groq", "edition_share"), 1.5), ["groq.edition_share"]),
-    # Every daily pool serves two consecutive editions, even Gemini's (reset between editions).
     (
         "providers.yaml",
         set_(("providers", "gemini", "edition_share"), 1.0),
-        ["providers.gemini", "edition_share 1.0 is above 0.5", "two consecutive editions"],
-    ),
-    (
-        "providers.yaml",
-        set_(("providers", "groq", "edition_share"), 0.6),
-        ["providers.groq", "edition_share 0.6 is above 0.5"],
+        ["providers.gemini.edition_share", "0.9"],
     ),
     (
         "providers.yaml",
@@ -813,6 +806,19 @@ def _rewrite(config_dir: Path, filename: str, mutate: Callable[[dict[str, Any]],
 
 def test_copied_config_loads(config_copy: Path) -> None:
     assert isinstance(load_config(config_copy), Config)
+
+
+def test_two_builds_cap_edition_share_at_half(config_copy: Path) -> None:
+    _rewrite(config_copy, "schedule.yaml", set_(("builds_per_day",), 2))
+    with pytest.raises(ConfigError, match=r"providers\.gemini.*above 0\.5"):
+        load_config(config_copy)
+
+    def use_half(data: dict[str, Any]) -> None:
+        for provider in data["providers"].values():
+            provider["edition_share"] = 0.5
+
+    _rewrite(config_copy, "providers.yaml", use_half)
+    assert load_config(config_copy).schedule.builds_per_day == 2
 
 
 def test_every_invalid_file_is_reported(config_copy: Path) -> None:

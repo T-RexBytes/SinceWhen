@@ -24,7 +24,7 @@ from pydantic import BaseModel
 
 from pipeline.schemas.common import EditionKind, SectionId, TsName
 from pipeline.schemas.edition import Edition
-from pipeline.schemas.stores import ArchiveIndex, Status, StatusState
+from pipeline.schemas.stores import ArchiveIndex, QuotaLedger, Status, StatusState
 from pipeline.schemas.story import Bar, FactLabel, StoryStatus, WrittenBy
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -33,6 +33,7 @@ PRINT_WIDTH = 100  # site/.prettierrc.json
 
 # The files the site loads (TRD §11.3): data/index.json, data/editions/<key>.json, status.json.
 SITE_MODELS: tuple[type[BaseModel], ...] = (ArchiveIndex, Edition, Status)
+STORE_MODELS: tuple[type[BaseModel], ...] = (QuotaLedger,)
 
 # Literal types that get a named TypeScript alias, with its doc comment.
 NAMED_LITERALS: tuple[tuple[str, object, str], ...] = (
@@ -93,7 +94,7 @@ class _Renderer:
             return f"Record<{self.type_of(args[0])}, {self.type_of(args[1])}>"
         if annotation is type(None):
             return "null"
-        if annotation is str:
+        if annotation in (str, dt.time):
             return "string"
         if annotation is bool:
             return "boolean"
@@ -154,7 +155,7 @@ def _type_alias(name: str, members: str, doc: str) -> str:
 def render() -> str:
     """The full text of `site/src/types/schemas.ts`."""
     renderer = _Renderer()
-    for model in SITE_MODELS:
+    for model in (*SITE_MODELS, *STORE_MODELS):
         renderer.model(model)
     interfaces: list[str] = []
     while len(interfaces) < len(renderer.queue):

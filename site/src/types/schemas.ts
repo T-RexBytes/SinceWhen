@@ -76,6 +76,12 @@ export interface Status {
   updated_at: UtcDateTime;
 }
 
+/** `quota/ledger.json`, keyed by `provider/model` as in `providers.yaml` (TRD §4.7). */
+export interface QuotaLedger {
+  schema_version: 2;
+  models: Record<string, LedgerModel>;
+}
+
 /** One staged edition. `path` is relative to the index file's folder. */
 export interface ArchiveEntry {
   key: EditionKey;
@@ -132,6 +138,24 @@ export interface EditionStats {
   ai_tokens: number;
 }
 
+/** Usage in the current day window and the limits in force, for one model (TRD §6.5). */
+export interface LedgerModel {
+  requests: number;
+  tokens: number;
+  neurons: number;
+  window_start: UtcDateTime;
+  rpd: number | null;
+  tpd: number | null;
+  npd: number | null;
+  rpm: number | null;
+  tpm: number | null;
+  resets_at: ResetsAt;
+  last_429: UtcDateTime | null;
+  editions: Record<EditionKey, LedgerUsage>;
+  recent: LedgerCall[];
+  headroom: LedgerHeadroom | null;
+}
+
 /** A labelled statement taken from evidence text (TRD §4.3, §7.6). */
 export interface Fact {
   id: FactId;
@@ -168,6 +192,33 @@ export interface Brief {
   numbers: FactId[];
   confirmed: FactId[];
   claimed: FactId[];
+}
+
+/** When a provider's daily limits reset: a clock time in an IANA zone (TRD §6.5). */
+export interface ResetsAt {
+  time: string;
+  tz: string;
+}
+
+/** Requests, tokens and neurons charged to a daily window or an edition. */
+export interface LedgerUsage {
+  requests: number;
+  tokens: number;
+  neurons: number;
+}
+
+/** A call charge in the sliding minute window. */
+export interface LedgerCall {
+  at: UtcDateTime;
+  tokens: number;
+}
+
+/** Provider-reported slot headroom, stored as counts and timestamps. */
+export interface LedgerHeadroom {
+  window_start: UtcDateTime;
+  requests_left: number | null;
+  tokens_left: number | null;
+  observed_at: UtcDateTime;
 }
 
 /** One source's value for a `figures_differ` fact (FR-BAR-05). */

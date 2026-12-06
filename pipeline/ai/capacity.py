@@ -209,10 +209,7 @@ def steward_result(
     edition_results: list[JobResult],
     safety: float,
 ) -> JobResult:
-    """Place the weekly `judge_source` use on what two full editions leave of each daily pool.
-
-    The two-allocation capacity model reserves twice one edition's placed use until T-M2-21.
-    """
+    """Place the weekly `judge_source` use on what Sunday's build leaves in each pool."""
     used_calls: dict[str, int] = {}
     used_tokens: dict[str, float] = {}
     per_call_by_job = {
@@ -227,7 +224,7 @@ def steward_result(
     for key in providers.models:
         full = pool_for(providers, key, 1.0, safety)
         pools[key] = Pool(
-            full.calls - 2 * used_calls.get(key, 0), full.tokens - 2 * used_tokens.get(key, 0.0)
+            full.calls - used_calls.get(key, 0), full.tokens - used_tokens.get(key, 0.0)
         )
     need = JobNeed(
         "judge_source",
