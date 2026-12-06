@@ -48,8 +48,8 @@ Exit check: a dry-run edition built from live sources passes schema validation, 
 | [x] `98f81cf` | T-M1-13 | Rules: facts and labels (TRD §7.6) | a4-verifier | T-M1-11 | FR-BAR-04/05/06 | Every bar fixture labelled correctly |
 | [x] `6ef996e` | T-M1-14 | A4 Verifier: the bar + article text + rule-based fact matching (AI extraction stubbed) | a4-verifier | T-M1-12, T-M1-13 | FR-BAR-01/02/03/07, FR-SRC-09 | All FR-BAR fixtures route correctly with AI off |
 | [ ] | T-M1-14a | Dry run against live sources: per section, how many stories pass the bar (Print) versus stay Forming, to check early that every edition will be full enough | a4-verifier | T-M1-14 | FR-BAR-01/02/03, FR-SEC-01 | A report per section of Print and Forming counts from a live dry run; sections that stay thin are listed |
-| [ ] | T-M1-15 | Rules: scoring; A6 Editor (sections, Trending, caps, no padding) | a6-editor | T-M1-14 | FR-SEC-01..05 | Layout tests incl. "no story twice" |
-| [ ] | T-M1-16 | Plain fallback writer: headline + bullets from evidence text; headline + text-limit rules (TRD §7.8–7.9) | a8-auditor | T-M1-15 | FR-CNT-01/02/03/04 | Every fallback headline passes all 7 checks |
+| [x] `51187de` | T-M1-15 | Rules: scoring; A6 Editor (sections, Trending, caps, no padding) | a6-editor | T-M1-14 | FR-SEC-01..05 | Layout tests incl. "no story twice" |
+| [x] `c820895` | T-M1-16 | Plain fallback writer: headline + bullets from evidence text; headline + text-limit rules (TRD §7.8–7.9) | a8-auditor | T-M1-15 | FR-CNT-01/02/03/04 | Every fallback headline passes all 7 checks |
 | [ ] | T-M1-17 | A9 Assembler + edition validation | a9-assembler | T-M1-16, T-M1-23 | FR-SEC-01/02, FR-PUB-05 | Fixture edition validates |
 | [ ] | T-M1-18 | Orchestrator: step order, checkpoints (small state, hashes and excerpts only; article text re-fetched on resume, TRD §9.1), resume, deadlines (TRD §5, §3) | orchestrator | T-M1-17 | FR-PUB-03 | Kill-and-resume test passes; a failure after A1 commits stores and the withheld Run Log and publishes nothing |
 | [ ] | T-M1-19 | Publisher: archive, index, `release_at`, deploy to a **test** location (dry run) | publisher | T-M1-18 | FR-PUB-01 | Dry-run deploy works |
@@ -96,8 +96,8 @@ Exit check: every Theme.md layout in both themes; accessibility checks pass; bud
 |---|---|---|---|---|---|---|
 | [x] `37065e7` | T-M3-01 | Fonts subset + self-hosted; tokens.css; base styles (TH §2–5) | reader-site | T-M0-03 | FR-SITE-04/07 | Stylelint passes; fonts ≤ 200 KB |
 | [x] `486f76f` | T-M3-02 | Router, data loading, server-time gating, relative paths (TRD §11.1–11.3) | reader-site | T-M3-01 | FR-SCH-01, FR-PUB-01 | Vitest gating tests; sub-path e2e test |
-| [ ] | T-M3-03 | Masthead, nav (sticky), footer | reader-site | T-M3-02 | FR-SITE-02, FR-PUB-05 | Layout tests at 375/768/1280 |
-| [ ] | T-M3-04 | Story card + Trending + sections (full-row lead, two columns) + Forming | reader-site | T-M3-03 | FR-SITE-02/03, FR-SEC-04/06 | Layout tests both themes |
+| [x] `ad74fd6` | T-M3-03 | Masthead, nav (sticky), footer | reader-site | T-M3-02 | FR-SITE-02, FR-PUB-05 | Layout tests at 375/768/1280 |
+| [x] `ad74fd6` | T-M3-04 | Story card + Trending + sections (full-row lead, two columns) + Forming | reader-site | T-M3-03 | FR-SITE-02/03, FR-SEC-04/06 | Layout tests both themes |
 | [ ] | T-M3-05 | Story page incl. numbers table, timeline, sources, disclosure, Copy link | reader-site | T-M3-04 | FR-SITE-03/08, FR-CNT-08 | Layout + interaction tests |
 | [ ] | T-M3-06 | Past editions, About, Legal pages with `CONTENT.md` text | reader-site | T-M3-03 | FR-SITE-01/05, FR-LEG-01..03 | Content matches `CONTENT.md` |
 | [ ] | T-M3-07 | Theme switch, no-flash script, settings sheet, storage consent line | reader-site | T-M3-03 | FR-SITE-04, FR-PREF-01/02/03 | Interaction tests |

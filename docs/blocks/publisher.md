@@ -27,6 +27,13 @@ python -m pipeline publish --edition <key> [--dry-run]
 8. Verify: fetch `data/index.json` from both hosts; the new key must be present and both edition files must have the same hash. Missing on one host → retry that deploy once; still missing → log `error` (the Watchdog's post-release check reports it).
 9. `--dry-run`: deploy to a separate test Pages project/branch, never the live hosts.
 
+## First live version (2026-12-06)
+These decisions override the Steps above until the Watchdog and `site.yml` exist.
+- `pipeline/publisher.py` writes `archive/editions/<key>.json`, then `archive/index.json` (newest first, entries older than 7 days pruned with their files), then `status.json`, all through the store layer, and builds the deploy folder: `site/dist` plus `data/` (`index.json`, `status.json` and only the editions the index lists). The Orchestrator then writes the Run Log with `staged_at`. There is no separate `publish` command yet.
+- Deploying is done by `build.yml`, never by Python. Main host: Cloudflare Pages project `since-when` with `wrangler@4.171.0` (pinned, run with `npx`; no wrangler is locked in the repo). A dry run deploys only to the Cloudflare branch `preview` (`https://preview.since-when.pages.dev`), writes nothing to `data` and never touches GitHub Pages. A real run deploys to the production branch `main`, then commits `data`, and in a separate job deploys the same folder to GitHub Pages; a mirror failure does not undo the main deploy.
+- Not done yet: the post-deploy check that both hosts hold the same hash (the workflow only warns if the production index does not list the new key), the Watchdog, `site.yml`.
+- A withheld edition does not exist in this version: with nothing printed, nothing is written or deployed.
+
 ## Release (time gating, AR §11.2)
 The site shows the newest edition whose `release_at ≤ server time`. The staging cutoff is 7:45 AM IST. `release_at` always uses `+05:30`.
 

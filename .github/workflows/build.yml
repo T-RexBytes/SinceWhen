@@ -1,0 +1,313 @@
+# Build and publish the paper (T-M1-20, T-M3-11 deploy part; docs/blocks/orchestrator.md and
+# publisher.md, "first live version, 2026-12-06": no AI, no checkpoints, no resume).
+#
+# Triggers: a manual run (`workflow_dispatch`) and a schedule. Never pull_request or push.
+#   - Manual run: `dry_run` defaults to true. A dry run deploys ONLY to the Cloudflare preview
+#     branch `preview`, writes nothing to `data` and never touches GitHub Pages.
+#   - Schedule (real publish): 00:47, 01:17 and 02:17 UTC (06:17, 06:47 and 07:47 IST). The later
+#     runs exit early once the day's edition is staged. The schedule does nothing until the
+#     repository variable PUBLISH_ENABLED is "true" (Settings > Secrets and variables > Actions >
+#     Variables). A manual run does not need it.
+#
+# Order, so a failure never leaves a half-published day: build (nothing leaves the runner) ->
+# Cloudflare Pages -> commit `data` and GitHub Pages mirror. If any step before the Cloudflare
+# deploy fails, nothing is published and the live site is as it was. The code comes from `main`
+# only; the `data` branch is store content and is never executed. Secrets exist only in the
+# `production` environment and only the Cloudflare deploy step reads them. Actions are pinned to
+# full commit SHAs (SEC-04); inputs reach the shell through `env:` and are checked first (SEC-05).
+
+name: build
+
+on:
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: "Edition key such as 2026-12-07-daily (weekly on a Sunday). Leave empty for the current edition"
+        type: string
+        required: false
+        default: ""
+      dry_run:
+        description: "Preview only: deploy to the Cloudflare preview branch, write nothing to data"
+        type: boolean
+        required: false
+        default: true
+      redeploy:
+        description: "Build nothing: deploy the editions now on the data branch again (after a hand edit)"
+        type: boolean
+        required: false
+        default: false
+  schedule:
+    - cron: "47 0 * * *"
+    - cron: "17 1 * * *"
+    - cron: "17 2 * * *"
+
+permissions:
+  contents: read
+
+# One run at a time: every run reads and a real one writes the `data` branch (TRD §9.4).
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: "Build the edition"
+    # Only from main. The schedule runs only when the owner has switched publishing on.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || vars.PUBLISH_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    env:
+      UV_LOCKED: "1"
+    outputs:
+      staged: ${{ steps.build.outputs.staged }}
+      edition: ${{ steps.build.outputs.edition }}
+      dry_run: ${{ steps.check.outputs.dry_run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      # The stores. Content only: nothing in here is ever run.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: data
+          path: data
+          persist-credentials: false
+
+      - name: Check the inputs
+        id: check
+        env:
+          EVENT: ${{ github.event_name }}
+          EDITION: ${{ inputs.edition }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          REDEPLOY: ${{ inputs.redeploy }}
+        run: |
+          if [[ -n "$EDITION" && ! "$EDITION" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z]+$ ]]; then
+            echo "::error::edition must look like 2026-12-07-daily (or -weekly on a Sunday), or be empty"
+            exit 2
+          fi
+          if [[ "$EVENT" == "schedule" ]]; then
+            DRY_RUN=false   # the schedule always publishes (when PUBLISH_ENABLED is on)
+          elif [[ -z "$DRY_RUN" ]]; then
+            DRY_RUN=true    # a manual run with no answer is a preview
+          fi
+          if [[ "$DRY_RUN" != "true" && "$DRY_RUN" != "false" ]]; then
+            echo "::error::dry_run must be true or false"
+            exit 2
+          fi
+          if [[ "$EVENT" == "schedule" || -z "$REDEPLOY" ]]; then
+            REDEPLOY=false
+          fi
+          if [[ "$REDEPLOY" != "true" && "$REDEPLOY" != "false" ]]; then
+            echo "::error::redeploy must be true or false"
+            exit 2
+          fi
+          if [[ "$REDEPLOY" == "true" && -n "$EDITION" ]]; then
+            echo "::error::a redeploy builds nothing, so leave edition empty"
+            exit 2
+          fi
+          echo "edition=$EDITION" >> "$GITHUB_OUTPUT"
+          echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
+          echo "redeploy=$REDEPLOY" >> "$GITHUB_OUTPUT"
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          # The uv release that wrote uv.lock. Python comes from .python-version.
+          version: "0.10.11"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync
+
+      # The embedding model is cached by its name and revision (config/models.yaml), as in ci.yml.
+      - name: Restore the local model cache
+        id: models
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/models
+          key: local-models-${{ hashFiles('config/models.yaml') }}
+
+      - name: Download the local models
+        if: steps.models.outputs.cache-hit != 'true'
+        run: uv run python -m pipeline.local_models download
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Build the site
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+
+      # No provider keys and no deploy secrets here: nothing leaves the runner in this step.
+      - name: Build and stage the edition
+        id: build
+        env:
+          EDITION: ${{ steps.check.outputs.edition }}
+          DRY_RUN: ${{ steps.check.outputs.dry_run }}
+          REDEPLOY: ${{ steps.check.outputs.redeploy }}
+        run: |
+          args=(--data-dir data --site-dir site/dist --deploy-dir deploy)
+          if [[ "$REDEPLOY" == "true" ]]; then
+            uv run python -m pipeline build --redeploy "${args[@]}"
+            exit 0
+          fi
+          args+=(--no-ai)
+          if [[ -n "$EDITION" ]]; then
+            args+=(--edition "$EDITION")
+          fi
+          if [[ "$DRY_RUN" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          uv run python -m pipeline build "${args[@]}"
+
+      # Public content only: the site and the editions it shows (1 day).
+      - name: Keep the folder to deploy
+        if: steps.build.outputs.staged == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deploy
+          path: deploy
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: Keep the stores to commit
+        if: steps.build.outputs.staged == 'true' && steps.check.outputs.dry_run == 'false'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stores
+          path: data
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy-main:
+    name: "Deploy to Cloudflare Pages"
+    needs: build
+    if: needs.build.outputs.staged == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions: {}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: deploy
+          path: deploy
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+
+      # The only step with the Cloudflare secrets. A dry run goes to the `preview` branch of the
+      # project, a real run to the production branch `main`.
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+          BRANCH: ${{ needs.build.outputs.dry_run == 'true' && 'preview' || 'main' }}
+        run: |
+          # A failed wrangler must fail this step even though its output goes through tee.
+          set -euo pipefail
+          npx --yes wrangler@4.171.0 pages deploy deploy \
+            --project-name since-when --branch "$BRANCH" --commit-dirty=true | tee wrangler.log
+          {
+            echo ""
+            if [[ "$BRANCH" == "preview" ]]; then
+              echo "Preview (dry run, nothing published): https://preview.since-when.pages.dev"
+            else
+              echo "Published: https://since-when.pages.dev"
+            fi
+            url=$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' wrangler.log | tail -1 || true)
+            echo "This deployment: ${url:-see the log above}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # A warning only: the CDN can lag, and a rerun of the day must not be forced by it.
+      - name: Check the new edition is served
+        if: needs.build.outputs.dry_run == 'false' && needs.build.outputs.edition != ''
+        env:
+          EDITION: ${{ needs.build.outputs.edition }}
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            index=$(curl -fsS "https://since-when.pages.dev/data/index.json" || true)
+            if grep -qF "\"$EDITION\"" <<< "$index"; then
+              echo "The edition $EDITION is served."
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::warning::The index on since-when.pages.dev does not list $EDITION yet"
+
+  commit-data:
+    name: "Commit the stores to data"
+    needs: [build, deploy-main]
+    if: needs.build.outputs.staged == 'true' && needs.build.outputs.dry_run == 'false'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: data
+          path: data
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: stores
+          path: stores
+
+      - name: Commit
+        working-directory: data
+        env:
+          EDITION: ${{ needs.build.outputs.edition }}
+        run: |
+          # Replace everything but .git, so editions the build pruned are removed too.
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$GITHUB_WORKSPACE/stores/." .
+          git config user.name "T-RexBytes"
+          git config user.email "230675281+T-RexBytes@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -m "edition $EDITION"
+          git push origin HEAD:data
+
+  deploy-mirror:
+    name: "Deploy the GitHub Pages mirror"
+    needs: [build, deploy-main]
+    if: needs.build.outputs.staged == 'true' && needs.build.outputs.dry_run == 'false'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: deploy
+          path: deploy
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: deploy
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

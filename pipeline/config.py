@@ -988,6 +988,8 @@ class StewardConfig(StrictModel):
     # A new registry may hold at most this share fewer evidence sources than the current one
     # (FR-STW-03: "shrinks > 20% is rejected").
     max_evidence_shrink: Annotated[float, Field(gt=0, lt=1)]
+    # A build runs setup again when the registry is missing or its newest entry is older than this.
+    registry_max_age_days: PositiveInt
 
     @model_validator(mode="after")
     def _unique(self) -> Self:

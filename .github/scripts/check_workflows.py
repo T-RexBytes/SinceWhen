@@ -14,7 +14,11 @@ import sys
 from pathlib import Path
 
 # Write permissions a workflow may hold, by file name. Adding one is a reviewed change.
-ALLOWED_WRITE: dict[str, set[str]] = {}
+ALLOWED_WRITE: dict[str, set[str]] = {
+    # contents: the job that commits the stores to `data`; pages and id-token: the job that deploys
+    # the GitHub Pages mirror. Every other job in build.yml is read-only (checked by its tests).
+    "build.yml": {"contents", "pages", "id-token"},
+}
 
 WORKFLOWS = Path(".github/workflows")
 FORBIDDEN_TRIGGERS = re.compile(r"\b(pull_request_target|workflow_run)\b")
