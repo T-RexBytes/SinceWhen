@@ -64,14 +64,12 @@ class TsName:
         self.doc = doc
 
 
-def _check_schema_version(value: object) -> object:
+def _check_schema_version(value: object, *, expected: int = SCHEMA_VERSION) -> object:
     # Checked before the Literal: JSON `true` would otherwise pass as 1.
     if type(value) is not int:
         raise ValueError(f"schema_version must be an integer, got {value!r}")
-    if value != SCHEMA_VERSION:
-        raise ValueError(
-            f"unsupported schema_version {value} (this code reads version {SCHEMA_VERSION})"
-        )
+    if value != expected:
+        raise ValueError(f"unsupported schema_version {value} (this code reads version {expected})")
     return value
 
 

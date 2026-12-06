@@ -12,7 +12,7 @@ from typing import Annotated, Literal
 import pytest
 from pydantic import BaseModel
 
-from pipeline.schemas import ArchiveIndex, Edition, Status, Story
+from pipeline.schemas import ArchiveIndex, Edition, QuotaLedger, Status, Story
 from pipeline.schemas.common import TsName
 from pipeline.schemas.typescript import (
     NAMED_LITERALS,
@@ -50,7 +50,7 @@ def _interface_fields(text: str, name: str) -> list[str]:
     return [line.strip().split(":")[0] for line in match.group(1).splitlines()]
 
 
-@pytest.mark.parametrize("model", [ArchiveIndex, Edition, Status, Story])
+@pytest.mark.parametrize("model", [ArchiveIndex, Edition, QuotaLedger, Status, Story])
 def test_interfaces_list_every_field_in_order(model: type[BaseModel]) -> None:
     expected = [
         name if field.is_required() else f"{name}?" for name, field in model.model_fields.items()

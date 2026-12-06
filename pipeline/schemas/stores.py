@@ -2,9 +2,9 @@
 
 from typing import Annotated, Literal, Self
 
-from pydantic import Field, JsonValue, model_validator
+from pydantic import BeforeValidator, Field, JsonValue, model_validator
 
-from pipeline.config import ModelKey, TimeZoneName
+from pipeline.config import ModelKey, ResetsAt
 from pipeline.schemas.common import (
     EDITION_KEY_PATTERN,
     Contract,
@@ -16,6 +16,7 @@ from pipeline.schemas.common import (
     SchemaVersion,
     Text,
     UtcDatetime,
+    _check_schema_version,
     require_unique,
 )
 from pipeline.schemas.story import MemoryStory
@@ -95,24 +96,52 @@ class StoryMemory(Contract):
 # ---- quota/ledger.json ----------------------------------------------------------------------
 
 
-class LedgerModel(Contract):
+class LedgerUsage(Contract):
+    """Requests, tokens and neurons charged to a daily window or an edition."""
+
+    requests: NonNegativeInt
+    tokens: NonNegativeInt
+    neurons: NonNegativeInt
+
+
+class LedgerCall(Contract):
+    """A call charge in the sliding minute window."""
+
+    at: UtcDatetime
+    tokens: NonNegativeInt
+
+
+class LedgerHeadroom(Contract):
+    """Provider-reported slot headroom, stored as counts and timestamps."""
+
+    window_start: UtcDatetime
+    requests_left: NonNegativeInt | None
+    tokens_left: NonNegativeInt | None
+    observed_at: UtcDatetime
+
+
+class LedgerModel(LedgerUsage):
     """Usage in the current day window and the limits in force, for one model (TRD §6.5)."""
 
     window_start: UtcDatetime
-    requests: NonNegativeInt
-    tokens: NonNegativeInt
-    rpd: NonNegativeInt
-    tpd: NonNegativeInt
-    rpm: NonNegativeInt
-    tpm: NonNegativeInt
-    reset_tz: TimeZoneName
+    rpd: NonNegativeInt | None
+    tpd: NonNegativeInt | None
+    npd: NonNegativeInt | None
+    rpm: NonNegativeInt | None
+    tpm: NonNegativeInt | None
+    resets_at: ResetsAt
     last_429: UtcDatetime | None
+    editions: dict[EditionKey, LedgerUsage]
+    recent: list[LedgerCall]
+    headroom: LedgerHeadroom | None
 
 
 class QuotaLedger(Contract):
     """`quota/ledger.json`, keyed by `provider/model` as in `providers.yaml` (TRD §4.7)."""
 
-    schema_version: SchemaVersion
+    schema_version: Annotated[
+        Literal[2], BeforeValidator(lambda value: _check_schema_version(value, expected=2))
+    ]
     models: dict[ModelKey, LedgerModel]
 
 

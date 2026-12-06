@@ -12,7 +12,7 @@ replaces the last good copy) → rename `.new` → current. A failed check delet
 current and raises `ValidationError`.
 
 Read (TRD §10.4, FR-BAK-04): current valid → use it; otherwise recover from `.lkg`, then the
-latest weekly snapshot, then (Story Memory only) a rebuild from the archive. The first valid
+latest weekly snapshot, then a rebuild for stores that support it. The first valid
 copy is written back as current and the recovery is logged as `warn`. If every step fails,
 `StoreCorrupt` names each step and why it failed.
 """
@@ -70,8 +70,8 @@ class StoreFile[M: Contract]:
         rebuild: Callable[[], M] | None = None,
     ) -> None:
         """`check(model, size_in_bytes)` raises `ValueError` when a valid document is out of
-        bounds; it runs on every write and on every read. `rebuild` is the last recovery step
-        (Story Memory only)."""
+        bounds; it runs on every write and on every read. `rebuild` is the optional last
+        recovery step."""
         self.rel = rel
         self.model = model
         self.path = data_dir / rel

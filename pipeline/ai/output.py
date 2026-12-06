@@ -112,11 +112,14 @@ def make_decoder(keys: KeyMap) -> Callable[[object], dict[str, Any]]:
 
 def sum_usage(usages: tuple[Usage, ...]) -> Usage:
     """Tokens and latency added up; rate-limit headers from the last call."""
+    neurons = [u.neurons for u in usages if u.neurons is not None]
     return Usage(
         sum(u.input_tokens for u in usages),
         sum(u.output_tokens for u in usages),
         sum(u.latency_ms for u in usages),
         usages[-1].rate_limit_headers if usages else {},
+        neurons=sum(neurons) if neurons else None,
+        rate_limited=any(u.rate_limited for u in usages),
     )
 
 

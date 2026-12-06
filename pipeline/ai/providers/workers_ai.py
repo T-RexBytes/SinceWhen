@@ -81,11 +81,13 @@ class WorkersAiClient:
             )
         raw_usage = result.get("usage")
         usage_map = raw_usage if isinstance(raw_usage, dict) else {}
+        neurons = usage_map.get("neurons")
         usage = Usage(
             int_or_zero(usage_map.get("prompt_tokens")),
             int_or_zero(usage_map.get("completion_tokens")),
             reply.latency_ms,
             reply.headers,
+            neurons=neurons if type(neurons) is int and neurons >= 0 else None,
         )
         response = result.get("response")
         if isinstance(response, str):

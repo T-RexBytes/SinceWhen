@@ -119,6 +119,7 @@ def test_every_edition_job_fits_the_measured_limits() -> None:
     config = load_config()
     safety = config.budget.ladder.safety_factor
     providers = config.providers
+    assert all(provider.edition_share == 0.9 for provider in providers.providers.values())
     needs = edition_needs(providers, config.budget)
     results, _ = place(providers, needs, edition_pools(providers, safety))
     for result in results:
@@ -136,7 +137,7 @@ def test_every_job_is_paced_inside_its_step_budget() -> None:
         assert got.minutes_for_tokens <= need.minutes, need.job
 
 
-def test_the_weekly_steward_fits_what_two_editions_leave() -> None:
+def test_the_weekly_steward_fits_what_sundays_build_leaves() -> None:
     config = load_config()
     safety = config.budget.ladder.safety_factor
     providers = config.providers
@@ -147,7 +148,7 @@ def test_the_weekly_steward_fits_what_two_editions_leave() -> None:
     assert steward.fits, f"judge_source is short by {steward.short_calls} calls"
 
 
-def test_steward_is_short_when_two_editions_took_the_whole_pool() -> None:
+def test_steward_uses_the_single_build_remainder() -> None:
     providers = _fake_providers()
     config = load_config()
     chain = ("gemini/a",)
@@ -157,7 +158,7 @@ def test_steward_is_short_when_two_editions_took_the_whole_pool() -> None:
     budget = config.budget.model_copy(
         update={"steward_weekly": config.budget.job_estimates.gate_unsure}
     )
-    short = steward_result(
+    steward = steward_result(
         providers.model_copy(
             update={"chains": providers.chains.model_copy(update={"judge_source": ["gemini/a"]})}
         ),
@@ -165,5 +166,18 @@ def test_steward_is_short_when_two_editions_took_the_whole_pool() -> None:
         results,
         1.0,
     )
-    assert not short.fits
-    assert short.placed_calls == 0
+    assert steward.fits
+    assert steward.per_model == {"gemini/a": budget.steward_weekly.calls}
+
+
+def test_steward_is_short_when_sundays_build_uses_the_whole_pool() -> None:
+    providers = _fake_providers()
+    providers.chains.judge_source[:] = ["gemini/a"]
+    config = load_config()
+    need = JobNeed("write_story", ("gemini/a",), 20, 0, 1)
+    results, _ = place(providers, [need], {"gemini/a": Pool(20, float("inf"))})
+
+    assert results[0].fits
+    steward = steward_result(providers, config.budget, results, 1.0)
+    assert not steward.fits
+    assert steward.placed_calls == 0
