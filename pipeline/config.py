@@ -803,11 +803,21 @@ class BannedWordsConfig(StrictModel):
     words: Annotated[list[Text], Field(min_length=1)]
     # Headline rule 7: a headline starts with a concrete subject, never one of these.
     vague_openers: Annotated[list[Text], Field(min_length=1)]
+    # The plain fallback never prints a sentence with one of these as a bullet or in a brief
+    # (TRD §7.9): site notices ("you must enable advertisement tracking") and staff bios.
+    site_notices: Annotated[list[Text], Field(min_length=1)]
+    # A bio phrase alone marks a staff bio ("has covered", "years of experience").
+    bio_phrases: Annotated[list[Text], Field(min_length=1)]
+    # A journalism role beside an outlet's name, or beside "is a" / "joined", marks one too.
+    bio_roles: Annotated[list[Text], Field(min_length=1)]
 
     @model_validator(mode="after")
     def _unique(self) -> Self:
         _require_unique(self.words, "words")
         _require_unique(self.vague_openers, "vague_openers")
+        _require_unique(self.site_notices, "site_notices")
+        _require_unique(self.bio_phrases, "bio_phrases")
+        _require_unique(self.bio_roles, "bio_roles")
         return self
 
 
@@ -865,6 +875,9 @@ class BulletLimits(StrictModel):
     count: PositiveInt
     max_sentences: PositiveInt
     max_chars: PositiveInt
+    # The plain fallback takes bullets and the brief only from the first this-many sentences of
+    # an article: the opening of a news story carries the news.
+    eligible_sentences: PositiveInt
 
 
 class BriefLimits(StrictModel):
