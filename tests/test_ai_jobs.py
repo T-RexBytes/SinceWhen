@@ -16,6 +16,7 @@ from pipeline.ai import prompt_loader
 from pipeline.ai.base import InvalidOutput, Provider
 from pipeline.ai.jobs import (
     KEYMAPS,
+    ExtractFacts,
     ReviewStory,
     WriteStory,
     build_jobs,
@@ -35,7 +36,10 @@ from pipeline.config import (
     load_file,
 )
 from pipeline.rules.entities import EntityMatcher
+from pipeline.rules.facts import FactCandidate, LabelRules, Statement, label_fact
 from pipeline.rules.independence import compile_wire_credits
+from pipeline.rules.matchback import quote_in_text
+from pipeline.schemas import Item
 
 FIXTURES = Path("fixtures/ai")
 JOBS = build_jobs()
@@ -52,11 +56,11 @@ TABLE = {
     "review_story": (0.0, 600),
     "judge_source": (0.1, 500),
 }
-# Prompts v2 (T-M2-20); the others are still at 1.
+# Versions above 1.
 VERSIONS = {
     "write_story": 2,
     "review_story": 2,
-    "extract_facts": 2,
+    "extract_facts": 3,
     "gate_unsure": 2,
     "section_tiebreak": 2,
 }
@@ -501,6 +505,41 @@ def test_extract_facts_example_in_prompt_is_valid_and_merged() -> None:
     ]
 
 
+def test_extract_facts_prompt_example_matches_back_and_labels() -> None:
+    system = system_of("extract_facts")
+    evidence_line = system.split("\nSources: ", 1)[1].splitlines()[0]
+    evidence = {
+        item_id: json.loads(quoted_text)
+        for item_id, quoted_text in re.findall(r'(i\d+) ("[^"]+")', evidence_line)
+    }
+    wire = json.loads(system.split("\nOutput:\n", 1)[1].splitlines()[0])
+    output = decode_full("extract_facts", wire)
+    assert isinstance(output, ExtractFacts)
+    items, rules = fact_example_rules(
+        {"i1": ("reuters", "thomson-reuters"), "i2": ("ap", "associated-press")}
+    )
+    labels = []
+    for index, fact in enumerate(output.facts, 1):
+        statements = tuple(
+            Statement(items[s.source_id], s.quote)
+            for s in fact.stated_by
+            if quote_in_text(s.quote, (evidence[s.source_id],))
+        )
+        assert len(statements) == len(fact.stated_by)
+        candidate = FactCandidate(
+            f"f{index}",
+            fact.text,
+            tuple(fact.entities),
+            None if fact.number is None else fact.number.raw,
+            fact.attributed_to,
+            statements,
+        )
+        labelled = label_fact(candidate, rules, name_stop_words=load_config().aliases.stop_words)
+        assert labelled is not None
+        labels.append(labelled.label)
+    assert labels == ["confirmed", "figures_differ"]
+
+
 def test_gate_unsure_and_tiebreak_v2_text() -> None:
     assert "Every input id must appear exactly once in `items`." in system_of("gate_unsure")
     tie = system_of("section_tiebreak")
@@ -583,15 +622,7 @@ def test_write_story_v2_auditor_cases_decode_and_need_the_auditor() -> None:
     assert "y" not in good
 
 
-def test_extract_facts_good_merged_figures_label_figures_differ() -> None:
-    """The merged-figures fact, decoded and matched to its quotes, labels as Figures differ."""
-    from pipeline.rules.facts import FactCandidate, LabelRules, Statement, label_fact
-    from pipeline.schemas import Item
-
-    out = decode_full("extract_facts", load("extract_facts", "good")).model_dump()
-    fact = next(f for f in out["facts"] if f["number"])
-    assert fact["number"]["raw"] == "40 billion parameters"
-    owners = {"i1": ("reuters", "thomson-reuters"), "i3": ("ap", "associated-press")}
+def fact_example_rules(owners: dict[str, tuple[str, str]]) -> tuple[dict[str, Item], LabelRules]:
     items = {
         i: Item.model_validate(
             {
@@ -612,6 +643,25 @@ def test_extract_facts_good_merged_figures_label_figures_differ() -> None:
         )
         for i, (src, owner) in owners.items()
     }
+    grouping = load_file(CONFIG_DIR / "grouping.yaml", GroupingConfig)
+    rules = LabelRules(
+        wire_credits=compile_wire_credits(grouping.wire_credits),
+        evidence_owners=frozenset(o for _, o in owners.values()),
+        matcher=EntityMatcher.from_config(load_file(CONFIG_DIR / "aliases.yaml", AliasesConfig)),
+        outlets={"reuters": "Reuters", "ap": "AP"},
+        lookup={item.id: item for item in items.values()},
+    )
+    return items, rules
+
+
+def test_extract_facts_good_merged_figures_label_figures_differ() -> None:
+    """The merged-figures fact, decoded and matched to its quotes, labels as Figures differ."""
+    out = decode_full("extract_facts", load("extract_facts", "good")).model_dump()
+    fact = next(f for f in out["facts"] if f["number"])
+    assert fact["number"]["raw"] == "40 billion parameters"
+    items, rules = fact_example_rules(
+        {"i1": ("reuters", "thomson-reuters"), "i3": ("ap", "associated-press")}
+    )
     candidate = FactCandidate(
         id="f2",
         text=fact["text"],
@@ -619,14 +669,6 @@ def test_extract_facts_good_merged_figures_label_figures_differ() -> None:
         number=fact["number"]["raw"],
         attributed_to=fact["attributed_to"],
         statements=tuple(Statement(items[s["source_id"]], s["quote"]) for s in fact["stated_by"]),
-    )
-    grouping = load_file(CONFIG_DIR / "grouping.yaml", GroupingConfig)
-    rules = LabelRules(
-        wire_credits=compile_wire_credits(grouping.wire_credits),
-        evidence_owners=frozenset(o for _, o in owners.values()),
-        matcher=EntityMatcher.from_config(load_file(CONFIG_DIR / "aliases.yaml", AliasesConfig)),
-        outlets={"reuters": "Reuters", "ap": "AP"},
-        lookup=items,
     )
     labelled = label_fact(candidate, rules)
     assert labelled is not None

@@ -44,6 +44,8 @@ At build start, `read()` each store: valid → use; invalid → `.lkg`; invalid 
 ## Story Memory write
 After A8: for each approved **printed** story, upsert by ID: facts, timeline, `important`, `first_seen`, `updated`, `section`, headline. Approved Forming cards can be stored with `bar = forming`. The pending evidence store also covers candidates outside the display cap and supplies the items for A4's re-check. A memory story is the `Story` without its `brief` (`MemoryStory`, TRD §4.7).
 
+`remember()` is the pure function that does this; `MemoryStore.save_edition(stories, now)` loads, applies and writes it. Saving the same edition twice changes nothing. Only printed stories are stored. An Update also keeps the facts of its earlier versions (at most 7 x `max_facts_per_story` in all) and their item IDs. Memory never fails a build: `load()` returns an empty memory when no valid copy is found, and a failed write is logged.
+
 ## Commit
 Save Story Memory, the edition archive or withheld outcome, and pending Forming evidence every day. Only releasable papers go in the public index. One commit per run at the end: `edition <key>` (or `steward <date>`, `watchdog <key>`), after `prune()` on every store with retention.
 

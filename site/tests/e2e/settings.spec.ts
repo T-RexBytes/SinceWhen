@@ -1,0 +1,143 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { preferenceKey } from "../../src/prefs";
+import { serveEdition } from "./edition-fixture";
+
+function stored(page: Page) {
+  return page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
+}
+
+for (const width of [375, 768, 1280]) {
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`settings sheet traps and restores focus at ${String(width)}px in ${colorScheme}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await serveEdition(page);
+      await page.goto("./");
+      await expect(page.locator("#tech h2")).toBeVisible();
+      const settings = page.getByRole("button", { name: "Settings" });
+      const sheet = page.getByRole("dialog", { name: "Settings" });
+      const done = sheet.getByRole("button", { name: "Done" });
+      const first = sheet.getByRole("checkbox", { name: "Trending" });
+
+      await settings.click();
+      await expect(sheet).toBeVisible();
+      await expect(first).toBeFocused();
+      await expect(sheet).toHaveCSS("animation-duration", "0s");
+      await page.keyboard.press("Shift+Tab");
+      await expect(done).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(first).toBeFocused();
+      expect(
+        (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze())
+          .violations,
+      ).toEqual([]);
+      await page.keyboard.press("Escape");
+      await expect(sheet).toBeHidden();
+      await expect(settings).toBeFocused();
+
+      await settings.click();
+      await page.mouse.click(8, 8);
+      await expect(sheet).toBeHidden();
+      await expect(settings).toBeFocused();
+      await settings.click();
+      await done.click();
+      await expect(sheet).toBeHidden();
+      await expect(settings).toBeFocused();
+    });
+  }
+}
+
+test("keeps preferences for the page only until consent, then revokes and clears them", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await serveEdition(page);
+  await page.goto("./");
+  await expect(page.locator("#tech h2")).toBeVisible();
+  const settings = page.getByRole("button", { name: "Settings" });
+  const sheet = page.getByRole("dialog");
+  const remember = sheet.getByRole("checkbox", { name: "Remember my choices on this device" });
+  const done = sheet.getByRole("button", { name: "Done" });
+  const theme = page.locator("html");
+  const no = page.getByRole("button", { name: "No", exact: true });
+  await no.click();
+  await expect(no).toBeHidden();
+  await page.getByRole("button", { name: "Dark", exact: true }).click();
+  await expect(theme).toHaveAttribute("data-theme", "dark");
+  await settings.click();
+  await expect(sheet.getByRole("button", { name: "Dark", pressed: true })).toBeVisible();
+  const tech = sheet.getByRole("checkbox", { name: "Tech News" });
+  await tech.uncheck();
+  await done.click();
+  await expect(page.locator("#tech, a[href='#tech']")).toHaveCount(0);
+  expect(await stored(page)).toEqual({});
+  expect(
+    await page.evaluate(async () => [
+      sessionStorage.length,
+      document.cookie,
+      (await indexedDB.databases()).length,
+    ]),
+  ).toEqual([0, "", 0]);
+
+  await page.reload();
+  await expect(page.locator("#tech h2")).toBeVisible();
+  await expect(theme).not.toHaveAttribute("data-theme", /.+/);
+  await page.getByRole("button", { name: "Yes", exact: true }).click();
+  await settings.click();
+  await expect(remember).toBeChecked();
+  await tech.uncheck();
+  await sheet.getByRole("button", { name: "Dark" }).click();
+  await done.click();
+  await expect(page.getByRole("button", { name: "Light", exact: true })).toBeVisible();
+  expect(await stored(page)).toEqual({
+    [preferenceKey]: '{"v":1,"hidden":["tech"],"theme":"dark"}',
+  });
+  await page.reload();
+  await expect(page.locator("#world h2")).toBeVisible();
+  await expect(page.locator("#tech, a[href='#tech']")).toHaveCount(0);
+  await expect(theme).toHaveAttribute("data-theme", "dark");
+  await settings.click();
+  await remember.uncheck();
+  expect(await stored(page)).toEqual({});
+  const sections = sheet.getByRole("group", { name: "Sections" }).getByRole("checkbox");
+  for (const box of await sections.all()) await box.uncheck();
+  await done.click();
+  await expect(page.locator("main section, nav")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Past editions" })).toBeVisible();
+  await expect(settings).toBeFocused();
+  await settings.click();
+  await remember.check();
+  expect(Object.keys(await stored(page))).toEqual([preferenceKey]);
+  await sheet.getByRole("button", { name: "Clear my data" }).click();
+  await expect(sheet.getByRole("status")).toHaveText("Cleared");
+  await expect(remember).not.toBeChecked();
+  await expect(sheet.getByRole("button", { name: "Device", pressed: true })).toBeVisible();
+  await done.click();
+  await expect(page.locator("#tech h2")).toBeVisible();
+  expect(await stored(page)).toEqual({});
+});
+
+test("applies the saved theme before the app starts under the existing CSP", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.addInitScript((key) => {
+    localStorage.setItem(key, '{"v":1,"hidden":[],"theme":"dark"}');
+  }, preferenceKey);
+  await page.route(/\/assets\/[^/]+\.js$/, (route) => route.abort());
+  await page.route(/\/$/, async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({
+      response,
+      headers: {
+        ...response.headers(),
+        "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'",
+      },
+    });
+  });
+  await page.goto("./");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(21, 20, 18)");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.getByRole("button", { name: "Settings" })).toHaveCount(0);
+});

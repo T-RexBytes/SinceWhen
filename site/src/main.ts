@@ -5,9 +5,11 @@ import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/layout.css";
 import "./styles/components.css";
+import "./styles/settings.css";
 
-import { copy } from "./content";
+import { copy, sectionLinks } from "./content";
 import { loadAll, loadEdition, retainedEditions, type Loaded } from "./data";
+import { createPreferences } from "./prefs";
 import { createRefresher } from "./refresh";
 import { renderAbout } from "./render/about";
 import { element, fragmentLink } from "./render/dom";
@@ -17,10 +19,12 @@ import {
   renderFooter,
   renderMasthead,
   renderSlimMasthead,
+  themeSwitchLabel,
   updateNextRelease,
 } from "./render/masthead";
 import { followScroll, renderNav, setNavLocation } from "./render/nav";
 import { renderEditionSections } from "./render/section";
+import { renderSettings, renderStorageConsent } from "./render/settings";
 import { renderDelayed, renderError, renderLoading, renderStoryGone } from "./render/states";
 import { findEditionStory, renderStory } from "./render/story";
 import { isFrontAnchor, routeTitle, startRouter, type Route } from "./router";
@@ -58,6 +62,72 @@ async function boot(): Promise<void> {
   let sections: HTMLElement[] = [];
   let storyEdition: Edition | null = null;
   const archive = new Map<string, Edition | null | undefined>();
+  const prefs = createPreferences(() => window.localStorage);
+  const deviceTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  let sheet: ReturnType<typeof renderSettings> | undefined;
+
+  function isDark(): boolean {
+    const { theme } = prefs.current();
+    return theme === "device" ? deviceTheme.matches : theme === "dark";
+  }
+
+  function applyTheme(): void {
+    const { theme } = prefs.current();
+    if (theme === "device") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", theme);
+  }
+
+  function syncThemeSwitch(): void {
+    const toggle = app?.querySelector<HTMLButtonElement>(".theme-toggle");
+    if (toggle != null) toggle.textContent = themeSwitchLabel(isDark());
+  }
+
+  function changePreferences(change: () => void): void {
+    const { hidden } = prefs.current();
+    change();
+    const current = prefs.current();
+    applyTheme();
+    sheet?.update(current);
+    if (current.hidden !== hidden) paint();
+    else {
+      syncThemeSwitch();
+      const consent = app?.querySelector<HTMLElement>(".storage-consent");
+      if (consent != null) consent.hidden = current.consent !== "unanswered";
+    }
+  }
+
+  function focusSettings(): void {
+    app?.querySelector<HTMLElement>(".settings-toggle, #news")?.focus();
+  }
+
+  function openSettings(): void {
+    if (sheet === undefined) {
+      sheet = renderSettings({
+        visible: (id, visible) => {
+          changePreferences(() => {
+            prefs.setVisible(id, visible);
+          });
+        },
+        theme: (theme) => {
+          changePreferences(() => {
+            prefs.setTheme(theme);
+          });
+        },
+        remember: (remember) => {
+          changePreferences(() => {
+            prefs.setRemember(remember);
+          });
+        },
+        clear: () => {
+          changePreferences(prefs.clear);
+        },
+      });
+      sheet.dialog.addEventListener("close", focusSettings);
+      document.body.append(sheet.dialog);
+    }
+    sheet.update(prefs.current());
+    sheet.show();
+  }
 
   const refresher = createRefresher(
     () => loadAll(fetcher),
@@ -128,6 +198,7 @@ async function boot(): Promise<void> {
     });
 
     let header: HTMLElement;
+    let consent: HTMLElement | undefined;
     let stats = live?.stats;
     nav = null;
     sections = [];
@@ -152,19 +223,38 @@ async function boot(): Promise<void> {
         storyEdition = edition;
       }
 
-      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      header = renderMasthead(edition, now ?? null, past, dark);
+      const { hidden } = prefs.current();
+      header = renderMasthead(edition, now ?? null, past, isDark(), {
+        settings: openSettings,
+        toggleTheme: () => {
+          changePreferences(() => {
+            prefs.setTheme(isDark() ? "light" : "dark");
+          });
+        },
+      });
+      if (prefs.current().consent === "unanswered") {
+        consent = renderStorageConsent((remember) => {
+          changePreferences(() => {
+            prefs.setRemember(remember);
+          });
+          focusSettings();
+        });
+      }
       stats = edition?.stats;
-      sections = edition !== null && now !== undefined ? renderEditionSections(edition, now) : [];
-      nav = renderNav(
-        window.location.hash,
-        past
-          ? (hash) => {
-              document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
-              if (nav !== null) setNavLocation(nav, hash);
-            }
-          : undefined,
-      );
+      sections =
+        edition !== null && now !== undefined ? renderEditionSections(edition, now, hidden) : [];
+      if (hidden.length < sectionLinks.length) {
+        nav = renderNav(
+          window.location.hash,
+          past
+            ? (hash) => {
+                document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+                if (nav !== null) setNavLocation(nav, hash);
+              }
+            : undefined,
+          hidden,
+        );
+      }
       if (edition === null) news.append(pending ? renderLoading() : renderError(retry));
       else news.append(...sections);
       if (!past && loaded !== null) updateDelayLine(header, loaded);
@@ -191,7 +281,14 @@ async function boot(): Promise<void> {
       }
     }
 
-    app.replaceChildren(skip, header, ...(nav === null ? [] : [nav]), news, renderFooter(stats));
+    app.replaceChildren(
+      skip,
+      header,
+      ...(consent === undefined ? [] : [consent]),
+      ...(nav === null ? [] : [nav]),
+      news,
+      renderFooter(stats),
+    );
     if (hadFocus) news.focus({ preventScroll: true });
     if (restoreAnchor && sections.length > 0) {
       document
@@ -200,6 +297,8 @@ async function boot(): Promise<void> {
       restoreAnchor = false;
     }
   };
+  applyTheme();
+  deviceTheme.addEventListener("change", syncThemeSwitch);
   startRouter(window, (r) => {
     restoreAnchor = r.name === "front" && isFrontAnchor(window.location.hash);
     if (restoreAnchor && route.name === "front" && nav !== null) {

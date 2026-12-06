@@ -15,9 +15,9 @@ contain is discarded and the Print/Forming decision never sees any of it (FR-BAR
   characters a token), at a paragraph boundary where there is one. Ranking and de-duplicating
   paragraphs is T-M2-15; until then a source's leading paragraphs are sent. Match-back still
   reads the whole page.
-- **Failure.** `ProviderError` and `QuotaExhausted` (and `DeadlineReached`) propagate; A4 turns
-  the first two into "no facts for this story, the build goes on". The router is given the step
-  deadline.
+- **Failure.** A4 treats `ProviderError` and `QuotaExhausted` as no facts for this story.
+  The router gets the step deadline. If it declines a call that would require waiting past
+  that deadline, A4 can still use the time left for evidence checks.
 - **No AI.** A4 never calls an extractor when `ctx.no_ai` is set; this class also refuses to run
   then, so it cannot be reached by mistake.
 
@@ -34,6 +34,7 @@ from pipeline.agents.a4_verifier import (
 )
 from pipeline.ai.jobs import ExtractFacts, extract_facts_values
 from pipeline.context import RunContext
+from pipeline.errors import DeadlineReached, ProviderError
 
 __all__ = ["AiFactExtractor"]
 
@@ -86,7 +87,11 @@ class AiFactExtractor:
             max_facts_per_story=request.max_facts,
             evidence=self._evidence(request.sources),
         )
-        outcome = self._ctx.ai.run(JOB, values, deadline=self._ctx.step_deadline)
+        try:
+            outcome = self._ctx.ai.run(JOB, values, deadline=self._ctx.step_deadline)
+        except DeadlineReached:
+            self._ctx.check_deadline()
+            raise ProviderError("no extraction attempt fits before the step deadline") from None
         output = outcome.output
         if not isinstance(output, ExtractFacts):
             raise TypeError(f"{JOB} returned {type(output).__name__}")

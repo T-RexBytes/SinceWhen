@@ -35,9 +35,9 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* Between sections: 64px on phones, 96px from tablet up (§5.1). */
+/* Between sections: 48px on phones, 64px from tablet up (§5.1). */
 .section-gap {
-  margin-block-start: var(--s-8);
+  margin-block-start: var(--s-7);
 }
 
 /* Rules (§5.3): 1px, --rule by default; --ink for the masthead and section rules. */
@@ -60,7 +60,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .columns > :nth-child(odd) {
+  .columns > :nth-child(odd):not(:last-child) {
     padding-inline-end: calc(var(--gutter) / 2);
     border-inline-end: var(--rule-w) solid var(--rule);
   }
@@ -69,8 +69,12 @@
     padding-inline-start: calc(var(--gutter) / 2);
   }
 
+  .columns > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .section-gap {
-    margin-block-start: var(--s-9);
+    margin-block-start: var(--s-8);
   }
 }
 

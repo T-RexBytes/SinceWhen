@@ -610,7 +610,7 @@ On build start, use a valid store or recover it from `.lkg` or the latest snapsh
 ## 11. Reader site
 
 ### 11.1 Build output
-`site/dist/` = `index.html`, one hashed JS bundle, one hashed CSS file, fonts, `_headers`. Public editions and the public index are copied from the `archive/` store at deploy as `/data/…`. The manifest and service worker are deferred after launch.
+`site/dist/` = `index.html`, one hashed JS bundle, a small external `theme.js` head script, one hashed CSS file, fonts, `_headers`. Public editions and the public index are copied from the `archive/` store at deploy as `/data/…`. The manifest and service worker are deferred after launch.
 
 **Relative paths everywhere.** The main host serves the site at the root (`https://<project>.pages.dev/`), but the GitHub Pages mirror serves it under a path (`https://t-rexbytes.github.io/SinceWhen/`). So Vite uses `base: './'`, and every asset, data file, manifest and service-worker URL is relative (`data/index.json`, not `/data/index.json`). An end-to-end test runs the built site under a sub-path to prove it.
 
@@ -626,10 +626,10 @@ On build start, use a valid store or recover it from `.lkg` or the latest snapsh
 
 ### 11.4 Device storage (FR-PREF-01..05)
 - Stored in **`localStorage`** (on the device only; never sent to any server), and only after the reader agrees. The Privacy Policy describes this as "stored on your device".
-- Keys: `sw.consent` (`yes`), `sw.prefs` = `{v: 1, hidden: SectionId[], theme: "device"|"light"|"dark", lastVisit: ISO, read: string[]}`.
-- `read` keeps only IDs present in the last 7 days (pruned on load; ≤ 700 entries).
-- Values are validated on read; anything invalid is discarded.
-- "No" is kept only in memory for the visit. "Clear my data" in Settings removes both keys.
+- `sw.prefs` = `{v: 1, hidden: ReaderSection[], theme: "device"|"light"|"dark"}`. A valid record indicates consent. `ReaderSection` includes the edition section IDs plus `trending` and `forming`.
+- Unreadable or invalid values fall back to defaults. Without consent, changes and a "No" answer last for the current page view.
+- Turning off **Remember my choices on this device** removes the record. **Clear my data** also restores the current defaults.
+- T-M4-04 adds `lastVisit` and `read`. `read` keeps only IDs present in the last 7 days (pruned on load; ≤ 700 entries).
 
 ### 11.5 Style enforcement (FR-SITE-07)
 Stylelint rules fail the build on: any `border-radius` other than `0`; `box-shadow`; `text-shadow`; `filter`; `backdrop-filter`; any gradient; any `@import` (CSS files are imported from TypeScript through Vite, which also rules out remote imports); URLs with a scheme (including `data:`) or protocol-relative URLs; images in CSS (`url()`/`image-set()` outside `@font-face`); colours not defined as tokens in `tokens.css`.

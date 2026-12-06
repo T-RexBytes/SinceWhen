@@ -1,9 +1,9 @@
-"""Orchestrator: builds one edition without AI and stages it (docs/blocks/orchestrator.md).
+"""Orchestrator: builds and stages one edition (docs/blocks/orchestrator.md).
 
 First live version (2026-12-06). The steps are A1 Collector, A2 Gatekeeper, A3 Grouper, A4
 Verifier, A6 Editor, the plain fallback writer (A8) and A9 Assembler, then the Publisher. There
 are no checkpoints and no resume: a failed build publishes nothing, leaves the live site as it was
-and is simply run again. A5 Historian and A7 Writer do not exist yet, so every story is `new` and
+and is simply run again. AI dry runs extract and count facts in A4. Every story is `new` and
 the quality level is 4 (plain fallback text everywhere, TRD §6.6).
 
 `run_build()` returns a `BuildResult` and does not raise for a failed build. It deploys nothing:
@@ -17,16 +17,24 @@ import sys
 import tempfile
 from collections import Counter
 from collections.abc import Callable, Collection, Mapping
-from dataclasses import dataclass, field
+from contextlib import ExitStack
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Literal, TextIO
 
-from pipeline.agents import a4_verifier, a6_editor, a8_auditor, a9_assembler
+import httpx
+
+from pipeline.agents import a4_verifier, a6_editor, a7_writer, a8_auditor, a9_assembler
 from pipeline.agents.a1_collector import CollectResult, collect
 from pipeline.agents.a2_gatekeeper import gate
 from pipeline.agents.a3_grouper import group
-from pipeline.ai.router import RunOutcome
+from pipeline.agents.a4_extractor import AiFactExtractor
+from pipeline.ai.jobs import build_jobs
+from pipeline.ai.ladder import select_level
+from pipeline.ai.ledger import QuotaLedgerGate
+from pipeline.ai.providers import ProviderSet, build_providers
+from pipeline.ai.router import Router, RunOutcome
 from pipeline.clock import (
     Clock,
     SystemClock,
@@ -35,9 +43,15 @@ from pipeline.clock import (
     parse_edition_key,
     to_utc,
 )
-from pipeline.config import SECTION_ORDER, Config, SectionId, load_config
-from pipeline.context import RunContext
-from pipeline.errors import QuotaExhausted, StoreCorrupt, ValidationError
+from pipeline.config import SECTION_ORDER, Config, ProvidersConfig, SectionId, load_config
+from pipeline.context import AiRouter, RunContext
+from pipeline.errors import (
+    DeadlineReached,
+    ProviderError,
+    QuotaExhausted,
+    StoreCorrupt,
+    ValidationError,
+)
 from pipeline.fetch import SafeFetcher
 from pipeline.local_models import (
     CachedEmbedder,
@@ -52,9 +66,10 @@ from pipeline.local_models import (
 from pipeline.log import SECRET_NAMES, Logger, Redactor, secret_values
 from pipeline.publisher import build_deploy_folder, publish
 from pipeline.schemas import Edition, Registry, RunError, RunLog, RunStep, Story
+from pipeline.schemas.common import QualityLevel
 from pipeline.schemas.edition import EditionStats
-from pipeline.schemas.stores import StepAi, StepName
-from pipeline.schemas.story import TimelineEntry
+from pipeline.schemas.stores import AiUse, StepAi, StepName
+from pipeline.schemas.story import FactLabel, TimelineEntry
 from pipeline.steward.steward import SetupResult, run_setup
 from pipeline.stores import Stores
 
@@ -88,6 +103,9 @@ class BuildDeps:
     embedder: Callable[[Config], Embedder]
     extractor: Callable[[Config], EntityExtractor]
     setup: Callable[..., SetupResult] = run_setup
+    providers: Callable[[ProvidersConfig, Mapping[str, str], httpx.Client], ProviderSet] = (
+        build_providers
+    )
 
 
 def live_deps() -> BuildDeps:
@@ -124,6 +142,10 @@ class _State:
     dropped: list[_Dropped] = field(default_factory=list)
     edition: Edition | None = None
     registry_rebuilt: bool = False
+    ai_requested: bool = False
+    stories_with_facts: int = 0
+    ai_written: int = 0
+    facts: Counter[FactLabel] = field(default_factory=Counter)
 
 
 @dataclass
@@ -218,7 +240,13 @@ def _sections_unreachable(
 
 class _Build:
     def __init__(
-        self, ctx: RunContext, deps: BuildDeps, state: _State, site_dir: Path, deploy_dir: Path
+        self,
+        ctx: RunContext,
+        deps: BuildDeps,
+        state: _State,
+        site_dir: Path,
+        deploy_dir: Path,
+        ledger: QuotaLedgerGate | None,
     ) -> None:
         self.ctx = ctx
         self.deps = deps
@@ -228,6 +256,27 @@ class _Build:
         stores = ctx.stores
         assert isinstance(stores, Stores)
         self.stores = stores
+        self.ledger = ledger
+        self.ai_usage = ledger.usage_by_provider() if ledger is not None else {}
+
+    def _step_ai(self) -> StepAi:
+        by_provider: dict[str, AiUse] = {}
+        if self.ledger is not None:
+            usage = self.ledger.usage_by_provider()
+            for provider, used in usage.items():
+                previous = self.ai_usage.get(provider)
+                calls = used.calls - (previous.calls if previous is not None else 0)
+                if calls:
+                    tokens = used.tokens - (previous.tokens if previous is not None else 0)
+                    by_provider[provider] = AiUse(calls=calls, tokens=tokens)
+            self.ai_usage = usage
+            if by_provider:
+                self.ledger.save()
+        return StepAi(
+            calls=sum(use.calls for use in by_provider.values()),
+            tokens=sum(use.tokens for use in by_provider.values()),
+            by_provider=by_provider,
+        )
 
     def record(
         self,
@@ -244,7 +293,7 @@ class _Build:
                 ended_at=ended,
                 counts=dict(counts),
                 drops={reason: n for reason, n in (drops or {}).items() if n > 0},
-                ai=StepAi(calls=0, tokens=0, by_provider={}),
+                ai=self._step_ai(),
             )
         )
         seconds = (ended - started).total_seconds()
@@ -277,22 +326,32 @@ class _Build:
             self.record("a3_grouper", started, {"candidates": len(grouped.candidates)})
 
             started = ctx.now()
+            step = ctx.for_step("a4_verifier")
             verified = a4_verifier.run(
-                ctx.for_step("a4_verifier"),
+                step,
                 grouped.candidates,
                 gated.items,
                 registry,
                 fetcher=fetcher,
+                extractor=AiFactExtractor(step) if not step.no_ai else None,
             )
             self.record("a4_verifier", started, dict(Counter(v.bar for v in verified)))
+            if state.ai_requested:
+                state.stories_with_facts = sum(bool(v.facts) for v in verified)
+                state.facts.update(fact.label for v in verified for fact in v.facts)
 
         # The plain writer runs BEFORE the layout, so a story with no usable text never holds a
         # slot that another confirmed story could have had. A first pass of the Editor only ranks.
+        # Keep AI-extracted text out of the plain path until A8 can audit it.
+        plain_candidates = [
+            replace(v, facts=(), extracted=False) if v.extracted else v for v in verified
+        ]
         started = ctx.now()
-        by_candidate = {v.candidate_id: v for v in verified}
+        by_candidate = {v.candidate_id: v for v in plain_candidates}
+        with_facts = {v.candidate_id: v for v in verified}
         by_item = {item.id: item for item in gated.items}
         rules = a8_auditor.FallbackRules.from_config(config)
-        ranked = a6_editor.run(ctx, verified, gated.items, registry=registry).stories
+        ranked = a6_editor.run(ctx, plain_candidates, gated.items, registry=registry).stories
         order = sorted(ranked, key=lambda c: (-ranked[c].rank_score, ranked[c].first_seen, c))
         texts: dict[str, a8_auditor.PlainText] = {}
         forming_written = 0
@@ -315,7 +374,10 @@ class _Build:
 
         started = ctx.now()
         layout = a6_editor.run(
-            ctx, [v for v in verified if v.candidate_id in texts], gated.items, registry=registry
+            ctx,
+            [v for v in plain_candidates if v.candidate_id in texts],
+            gated.items,
+            registry=registry,
         )
         sectioned = [cid for ids in layout.sections.values() for cid in ids]
         self.record(
@@ -327,11 +389,40 @@ class _Build:
                 "forming": len(layout.forming),
             },
         )
+        level: QualityLevel = QUALITY_LEVEL_NO_AI
+        drafts: dict[str, a7_writer.Draft] = {}
+        if self.ledger is not None:
+            level = select_level(config, self.ledger, layout)
+            pools, used = self.ledger.remaining()
+            caps = config.budget.active_caps
+            ctx.log.info(
+                "ladder.level",
+                selected_level=level,
+                remaining={
+                    slot: {"calls": p.calls, "tokens": p.tokens} for slot, p in pools.items()
+                },
+                edition_calls_left=max(0, caps.max_calls - used.calls),
+                edition_tokens_left=max(0, caps.max_tokens - used.tokens),
+            )
+            if level < QUALITY_LEVEL_NO_AI:
+                drafts = self._write_with_ai(
+                    a7_writer.WriterInput(
+                        layout=layout,
+                        candidates=with_facts,
+                        items=gated.items,
+                        quality_level=level,
+                        registry=registry,
+                    )
+                )
+        state.ai_written = len(drafts)
 
         built_at = ctx.now()
         stories: list[Story] = []
         for cid in dict.fromkeys([*layout.trending, *sectioned, *layout.forming]):
-            found, edited, text = by_candidate[cid], layout.stories[cid], texts[cid]
+            found, edited = by_candidate[cid], layout.stories[cid]
+            # Audited AI copy with the facts it was checked against, else the plain text.
+            draft = drafts.get(cid)
+            text: a7_writer.Draft | a8_auditor.PlainText = draft or texts[cid]
             stories.append(
                 Story(
                     id=cid[:10],
@@ -345,13 +436,13 @@ class _Build:
                     places_found=found.places_found,
                     verified=found.verified,
                     bar=found.bar,
-                    facts=list(found.facts),
+                    facts=list((with_facts[cid] if draft else found).facts),
                     timeline=[TimelineEntry(at=built_at, text=text.headline)],
                     headline=text.headline,
                     bullets=list(text.bullets),
                     sources=list(text.sources),
-                    written_by="plain",
-                    ai_provider=None,
+                    written_by=text.written_by,
+                    ai_provider=draft.ai_provider if draft else None,
                     rank_score=edited.rank_score,
                     previous_edition=None,
                     brief=text.brief,
@@ -376,10 +467,10 @@ class _Build:
                     forming=0,
                     sources_ok=collected.sources_ok,
                     sources_unreachable=collected.sources_unreachable,
-                    ai_calls=0,
-                    ai_tokens=0,
+                    ai_calls=sum(step.ai.calls for step in state.steps),
+                    ai_tokens=sum(step.ai.tokens for step in state.steps),
                 ),
-                quality_level=QUALITY_LEVEL_NO_AI,
+                quality_level=level if drafts else QUALITY_LEVEL_NO_AI,
                 sections_unreachable=_sections_unreachable(
                     registry, collected, {story.section for story in stories}
                 ),
@@ -390,6 +481,22 @@ class _Build:
         state.edition = edition
         self.record("a9_assembler", started, {"printed": edition.stats.printed})
         return edition
+
+    def _write_with_ai(self, inp: a7_writer.WriterInput) -> dict[str, a7_writer.Draft]:
+        """The drafts A8 approved. Every other story keeps the plain text it already has."""
+        ctx = self.ctx
+        try:
+            started = ctx.now()
+            written = a7_writer.run(ctx.for_step("a7_writer"), inp)
+            self.record("a7_writer", started, {"drafts": len(written.drafts)})
+            started = ctx.now()
+            audit = a8_auditor.run(ctx.for_step("a8_auditor"), a8_auditor.AuditInput(inp, written))
+        except (DeadlineReached, ProviderError, QuotaExhausted) as error:
+            ctx.log.warn("ai.writing_stopped", "plain text used", error=type(error).__name__)
+            return {}
+        approved = {k: t for k, t in audit.approved.items() if isinstance(t, a7_writer.Draft)}
+        self.record("a8_auditor", started, {"approved": len(approved)})
+        return approved
 
     def stage(self, edition: Edition, started_at: datetime) -> None:
         """The Publisher: stores, deploy folder, then the Run Log with `staged_at`."""
@@ -408,11 +515,16 @@ class _Build:
                 started_at=started_at,
                 staged_at=ctx.now(),
                 steps=state.steps,
-                quality_level=QUALITY_LEVEL_NO_AI,
+                quality_level=edition.quality_level,
                 errors=errors,
             )
         )
         self.stores.prune(ctx.now())
+
+
+def _require_ai_preview(*, ai: bool, dry_run: bool) -> None:
+    if ai and not dry_run:
+        raise ValueError("--ai requires --dry-run until the owner approves a sample (T-M2-12)")
 
 
 def run_build(
@@ -422,6 +534,7 @@ def run_build(
     deploy_dir: Path,
     key: str | None = None,
     dry_run: bool = False,
+    ai: bool = False,
     deps: BuildDeps | None = None,
     clock: Clock | None = None,
     config: Config | None = None,
@@ -432,9 +545,10 @@ def run_build(
 
     `key` defaults to the edition of the moment the build starts (IST date and kind). A dry run
     reads `data_dir` but writes only to a scratch copy, which is removed at the end. Raises
-    `ValueError` for a malformed key or a missing data folder; any other failure is a result
-    with status `failed`.
+    `ValueError` for invalid arguments, including AI outside a dry run. Other failures
+    return a result with status `failed`.
     """
+    _require_ai_preview(ai=ai, dry_run=dry_run)
     clock = clock if clock is not None else SystemClock()
     config = config if config is not None else load_config()
     started_at = clock.now()
@@ -455,6 +569,7 @@ def run_build(
             deploy_dir=deploy_dir,
             key=key,
             dry_run=dry_run,
+            ai=ai,
             deps=deps if deps is not None else live_deps(),
             clock=clock,
             config=config,
@@ -506,6 +621,7 @@ def _run(
     deploy_dir: Path,
     key: str,
     dry_run: bool,
+    ai: bool,
     deps: BuildDeps,
     clock: Clock,
     config: Config,
@@ -513,14 +629,14 @@ def _run(
     env: Mapping[str, str],
     started_at: datetime,
 ) -> BuildResult:
-    state = _State()
+    state = _State(ai_requested=ai)
     stores = Stores.open(data_dir, config)
     names = {*SECRET_NAMES}
     for provider in config.providers.providers.values():
         names.update(provider.secrets)
     redactor = Redactor(secret_values(sorted(names), env))
     log = Logger(clock, edition=key, stream=stream, redactor=redactor)
-    log.info("build.start", dry_run=dry_run, no_ai=True)
+    log.info("build.start", dry_run=dry_run, no_ai=not ai)
     if not dry_run and _already_staged(stores, key):
         log.info("build.already_staged")
         return BuildResult(
@@ -530,43 +646,74 @@ def _run(
     cutoff = edition_window(key, config.schedule).cutoff
     minutes = sum(config.budget.steps_min.model_dump().values()) + config.budget.margin_min
     deadline = max(cutoff, to_utc(started_at) + timedelta(minutes=minutes))
-    ctx = RunContext.create(
-        key,
-        config=config,
-        stores=stores,
-        ai=NoAiRouter(),
-        clock=clock,
-        deadline=deadline,
-        dry_run=dry_run,
-        no_ai=True,
-        environ=env,
-        log_stream=stream,
-    )
-    build = _Build(ctx, deps, state, site_dir, deploy_dir)
+
+    def summary(outcome: str) -> str:
+        report = _summary(key, dry_run, outcome, state)
+        return redactor.scrub(report) if ai else report
+
     try:
-        if not (site_dir / "index.html").is_file():  # fail now, not after the whole build
-            raise ValidationError(f"{site_dir} has no index.html: build the site first")
-        edition = build.run()
-        if edition.stats.printed < 1:
-            log.error("build.nothing_printed", forming=edition.stats.forming)
-            outcome = "nothing printed, nothing published"
-            return BuildResult(
-                "nothing_printed",
+        with ExitStack() as resources:
+            if not (site_dir / "index.html").is_file():  # fail before fetching anything
+                raise ValidationError(f"{site_dir} has no index.html: build the site first")
+            router: AiRouter = NoAiRouter()
+            ledger = None
+            if ai:
+                http = resources.enter_context(httpx.Client())
+                providers = deps.providers(config.providers, env, http)
+                if providers.unavailable:
+                    log.warn("ai.providers_unavailable", providers=sorted(providers.unavailable))
+                if any(
+                    config.providers.models[slot].name is not None
+                    and slot.split("/", 1)[0] in providers.providers
+                    for slot in config.providers.chains.extract_facts
+                ):
+                    ledger = QuotaLedgerGate(
+                        config.providers,
+                        stores.ledger,
+                        key,
+                        clock=clock,
+                        available_providers=providers.providers,
+                    )
+                    resources.callback(ledger.save)
+                    router = Router(
+                        config.providers, providers, build_jobs(), gate=ledger, clock=clock, log=log
+                    )
+                else:
+                    log.warn("ai.unavailable", "no usable extraction provider")
+            ctx = RunContext.create(
                 key,
-                dry_run,
-                edition=edition,
-                summary=_summary(key, dry_run, outcome, state),
+                config=config,
+                stores=stores,
+                ai=router,
+                clock=clock,
+                deadline=deadline,
+                dry_run=dry_run,
+                no_ai=ledger is None,
+                environ=env,
+                log_stream=stream,
             )
-        build.stage(edition, started_at)
+            build = _Build(ctx, deps, state, site_dir, deploy_dir, ledger)
+            edition = build.run()
+            if edition.stats.printed < 1:
+                log.error("build.nothing_printed", forming=edition.stats.forming)
+                return BuildResult(
+                    "nothing_printed",
+                    key,
+                    dry_run,
+                    edition=edition,
+                    summary=summary("nothing printed, nothing published"),
+                )
+            build.stage(edition, started_at)
     except Exception as exc:
         log.exception("build.failed", exc)
-        error = f"{type(exc).__name__}: {str(exc)[:300]}"
+        detail = redactor.scrub(str(exc)) if ai else str(exc)
+        error = f"{type(exc).__name__}: {detail[:300]}"
         return BuildResult(
             "failed",
             key,
             dry_run,
             error=error,
-            summary=_summary(key, dry_run, f"failed, nothing published ({error})", state),
+            summary=summary(f"failed, nothing published ({error})"),
         )
     log.info("build.end", printed=edition.stats.printed, forming=edition.stats.forming)
     return BuildResult(
@@ -575,7 +722,7 @@ def _run(
         dry_run,
         edition=edition,
         deploy_dir=deploy_dir,
-        summary=_summary(key, dry_run, "staged", state),
+        summary=summary("staged"),
     )
 
 
@@ -612,4 +759,18 @@ def _summary(key: str, dry_run: bool, outcome: str, state: _State) -> str:
             lines.append("")
     if state.timings:
         lines.append("Timings (seconds): " + ", ".join(f"{n} {t:.0f}" for n, t in state.timings))
+    if state.ai_requested:
+        lines += ["", "| Step | Provider | AI calls | AI tokens |", "|---|---|---|---|"]
+        for step in state.steps:
+            lines.append(f"| {step.block} | All providers | {step.ai.calls} | {step.ai.tokens} |")
+            lines.extend(
+                f"| {step.block} | {name} | {use.calls} | {use.tokens} |"
+                for name, use in sorted(step.ai.by_provider.items())
+            )
+        lines += [
+            "",
+            f"Stories with facts {state.stories_with_facts}. Confirmed {state.facts['confirmed']}, "
+            f"figures differ {state.facts['figures_differ']}, claim {state.facts['claim']}.",
+            f"Stories written by AI and approved: {state.ai_written}.",
+        ]
     return "\n".join(lines) + "\n"

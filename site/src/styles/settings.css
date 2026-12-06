@@ -1,0 +1,155 @@
+/* Settings and storage consent (Theme.md §10.3–10.4). */
+.storage-consent:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-2);
+  padding-block-start: var(--s-1);
+  color: var(--muted);
+}
+
+.consent-options {
+  white-space: nowrap;
+}
+
+.storage-consent button,
+.settings-sheet button {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  color: var(--ink);
+}
+
+.storage-consent button {
+  text-align: center;
+}
+
+.settings-sheet {
+  --sheet-entry: translateY(100%);
+
+  position: fixed;
+  inset: auto 0 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  max-block-size: 100%;
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  background-color: var(--sheet);
+  border: 0;
+  border-block-start: var(--rule-w) solid var(--rule);
+  overscroll-behavior: contain;
+}
+
+.settings-sheet[open] {
+  animation: settings-open 150ms ease-out;
+}
+
+.settings-sheet::backdrop {
+  background-color: var(--bg);
+  opacity: 0.4;
+}
+
+.settings-panel {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+}
+
+.settings-panel fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings-panel legend {
+  margin-block-end: var(--s-1);
+  padding: 0;
+}
+
+.settings-panel .t-meta {
+  color: var(--muted);
+}
+
+.setting-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: 2.75rem;
+}
+
+.setting-checkbox input {
+  display: grid;
+  flex: none;
+  place-content: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+  appearance: none;
+  border: var(--rule-w) solid var(--ink);
+}
+
+.setting-checkbox input:checked {
+  background-color: var(--ink);
+}
+
+.setting-checkbox input:checked::before {
+  inline-size: 0.375rem;
+  block-size: 0.625rem;
+  border-inline-end: 2px solid var(--bg);
+  border-block-end: 2px solid var(--bg);
+  content: "";
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.theme-choices,
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+
+.theme-choices button {
+  padding-inline: var(--s-1);
+  color: var(--ink-2);
+}
+
+.theme-choices button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: var(--s-1);
+}
+
+.settings-actions button:last-child {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+@keyframes settings-open {
+  from {
+    transform: var(--sheet-entry);
+  }
+}
+
+@media (width >= 720px) {
+  .settings-sheet {
+    --sheet-entry: translateX(100%);
+
+    inset: 0 0 0 auto;
+    inline-size: min(26rem, 100%);
+    block-size: 100%;
+    border-block-start: 0;
+    border-inline-start: var(--rule-w) solid var(--rule);
+  }
+}
+
+@media (forced-colors: active) {
+  .setting-checkbox input {
+    appearance: auto;
+  }
+
+  .setting-checkbox input:checked::before {
+    content: none;
+  }
+}
