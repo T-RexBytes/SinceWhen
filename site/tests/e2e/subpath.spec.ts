@@ -132,7 +132,8 @@ test("the built site loads its data and routes under /SinceWhen/", async ({ page
     "2020-01-01T08:00:00+05:30",
   );
   await page.goto(`${origin}${PREFIX}#/about`);
-  await expect(page.getByRole("main")).toHaveText("about | 2020-01-01-daily");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("How this paper is made");
+  await expect(page.getByRole("main")).toContainText("47 sources reached, 3 unreachable.");
   await page.goto(`${origin}${PREFIX}#/no-such-page`);
   await expect(page.locator("header time").first()).toHaveAttribute(
     "datetime",
@@ -161,7 +162,7 @@ async function expectTechBelowStickyNav(page: Page): Promise<void> {
 
 test("jumps to Tech after mounting the front page from a story route", async ({ page }) => {
   await page.goto(`${origin}${PREFIX}#/story/example`);
-  await expect(page.getByRole("main")).toHaveText("story | 2020-01-01-daily");
+  await expect(page.getByRole("main")).toContainText("This story is no longer in the archive.");
   await page.goto(`${origin}${PREFIX}#tech`);
   await expectTechBelowStickyNav(page);
 });

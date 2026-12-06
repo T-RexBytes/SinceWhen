@@ -20,8 +20,6 @@ export function renderCard(
   const card = element("article", "story-card");
   const link = fragmentLink(routeHash({ name: "story", id: story.id }));
   const headline = element("h3", headlineStyles[variant], story.headline);
-  headline.id = `headline-${story.id}`;
-  link.setAttribute("aria-labelledby", headline.id);
 
   const row = element("div", "card-meta");
   const labels = element("p", "t-label");

@@ -69,7 +69,7 @@ export function routeTitle(route: Route): string {
     case "about":
       return `${copy.about} | ${copy.name}`;
     case "legal":
-      return `Disclaimer and Privacy | ${copy.name}`;
+      return `${copy.legal} | ${copy.name}`;
   }
 }
 

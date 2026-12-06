@@ -3,7 +3,6 @@
 Every piece of fixed text on the site, word for word. The site must use this text exactly (T-M3-06). Changes happen here first, then in code.
 
 - `{{…}}` = filled in from edition data or config at render time.
-- **[OPEN-01]** = the removal-request contact, to be decided before launch (PRD §10).
 - Style follows `PROMPTS.md` §0.3 (British spelling, plain, no hype).
 
 > **Note for the owner:** the Disclaimer and Privacy Policy below are written to meet PRD FR-LEG-01/02 for a no-tracking, no-account static site. They are a sound starting point, not legal advice. If Since When grows or starts collecting anything new, have them reviewed.
@@ -205,7 +204,7 @@ Since When links to other websites. It isn't responsible for their content, avai
 Since When is provided as is, without any warranty of accuracy, completeness or availability. Editions may be delayed, and stories are kept for 7 days.
 
 **REMOVAL REQUESTS**
-If you are a publisher or rights holder and want a summary or link removed, contact [OPEN-01]. Requests are handled promptly.
+If you are a publisher or rights holder and want a summary or link removed, open an issue at github.com/T-RexBytes/SinceWhen/issues. Requests are handled promptly.
 
 ### 6.2 Privacy Policy
 
@@ -240,7 +239,7 @@ Since When doesn't knowingly collect information from anyone, including children
 If this policy changes, the "Last updated" date above changes too.
 
 **CONTACT**
-[OPEN-01]
+github.com/T-RexBytes/SinceWhen/issues
 
 ### 6.3 AI policy
 

@@ -1,6 +1,7 @@
 // Fetch index, edition and status; time gating (TRD §11.3). All URLs are relative (TRD §11.1).
 import type { ArchiveEntry, ArchiveIndex, Edition, Status } from "./types";
 import {
+  archiveCutoff,
   isEditionKey,
   isReleased,
   makeClock,
@@ -67,6 +68,11 @@ export function releasedEditions(index: ArchiveIndex, nowMs: number): ArchiveEnt
 /** The newest edition whose `release_at` has passed, or `null` when none has. */
 export function newestReleased(index: ArchiveIndex, nowMs: number): ArchiveEntry | null {
   return releasedEditions(index, nowMs)[0] ?? null;
+}
+
+export function retainedEditions(index: ArchiveIndex, nowMs: number): ArchiveEntry[] {
+  const cutoff = archiveCutoff(nowMs);
+  return releasedEditions(index, nowMs).filter((entry) => Date.parse(entry.release_at) >= cutoff);
 }
 
 /** Earliest `release_at` still in the future, as epoch ms (drives the swap timer), or `null`. */

@@ -120,7 +120,7 @@ flowchart TD
 
 | ID | Item |
 |---|---|
-| OPEN-01 | Contact method for removal requests (before launch) |
+| OPEN-01 | Contact method for removal requests. **Closed 2026-12-06:** github.com/T-RexBytes/SinceWhen/issues |
 | OPEN-02 | ~~Free subdomain availability on both hosts~~ Resolved 2026-12-04: `since-when.pages.dev` and `t-rexbytes.github.io/SinceWhen` (`CONTENT.md` §7) |
 
 ## Parked for later updates
