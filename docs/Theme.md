@@ -325,8 +325,8 @@ Show **Today** (the usual Trending and sections), **The week** (archived stories
 - Thin `--rule` above and below. No box.
 
 ### 7.7 Trending
-- **Lead story:** full content width; `lead` headline style; 3 bullets in a single column, at most 66 characters wide; label row above it, meta on the right.
-- **Supporting stories:** 4 in one row on desktop (separated by vertical column rules), 2 × 2 on tablet, a list on phones. `headline` style, 3 bullets each.
+- **Lead story:** full content width with the `lead` headline style. Any bullets are in a single column at most 66 characters wide. The label row is above the headline with meta on the right.
+- **Supporting stories:** 4 in one row on desktop (separated by vertical column rules), 2 × 2 on tablet, a list on phones. Use the `headline` style and show any bullets below it.
 - Trending stories carry their section name in the label row (*UPDATE · TECH NEWS*) and are **not repeated** in their section.
 
 ### 7.8 Sections (World News → Industry & Policy)
@@ -370,7 +370,7 @@ Amazon releases open-weight model under an open licence
 | Label row, left | `label`: status, then *Figures differ* if any fact has that label; in Trending, the section name | `status`, `facts[].label`, `section` |
 | Label row, right | `meta`: *N sources · relative time* | `independent_count`, `updated` |
 | Headline | `headline` / `section-lead` / `lead` by position | `headline` |
-| Bullets | `bullet` style, `--ink-2`, a thin en-dash or middle-dot marker in `--muted`, hanging outside the text | `bullets[3]` |
+| Bullets | `bullet` style, `--ink-2`, a thin en-dash or middle-dot marker in `--muted`, hanging outside the text. Omit the list when there are zero bullets. | `bullets` |
 
 ### 8.2 Behaviour
 - **The whole card is one link** to the story page. The headline is the link's text, so screen readers announce it properly.

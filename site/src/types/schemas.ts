@@ -100,7 +100,7 @@ export interface Story {
   facts: Fact[];
   timeline: TimelineEntry[];
   headline: string;
-  bullets: [string, string, string];
+  bullets: string[];
   sources: SourceRef[];
   written_by: WrittenBy;
   ai_provider: string | null;

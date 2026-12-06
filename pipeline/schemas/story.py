@@ -118,7 +118,7 @@ class MemoryStory(Contract):
     facts: list[Fact]
     timeline: list[TimelineEntry]  # newest first
     headline: Text
-    bullets: Annotated[list[Text], Field(min_length=3, max_length=3)]
+    bullets: Annotated[list[Text], Field(max_length=3)]
     sources: list[SourceRef]
     written_by: WrittenBy
     ai_provider: Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]*$")] | None
@@ -154,6 +154,10 @@ class MemoryStory(Contract):
             raise ValueError("timeline must be newest first")
         if (self.status == "update") != (self.previous_edition is not None):
             raise ValueError("previous_edition is required for an update and must be null for new")
+        if self.written_by == "ai" and len(self.bullets) != 3:
+            raise ValueError("bullets must contain exactly 3 entries when written_by = ai")
+        if self.written_by == "plain" and not self.sources:
+            raise ValueError("sources must include at least one evidence source for a plain story")
         if self.written_by == "ai" and self.ai_provider is None:
             raise ValueError("ai_provider is required when written_by = ai")
         return self

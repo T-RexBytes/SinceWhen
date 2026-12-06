@@ -18,8 +18,8 @@ invented. It is bar-adjacent: it must never state anything the evidence does not
   it is stated, for the same thing, by evidence items of two independent owner groups and no
   item gives another figure for it (`headlines.number_support`, A4's independence counting).
   Bullets and the brief never use this path.
-- **Bullets.** Three sentences taken verbatim from the evidence text (whitespace collapsed,
-  nothing else touched). Each line of an article is a paragraph (a heading with no closing
+- **Bullets.** Zero to three passing sentences taken verbatim from the evidence text (whitespace
+  collapsed, nothing else touched). Each line is a paragraph (a heading with no closing
   punctuation gives no sentence, and nothing glues to the next paragraph) and only its first
   `bullets.eligible_sentences` sentences are eligible. They are ranked by position in the
   article, then by word overlap with the event (the A3 event hint and the headline).
@@ -46,18 +46,16 @@ invented. It is bar-adjacent: it must never state anything the evidence does not
 
 ## When nothing passes
 
-If no candidate headline passes, or fewer than three bullets pass, the story has no plain text
-and the result says why (`FallbackResult.text is None`): the caller drops it (a8-auditor.md
-"plain fallback fails rules -> drop", logged). The bar does not move: this never prints a story
-with weaker text. A Forming story at quality level 1 and above is a card (`card_only`): the
-same headline and bullets, with no brief (TRD §6.6).
+If there is no usable evidence item or no candidate headline passes, the result says why
+(`FallbackResult.text is None`) and the caller drops the story. With a passing headline the
+writer returns the evidence links and every selected bullet, even if none pass. A Forming story
+at quality level 1 and above is a card (`card_only`), with its headline and bullets and no brief
+(TRD §6.6).
 
 ## Facts
 
-With no facts (the AI is off, so A4 extracted none), no number can pass the headline's check 5
-and no claim is known. Headlines and sentences with numbers are then rejected, and the rest
-are the sources' own unlabelled statements; the evidence still comes from the independent
-sources that put the story over the bar.
+With no extracted facts, headline numbers require the corroboration described above. Bullet
+and brief numbers require a confirmed fact, and no claim labels are available.
 """
 
 import re
@@ -612,10 +610,6 @@ def _finish(
     )
     chosen = _bullets(evidence, candidate, headline, judge)
     bullets = tuple(entry.text for entry in chosen)
-    if len(bullets) != rules.limits.bullets.count or check_bullets(bullets, rules.limits):
-        return FallbackResult(
-            None, (f"bullets: {len(bullets)} of {rules.limits.bullets.count} sentences pass",)
-        )
     what = None if card_only else _brief_what(evidence, judge, rules.limits)
     brief = None
     if what is not None:

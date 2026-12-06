@@ -81,7 +81,7 @@ function inspect(element: HTMLElement): TestElement {
   return element;
 }
 
-// The Python schema round-trip tests validate the JSON, including the three-item bullet tuples.
+// The Python schema round-trip tests validate the JSON.
 const edition = sample as unknown as Edition;
 const now = Date.parse(edition.release_at);
 const [trending] = edition.trending;
@@ -374,6 +374,15 @@ describe("section nav", () => {
 });
 
 describe("story cards", () => {
+  it.each([0, 1, 2, 3])("renders a plain card with %i bullets without an empty list", (count) => {
+    const story: Story = { ...tech, bullets: tech.bullets.slice(0, count), brief: null };
+    const card = inspect(renderCard(story, now, "section-lead"));
+    expect(card.descendants("h3")[0]?.textContent).toBe(story.headline);
+    expect(card.descendants("ul")).toHaveLength(count === 0 ? 0 : 1);
+    expect(card.descendants("li").map((el) => el.textContent)).toEqual(story.bullets);
+    expect(card.descendants("a")[0]?.href).toBe(`#/story/${story.id}`);
+  });
+
   it("renders one headline-named link with all bullets, verified labels and timestamp", () => {
     const story: Story = { ...trending, headline: "<b>Literal headline</b>" };
     const card = inspect(renderCard(story, now, "trending-lead"));
