@@ -29,6 +29,7 @@ from pipeline.agents import a4_verifier
 from pipeline.agents.a3_grouper import Candidate
 from pipeline.agents.a4_verifier import (
     ExtractionRequest,
+    FactExtractor,
     ProposedFact,
     ProposedQuote,
     VerifiedCandidate,
@@ -242,18 +243,17 @@ class Outcome:
     results: list[VerifiedCandidate]
     ctx: RunContext
     web: Web
-    extractor: FakeExtractor | None
+    extractor: Any
 
 
 def verify(
     specs: Sequence[dict[str, Any]],
     *,
-    extractor: FakeExtractor | None = None,
+    extractor: FactExtractor | None = None,
     no_ai: bool = False,
     candidates: Sequence[Candidate] | None = None,
     ctx: RunContext | None = None,
     web: Web | None = None,
-    proposer: FakeExtractor | None = None,
 ) -> Outcome:
     ctx = ctx if ctx is not None else make_ctx(no_ai=no_ai)
     web = web if web is not None else Web(specs)
@@ -265,7 +265,6 @@ def verify(
         REGISTRY,
         fetcher=make_fetcher(web, ctx),
         extractor=extractor,
-        proposer=proposer,
     )
     return Outcome(results, ctx, web, extractor)
 
@@ -534,18 +533,25 @@ def test_an_original_outside_the_candidate_only_gives_its_owner_group() -> None:
 @pytest.mark.parametrize(
     "name", ["same figure in 2", "different numbers in 2", "a fact in 1 evidence source"]
 )
-def test_fact_fixture_labels_are_the_same_with_the_ai_off(name: str) -> None:
+def test_fact_fixture_labels_come_from_rules_alone_and_the_ai_off_gives_no_facts(
+    name: str,
+) -> None:
     case = next(c for c in FACT_CASES if c["name"].startswith(name))
     specs = case["items"]
     on = verify(specs, extractor=FakeExtractor(proposals_of(case)))
-    off = verify(specs, no_ai=True, proposer=FakeExtractor(proposals_of(case)))
-    assert off.results[0].extracted
-    assert fact_view(off.results[0], specs) == fact_view(on.results[0], specs)
-    assert fact_view(off.results[0], specs) == [e for e in case["expect"] if e != "discarded"]
-    assert fact_view(off.results[0], specs)  # these three cases all keep a fact
+    hook = FakeExtractor(proposals_of(case))
+    off = verify(specs, no_ai=True, extractor=hook)
+    assert hook.requests == []
+    assert off.results[0].facts == ()
+    assert not off.results[0].extracted
+    assert fact_view(on.results[0], specs) == [e for e in case["expect"] if e != "discarded"]
+    assert bar_view(on.results[0]) == bar_view(off.results[0])
 
 
-def test_the_ai_hook_is_still_ignored_with_the_ai_off_beside_a_proposer() -> None:
+def test_run_has_no_way_to_pass_proposals_around_the_ai_switch() -> None:
+    import inspect
+
+    assert "proposer" not in inspect.signature(run).parameters
     case = next(c for c in FACT_CASES if c["name"].startswith("same figure in 2"))
     hook = FakeExtractor(proposals_of(case))
     out = verify(case["items"], extractor=hook, no_ai=True)
@@ -854,7 +860,7 @@ def test_no_article_text_in_logs_or_reprs() -> None:
             "source": "bbc",
             "minutes": 5,
             "excerpt": "Excerpt.",
-            "page": [f"Lantern, from Northwind Labs, is out. {marker} again here."],
+            "page": [f"Lantern, released by Northwind Labs, is out. {marker} again here."],
         },
     ]
     proposal = ProposedFact(
@@ -864,7 +870,9 @@ def test_no_article_text_in_logs_or_reprs() -> None:
         attributed_to=None,
         stated_by=(
             ProposedQuote(item_id("r1"), f"Northwind Labs released Lantern. {marker}"),
-            ProposedQuote(item_id("bbc1"), f"Lantern, from Northwind Labs, is out. {marker}"),
+            ProposedQuote(
+                item_id("bbc1"), f"Lantern, released by Northwind Labs, is out. {marker}"
+            ),
         ),
     )
     out = verify(specs, extractor=FakeExtractor([proposal]))
@@ -1439,7 +1447,7 @@ def test_copy_detection_is_logged_without_page_text() -> None:
 
 def _fact(items: Sequence[str], quote_by: dict[str, str]) -> ProposedFact:
     return ProposedFact(
-        text="Northwind Labs released Lantern with 40 billion parameters",
+        text="Lantern from Northwind Labs has 40 billion parameters",
         entities=("Northwind Labs", "Lantern"),
         number="40 billion parameters",
         attributed_to=None,
@@ -1450,8 +1458,8 @@ def _fact(items: Sequence[str], quote_by: dict[str, str]) -> ProposedFact:
 def _fact_story() -> tuple[list[dict[str, Any]], dict[str, str]]:
     said = {
         "bbc": "Northwind Labs released Lantern, a model with 40 billion parameters.",
-        "dw": "Lantern from Northwind Labs has 40 billion parameters, the company said.",
-        "cbc": "Northwind Labs says Lantern has 40 billion parameters.",
+        "dw": "Lantern from Northwind Labs has 40 billion parameters, with open weights.",
+        "cbc": "Lantern, from Northwind Labs, has 40 billion parameters.",
     }
     specs = copy_story(
         {
