@@ -1,6 +1,6 @@
 // Server time and IST formatting (TRD §11.3).
 import schedule from "../../config/schedule.yaml?raw";
-import { copy } from "./content";
+import { copy, type EditionFrequency } from "./content";
 
 const MS_MINUTE = 60_000;
 const MS_HOUR = 60 * MS_MINUTE;
@@ -16,6 +16,17 @@ const clockFormat = new Intl.DateTimeFormat("en-US", {
   hour12: true,
 });
 const weekday = new Intl.DateTimeFormat("en-GB", { timeZone: IST, weekday: "long" });
+const longDate = new Intl.DateTimeFormat("en-GB", {
+  timeZone: IST,
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+const longDay = new Intl.DateTimeFormat("en-GB", {
+  timeZone: IST,
+  day: "numeric",
+  month: "long",
+});
 const shortWeekday = new Intl.DateTimeFormat("en-GB", { timeZone: IST, weekday: "short" });
 const shortDate = new Intl.DateTimeFormat("en-GB", {
   timeZone: IST,
@@ -36,20 +47,16 @@ export function isEditionKey(key: string): boolean {
   return key.slice(11) === (date.getUTCDay() === 0 ? "weekly" : "daily");
 }
 
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
+const retentionDays = Number(schedule.match(/^retention_days:\s*(\d+)/m)?.[1] ?? 7);
+
+export function archiveCutoff(now: number): number {
+  return now - retentionDays * MS_DAY;
+}
+
+/** Legacy morning and evening keys both use the daily copy. */
+export function editionFrequency(key: string): EditionFrequency {
+  return key.endsWith("-weekly") ? "weekly" : "daily";
+}
 
 /**
  * Server time in epoch milliseconds from a `Date` header value, or `null` when the header is
@@ -79,9 +86,12 @@ function pad2(n: number): string {
 
 /** `D Month YYYY` in IST, e.g. `4 December 2026`. */
 export function formatIstDate(ms: number): string {
-  const d = new Date(ms + IST_OFFSET_MS);
-  const month = MONTHS[d.getUTCMonth()] ?? "";
-  return `${String(d.getUTCDate())} ${month} ${String(d.getUTCFullYear())}`;
+  return longDate.format(ms);
+}
+
+/** `D Month` in IST, e.g. `4 December`. */
+export function formatIstDay(ms: number): string {
+  return longDay.format(ms);
 }
 
 /** `HH:MM` in IST (24-hour), e.g. `08:00`. */

@@ -41,6 +41,8 @@ Show the live edition exactly as `Theme.md` describes, with the text from `CONTE
 
 The masthead shows the next active daily release from `config/schedule.yaml`, including Sunday's weekly paper, as today or tomorrow in IST. Refreshes of the same edition update times in place and preserve focus. Front-page section fragments such as `#tech` scroll below the sticky nav, including when the front page is mounted from another route.
 
+The loading line appears after one second. A missing or unreadable index, or an index with no released edition, shows the edition error and retry action. About and Legal are readable without edition data, and About adds the latest run numbers when available. The archive lists released entries within the configured retention window and loads the selected edition when opened.
+
 ## Preferences (TRD §11.4)
 - Nothing stored until **Yes** on the consent line (CONTENT §2)
 - `sw.prefs = {v:1, hidden, theme, lastVisit, read}`; `read` pruned to IDs in the last 7 days; invalid → discarded

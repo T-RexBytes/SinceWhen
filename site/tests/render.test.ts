@@ -1,11 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import sample from "../../fixtures/schemas/edition.json";
+import { renderAbout } from "../src/render/about";
 import { renderCard } from "../src/render/card";
+import { renderEditions } from "../src/render/editions";
+import { renderLegal } from "../src/render/legal";
 import { renderFooter, renderMasthead } from "../src/render/masthead";
 import { followScroll, renderNav, setNavLocation } from "../src/render/nav";
 import { renderEditionSections } from "../src/render/section";
+import { renderDelayed, renderError, renderLoading, renderStoryGone } from "../src/render/states";
 import { findEditionStory, renderStory } from "../src/render/story";
-import type { Edition, Story } from "../src/types";
+import type { ArchiveEntry, Edition, Story } from "../src/types";
 
 // Vitest runs in Node. Record the DOM operations the renderers use without a browser or DOM package.
 class TestElement {
@@ -20,6 +24,8 @@ class TestElement {
   dateTime = "";
   title = "";
   top = 0;
+  isConnected = true;
+  click?: () => void;
   private text = "";
 
   constructor(readonly tag: string) {}
@@ -40,8 +46,13 @@ class TestElement {
     this.children.push(...children);
   }
 
-  addEventListener(): void {
-    // Browser interactions are covered by Playwright.
+  replaceChildren(...children: TestElement[]): void {
+    this.textContent = "";
+    this.append(...children);
+  }
+
+  addEventListener(type: string, listener: () => void): void {
+    if (type === "click") this.click = listener;
   }
 
   setAttribute(name: string, value: string): void {
@@ -60,11 +71,16 @@ class TestElement {
     return { top: this.top };
   }
 
+  focus(): void {
+    // Boot uses focus to keep keyboard users at the new state.
+  }
+
   querySelectorAll(tag: string): TestElement[] {
     return this.descendants(tag);
   }
 
   querySelector(tag: string): TestElement | null {
+    if (tag === "#news") return this.descendants("main")[0] ?? null;
     return this.descendants(tag)[0] ?? null;
   }
 
@@ -266,6 +282,219 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe("reader pages and states", () => {
+  it("lists retained released editions newest first with IST dates and archive links", () => {
+    const entry = (key: string, release_at: string): ArchiveEntry => ({
+      key,
+      kind: "daily",
+      release_at,
+      path: `editions/${key}.json`,
+      printed: 34,
+    });
+    const page = inspect(
+      renderEditions(
+        {
+          schema_version: 1,
+          editions: [
+            entry("2026-11-27-daily", "2026-11-27T08:00:00+05:30"),
+            entry("2026-12-06-weekly", "2026-12-06T08:00:00+05:30"),
+            entry("2026-11-26-daily", "2026-11-26T08:00:00+05:30"),
+            entry("2026-12-04-daily", edition.release_at),
+          ],
+        },
+        now,
+      ),
+    );
+    expect(page.descendants("h1").map((el) => el.textContent)).toEqual(["Past editions"]);
+    expect(page.descendants("a").map((el) => [el.href, el.textContent])).toEqual([
+      ["#/edition/2026-12-04-daily", "Friday, 4 December — Daily · 8:00 AM · 34 stories"],
+      ["#/edition/2026-11-27-daily", "Friday, 27 November — Daily · 8:00 AM · 34 stories"],
+    ]);
+    expect(page.textContent).toContain("Editions are kept for 7 days.");
+    expect(inspect(renderEditions(undefined, now)).descendants("a")).toEqual([]);
+  });
+
+  it("renders About copy, links and the latest run numbers when available", () => {
+    const page = inspect(renderAbout(edition.stats));
+    expect(page.descendants("h1").map((el) => el.textContent)).toEqual(["How this paper is made"]);
+    expect(page.descendants("h2").map((el) => el.textContent)).toEqual([
+      "WHEN IT'S PUBLISHED",
+      "WHAT IT COVERS",
+      "THE BAR",
+      "WHAT IS LEFT OUT",
+      "HOW SOURCES ARE CHOSEN",
+      "HOW AI IS USED",
+      "HEADLINES",
+      "THIS EDITION",
+      "PRIVACY",
+      "OPEN SOURCE",
+    ]);
+    expect(page.textContent).toContain(
+      "2,140 items read · 312 stories found · 2 printed · 1 forming · 47 sources reached, 3 unreachable.",
+    );
+    expect(page.descendants("a").map((el) => [el.textContent, el.href])).toEqual([
+      ["Disclaimer & Privacy", "#/legal"],
+      ["github.com/t-rexbytes/SinceWhen", "https://github.com/t-rexbytes/SinceWhen"],
+    ]);
+    expect(inspect(renderAbout()).textContent).not.toContain("THIS EDITION");
+  });
+
+  it("renders all three Legal policies, the policy date and both removal contacts", () => {
+    const page = inspect(renderLegal());
+    expect(page.descendants("h1").map((el) => el.textContent)).toEqual(["Disclaimer & Privacy"]);
+    expect(page.descendants("h2").map((el) => el.textContent)).toEqual([
+      "Disclaimer",
+      "Privacy Policy",
+      "AI policy",
+    ]);
+    expect(page.descendants("time")[0]?.textContent).toMatch(/^\d{1,2} [A-Z][a-z]+ \d{4}$/);
+    expect(page.textContent.match(/github\.com\/T-RexBytes\/SinceWhen\/issues/g)).toHaveLength(2);
+    expect(page.textContent).toContain(
+      "Open Settings and choose Clear my data, or clear this site's data in your browser settings.",
+    );
+    expect(page.descendants("ul").map((el) => el.descendants("li").length)).toEqual([4, 3, 3]);
+  });
+
+  it("announces loading after one second", () => {
+    vi.useFakeTimers();
+    try {
+      const state = inspect(renderLoading());
+      expect(state.attributes.get("role")).toBe("status");
+      vi.advanceTimersByTime(999);
+      expect(state.textContent).toBe("");
+      vi.advanceTimersByTime(1);
+      expect(state.textContent).toBe("Loading the edition…");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("names the delayed and fallback editions using the fallback release date in IST", () => {
+    expect(inspect(renderDelayed("2026-12-06-weekly", edition)).textContent).toBe(
+      "The weekly edition is delayed. You're reading the daily edition of 4 December.",
+    );
+    expect(
+      inspect(
+        renderDelayed("2026-12-07-daily", {
+          ...edition,
+          key: "2026-12-06-weekly",
+          release_at: "2026-12-06T08:00:00+05:30",
+        }),
+      ).textContent,
+    ).toBe("The daily edition is delayed. You're reading the weekly edition of 6 December.");
+  });
+
+  it("shows the documented empty-section text", () => {
+    const world = renderEditionSections(edition, now)
+      .map(inspect)
+      .find((el) => el.id === "world");
+    expect(world?.textContent).toContain("No confirmed stories in this section this edition.");
+  });
+
+  it("links from a missing story back to the front page", () => {
+    const state = inspect(renderStoryGone());
+    expect(state.descendants("p")[0]?.textContent).toBe(
+      "This story is no longer in the archive. Stories are kept for 7 days.",
+    );
+    expect(state.descendants("a")[0]).toMatchObject({
+      textContent: "Go to the front page",
+      href: "#/",
+    });
+  });
+
+  it("shows the edition error and invokes retry from the text button", () => {
+    const retry = vi.fn();
+    const state = inspect(renderError(retry));
+    expect(state.descendants("p")[0]?.textContent).toBe("The edition couldn't be loaded.");
+    const button = state.descendants("button")[0];
+    expect(button?.textContent).toBe("Try again");
+    button?.click?.();
+    expect(retry).toHaveBeenCalledOnce();
+  });
+
+  it("boots through a missing index, an empty index and a successful retry", async () => {
+    vi.useFakeTimers();
+    try {
+      const app = new TestElement("div");
+      const main = (): TestElement | undefined => app.querySelector("main") ?? undefined;
+      const retry = (): void => {
+        const button = main()?.querySelector("button");
+        expect(button?.textContent).toBe("Try again");
+        button?.click?.();
+      };
+      const location = { hash: "" };
+      let hashchange = (): void => undefined;
+      const browserDocument = {
+        createElement: (tag: string) => new TestElement(tag),
+        getElementById: () => app,
+        title: "",
+      };
+      vi.stubGlobal("document", browserDocument);
+      vi.stubGlobal("window", {
+        location,
+        document: browserDocument,
+        matchMedia: () => ({ matches: false }),
+        addEventListener: (event: string, listener: () => void) => {
+          if (event === "hashchange") hashchange = listener;
+        },
+        scrollTo: () => undefined,
+      });
+
+      let finishIndex: (response: Response) => void = () => undefined;
+      const firstIndex = new Promise<Response>((resolve) => {
+        finishIndex = resolve;
+      });
+      let attempts = 0;
+      vi.stubGlobal("fetch", (url: string, init?: RequestInit) => {
+        if (init?.method === "HEAD") {
+          return Promise.resolve(
+            new Response(null, { headers: { Date: new Date(now).toUTCString() } }),
+          );
+        }
+        if (url === "data/index.json") {
+          attempts += 1;
+          if (attempts === 1) return firstIndex;
+          const entries =
+            attempts === 2
+              ? []
+              : [
+                  {
+                    key: edition.key,
+                    kind: edition.kind,
+                    release_at: edition.release_at,
+                    path: `editions/${edition.key}.json`,
+                    printed: edition.stats.printed,
+                  },
+                ];
+          return Promise.resolve(Response.json({ schema_version: 1, editions: entries }));
+        }
+        if (url === "data/status.json") return Promise.resolve(Response.json({ state: "live" }));
+        return Promise.resolve(Response.json(edition));
+      });
+
+      await import("../src/main");
+      expect(app.querySelector("nav")).not.toBeNull();
+      expect(main()?.textContent).toBe("");
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(main()?.textContent).toBe("Loading the edition…");
+      finishIndex(new Response(null, { status: 404 }));
+      await vi.advanceTimersByTimeAsync(0);
+      expect(main()?.textContent).toContain("The edition couldn't be loaded.");
+      retry();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(main()?.textContent).toContain("The edition couldn't be loaded.");
+      retry();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(main()?.textContent).toContain(trending.headline);
+      location.hash = "#/about";
+      hashchange();
+      expect(main()?.textContent).toContain("47 sources reached, 3 unreachable.");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
 describe("masthead and footer", () => {
   it("prints the edition, next release and archive link in IST", () => {
     const header = inspect(renderMasthead(edition, now));
@@ -390,7 +619,7 @@ describe("story cards", () => {
     expect(card.descendants("a")[0]?.href).toBe(`#/story/${story.id}`);
   });
 
-  it("renders one headline-named link with all bullets, verified labels and timestamp", () => {
+  it("renders one link named by its headline and bullets, with verified labels and timestamp", () => {
     const story: Story = { ...trending, headline: "<b>Literal headline</b>" };
     const card = inspect(renderCard(story, now, "trending-lead"));
     expect(card.tag).toBe("article");
@@ -398,7 +627,8 @@ describe("story cards", () => {
     const [headline] = card.descendants("h3");
     expect(card.descendants("a")).toHaveLength(1);
     expect(link?.href).toBe(`#/story/${story.id}`);
-    expect(link?.attributes.get("aria-labelledby")).toBe(headline?.id);
+    expect(link?.textContent).toBe([story.headline, ...story.bullets].join(""));
+    expect(link?.attributes.has("aria-labelledby")).toBe(false);
     expect(headline?.textContent).toBe(story.headline);
     expect(headline?.className).toContain("t-lead");
     expect(link?.descendants("li").map((el) => el.textContent)).toEqual(story.bullets);

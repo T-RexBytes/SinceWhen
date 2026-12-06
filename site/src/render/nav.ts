@@ -1,11 +1,18 @@
 import { copy, sectionLinks } from "../content";
 import { element, fragmentLink } from "./dom";
 
-export function renderNav(hash = ""): HTMLElement {
+export function renderNav(hash = "", onJump?: (hash: string) => void): HTMLElement {
   const nav = element("nav", "section-nav page t-ui");
   nav.setAttribute("aria-label", copy.navLabel);
   for (const section of sectionLinks) {
-    nav.append(fragmentLink(`#${section.id}`, "", section.nav));
+    const link = fragmentLink(`#${section.id}`, "", section.nav);
+    if (onJump !== undefined) {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        onJump(link.hash);
+      });
+    }
+    nav.append(link);
   }
   setNavLocation(nav, hash);
   return nav;

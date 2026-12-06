@@ -229,7 +229,7 @@ flowchart TD
 ```
 
 ### 6.2 Persistent elements
-- **Masthead** on the front page and past editions (full); a slim version (nameplate only, smaller) on the story, past editions list and About pages.
+- **Masthead** on the front page and past editions (full); a slim version (nameplate only, smaller) on the story, past editions list, About and Legal pages.
 - **Section nav** on the front page and past editions only.
 - **Footer** on every page.
 
@@ -373,7 +373,7 @@ Amazon releases open-weight model under an open licence
 | Bullets | `bullet` style, `--ink-2`, a thin en-dash or middle-dot marker in `--muted`, hanging outside the text. Omit the list when there are zero bullets. | `bullets` |
 
 ### 8.2 Behaviour
-- **The whole card is one link** to the story page. The headline is the link's text, so screen readers announce it properly.
+- **The whole card is one link** to the story page. Its accessible name starts with the headline and includes the linked bullet text.
 - **Hover (pointer devices only):** the headline gets a 1px underline in `--ink`. Nothing else changes: no colour shift, no movement.
 - **Focus:** a 2px `--accent` outline 4px outside the card, square.
 - **Read:** once opened (and with device storage on), the headline becomes `--muted` and *READ* is added to the label row.
@@ -491,7 +491,7 @@ Slim masthead; one reading column; plain prose with `section-title` sub-heads:
 | State | What the reader sees |
 |---|---|
 | **Loading** | The masthead and nav appear immediately (they're in the HTML); the edition fills in. No spinner and no shimmer skeleton. If loading takes more than 1 second, one `meta` line: *Loading the edition…* |
-| **Delayed edition** | A line under the masthead in `--ink`: *The weekly edition is delayed. You're reading the daily edition.* The previous edition shows normally. |
+| **Delayed edition** | A line under the masthead in `--ink`: *The weekly edition is delayed. You're reading the daily edition of 4 December.* The previous edition shows normally. |
 | **Past edition** | Masthead line *PAST EDITION · …* and a link to today's edition |
 | **Empty section** | *No confirmed stories in this section this edition.* |
 | **Story not found** (older than 7 days) | *This story is no longer in the archive. Stories are kept for 7 days.* with a link to the front page |

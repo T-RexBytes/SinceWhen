@@ -28,7 +28,24 @@
     />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <!-- The edition shell is present before the script runs (Theme.md §11). -->
+      <a href="#news" class="skip-link">Skip to the news</a>
+      <header class="page">
+        <div class="masthead"><h1 class="t-nameplate">Since When</h1></div>
+        <hr class="rule-ink" />
+      </header>
+      <nav class="section-nav page t-ui" aria-label="Sections">
+        <a href="#trending">Trending</a>
+        <a href="#world">World</a>
+        <a href="#tools_agents">Tools &amp; Agents</a>
+        <a href="#research">Research</a>
+        <a href="#tech">Tech</a>
+        <a href="#industry_policy">Industry &amp; Policy</a>
+        <a href="#forming">Forming</a>
+      </nav>
+      <main class="page" id="news" tabindex="-1"></main>
+    </div>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

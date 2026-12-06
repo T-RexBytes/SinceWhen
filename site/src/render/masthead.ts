@@ -4,10 +4,10 @@ import { formatIstDate, formatIstTime12, formatIstWeekday, nextScheduledRelease 
 import type { Edition, EditionStats } from "../types";
 import { element, fragmentLink } from "./dom";
 
-export function renderSlimMasthead(): HTMLElement {
+export function renderSlimMasthead(isPageHeading = false): HTMLElement {
   const header = element("header", "page");
   header.append(
-    element("p", "masthead masthead-slim t-nameplate", copy.name),
+    element(isPageHeading ? "h1" : "p", "masthead masthead-slim t-nameplate", copy.name),
     element("hr", "rule-ink"),
   );
   return header;

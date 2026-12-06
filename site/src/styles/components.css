@@ -284,6 +284,69 @@ main section > .t-meta {
   font-size: 1.5rem;
 }
 
+/* Other pages and edition states (Theme.md §10–11). */
+.info-page {
+  padding-block-start: var(--s-5);
+  overflow-wrap: anywhere;
+}
+
+.info-section {
+  margin-block-start: var(--s-7);
+}
+
+.info-section > .t-section-title {
+  margin-block: 0 var(--s-3);
+}
+
+.info-section h3 {
+  margin-block: var(--s-5) var(--s-2);
+}
+
+.info-section p + p,
+.info-section ul,
+.info-section ul + p {
+  margin-block-start: var(--s-2);
+}
+
+.info-section ul {
+  padding-inline-start: var(--s-5);
+}
+
+.info-page > .t-meta,
+.archive-note {
+  margin-block-start: var(--s-4);
+}
+
+.archive-day {
+  list-style: none;
+}
+
+.info-page > .archive-day:first-of-type {
+  margin-block-start: var(--s-5);
+}
+
+.archive-day + .archive-day,
+.archive-day li + li {
+  border-block-start: var(--rule-w) solid var(--rule);
+}
+
+.archive-day a,
+.state-action {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+}
+
+.archive-day a {
+  display: block;
+  padding-block: var(--s-3);
+}
+
+.state-line:not(:empty) {
+  padding-block: var(--s-4);
+}
+
 .story-page {
   padding-block-start: var(--s-5);
   overflow-wrap: anywhere;
