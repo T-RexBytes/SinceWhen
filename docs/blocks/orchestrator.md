@@ -5,7 +5,7 @@
 | **Kind** | Automation |
 | **Implements** | FR-PUB-03, FR-AI-03, FR-AI-04, FR-BAR-08, NFR-10 |
 | **Refs** | PF §5.2, §9, §12 · AR §5, §7 · TRD §3, §5, §6.6–6.8, §9.1, §15.2 |
-| **Code** | `pipeline/orchestrator.py`, `pipeline/__main__.py`, `pipeline/context.py`, `pipeline/clock.py` |
+| **Code** | `pipeline/orchestrator.py`, `pipeline/__main__.py`, `pipeline/context.py`, `pipeline/clock.py`, `pipeline/ai/ladder.py` |
 | **Tasks** | T-M1-02, T-M1-18, T-M1-21, T-M2-11, T-M2-12, T-M5-07, T-M6-02 |
 
 ## Purpose
@@ -57,6 +57,12 @@ These decisions override the rest of this page until the AI steps and checkpoint
 7. **`--no-ai`:** the router returns `QuotaExhausted` for every job → all AI steps fall back (proves FR-AI-04).
 8. **`--dry-run`:** the Publisher deploys to the test location; stores are written to a dry-run path, not the `data` branch.
 9. **End:** write the Run Log and the ledger; exit 0.
+
+### Ladder selector (T-M2-11)
+
+`pipeline.ai.ladder.select_level` is ready to call before A7 and after each story. Build integration follows T-M2-10. Pass A6's layout, the latest Run Logs, and the previous level when re-checking. The estimate covers the remaining writer slots and any AI drafts still awaiting audit, using the original section ranks to price short briefs. Estimated savings per card and short brief come from `budget.yaml`.
+
+The selector reads A7's AI totals from the seven most recent Run Logs. It reads review and rewrite costs from the A8 step's `counts` entries `review_story_calls`, `review_story_tokens`, `rewrites_calls`, and `rewrites_tokens`. Jobs without measured use keep their configured defaults. Level 3 drops second review and keeps an allowance for rule-triggered rewrites. All estimates fit against an edition-scoped ledger snapshot with the safety factor, and against the active edition caps after subtracting prior attempts.
 
 ## Inputs / outputs
 - In: edition key, config, stores
