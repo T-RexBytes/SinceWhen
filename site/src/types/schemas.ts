@@ -5,8 +5,8 @@
 /** Section IDs; the fixed order is FR-SEC-01. */
 export type SectionId = "world" | "tools_agents" | "research" | "tech" | "industry_policy";
 
-/** Morning (8:00 AM IST) or evening (7:00 PM IST) edition. */
-export type EditionKind = "morning" | "evening";
+/** Daily or Sunday weekly edition, released at 8:00 AM IST. */
+export type EditionKind = "daily" | "weekly";
 
 /** New story, or an update of an important earlier story. */
 export type StoryStatus = "new" | "update";
@@ -23,7 +23,7 @@ export type WrittenBy = "ai" | "plain";
 /** Live, or the expected edition is delayed. */
 export type StatusState = "live" | "delayed";
 
-/** `YYYY-MM-DD-morning` or `YYYY-MM-DD-evening`, date in IST (TRD §3.5). */
+/** `YYYY-MM-DD-daily` or Sunday `YYYY-MM-DD-weekly`, date in IST. */
 export type EditionKey = string;
 
 /** Calendar date `YYYY-MM-DD`. */
@@ -62,6 +62,7 @@ export interface Edition {
   trending: Story[];
   sections: EditionSections;
   forming: Story[];
+  week?: Story[] | null;
   sections_unreachable: SectionId[];
   stats: EditionStats;
 }

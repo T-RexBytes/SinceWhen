@@ -45,7 +45,7 @@ SCHEMAS = ROOT / "fixtures" / "schemas"
 EMPTY_STORES = ROOT / "fixtures" / "stores" / "empty"
 
 IST = timezone(timedelta(hours=5, minutes=30))
-# 8:00 AM IST on 11 December: exactly 7 days after the fixture's 2026-12-04 morning release.
+# 8:00 AM IST on 11 December: exactly 7 days after the fixture's 2026-12-04 daily release.
 NOW = datetime(2026, 12, 11, 2, 30, tzinfo=UTC)
 GARBAGE = b'{"schema_version": 1, "sources": [ truncated'
 
@@ -110,7 +110,7 @@ def test_archive_round_trips(stores: Stores) -> None:
     assert stores.archive.read_edition(edition.key) == edition
     assert stores.archive.read_index() == _fixture(ArchiveIndex, "archive-index.json")
     path = stores.archive.edition(edition.key).path
-    assert path.as_posix().endswith("data/archive/editions/2026-12-04-morning.json")
+    assert path.as_posix().endswith("data/archive/editions/2026-12-04-daily.json")
 
 
 def test_log_round_trips(stores: Stores) -> None:
@@ -122,7 +122,7 @@ def test_log_round_trips(stores: Stores) -> None:
     assert (
         stores.logs.file(run_log.edition)
         .path.as_posix()
-        .endswith("data/logs/2026-12-04-morning.json")
+        .endswith("data/logs/2026-12-04-daily.json")
     )
 
 
@@ -218,10 +218,10 @@ def test_edition_over_the_size_bound_is_rejected(tmp_path: Path) -> None:
 def test_edition_and_log_must_match_their_file(stores: Stores) -> None:
     edition = _fixture(Edition, "edition.json")
     with pytest.raises(ValidationError, match="does not match its file"):
-        stores.archive.edition("2026-12-05-morning").write(edition)
+        stores.archive.edition("2026-12-05-daily").write(edition)
     run_log = _fixture(RunLog, "run-log.json")
     with pytest.raises(ValidationError, match="does not match its file"):
-        stores.logs.file("2026-12-05-morning").write(run_log)
+        stores.logs.file("2026-12-05-daily").write(run_log)
 
 
 def test_writing_over_a_corrupt_current_keeps_the_good_lkg(stores: Stores) -> None:
@@ -462,8 +462,8 @@ def test_recover_all_recovers_each_corrupt_store(tmp_path: Path, config: Config)
     stores.archive.write_edition(edition)
     stores.archive.write_index(_fixture(ArchiveIndex, "archive-index.json"))
     stores.archive.write_index(_fixture(ArchiveIndex, "archive-index.json"))
-    evening = edition.model_copy(update=_edition_on(date(2026, 12, 3), "evening"))
-    stores.archive.write_edition(evening)
+    earlier = edition.model_copy(update=_edition_on(date(2026, 12, 3), "daily"))
+    stores.archive.write_edition(earlier)
     stores.memory.write(_fixture(StoryMemory, "memory.json"))
     stores.registry.write(_registry(11))
     for store in (stores.registry, stores.memory, stores.archive.edition(edition.key)):
@@ -474,7 +474,7 @@ def test_recover_all_recovers_each_corrupt_store(tmp_path: Path, config: Config)
     assert [(r.store, r.step) for r in recoveries] == [
         ("registry/sources.json", "lkg"),
         ("memory/stories.json", "lkg"),
-        ("archive/editions/2026-12-04-morning.json", "lkg"),
+        ("archive/editions/2026-12-04-daily.json", "lkg"),
     ]
     assert stores.registry.read() == _registry(10)
     assert recover_all(stores) == []
@@ -490,8 +490,8 @@ def test_recover_all_reports_every_unrecoverable_store(tmp_path: Path, config: C
 
     message = str(caught.value)
     assert message.startswith("stores could not be recovered:\n")
-    assert "archive/editions/2026-12-04-morning.json: no valid copy" in message
-    assert "archive/editions/2026-12-03-evening.json: no valid copy" in message
+    assert "archive/editions/2026-12-04-daily.json: no valid copy" in message
+    assert "archive/editions/2026-12-03-daily.json: no valid copy" in message
     assert "status.json: no valid copy" in message
     assert "registry" not in message
 
@@ -562,12 +562,11 @@ def test_prune_without_removals_does_not_rewrite(stores: Stores) -> None:
 
 
 def _edition_on(day: date, kind: str) -> dict[str, Any]:
-    hour = 8 if kind == "morning" else 19
     return {
         "key": f"{day.isoformat()}-{kind}",
         "kind": kind,
         "date": day,
-        "release_at": datetime(day.year, day.month, day.day, hour, tzinfo=IST),
+        "release_at": datetime(day.year, day.month, day.day, 8, tzinfo=IST),
     }
 
 
@@ -599,48 +598,48 @@ def _edition_files(stores: Stores) -> list[str]:
 def test_archive_prune_boundaries(stores: Stores) -> None:
     _publish(
         stores,
-        (date(2026, 12, 10), "evening"),
-        (date(2026, 12, 4), "morning"),  # released exactly 7 days before NOW: kept
-        (date(2026, 12, 3), "evening"),  # 7 days and 7.5 hours: removed
-        (date(2026, 12, 1), "morning"),
+        (date(2026, 12, 6), "weekly"),
+        (date(2026, 12, 4), "daily"),  # released exactly 7 days before NOW: kept
+        (date(2026, 12, 3), "daily"),  # 8 days: removed
+        (date(2026, 12, 1), "daily"),
     )
 
     assert stores.archive.prune(NOW) == 2
 
     keys = [entry.key for entry in stores.archive.read_index().editions]
-    assert keys == ["2026-12-10-evening", "2026-12-04-morning"]
+    assert keys == ["2026-12-06-weekly", "2026-12-04-daily"]
     assert _edition_files(stores) == [
-        "2026-12-04-morning.json",
-        "2026-12-04-morning.json.lkg",
-        "2026-12-10-evening.json",
-        "2026-12-10-evening.json.lkg",
+        "2026-12-04-daily.json",
+        "2026-12-04-daily.json.lkg",
+        "2026-12-06-weekly.json",
+        "2026-12-06-weekly.json.lkg",
     ]
-    # One second later the 4 December morning edition is past the window.
+    # One second later the 4 December daily edition is past the window.
     assert stores.archive.prune(NOW + SECOND) == 1
-    assert [e.key for e in stores.archive.read_index().editions] == ["2026-12-10-evening"]
+    assert [e.key for e in stores.archive.read_index().editions] == ["2026-12-06-weekly"]
 
 
 def test_archive_prune_removes_old_unlisted_editions(
     stores: Stores, caplog: pytest.LogCaptureFixture
 ) -> None:
-    _publish(stores, (date(2026, 12, 10), "evening"))
+    _publish(stores, (date(2026, 12, 6), "weekly"))
     base = _fixture(Edition, "edition.json")
-    for day, kind in [(date(2026, 12, 2), "morning"), (date(2026, 12, 9), "morning")]:
+    for day, kind in [(date(2026, 12, 2), "daily"), (date(2026, 12, 9), "daily")]:
         stores.archive.write_edition(base.model_copy(update=_edition_on(day, kind)))
-    unreadable = stores.archive.edition("2026-11-30-morning").path
+    unreadable = stores.archive.edition("2026-11-30-daily").path
     unreadable.write_bytes(GARBAGE)
 
     with caplog.at_level(logging.WARNING):
         assert stores.archive.prune(NOW) == 1
 
     assert _edition_files(stores) == [
-        "2026-11-30-morning.json",
-        "2026-12-09-morning.json",
-        "2026-12-10-evening.json",
-        "2026-12-10-evening.json.lkg",
+        "2026-11-30-daily.json",
+        "2026-12-06-weekly.json",
+        "2026-12-06-weekly.json.lkg",
+        "2026-12-09-daily.json",
     ]
     messages = [r.getMessage() for r in caplog.records]
-    assert any("2026-11-30-morning: unlisted edition left" in m for m in messages)
+    assert any("2026-11-30-daily: unlisted edition left" in m for m in messages)
 
 
 def test_archive_prune_on_an_empty_archive(tmp_path: Path, config: Config) -> None:
@@ -662,30 +661,30 @@ def _log_files(stores: Stores) -> list[str]:
 
 
 def test_log_prune_boundaries(stores: Stores, caplog: pytest.LogCaptureFixture) -> None:
-    _write_log(stores, "2026-12-10-morning", NOW - timedelta(days=1))
-    _write_log(stores, "2026-12-04-morning", NOW - WEEK)
-    _write_log(stores, "2026-12-04-morning", NOW - WEEK)  # with a .lkg
-    _write_log(stores, "2026-12-03-evening", NOW - WEEK - SECOND)
-    _write_log(stores, "2026-12-03-evening", NOW - WEEK - SECOND)
+    _write_log(stores, "2026-12-06-weekly", NOW - timedelta(days=5))
+    _write_log(stores, "2026-12-04-daily", NOW - WEEK)
+    _write_log(stores, "2026-12-04-daily", NOW - WEEK)  # with a .lkg
+    _write_log(stores, "2026-12-03-daily", NOW - WEEK - SECOND)
+    _write_log(stores, "2026-12-03-daily", NOW - WEEK - SECOND)
     # Only a .lkg left (crash between the renames): recovered, then judged by its age.
-    _write_log(stores, "2026-12-02-morning", NOW - 2 * WEEK)
-    _write_log(stores, "2026-12-02-morning", NOW - 2 * WEEK)
-    stores.logs.file("2026-12-02-morning").path.unlink()
+    _write_log(stores, "2026-12-02-daily", NOW - 2 * WEEK)
+    _write_log(stores, "2026-12-02-daily", NOW - 2 * WEEK)
+    stores.logs.file("2026-12-02-daily").path.unlink()
     # Unreadable: left in place with a warning.
-    (stores.logs.data_dir / "logs" / "2026-11-20-morning.json").write_bytes(GARBAGE)
+    (stores.logs.data_dir / "logs" / "2026-11-20-daily.json").write_bytes(GARBAGE)
     (stores.logs.data_dir / "logs" / "notes.txt").write_text("not a log")
 
     with caplog.at_level(logging.WARNING):
         assert stores.logs.prune(NOW) == 2
 
     assert _log_files(stores) == [
-        "2026-11-20-morning.json",
-        "2026-12-04-morning.json",
-        "2026-12-04-morning.json.lkg",
-        "2026-12-10-morning.json",
+        "2026-11-20-daily.json",
+        "2026-12-04-daily.json",
+        "2026-12-04-daily.json.lkg",
+        "2026-12-06-weekly.json",
         "notes.txt",
     ]
-    assert any("2026-11-20-morning: log left in place" in r.getMessage() for r in caplog.records)
+    assert any("2026-11-20-daily: log left in place" in r.getMessage() for r in caplog.records)
 
 
 def test_log_prune_without_logs(stores: Stores) -> None:
@@ -695,8 +694,8 @@ def test_log_prune_without_logs(stores: Stores) -> None:
 def test_stores_prune_applies_every_retention(tmp_path: Path, config: Config) -> None:
     stores = _fresh_data(tmp_path, config)
     stores.memory.write(_memory_updated(timedelta(0), WEEK + SECOND))
-    _publish(stores, (date(2026, 12, 10), "evening"), (date(2026, 12, 1), "morning"))
-    _write_log(stores, "2026-12-01-morning", NOW - 2 * WEEK)
+    _publish(stores, (date(2026, 12, 6), "weekly"), (date(2026, 12, 1), "daily"))
+    _write_log(stores, "2026-12-01-daily", NOW - 2 * WEEK)
 
     assert stores.prune(NOW) == {"memory": 1, "archive": 1, "logs": 1}
     # The registry, ledger and status are not subject to retention.

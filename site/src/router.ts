@@ -1,6 +1,7 @@
 // Hash routes (TRD §11.2): #/ · #/story/<id> · #/editions · #/edition/<key> · #/about · #/legal.
 // Unknown routes go to the front page.
 import { copy, sectionLinks } from "./content";
+import { isEditionKey } from "./time";
 
 export type Route =
   | { name: "front" }
@@ -32,7 +33,7 @@ export function parseRoute(hash: string): Route {
   }
   if (!ID.test(arg)) return { name: "front" };
   if (head === "story") return { name: "story", id: arg };
-  if (head === "edition") return { name: "edition", key: arg };
+  if (head === "edition" && isEditionKey(arg)) return { name: "edition", key: arg };
   return { name: "front" };
 }
 

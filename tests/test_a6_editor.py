@@ -24,7 +24,7 @@ type Entry = tuple[VerifiedCandidate, list[Item]]
 @pytest.fixture
 def ctx() -> RunContext:
     return RunContext.create(
-        "2026-12-04-morning",
+        "2026-12-04-daily",
         config=CONFIG,
         stores=object(),
         ai=NullRouter(),

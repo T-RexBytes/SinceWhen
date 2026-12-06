@@ -91,7 +91,7 @@ NonNegativeInt = Annotated[int, Field(ge=0)]
 QualityLevel = Annotated[int, Field(ge=0, le=4)]  # quality ladder level (PF §5.2, TRD §6.6)
 
 SourceRole = Literal["discovery", "evidence"]
-EditionKind = Literal["morning", "evening"]
+EditionKind = Literal["daily", "weekly"]
 
 
 # ---- IDs (TRD §3.5) ---------------------------------------------------------------------------
@@ -113,19 +113,39 @@ FactId = Annotated[
 ]
 
 
-def _check_edition_key(value: str) -> str:
+EDITION_KEY_PATTERN = r"[0-9]{4}-[0-9]{2}-[0-9]{2}-(?:daily|weekly)"
+
+
+def edition_kind_on(day: date) -> EditionKind:
+    """The scheduled kind for an IST date."""
+    return "weekly" if day.weekday() == 6 else "daily"
+
+
+def parse_edition_key(key: str) -> tuple[date, EditionKind]:
+    """Split a valid key into its IST date and scheduled kind."""
+    if re.fullmatch(EDITION_KEY_PATTERN, key) is None:
+        raise ValueError(f"edition key {key!r} is not YYYY-MM-DD-daily or YYYY-MM-DD-weekly")
+    date_text, suffix = key.rsplit("-", 1)
     try:
-        date.fromisoformat(value[:10])
+        day = date.fromisoformat(date_text)
     except ValueError:
-        raise ValueError(f"edition key {value!r} does not start with a real date") from None
+        raise ValueError(f"edition key {key!r} does not start with a real date") from None
+    kind = edition_kind_on(day)
+    if suffix != kind:
+        raise ValueError(f"edition key {key!r} does not use the scheduled kind {kind!r}")
+    return day, kind
+
+
+def _check_edition_key(value: str) -> str:
+    parse_edition_key(value)
     return value
 
 
 EditionKey = Annotated[
     str,
-    Field(pattern=r"^\d{4}-\d{2}-\d{2}-(morning|evening)$"),
+    Field(pattern=rf"^{EDITION_KEY_PATTERN}$"),
     AfterValidator(_check_edition_key),
-    TsName("EditionKey", "`YYYY-MM-DD-morning` or `YYYY-MM-DD-evening`, date in IST (TRD §3.5)."),
+    TsName("EditionKey", "`YYYY-MM-DD-daily` or Sunday `YYYY-MM-DD-weekly`, date in IST."),
 ]
 
 

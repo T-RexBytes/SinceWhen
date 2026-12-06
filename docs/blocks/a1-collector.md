@@ -17,7 +17,7 @@ Gather every recent item from every working source in the registry.
 - `run(ctx, registry)` returns the items. `collect(ctx, registry)` returns a `CollectResult`: the items plus a `SourceReport` per source (status `ok`, `unreachable`, `unsafe_feed`, `budget` or `skipped`, item count, ms, undated count, dropped entries by reason, the error), and builds the Run Log step entries (`counts()`, `drops()`, `run_errors(at)`) for the Orchestrator.
 
 ## Window
-- From: previous edition's build start − `window.overlap_hours` (2) in `fetch.yaml`. "Previous edition" is the most recent earlier edition whose Run Log (`logs/<key>.json`) has `staged_at` set, looked for over the retention period; an edition that never staged did not reach readers, so the window reaches back past it. The window never starts earlier than `retention_days` before now.
+- From: previous edition's build start − `window.overlap_hours` (2) in `fetch.yaml`. A1 checks earlier IST dates newest first within the retention period and uses the first Run Log (`logs/<key>.json`) with `staged_at` set. A staged Sunday weekly supplies the same two-hour overlap for Monday as a staged daily supplies for the next build. The window never starts earlier than `retention_days` before now.
 - First run ever (no such log): now − `window.first_run_hours` (24)
 - To: now (inclusive at both ends)
 - Items outside the window are ignored (counted in `drops` as `outside_window`). A4 reads pending Forming evidence from `memory/forming.json` and pairs it with new items after grouping. The feed window applies only to new collection (FR-CON-05).

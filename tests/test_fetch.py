@@ -91,7 +91,7 @@ class Harness:
             config,
             clock=self.clock,
             log=Logger(
-                self.clock, edition="2026-12-04-morning", stream=self.log_stream, min_level="debug"
+                self.clock, edition="2026-12-04-daily", stream=self.log_stream, min_level="debug"
             ),
             client=httpx.Client(transport=httpx.MockTransport(record)),
             sleep=self.sleeper,
@@ -370,7 +370,7 @@ def test_from_context_and_close_leaves_injected_client_open() -> None:
 
     clock = FrozenClock(START)
     ctx = RunContext.create(
-        "2026-12-04-morning",
+        "2026-12-04-daily",
         config=load_config(),
         stores=object(),
         ai=NullRouter(),

@@ -38,7 +38,7 @@ from urllib.parse import quote, urlsplit
 
 import pydantic
 
-from pipeline.clock import parse_edition_key
+from pipeline.clock import edition_key, parse_edition_key
 from pipeline.config import FetchConfig
 from pipeline.context import RunContext
 from pipeline.errors import DeadlineReached, SourceFetchError, StoreCorrupt
@@ -226,17 +226,12 @@ def build_item(
 
 
 def _previous_keys(key: str, count: int) -> list[str]:
-    """The `count` edition keys before `key`, newest first (two editions a day)."""
-    day, kind = parse_edition_key(key)
-    keys: list[str] = []
-    for _ in range(count):
-        if kind == "evening":
-            kind = "morning"
-        else:
-            kind = "evening"
-            day -= timedelta(days=1)
-        keys.append(f"{day.isoformat()}-{kind}")
-    return keys
+    """Earlier scheduled editions, newest first, looking back up to `count` days."""
+    day, _ = parse_edition_key(key)
+    return [
+        edition_key(day - timedelta(days=offset))
+        for offset in range(1, min(count + 1, day.toordinal()))
+    ]
 
 
 def previous_build_start(ctx: RunContext) -> datetime | None:
@@ -248,7 +243,7 @@ def previous_build_start(ctx: RunContext) -> datetime | None:
     stores = ctx.stores
     if not isinstance(stores, Stores):
         return None
-    for key in _previous_keys(ctx.edition_key, ctx.config.schedule.retention_days * 2):
+    for key in _previous_keys(ctx.edition_key, ctx.config.schedule.retention_days):
         try:
             if not stores.logs.exists(key):
                 continue

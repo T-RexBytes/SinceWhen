@@ -62,7 +62,7 @@ uv sync
 uv run ruff format . && uv run ruff check .
 uv run mypy pipeline
 uv run pytest
-uv run python -m pipeline build --edition 2026-12-04-morning --fixtures fixtures/ --dry-run --no-ai
+uv run python -m pipeline build --edition 2026-12-04-daily --fixtures fixtures/ --dry-run --no-ai
 uv run python -m pipeline replay --edition <key>
 
 # Site

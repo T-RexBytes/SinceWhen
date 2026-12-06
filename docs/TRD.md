@@ -168,7 +168,7 @@ fixtures/                    Recorded feeds, articles, AI responses, editions
 Defined as Pydantic models in `pipeline/schemas/` and mirrored as TypeScript types in `site/src/types/`.
 
 - **Strict.** No type coercion (`"1"` is not `1`, `true` is not `1`), unknown keys rejected, no NaN or infinity. Models are immutable. Stored files are read with `Model.model_validate_json(text)`.
-- **Every key is always present.** An empty value is `null` or `[]`, never a missing key; "omitted" in this section means `null`.
+- **Every key is always present** unless a field is explicitly optional. An empty value is `null` or `[]`; "omitted" in this section means `null`.
 - **Times** are ISO 8601 text in exactly the form §3.2 gives: UTC as `2026-12-04T02:30:00+00:00` (not `Z`, never naive), IST (`release_at` only) as `2026-12-04T08:00:00+05:30`. Anything else is rejected, so a file round-trips byte for byte.
 - **IDs** follow §3.5: item `^[0-9a-f]{12}$`, story `^[0-9a-f]{10}$`, edition key `YYYY-MM-DD-<kind>` (a real date and a kind allowed by the schedule); `id` and `owner_group` of sources are lowercase slugs.
 - **`schema_version`.** Every stored JSON file (and each checkpoint) has a top-level `schema_version` (integer, starts at `1`). A reader accepts only the version it was built for; any other value fails validation (a store then goes to recovery, §10.4). Changing a stored shape is a schema change (§0 rule 3) and bumps the version.
@@ -269,11 +269,11 @@ Short brief (quality level 2): `what` 30–60 words, `why` = null. Card only (le
 | `trending` | list[Story] (≤ 5) |
 | `sections` | ordered map SectionId → list[Story] (≤ 8 each): an object with all five section keys in FR-SEC-01 order; an empty section is `[]` |
 | `forming` | list[Story] (≤ 5) |
-| `week` | list[Story] for `weekly`; omitted for `daily` |
+| `week` | Optional list[Story] for `weekly`. It may be absent or `null` before the week view is assembled (T-M4-06). For `daily`, it may be absent or `null` only. |
 | `sections_unreachable` | list[SectionId] (sections whose evidence sources were all unreachable; FR-SEC-06) |
 | `stats` | `{items_collected, items_kept, stories_found, printed, forming, sources_ok, sources_unreachable, ai_calls, ai_tokens}` |
 
-Validation: no story ID appears twice; section order fixed (FR-SEC-01); Trending stories carry their `section`; a story in `sections.<id>` has `section = <id>`; Trending and section stories have `bar = print`, Forming stories `bar = forming`; `key` = `<date>-<kind>`; `release_at` falls on `date`; a section in `sections_unreachable` (no repeats) has no stories. Stories carry every §4.4 field (Story Memory can be rebuilt from editions, §10.4).
+Validation: no story ID appears twice; section order fixed (FR-SEC-01); Trending stories carry their `section`; a story in `sections.<id>` has `section = <id>`; Trending, section and week stories have `bar = print`, Forming stories `bar = forming`; `key` = `<date>-<kind>` with the scheduled kind for that date (§3.5); `release_at` falls on `date`; a section in `sections_unreachable` (no repeats) has no stories. Stories carry every §4.4 field (Story Memory can be rebuilt from editions, §10.4).
 
 **Weekly paper:** `trending` and `sections` make up **Today**, `week` is **The week**, and `forming` is **Still forming**. The week contains only approved `bar = print` stories with their archived timelines, selected as in PF §6.9. A story shown in Today is omitted from The week. Sunday's run counts cover Today and Still forming. The week adds no AI calls.
 

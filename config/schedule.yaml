@@ -5,21 +5,17 @@
 timezone: Asia/Kolkata
 
 editions:
-  morning:
+  daily:             # Sunday uses this same slot for the weekly edition
     start: "06:30"    # build starts (1.5 hours before release)
     cutoff: "07:45"   # edition must be staged by now
     release: "08:00"  # goes live, exactly on the minute
-  evening:
-    start: "17:30"
-    cutoff: "18:45"
-    release: "19:00"
 
-# Source Steward, weekly, outside both build windows (FR-SCH-05).
+# Source Steward, weekly, after the Sunday edition (FR-SCH-05).
 steward:
   day: sun
   time: "09:00"
 
-# The Watchdog checks the staged edition this many minutes before release (7:50 / 18:50).
+# The Watchdog checks the staged edition this many minutes before release (07:50 IST).
 watchdog_offset_min: -10
 
 # Stories, editions and logs are kept this many days (FR-CON-04).

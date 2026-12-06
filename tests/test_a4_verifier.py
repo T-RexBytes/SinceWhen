@@ -50,7 +50,7 @@ RAW: dict[str, Any] = json.loads((ROOT / "fixtures" / "verifier" / "cases.json")
 BAR_CASES: list[dict[str, Any]] = RAW["bar_cases"]
 FACT_CASES: list[dict[str, Any]] = RAW["fact_cases"]
 CONFIG: Config = load_config()
-KEY = "2026-12-04-morning"
+KEY = "2026-12-04-daily"
 NOW = datetime(2026, 12, 4, 1, 0, tzinfo=UTC)
 T0 = datetime(2026, 12, 3, 6, 0, tzinfo=UTC)
 

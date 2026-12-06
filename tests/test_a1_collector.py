@@ -44,8 +44,8 @@ from pipeline.stores import Stores
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "fixtures" / "collector"
-NOW = datetime(2026, 12, 4, 1, 0, tzinfo=UTC)  # 06:30 IST, the morning build starts
-KEY = "2026-12-04-morning"
+NOW = datetime(2026, 12, 4, 1, 0, tzinfo=UTC)  # 06:30 IST, the daily build starts
+KEY = "2026-12-04-daily"
 CONFIG = load_config()
 REGISTRY = Registry.model_validate_json((FIXTURES / "registry.json").read_text(encoding="utf-8"))
 SOURCES = {s.id: s for s in REGISTRY.sources}
@@ -98,6 +98,7 @@ class World:
         config: Config = CONFIG,
         at: datetime = NOW,
         budget: timedelta | None = None,
+        key: str = KEY,
     ) -> None:
         self.clock = FrozenClock(at)
         self.log_stream = io.StringIO()
@@ -122,7 +123,7 @@ class World:
 
         self.stores = Stores.open(tmp_path, config)
         ctx = RunContext.create(
-            KEY,
+            key,
             config=config,
             stores=self.stores,
             ai=NullRouter(),
@@ -135,7 +136,7 @@ class World:
         self.fetcher = SafeFetcher(
             config.fetch,
             clock=self.clock,
-            log=Logger(self.clock, edition=KEY, stream=self.log_stream, min_level="debug"),
+            log=Logger(self.clock, edition=key, stream=self.log_stream, min_level="debug"),
             client=httpx.Client(transport=httpx.MockTransport(serve)),
             sleep=lambda _seconds: None,
         )
@@ -452,14 +453,15 @@ def test_window_starts_two_hours_before_the_previous_editions_build_start(
     tmp_path: Path,
 ) -> None:
     world = World(tmp_path)
-    started = datetime(2026, 12, 3, 12, 0, tzinfo=UTC)  # 17:30 IST
-    world.stores.logs.write(make_log("2026-12-03-evening", started, started + timedelta(hours=1)))
+    started = datetime(2026, 12, 3, 1, 0, tzinfo=UTC)  # 06:30 IST
+    world.stores.logs.write(make_log("2026-12-03-daily", started, started + timedelta(hours=1)))
     assert previous_build_start(world.ctx) == started
     assert collection_window(world.ctx) == (started - timedelta(hours=2), NOW)
     result = world.collect(only("wire"))
-    assert result.window_start == datetime(2026, 12, 3, 10, 0, tzinfo=UTC)
+    assert result.window_start == datetime(2026, 12, 2, 23, 0, tzinfo=UTC)
     slugs = {i.url.rsplit("/", 1)[-1] for i in result.items}
-    assert "edge-start" not in slugs  # 01:00 on Dec 3 is now before the window
+    assert {"edge-start", "edge-before"} <= slugs
+    assert "older" not in slugs
     assert {"atlas-2?id=7", "model-race", "edge-end"} <= slugs
 
 
@@ -472,27 +474,38 @@ def test_the_overlap_comes_from_config(tmp_path: Path) -> None:
         }
     )
     world = World(tmp_path, config=config)
-    started = datetime(2026, 12, 3, 12, 0, tzinfo=UTC)
-    world.stores.logs.write(make_log("2026-12-03-evening", started, started))
+    started = datetime(2026, 12, 3, 1, 0, tzinfo=UTC)
+    world.stores.logs.write(make_log("2026-12-03-daily", started, started))
     assert collection_window(world.ctx)[0] == started - timedelta(minutes=30)
+
+
+def test_monday_window_keeps_the_overlap_from_sundays_weekly(tmp_path: Path) -> None:
+    monday = datetime(2026, 12, 7, 1, 0, tzinfo=UTC)
+    sunday = monday - timedelta(days=1)
+    saturday = monday - timedelta(days=2)
+    world = World(tmp_path, at=monday, key="2026-12-07-daily")
+    world.stores.logs.write(make_log("2026-12-06-weekly", sunday, sunday + timedelta(hours=1)))
+    world.stores.logs.write(make_log("2026-12-05-daily", saturday, saturday))
+    world.stores.logs.write(make_log("2026-12-07-daily", monday, monday))
+
+    assert previous_build_start(world.ctx) == sunday
+    assert collection_window(world.ctx) == (sunday - timedelta(hours=2), monday)
 
 
 def test_an_edition_that_was_never_staged_does_not_move_the_window(tmp_path: Path) -> None:
     world = World(tmp_path)
-    staged = datetime(2026, 12, 2, 12, 0, tzinfo=UTC)
-    world.stores.logs.write(make_log("2026-12-02-evening", staged, staged))
-    world.stores.logs.write(
-        make_log("2026-12-03-evening", datetime(2026, 12, 3, 12, 0, tzinfo=UTC))
-    )
-    world.stores.logs.write(make_log("2026-12-03-morning", datetime(2026, 12, 3, 1, 0, tzinfo=UTC)))
+    staged = datetime(2026, 12, 1, 1, 0, tzinfo=UTC)
+    world.stores.logs.write(make_log("2026-12-01-daily", staged, staged))
+    world.stores.logs.write(make_log("2026-12-02-daily", datetime(2026, 12, 2, 1, 0, tzinfo=UTC)))
+    world.stores.logs.write(make_log("2026-12-03-daily", datetime(2026, 12, 3, 1, 0, tzinfo=UTC)))
     assert previous_build_start(world.ctx) == staged  # the two later ones failed to stage
 
 
 def test_an_unreadable_log_is_passed_over(tmp_path: Path) -> None:
     world = World(tmp_path)
-    earlier = datetime(2026, 12, 3, 1, 0, tzinfo=UTC)
-    world.stores.logs.write(make_log("2026-12-03-morning", earlier, earlier))
-    (tmp_path / "logs" / "2026-12-03-evening.json").write_text("{not json", encoding="utf-8")
+    earlier = datetime(2026, 12, 2, 1, 0, tzinfo=UTC)
+    world.stores.logs.write(make_log("2026-12-02-daily", earlier, earlier))
+    (tmp_path / "logs" / "2026-12-03-daily.json").write_text("{not json", encoding="utf-8")
     assert previous_build_start(world.ctx) == earlier
     assert any(e["event"] == "collect.window_log_unreadable" for e in world.events())
 
@@ -500,7 +513,7 @@ def test_an_unreadable_log_is_passed_over(tmp_path: Path) -> None:
 def test_the_window_never_reaches_back_past_the_retention(tmp_path: Path) -> None:
     world = World(tmp_path)
     very_old = NOW - timedelta(days=6, hours=23)  # 7 days minus an hour, less the 2 h overlap
-    world.stores.logs.write(make_log("2026-11-27-evening", very_old, very_old))
+    world.stores.logs.write(make_log("2026-11-27-daily", very_old, very_old))
     start, _ = collection_window(world.ctx)
     assert start == NOW - timedelta(days=7)
 

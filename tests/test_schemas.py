@@ -238,11 +238,14 @@ def test_models_are_immutable() -> None:
         status.state = "live"  # type: ignore[misc]
 
 
-def test_every_field_is_required() -> None:
-    # Every key is always written (null when empty), so readers never guess at defaults.
-    for model in contract_models():
-        for name, field in model.model_fields.items():
-            assert field.is_required(), f"{model.__name__}.{name} has a default"
+def test_every_field_but_week_is_required() -> None:
+    optional = {
+        (model, name)
+        for model in contract_models()
+        for name, field in model.model_fields.items()
+        if not field.is_required()
+    }
+    assert optional == {(Edition, "week")}
 
 
 # ---- Generic rejections: every field of every model ----------------------------------------
@@ -258,7 +261,14 @@ FIELD_CASES = [
 FIELD_IDS = [f"{m.__name__}:{'/'.join(map(str, p))}:{f}" for m, _, p, f in FIELD_CASES]
 
 
-@pytest.mark.parametrize(("model", "fixture", "path", "field"), FIELD_CASES, ids=FIELD_IDS)
+@pytest.mark.parametrize(
+    ("model", "fixture", "path", "field"),
+    [
+        pytest.param(*case, id=case_id)
+        for case, case_id in zip(FIELD_CASES, FIELD_IDS, strict=True)
+        if case[0].model_fields[case[3]].is_required()
+    ],
+)
 def test_missing_field_is_rejected(
     model: type[Contract], fixture: str, path: Path_, field: str
 ) -> None:
@@ -623,7 +633,7 @@ RULE_CASES: list[tuple[str, type[Contract], str, Path_, Any, str]] = [
         Edition,
         "edition.json",
         (*TECH0, "previous_edition"),
-        "2026-12-03-evening",
+        "2026-12-03-daily",
         "previous",
     ),
     (
@@ -678,10 +688,10 @@ RULE_CASES: list[tuple[str, type[Contract], str, Path_, Any, str]] = [
         "https",
     ),
     # Edition (TRD §4.6)
-    ("key/date mismatch", Edition, "edition.json", ("key",), "2026-12-05-morning", "key"),
-    ("key/kind mismatch", Edition, "edition.json", ("kind",), "evening", "key"),
+    ("key/date mismatch", Edition, "edition.json", ("key",), "2026-12-05-daily", "key"),
+    ("key/kind mismatch", Edition, "edition.json", ("kind",), "weekly", "key"),
     ("bad key", Edition, "edition.json", ("key",), "2026-12-04", "key"),
-    ("impossible date key", Edition, "edition.json", ("key",), "2026-02-30-morning", "real date"),
+    ("impossible date key", Edition, "edition.json", ("key",), "2026-02-30-daily", "real date"),
     (
         "release other day",
         Edition,
@@ -775,7 +785,7 @@ RULE_CASES: list[tuple[str, type[Contract], str, Path_, Any, str]] = [
         ArchiveIndex,
         "archive-index.json",
         ("editions", 0, "path"),
-        "archive/editions/2026-12-04-morning.json",
+        "archive/editions/2026-12-04-daily.json",
         "path",
     ),
     (
@@ -783,7 +793,7 @@ RULE_CASES: list[tuple[str, type[Contract], str, Path_, Any, str]] = [
         ArchiveIndex,
         "archive-index.json",
         ("editions", 0, "path"),
-        "editions/2026-12-03-evening.json",
+        "editions/2026-12-03-daily.json",
         "path",
     ),
     (
@@ -791,7 +801,7 @@ RULE_CASES: list[tuple[str, type[Contract], str, Path_, Any, str]] = [
         ArchiveIndex,
         "archive-index.json",
         ("editions", 0, "kind"),
-        "evening",
+        "weekly",
         "key",
     ),
     (
@@ -945,6 +955,51 @@ def test_all_sections_may_be_empty() -> None:
     doc["forming"] = []
     doc["sections"] = {section: [] for section in doc["sections"]}
     Edition.model_validate_json(json.dumps(doc))
+
+
+def weekly_edition_doc() -> dict[str, Any]:
+    doc: dict[str, Any] = load("edition.json")
+    doc.update(
+        key="2026-12-06-weekly",
+        kind="weekly",
+        date="2026-12-06",
+        built_at="2026-12-06T02:10:00+00:00",
+        release_at="2026-12-06T08:00:00+05:30",
+    )
+    return doc
+
+
+def test_weekly_edition_accepts_today_content_without_a_week() -> None:
+    doc = weekly_edition_doc()
+    doc.pop("week", None)
+    edition = Edition.model_validate_json(json.dumps(doc))
+    assert edition.week is None
+    assert edition.trending
+    assert edition.sections.tech
+    assert edition.forming
+
+
+@pytest.mark.parametrize(
+    ("fixture", "where", "model"),
+    [
+        ("run-log.json", ("edition",), RunLog),
+        ("checkpoint.json", ("edition",), Checkpoint),
+        ("status.json", ("edition_expected",), Status),
+    ],
+)
+def test_stored_keys_reject_the_wrong_kind_for_the_date(
+    fixture: str, where: Path_, model: type[Contract]
+) -> None:
+    error = rejects(model, put(load(fixture), where, "2026-12-06-daily"))
+    assert "scheduled kind" in str(error)
+
+
+def test_week_content_obeys_edition_rules() -> None:
+    daily = load("edition.json")
+    assert "week" in str(rejects(Edition, {**daily, "week": []}))
+    weekly = weekly_edition_doc()
+    assert "bar = forming" in str(rejects(Edition, {**weekly, "week": weekly["forming"]}))
+    assert "more than once" in str(rejects(Edition, {**weekly, "week": weekly["trending"]}))
 
 
 def test_story_may_have_a_short_brief_or_none() -> None:

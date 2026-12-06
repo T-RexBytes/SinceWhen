@@ -271,15 +271,22 @@ describe("masthead and footer", () => {
     const header = inspect(renderMasthead(edition, now));
     expect(header.tag).toBe("header");
     expect(header.descendants("h1").map((el) => el.textContent)).toEqual(["Since When"]);
-    expect(header.textContent).toContain("MORNING EDITION · Friday, 4 December 2026 · 8:00 AM IST");
+    expect(header.textContent).toContain("DAILY EDITION · Friday, 4 December 2026 · 8:00 AM IST");
     expect(header.textContent).toContain("Next edition tomorrow at 8:00 AM IST");
     expect(header.descendants("time").map((el) => el.dateTime)).toEqual([
       edition.release_at,
       "2026-12-05T02:30:00.000Z",
     ]);
     expect(header.descendants("button").map((el) => el.textContent)).toEqual(["Settings", "Dark"]);
-    expect(inspect(renderMasthead({ ...edition, kind: "evening" }, null)).textContent).toContain(
-      "EVENING EDITION",
+    const sunday: Edition = {
+      ...edition,
+      key: "2026-12-06-weekly",
+      kind: "weekly",
+      date: "2026-12-06",
+      release_at: "2026-12-06T08:00:00+05:30",
+    };
+    expect(inspect(renderMasthead(sunday, null)).textContent).toContain(
+      "WEEKLY EDITION · Sunday, 6 December 2026 · 8:00 AM IST",
     );
     const past = inspect(renderMasthead(edition, now, true, true));
     expect(past.textContent).toContain("PAST EDITION");

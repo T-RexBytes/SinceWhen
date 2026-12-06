@@ -84,6 +84,7 @@ class Edition(Contract):
     trending: Annotated[list[Story], Field(max_length=TRENDING_MAX)]
     sections: EditionSections
     forming: Annotated[list[Story], Field(max_length=FORMING_MAX)]
+    week: list[Story] | None = None
     # Sections whose evidence sources were all unreachable (FR-SEC-06).
     sections_unreachable: list[SectionId]
     stats: EditionStats
@@ -103,6 +104,10 @@ class Edition(Contract):
                         f"{story.section!r}"
                     )
                 printed.append(story)
+        if self.week is not None:
+            if self.kind != "weekly":
+                raise ValueError("week may contain a story list only in a weekly edition")
+            printed.extend(self.week)
         for story in printed:
             if story.bar != "print":
                 raise ValueError(f"story {story.id!r} is in a printed section but bar = forming")

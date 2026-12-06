@@ -28,7 +28,7 @@ FAKE_KEY = "fake-key-0123456789abcdef"  # not a real secret: a stand-in value fo
 
 def make_logger(**kwargs: Any) -> tuple[Logger, io.StringIO]:
     stream = io.StringIO()
-    kwargs.setdefault("edition", "2026-12-04-morning")
+    kwargs.setdefault("edition", "2026-12-04-daily")
     kwargs.setdefault("min_level", "debug")
     return Logger(FrozenClock(NOW), stream=stream, **kwargs), stream
 
@@ -48,7 +48,7 @@ def test_line_has_exactly_the_trd_fields() -> None:
         {
             "ts": "2026-12-04T01:00:00+00:00",
             "level": "info",
-            "edition": "2026-12-04-morning",
+            "edition": "2026-12-04-daily",
             "block": None,
             "event": "build.start",
             "msg": "starting",
@@ -88,7 +88,7 @@ def test_bind_sets_the_block_and_keeps_the_rest() -> None:
     step.info("step.start")
     log.info("build.end")
     first, second = lines(stream)
-    assert (first["block"], first["edition"]) == ("a4_verifier", "2026-12-04-morning")
+    assert (first["block"], first["edition"]) == ("a4_verifier", "2026-12-04-daily")
     assert second["block"] is None
     assert step.block == "a4_verifier"
     assert log.block is None

@@ -24,6 +24,8 @@ Build one finished, self-contained, validated edition.
 6. Validate the `Edition` schema (TRD §4.6) and the caps from `sections.yaml`. Every source reference must use a known evidence item ID and its exact URL, and every fact source ID must be a known evidence item ID (FR-SRC-02). On failure, raise `ValidationError` (the Orchestrator retries once).
 
 ## Sunday
+The schema accepts Sunday's normal content with `week` absent or `null`. T-M4-06 assembles the week view.
+
 Use `weekly` for Sunday's only edition and `daily` on other days. Sunday's layout is **Today**, **The week**, **Still forming** (up to 5 unconfirmed cards). For `week`, read the 7 IST dates ending Sunday. Take the latest approved print version per story ID, rank the important stories by archived score, and copy each with its timeline. Skip any story already in Today and skip prior recap copies. Read only approved stories from validated snapshots, including withheld snapshots. Keep the edition within the existing size budget and each story ID in one part. The week step makes zero AI calls.
 
 ## Logging

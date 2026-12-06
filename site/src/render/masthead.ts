@@ -32,7 +32,6 @@ export function renderMasthead(
   masthead.append(controls, element("h1", "t-nameplate", copy.name));
 
   if (edition !== null) {
-    // TODO(T-M3-12): add daily and weekly labels when the edition contract provides those kinds.
     const label = past ? copy.past : copy[edition.kind];
     const released = Date.parse(edition.release_at);
     const line = element("p", "edition-line t-meta");

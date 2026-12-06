@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "key": "2026-12-04-morning",
-  "kind": "morning",
+  "key": "2026-12-04-daily",
+  "kind": "daily",
   "date": "2026-12-04",
   "release_at": "2026-12-04T08:00:00+05:30",
   "built_at": "2026-12-04T02:11:58+00:00",
@@ -147,7 +147,7 @@
       "written_by": "ai",
       "ai_provider": "gemini",
       "rank_score": 7.25,
-      "previous_edition": "2026-12-03-evening",
+      "previous_edition": "2026-12-03-daily",
       "brief": {
         "what": "Acme cut the price of access to its Atlas models by 20%, a day after releasing Atlas 2.",
         "why": "Lower prices make the new model cheaper to try for developers already using Atlas.",

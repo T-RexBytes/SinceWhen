@@ -136,7 +136,7 @@ def test_candidate_ids_are_stable_and_unique() -> None:
 def test_run_logs_group_end() -> None:
     stream = io.StringIO()
     ctx = RunContext.create(
-        "2026-12-04-morning",
+        "2026-12-04-daily",
         config=CONFIG,
         stores=object(),
         ai=NullRouter(),
@@ -159,7 +159,7 @@ def test_candidate_id_is_a_known_literal_and_ignores_input_order() -> None:
 def test_run_logs_under_a3_grouper_when_given_another_step_context() -> None:
     stream = io.StringIO()
     ctx = RunContext.create(
-        "2026-12-04-morning",
+        "2026-12-04-daily",
         config=CONFIG,
         stores=object(),
         ai=NullRouter(),

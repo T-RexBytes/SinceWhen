@@ -1,6 +1,13 @@
 // Fetch index, edition and status; time gating (TRD §11.3). All URLs are relative (TRD §11.1).
 import type { ArchiveEntry, ArchiveIndex, Edition, Status } from "./types";
-import { isReleased, makeClock, parseReleaseAt, parseServerTime, type Clock } from "./time";
+import {
+  isEditionKey,
+  isReleased,
+  makeClock,
+  parseReleaseAt,
+  parseServerTime,
+  type Clock,
+} from "./time";
 
 export const INDEX_URL = "data/index.json";
 export const STATUS_URL = "data/status.json";
@@ -34,8 +41,10 @@ function isEntry(v: unknown): v is ArchiveEntry {
   return (
     isRecord(v) &&
     typeof v["key"] === "string" &&
+    isEditionKey(v["key"]) &&
+    v["kind"] === v["key"].slice(11) &&
     typeof v["release_at"] === "string" &&
-    typeof v["path"] === "string"
+    v["path"] === `editions/${v["key"]}.json`
   );
 }
 

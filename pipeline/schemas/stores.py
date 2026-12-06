@@ -6,6 +6,7 @@ from pydantic import Field, JsonValue, model_validator
 
 from pipeline.config import ModelKey, TimeZoneName
 from pipeline.schemas.common import (
+    EDITION_KEY_PATTERN,
     Contract,
     EditionKey,
     EditionKind,
@@ -28,7 +29,7 @@ class ArchiveEntry(Contract):
     key: EditionKey
     kind: EditionKind
     release_at: IstDatetime
-    path: Annotated[str, Field(pattern=r"^editions/\d{4}-\d{2}-\d{2}-(morning|evening)\.json$")]
+    path: Annotated[str, Field(pattern=rf"^editions/{EDITION_KEY_PATTERN}\.json$")]
     printed: NonNegativeInt
 
     @model_validator(mode="after")

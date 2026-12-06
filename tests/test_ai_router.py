@@ -766,7 +766,7 @@ def test_exhaustion_summary_lists_slot_and_reason_only() -> None:
 def test_log_lines_have_the_fields_and_no_prompt_or_reply_text() -> None:
     stream = io.StringIO()
     time = Time()
-    log = Logger(_WallClock(time), edition="2026-12-05-morning", stream=stream)
+    log = Logger(_WallClock(time), edition="2026-12-05-daily", stream=stream)
     router, fake, _ = build(time=time, log=log, gate=InMemoryGate(denied={"gemini/flash"}))
     fake["gemini"].script(unavailable(), ok(REPLY))
     router.run("write_story", VARS)

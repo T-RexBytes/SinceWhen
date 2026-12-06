@@ -455,7 +455,7 @@ A summary for orientation. The exact fields, types and rules are in TRD §4, whi
 `id, section, status (new|update), important, first_seen, updated, item_ids[], independent_count, places_found, verified, bar (print|forming), facts[] {id, text, entities[], value, unit, label (confirmed|figures_differ|claim), claimed_by, values[] {value, unit, source_item_id}, source_item_ids[]}, timeline[] {at, text}, headline, bullets[3], brief {what, why, numbers[], confirmed[], claimed[]} or null, sources[] {outlet, url, title, published_at, why, item_id}, written_by (ai|plain), ai_provider, rank_score, previous_edition`
 
 **Edition**
-`schema_version, key, kind (daily|weekly; morning and evening reserved), date, release_at (ISO, IST), built_at, quality_level, trending[], sections {world, tools_agents, research, tech, industry_policy: [story]}, forming[], week[] (weekly only), sections_unreachable[], stats {items_collected, items_kept, stories_found, printed, forming, sources_ok, sources_unreachable, ai_calls, ai_tokens}`
+`schema_version, key, kind (daily|weekly; morning and evening reserved), date, release_at (ISO, IST), built_at, quality_level, trending[], sections {world, tools_agents, research, tech, industry_policy: [story]}, forming[], week[] (optional, weekly only), sections_unreachable[], stats {items_collected, items_kept, stories_found, printed, forming, sources_ok, sources_unreachable, ai_calls, ai_tokens}`
 
 **Archive index**
 `editions[] {key, kind, release_at, path, printed}`, newest first, 7 days only (exact shape: TRD §4.7).

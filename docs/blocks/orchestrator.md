@@ -59,7 +59,7 @@ Re-fetching article text on a resume costs build minutes, and a page may have ch
 - The build job checks out `main` only for code (the `data` branch is store content, never executed).
 
 ## Config
-`budget.yaml` (step budgets, caps including `batching.edition_caps`, safety factor, ladder thresholds), `schedule.yaml` (cutoffs).
+`budget.yaml` (step budgets, caps including `batching.edition_caps`, safety factor, ladder thresholds), `schedule.yaml` (one 06:30–07:45 IST build window). Both edition kinds use the daily slot. The IST date determines whether the key ends in `-daily` or `-weekly`.
 
 ## Logging
 `build.start`, `build.resume {from_step}`, `step.start/end {block, counts, ms}`, `ladder.level {level, estimate, capacity}`, `deadline.reached`, `build.end {printed, forming, quality_level}`.

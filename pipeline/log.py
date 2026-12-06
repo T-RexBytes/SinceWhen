@@ -2,7 +2,7 @@
 
 Each call writes one line:
 
-    {"ts": "...+00:00", "level": "info", "edition": "2026-12-04-morning", "block": "a1_collector",
+    {"ts": "...+00:00", "level": "info", "edition": "2026-12-04-daily", "block": "a1_collector",
      "event": "step.end", "msg": "", "data": {"counts": {"items": 412}, "ms": 5310}}
 
 `ts` comes from the run's clock (UTC); levels are `debug`, `info`, `warn`, `error`.

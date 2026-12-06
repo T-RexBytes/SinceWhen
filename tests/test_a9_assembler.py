@@ -18,7 +18,7 @@ from pipeline.errors import ValidationError
 from pipeline.schemas.edition import Edition
 from pipeline.schemas.story import Story
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures/editions/2026-12-04-morning.json"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures/editions/2026-12-04-daily.json"
 CONFIG = load_config()
 
 
@@ -183,7 +183,7 @@ def test_required_story_field_is_checked(ctx: RunContext, inp: AssemblyInput, fi
 def test_invalid_edition_metadata_is_rejected(edition: Edition, field: str) -> None:
     data = edition.model_dump()
     if field == "key":
-        data[field] = "2026-12-04-evening"
+        data[field] = "2026-12-04-weekly"
     elif field == "release_at":
         data[field] = edition.release_at.replace(day=5)
     else:
