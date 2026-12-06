@@ -38,6 +38,52 @@ sections:
       - ban
       - policy
 
+# In the absence of section keywords, these topics rule out World News.
+# Match complete words and phrases. AI is case-sensitive.
+tech_topics:
+  - AI
+  - artificial intelligence
+  - chatbot
+  - chatbots
+  - OpenAI
+  - Anthropic
+  - Google DeepMind
+  - DeepMind
+  - Nvidia
+  - Microsoft
+  - software
+  - app
+  - apps
+  - hacker
+  - hackers
+  - hacking
+  - cyberattack
+  - cyberattacks
+  - cyber attack
+  - cyber attacks
+  - cyber-attack
+  - cyber-attacks
+  - cybersecurity
+  - cyber security
+  - cyber-security
+  - encryption
+  - cryptography
+  - data breach
+  - data breaches
+  - semiconductor
+  - semiconductors
+  - chipmaker
+  - chipmakers
+  - chip maker
+  - chip makers
+  - smartphone
+  - smartphones
+  - robot
+  - robots
+  - robotic
+  - robotics
+  - quantum
+
 trending_size: 5      # top stories across all sections (FR-SEC-02)
 section_cap: 8        # at most per section, never padded (FR-SEC-03)
 forming_cap: 5        # at most in Forming (FR-SEC-04)

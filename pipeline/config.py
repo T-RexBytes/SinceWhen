@@ -210,8 +210,7 @@ class ScheduleConfig(StrictModel):
 class Section(StrictModel):
     id: SectionId
     title: Text
-    # Rule keywords that place a story in this section (A6 Editor). World has none: it takes
-    # whatever is not tech-related.
+    # Rule keywords that place a story in this section (A6 Editor). World has no keywords.
     keywords: list[Text] = []
 
 
@@ -230,6 +229,7 @@ class Scoring(StrictModel):
 
 class SectionsConfig(StrictModel):
     sections: list[Section]
+    tech_topics: list[Text]
     trending_size: PositiveInt
     section_cap: PositiveInt
     forming_cap: PositiveInt

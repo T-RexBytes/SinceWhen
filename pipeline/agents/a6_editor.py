@@ -48,6 +48,10 @@ def _resolve_section_tie(tied: Sequence[SectionId], evidence: Sequence[Item]) ->
     return max(tied, key=evidence_hints.__getitem__)
 
 
+def _matches_term(text: str, term: str) -> bool:
+    return re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text) is not None
+
+
 def _section(
     candidate: VerifiedCandidate,
     items: Sequence[Item],
@@ -56,12 +60,13 @@ def _section(
 ) -> SectionId:
     evidence = [item for item in items if item.role == "evidence"]
     headlines = [candidate.event_hint, *(item.headline for item in evidence)]
-    text = "\n".join(normalise_for_match(headline).casefold() for headline in headlines)
+    text = "\n".join(normalise_for_match(headline) for headline in headlines)
+    folded_text = text.casefold()
     matches = {
         section.id
         for section in config.sections
         if any(
-            re.search(rf"(?<!\w){re.escape(normalise_for_match(keyword).casefold())}(?!\w)", text)
+            _matches_term(folded_text, normalise_for_match(keyword).casefold())
             for keyword in section.keywords
         )
     }
@@ -70,12 +75,32 @@ def _section(
         if "industry_policy" in matches:
             matches.discard("tech")
 
-    eligible = [section.id for section in config.sections if not matches or section.id in matches]
+    tech_topic = False
+    if not matches:
+        tech_topic = any(
+            _matches_term(text, topic)
+            if topic == "AI"
+            else _matches_term(folded_text, normalise_for_match(topic).casefold())
+            for topic in config.tech_topics
+        )
+        if not tech_topic and any(
+            item.source_id in world_news_sources and "world" in item.section_hints
+            for item in evidence
+        ):
+            return "world"
+
+    eligible = [
+        section.id
+        for section in config.sections
+        if (not matches or section.id in matches) and (not tech_topic or section.id != "world")
+    ]
     hints = _hint_counts(items)
     most_hints = max(hints[section] for section in eligible)
     tied = [section for section in eligible if hints[section] == most_hints]
     if len(tied) == 1:
         return tied[0]
+    if tech_topic:
+        return "tech"
     if not matches and "world" in tied:
         if any(item.source_id in world_news_sources for item in evidence):
             return "world"

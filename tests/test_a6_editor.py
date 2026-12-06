@@ -234,6 +234,136 @@ def test_section_checks_current_registry_for_world_news_sources(ctx: RunContext)
     assert layout.stories[candidate.candidate_id].section == "world"
 
 
+@pytest.mark.parametrize(
+    ("event_hint", "evidence_headline", "first_hints", "second_hints", "source_ids", "expected"),
+    [
+        (
+            "FBI warns AI can automate attacks",
+            "Officials warn of automated attacks",
+            ["world"],
+            ["world"],
+            ("bbc", "dw"),
+            "tech",
+        ),
+        (
+            "Companies vow to speed up a security upgrade",
+            "Anthropic and OpenAI promise faster encryption upgrades",
+            ["world", "industry_policy"],
+            ["world", "research"],
+            ("bbc", "dw"),
+            "tech",
+        ),
+        (
+            "Officials assess a DATA BREACH",
+            "Officials assess the incident",
+            ["world", "industry_policy"],
+            ["world"],
+            ("bbc", "dw"),
+            "industry_policy",
+        ),
+        (
+            "Landmark skyscraper in Riyadh hit by Houthi rebels",
+            "Rebels hit a skyscraper in Riyadh",
+            ["world", "industry_policy"],
+            ["industry_policy"],
+            ("bbc", "ft"),
+            "world",
+        ),
+        (
+            "Stock exchange closes early",
+            "Trading ends early at the stock exchange",
+            ["world", "industry_policy"],
+            ["industry_policy"],
+            ("cnbc", "ft"),
+            "industry_policy",
+        ),
+        (
+            "Officials report an AIR strike",
+            "AID convoy crosses border near Ai",
+            ["world", "industry_policy"],
+            ["industry_policy"],
+            ("bbc", "ft"),
+            "world",
+        ),
+        (
+            "Apple growers assess crop damage in Taiwan",
+            "Aid teams target a town under a cloud of ash",
+            ["world", "industry_policy"],
+            ["industry_policy"],
+            ("bbc", "ft"),
+            "world",
+        ),
+        (
+            "Parliament holds an emergency session",
+            "Lawmakers meet overnight",
+            ["industry_policy"],
+            ["world", "industry_policy"],
+            ("bbc", "ft"),
+            "industry_policy",
+        ),
+        (
+            "Court hears a border dispute",
+            "Judges hear arguments in the dispute",
+            ["world"],
+            ["world"],
+            ("bbc", "dw"),
+            "industry_policy",
+        ),
+        (
+            "Officials issue an update after the earthquake",
+            "Officials assess earthquake damage",
+            ["world"],
+            ["world"],
+            ("bbc", "dw"),
+            "tech",
+        ),
+    ],
+)
+def test_section_topic_and_source_rules(
+    ctx: RunContext,
+    event_hint: str,
+    evidence_headline: str,
+    first_hints: list[SectionId],
+    second_hints: list[SectionId],
+    source_ids: tuple[str, str],
+    expected: SectionId,
+) -> None:
+    candidate, items = _entry(1, event_hint)
+    items = [
+        item.model_copy(
+            update={"headline": evidence_headline, "source_id": source_id, "section_hints": hints}
+        )
+        for item, source_id, hints in zip(
+            items, source_ids, (first_hints, second_hints), strict=True
+        )
+    ]
+    assert _run(ctx, (candidate, items)).stories[candidate.candidate_id].section == expected
+
+
+def test_tech_topics_keep_stories_in_layout_when_world_is_full(ctx: RunContext) -> None:
+    config = ctx.config.sections
+    world_count = config.trending_size + config.section_cap
+    world = [_entry(i, "Voters go to the polls", age=i) for i in range(world_count)]
+    tech = [
+        _entry(world_count, "FBI warns AI is helping hackers automate attacks", age=world_count),
+        _entry(world_count + 1, "Two companies plan faster encryption", age=world_count + 1),
+    ]
+    for _, items in [*world, *tech]:
+        items[0] = items[0].model_copy(update={"source_id": "bbc", "section_hints": ["world"]})
+
+    layout = _run(ctx, *world, *tech)
+
+    assert layout.trending == _ids(world[: config.trending_size])
+    assert layout.sections["world"] == _ids(world[config.trending_size :])
+    assert layout.sections["tech"] == _ids(tech)
+    shown = [
+        *layout.trending,
+        *(key for ids in layout.sections.values() for key in ids),
+        *layout.forming,
+    ]
+    assert sorted(shown) == sorted(_ids([*world, *tech]))
+
+
 def test_section_hints_break_ties_then_evidence_hints_win(ctx: RunContext) -> None:
     entry = _entry(1, "Researchers release a study on developer tools", places=3, independent=1)
     evidence, discovery, other = entry[1]
