@@ -61,7 +61,8 @@ class WriterResult:
     fallback_marked: tuple[str, ...]
 
 
-def _fact_row(fact: Fact, outlets: Mapping[str, str]) -> dict[str, str]:
+def fact_row(fact: Fact, outlets: Mapping[str, str]) -> dict[str, str]:
+    """The labelled fact row shared by the writer and the reviewer."""
     row = {"label": fact.label.replace("_", " ").upper(), "text": fact.text}
     if fact.claimed_by is not None:
         row["claimed_by"] = fact.claimed_by
@@ -77,7 +78,7 @@ def _fact_row(fact: Fact, outlets: Mapping[str, str]) -> dict[str, str]:
     return row
 
 
-def _evidence_rows(
+def evidence_rows(
     candidate: VerifiedCandidate,
     items: Sequence[Item],
     outlets: Mapping[str, str],
@@ -161,8 +162,8 @@ def _write_story(
     update = inp.updates.get(key)
     values = write_story_values(
         section=inp.layout.stories[key].section,
-        facts=[_fact_row(fact, outlets) for fact in candidate.facts],
-        evidence=_evidence_rows(candidate, evidence, outlets, ctx.config.budget),
+        facts=[fact_row(fact, outlets) for fact in candidate.facts],
+        evidence=evidence_rows(candidate, evidence, outlets, ctx.config.budget),
         short_brief=short_brief or card_only,
         summary_of_change=update.summary_of_change if update is not None else None,
         timeline=[{"at": entry.at.isoformat(), "text": entry.text} for entry in update.timeline]
@@ -221,21 +222,11 @@ def _write_story(
     )
 
 
-def run(ctx: RunContext, inp: WriterInput) -> WriterResult:
-    """Draft the selected stories in display order, preserving the layout and bar decisions.
-
-    For a rewrite, keep the original layout and pass reviewer_notes for the requested IDs.
-    This keeps each story's original rank for brief selection.
-    """
-    if ctx.block != "a7_writer":
-        ctx = ctx.for_step("a7_writer")
-    budget = ctx.config.budget
+def selected_stories(ctx: RunContext, inp: WriterInput) -> list[tuple[str, bool, bool]]:
+    """Return (story ID, short brief, card only) in display order."""
     caps = ctx.config.sections
-    deadline = min(
-        ctx.step_deadline, ctx.deadline - timedelta(minutes=budget.fallback_before_cutoff_min)
-    )
-    rank_limit = budget.ladder.short_brief_from_rank
-    selected = [
+    rank_limit = ctx.config.budget.ladder.short_brief_from_rank
+    return [
         *((key, False, False) for key in inp.layout.trending),
         *(
             (key, inp.quality_level >= 2 and rank >= rank_limit, False)
@@ -244,6 +235,21 @@ def run(ctx: RunContext, inp: WriterInput) -> WriterResult:
         ),
         *((key, False, inp.quality_level >= 1) for key in inp.layout.forming[: caps.forming_cap]),
     ]
+
+
+def run(ctx: RunContext, inp: WriterInput) -> WriterResult:
+    """Draft the selected stories in display order, preserving the layout and bar decisions.
+
+    For a rewrite, keep the original layout and pass reviewer_notes for the requested IDs.
+    This keeps each story's original rank for brief selection.
+    """
+    if ctx.block != "a7_writer":
+        ctx = ctx.for_step("a7_writer")
+    deadline = min(
+        ctx.step_deadline,
+        ctx.deadline - timedelta(minutes=ctx.config.budget.fallback_before_cutoff_min),
+    )
+    selected = selected_stories(ctx, inp)
     if inp.reviewer_notes:
         selected = [entry for entry in selected if entry[0] in inp.reviewer_notes]
     registry = inp.registry if inp.registry is not None else ctx.config.seed_sources

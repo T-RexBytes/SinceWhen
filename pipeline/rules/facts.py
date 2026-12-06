@@ -91,7 +91,7 @@ from pipeline.rules.numbers import (
 from pipeline.schemas.item import Item
 from pipeline.schemas.story import Fact, FactValue
 
-__all__ = ["FactCandidate", "LabelRules", "Statement", "label_fact", "label_facts"]
+__all__ = ["FactCandidate", "LabelRules", "Statement", "denies", "label_fact", "label_facts"]
 
 
 @dataclass(frozen=True)
@@ -229,6 +229,11 @@ _HEDGE = re.compile(
     r"plan(?:s|ned|ning)?|consider(?:s|ed|ing)?|propos(?:es?|ed|al|als|ing)|seek(?:s|ing)?|"
     r"sought|aim(?:s|ed|ing)?|hop(?:es?|ed|ing)|will|shall|almost|nearly)\b"
 )
+
+
+def denies(text: str) -> bool:
+    """Whether `text` holds a denial ("not", "never", "failed to")."""
+    return _NEGATION.search(text) is not None
 
 
 def _same_polarity(text: str, quote: str) -> bool:
