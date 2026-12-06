@@ -82,7 +82,15 @@ def group(
     found = extractor.extract(texts) if texts else []
     matcher = EntityMatcher.from_config(config.aliases)
     group_items_in = [
-        GroupItem(item.id, vector, item.published_at, matcher.key_entities(text, entities))
+        GroupItem(
+            item.id,
+            vector,
+            item.published_at,
+            matcher.key_entities(text, entities),
+            headline=item.headline,
+            excerpt=item.excerpt,
+            named_entities=tuple((entity, matcher.resolve(entity.text)) for entity in entities),
+        )
         for item, text, vector, entities in zip(kept, texts, vectors, found, strict=True)
     ]
     grouping = group_items(group_items_in, config.grouping)
