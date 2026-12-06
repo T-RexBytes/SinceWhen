@@ -17,6 +17,6 @@ max_feed_candidates: 8
 # (FR-STW-03: shrinks by more than 20% is rejected).
 max_evidence_shrink: 0.2
 
-# A build runs the Steward's setup again when the registry is missing or its newest source entry
-# is older than this many days (first live version, 2026-12-06: the weekly Steward is not built).
+# A build runs setup again when the registry is missing, lacks an enabled seed ID, or its
+# newest source entry is older than this many days.
 registry_max_age_days: 7

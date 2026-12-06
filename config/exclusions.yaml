@@ -19,6 +19,8 @@ url_path_patterns:
   - /video/
   - /videos/
   - /quiz/
+  - /deals/
+  - /reviews/
 
 # Feed category or section labels. Each matches as a whole word, ignoring case, so plurals
 # are listed separately.
@@ -36,12 +38,15 @@ labels:
   - sponsored
   - advertorial
   - advertorials
+  - shopping deals
+  - product reviews
 
 headline:
-  # Listicle openers such as "10 things..." (Python regular expressions).
+  # Headline patterns (Python regular expressions): listicle openers and percentage discounts.
   listicle_patterns:
     - '(?i)^\d+\s+(things|ways|reasons|tips|tricks|facts|signs|secrets|lessons|mistakes)\b'
-  # Phrases that withhold the point to get clicks (PROMPTS.md §1).
+    - '(?i)\b\d+(?:\.\d+)?\s*%\s+off\b'
+  # Clickbait, shopping and product-review phrases (PROMPTS.md §1).
   clickbait_phrases:
     - you won't believe
     - this one trick
@@ -50,6 +55,8 @@ headline:
     - here's why
     - here's what
     - everything you need to know
+    - best deals
+    - "review:"
 
 # Unsure items sent to the gate_unsure AI job per call (PROMPTS.md §1: at most 25).
 unsure_batch_size: 25

@@ -7,6 +7,7 @@ import shutil
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from email.utils import format_datetime
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +15,7 @@ import httpx
 import pytest
 
 from pipeline.__main__ import main
+from pipeline.agents.a1_collector import build_item
 from pipeline.clock import FrozenClock
 from pipeline.config import (
     SECTION_ORDER,
@@ -24,8 +26,9 @@ from pipeline.config import (
     load_config,
 )
 from pipeline.errors import SinceWhenError, StoreCorrupt
-from pipeline.fetch import RateLimitedFetchError, SafeFetcher
+from pipeline.fetch import FeedEntry, RateLimitedFetchError, SafeFetcher
 from pipeline.log import Logger
+from pipeline.rules.independence import compile_wire_credits, independent_count, places_found
 from pipeline.schemas import Registry
 from pipeline.steward import steward
 from pipeline.steward.steward import (
@@ -841,13 +844,14 @@ def test_failed_sources_are_recorded_and_do_not_stop_setup(tmp_path: Path) -> No
     result, fetching, store = setup(CONFIG, good_site(dead=dead, stale=stale), tmp_path / "data")
 
     assert result.accepted
-    assert {o.seed.id for o in result.failed} == {"bbc", "techcrunch", "npr"}
+    failed = ["bbc", "npr", "techcrunch", "bbc-tech", "bbc-science", "npr-tech", "npr-science"]
+    assert [o.seed.id for o in result.failed] == failed
     by_id = {s.id: s for s in store.read().sources}
     assert by_id["bbc"].feed_url is None
     assert by_id["bbc"].health.fail_streak == 1
     assert by_id["guardian"].feed_url is not None
     assert [e["data"]["id"] for e in fetching.events("steward.source")].count("bbc") == 1
-    assert fetching.events("steward.end")[0]["data"]["failed"] == ["bbc", "npr", "techcrunch"]
+    assert fetching.events("steward.end")[0]["data"]["failed"] == failed
 
 
 def test_failed_sources_do_not_count_as_evidence(tmp_path: Path) -> None:
@@ -948,8 +952,56 @@ def test_a_missing_registry_is_still_corrupt_for_a_build(tmp_path: Path) -> None
 
 @pytest.fixture(scope="module")
 def good_registry(tmp_path_factory: pytest.TempPathFactory) -> Registry:
-    result, _, _ = setup(CONFIG, good_site(), tmp_path_factory.mktemp("good") / "data")
-    return result.registry
+    result, _, store = setup(CONFIG, good_site(), tmp_path_factory.mktemp("good") / "data")
+    assert result.accepted
+    return store.read()
+
+
+def test_same_company_seed_pairs_share_one_place_after_setup(good_registry: Registry) -> None:
+    sources = {source.id: source for source in good_registry.sources}
+    evidence_owners = {
+        source.owner_group for source in sources.values() if source.role == "evidence"
+    }
+    wire_credits = compile_wire_credits(CONFIG.grouping.wire_credits)
+    pairs = {
+        (left.id, right.id)
+        for left, right in combinations(sorted(ENABLED, key=lambda seed: seed.id), 2)
+        if (
+            left.owner_group == right.owner_group
+            or left.name == right.name
+            or right.id in (f"{left.id}-tech", f"{left.id}-science")
+        )
+    }
+    # Include known relationships even if a seed's owner key or display name changes.
+    for company in (
+        ("arstechnica", "wired"),
+        ("nature", "sciam"),
+        ("hindustantimes", "hindustantimes-tech", "mint", "mint-tech"),
+        ("techcrunch", "engadget"),
+        ("tomshardware", "livescience", "space"),
+        ("google-blog", "deepmind-blog", "google-research"),
+        ("microsoft-blog", "gh-trending", "github-blog", "github-changelog"),
+        ("aws-blog", "aws-news"),
+    ):
+        pairs.update(combinations(sorted(company), 2))
+
+    for left, right in sorted(pairs):
+        # Different headlines and URLs ensure only ownership can merge these items.
+        items = []
+        for sid, headline in (
+            (left, "Observatory spots a distant comet"),
+            (right, "Astronomers confirm a new object"),
+        ):
+            entry = FeedEntry(headline, f"https://example.com/{sid}", "", START)
+            item = build_item(sources[sid], entry, published_at=START, tracking_params=[])
+            assert item is not None
+            items.append(item)
+        assert places_found(items, wire_credits=wire_credits) == 1, (left, right)
+        expected = int(any(item.role == "evidence" for item in items))
+        assert (
+            independent_count(items, wire_credits=wire_credits, evidence_owners=evidence_owners)
+            == expected
+        ), (left, right)
 
 
 def fail(registry: Registry, ids: set[str]) -> Registry:

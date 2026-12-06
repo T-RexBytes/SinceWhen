@@ -9,8 +9,8 @@
 #   work, falls back to discovery from the homepage.
 # enabled: false keeps a source in this file but out of the registry; disabled_reason says why
 #   (SOURCES.md §5). Disabled sources do not count towards a section's three owner groups.
-# confirm_owner: true = the owner group is marked *confirm* in SOURCES.md; until the
-#   Steward confirms it, the outlet counts as its own owner group.
+# confirm_owner: true asks for ownership review. Setup keeps owner_group as configured,
+#   including when several feeds share a publisher whose parent company is unconfirmed.
 # paywalled: true for "partly" and "yes" in SOURCES.md (the stricter reading: facts are
 #   confirmed only from visible text, FR-SRC-09); `notes` keeps the distinction.
 # kind: evidence and company blogs are read from RSS/Atom feeds; other discovery
@@ -388,6 +388,102 @@ sources:
     paywalled: false
     language: en
     feed_hint: https://restofworld.org/feed/latest
+  - id: engadget
+    name: Engadget
+    homepage: https://engadget.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech]
+    owner_group: yahoo
+    tier: 2
+    paywalled: false
+    language: en
+    feed_hint: https://www.engadget.com/rss.xml
+  - id: bleepingcomputer
+    name: BleepingComputer
+    homepage: https://bleepingcomputer.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech]
+    owner_group: bleeping-computer
+    tier: 2
+    paywalled: false
+    language: en
+    feed_hint: https://www.bleepingcomputer.com/feed/
+  - id: therecord
+    name: The Record
+    homepage: https://therecord.media
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech, industry_policy]
+    owner_group: recorded-future
+    tier: 2
+    paywalled: false
+    language: en
+    feed_hint: https://therecord.media/feed
+  - id: cyberscoop
+    name: CyberScoop
+    homepage: https://cyberscoop.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech, industry_policy]
+    owner_group: scoop-news-group
+    tier: 2
+    paywalled: false
+    language: en
+    feed_hint: https://cyberscoop.com/feed/
+  - id: securityweek
+    name: SecurityWeek
+    homepage: https://securityweek.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech]
+    owner_group: securityweek
+    tier: 2
+    paywalled: false
+    language: en
+    feed_hint: https://www.securityweek.com/feed/
+  - id: siliconangle
+    name: SiliconANGLE
+    homepage: https://siliconangle.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech, tools_agents, industry_policy]
+    owner_group: siliconangle
+    tier: 2
+    paywalled: false
+    language: en
+    feed_hint: https://siliconangle.com/feed/
+  - id: geekwire
+    name: GeekWire
+    homepage: https://geekwire.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech, industry_policy]
+    owner_group: geekwire
+    tier: 2
+    paywalled: false
+    language: en
+    feed_hint: https://www.geekwire.com/feed/
+  - id: tomshardware
+    name: Tom's Hardware
+    homepage: https://tomshardware.com
+    kind: rss
+    role: evidence
+    category: tech_press
+    sections: [tech]
+    owner_group: future-plc
+    tier: 2
+    paywalled: false
+    language: en
+    feed_hint: https://www.tomshardware.com/feeds.xml
 
   # 1.3 Business, industry and policy
   - id: cnbc
@@ -563,6 +659,246 @@ sources:
     language: en
     notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
 
+  - id: livescience
+    name: Live Science
+    homepage: https://livescience.com
+    kind: rss
+    role: evidence
+    category: science
+    sections: [research]
+    owner_group: future-plc
+    tier: 2
+    paywalled: false
+    language: en
+    feed_hint: https://www.livescience.com/feeds.xml
+  - id: space
+    name: Space.com
+    homepage: https://space.com
+    kind: rss
+    role: evidence
+    category: science
+    sections: [research]
+    owner_group: future-plc
+    tier: 2
+    paywalled: false
+    language: en
+    feed_hint: https://www.space.com/feeds.xml
+  - id: statnews
+    name: STAT
+    homepage: https://statnews.com
+    kind: rss
+    role: evidence
+    category: science
+    sections: [research]
+    owner_group: boston-globe-media
+    tier: 2
+    paywalled: true
+    language: en
+    feed_hint: https://www.statnews.com/feed/
+    notes: "Paywalled: headline and excerpt only (FR-SRC-09)."
+
+  # 1.5 Section feeds of existing outlets
+  - id: bbc-tech
+    name: BBC News
+    homepage: https://bbc.com/news
+    kind: rss
+    role: evidence
+    category: general
+    sections: [tech]
+    owner_group: bbc
+    tier: 1
+    paywalled: false
+    language: en
+    feed_hint: https://feeds.bbci.co.uk/news/technology/rss.xml
+  - id: bbc-science
+    name: BBC News
+    homepage: https://bbc.com/news
+    kind: rss
+    role: evidence
+    category: general
+    sections: [research]
+    owner_group: bbc
+    tier: 1
+    paywalled: false
+    language: en
+    feed_hint: https://feeds.bbci.co.uk/news/science_and_environment/rss.xml
+  - id: guardian-tech
+    name: The Guardian
+    homepage: https://theguardian.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [tech, industry_policy]
+    owner_group: guardian-media-group
+    tier: 1
+    paywalled: false
+    language: en
+    feed_hint: https://www.theguardian.com/technology/rss
+  - id: guardian-science
+    name: The Guardian
+    homepage: https://theguardian.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [research]
+    owner_group: guardian-media-group
+    tier: 1
+    paywalled: false
+    language: en
+    feed_hint: https://www.theguardian.com/science/rss
+  - id: npr-tech
+    name: NPR
+    homepage: https://npr.org
+    kind: rss
+    role: evidence
+    category: general
+    sections: [tech]
+    owner_group: npr
+    tier: 1
+    paywalled: false
+    language: en
+    feed_hint: https://feeds.npr.org/1019/rss.xml
+  - id: npr-science
+    name: NPR
+    homepage: https://npr.org
+    kind: rss
+    role: evidence
+    category: general
+    sections: [research]
+    owner_group: npr
+    tier: 1
+    paywalled: false
+    language: en
+    feed_hint: https://feeds.npr.org/1007/rss.xml
+  - id: dw-science
+    name: Deutsche Welle
+    homepage: https://dw.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [research]
+    owner_group: dw
+    tier: 1
+    paywalled: false
+    language: en
+    feed_hint: https://rss.dw.com/rdf/rss-en-science
+  - id: thehindu-tech
+    name: The Hindu
+    homepage: https://thehindu.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [tech, industry_policy]
+    owner_group: the-hindu-group
+    tier: 1
+    paywalled: true
+    language: en
+    feed_hint: https://www.thehindu.com/sci-tech/technology/feeder/default.rss
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: thehindu-science
+    name: The Hindu
+    homepage: https://thehindu.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [research]
+    owner_group: the-hindu-group
+    tier: 1
+    paywalled: true
+    language: en
+    feed_hint: https://www.thehindu.com/sci-tech/science/feeder/default.rss
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: indianexpress-tech
+    name: The Indian Express
+    homepage: https://indianexpress.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [tech]
+    owner_group: indian-express-group
+    tier: 1
+    paywalled: true
+    language: en
+    feed_hint: https://indianexpress.com/section/technology/feed/
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: hindustantimes-tech
+    name: Hindustan Times
+    homepage: https://hindustantimes.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [tech]
+    owner_group: ht-media
+    tier: 2
+    paywalled: false
+    language: en
+    feed_hint: https://www.hindustantimes.com/feeds/rss/technology/rssfeed.xml
+  - id: cnbc-tech
+    name: CNBC
+    homepage: https://cnbc.com
+    kind: rss
+    role: evidence
+    category: business
+    sections: [tech, industry_policy]
+    owner_group: cnbc
+    confirm_owner: true
+    tier: 1
+    paywalled: false
+    language: en
+    feed_hint: https://www.cnbc.com/id/19854910/device/rss/rss.html
+  - id: mint-tech
+    name: Mint
+    homepage: https://livemint.com
+    kind: rss
+    role: evidence
+    category: business
+    sections: [tech, industry_policy]
+    owner_group: ht-media
+    tier: 1
+    paywalled: true
+    language: en
+    feed_hint: https://www.livemint.com/rss/technology
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: economictimes-tech
+    name: The Economic Times
+    homepage: https://economictimes.indiatimes.com
+    kind: rss
+    role: evidence
+    category: business
+    sections: [tech, industry_policy]
+    owner_group: times-group
+    tier: 1
+    paywalled: true
+    language: en
+    feed_hint: https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms
+    notes: "Partly paywalled: facts confirmed only from visible text (FR-SRC-09)."
+  - id: ft-tech
+    name: Financial Times
+    homepage: https://ft.com
+    kind: rss
+    role: evidence
+    category: business
+    sections: [tech, industry_policy]
+    owner_group: ft
+    confirm_owner: true
+    tier: 1
+    paywalled: true
+    language: en
+    feed_hint: https://www.ft.com/technology?format=rss
+    notes: "Paywalled: headline and excerpt only (FR-SRC-09)."
+  - id: france24-tech
+    name: France 24
+    homepage: https://france24.com
+    kind: rss
+    role: evidence
+    category: general
+    sections: [tech, industry_policy]
+    owner_group: france-medias-monde
+    tier: 1
+    paywalled: false
+    language: en
+    feed_hint: https://www.france24.com/en/business-tech/rss
+
   # ---- Discovery (SOURCES.md §2): never evidence, never shown, never confirm facts ----
   - id: hn
     name: Hacker News
@@ -703,6 +1039,7 @@ sources:
     owner_group: google
     paywalled: false
     language: en
+    feed_hint: https://deepmind.google/blog/rss.xml
   - id: meta-ai-blog
     name: Meta AI blog
     homepage: https://ai.meta.com/blog
@@ -723,6 +1060,7 @@ sources:
     owner_group: microsoft
     paywalled: false
     language: en
+    feed_hint: https://blogs.microsoft.com/feed/
   - id: aws-blog
     name: "AWS / Amazon news"
     homepage: https://aws.amazon.com/blogs
@@ -774,3 +1112,48 @@ sources:
     owner_group: microsoft
     paywalled: false
     language: en
+    feed_hint: https://github.blog/feed/
+  - id: github-changelog
+    name: GitHub Changelog
+    homepage: https://github.blog/changelog
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [tools_agents]
+    owner_group: microsoft
+    paywalled: false
+    language: en
+    feed_hint: https://github.blog/changelog/feed/
+  - id: google-research
+    name: Google Research blog
+    homepage: https://research.google/blog
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [research, tools_agents]
+    owner_group: google
+    paywalled: false
+    language: en
+    feed_hint: https://research.google/blog/rss/
+  - id: aws-news
+    name: AWS News Blog
+    homepage: https://aws.amazon.com/blogs/aws
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [tech, tools_agents]
+    owner_group: amazon
+    paywalled: false
+    language: en
+    feed_hint: https://aws.amazon.com/blogs/aws/feed/
+  - id: apple-newsroom
+    name: Apple Newsroom
+    homepage: https://apple.com/newsroom
+    kind: rss
+    role: discovery
+    category: company_blog
+    sections: [tech]
+    owner_group: apple
+    paywalled: false
+    language: en
+    feed_hint: https://www.apple.com/newsroom/rss-feed.rss

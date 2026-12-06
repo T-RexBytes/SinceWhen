@@ -157,6 +157,47 @@ def test_near_misses_are_kept() -> None:
     assert all(i.drop_reason is None for i in result.items)
 
 
+@pytest.mark.parametrize(
+    ("headline", "path", "labels", "reason"),
+    [
+        (
+            "The best deals on keyboards",
+            "keyboards",
+            (),
+            "unsure_no_ai:headline_clickbait:best deals",
+        ),
+        (
+            "This graphics card is 25% off today",
+            "graphics-card",
+            (),
+            "unsure_no_ai:headline_listicle",
+        ),
+        (
+            "Laptop review: excellent battery life",
+            "laptop",
+            (),
+            "unsure_no_ai:headline_clickbait:review:",
+        ),
+        ("Save on a new monitor", "deals/monitor", (), "url_pattern:/deals/"),
+        (
+            "Testing the latest processors",
+            "benchmarks",
+            ("Product Reviews",),
+            "label:product reviews",
+        ),
+        ("Regulator reviews chip export rules", "export-rules", (), None),
+        ("Chip shipments rise by 25% in October", "shipments", (), None),
+    ],
+)
+def test_deal_and_product_review_signals_at_the_gate(
+    headline: str, path: str, labels: tuple[str, ...], reason: str | None
+) -> None:
+    item = make_item(f"https://tech.example.org/{path}", headline=headline, labels=labels)
+    (gated,) = do_gate([item], ctx=make_ctx(no_ai=True)).items
+    assert gated.kept is (reason is None)
+    assert gated.drop_reason == reason
+
+
 def test_unsure_items_are_kept_by_the_stub() -> None:
     unsure = [c for c in CASES if c["expect"] == "unsure"]
     items = [case_item(c) for c in unsure]

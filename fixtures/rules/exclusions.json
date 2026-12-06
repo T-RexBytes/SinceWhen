@@ -14,6 +14,8 @@
     {"name": "url /video/", "role": "evidence", "url": "https://www.example-news.com/video/atlas-demo", "headline": "Acme demonstrates Atlas 2 on stage", "labels": [], "expect": "drop", "reason": "url_pattern:/video/"},
     {"name": "url /videos/", "role": "evidence", "url": "https://www.example-news.com/news/videos/atlas-clip", "headline": "Acme shows Atlas 2 in a short clip", "labels": [], "expect": "drop", "reason": "url_pattern:/videos/"},
     {"name": "url /quiz/", "role": "evidence", "url": "https://www.example-news.com/quiz/ai-week", "headline": "Test your knowledge of the AI week", "labels": [], "expect": "drop", "reason": "url_pattern:/quiz/"},
+    {"name": "url /deals/", "role": "evidence", "url": "https://www.example-news.com/deals/atlas-laptop", "headline": "Atlas laptop drops to its lowest price", "labels": [], "expect": "drop", "reason": "url_pattern:/deals/"},
+    {"name": "url /reviews/", "role": "evidence", "url": "https://www.example-news.com/reviews/atlas-laptop", "headline": "Atlas laptop is light and fast", "labels": [], "expect": "drop", "reason": "url_pattern:/reviews/"},
     {"name": "url pattern in upper case, last segment", "role": "evidence", "url": "https://www.example-news.com/World/OPINION", "headline": "The summit failed its own test", "labels": [], "expect": "drop", "reason": "url_pattern:/opinion/"},
     {"name": "url pattern percent-encoded", "role": "evidence", "url": "https://www.example-news.com/%61nalysis/chips", "headline": "Chip makers face a long winter", "labels": [], "expect": "drop", "reason": "url_pattern:/analysis/"},
 
@@ -31,10 +33,13 @@
     {"name": "label entertainments", "role": "evidence", "url": "https://www.example-news.com/2026/12/03/entertainments-item", "headline": "Atlas 2 writes a stage musical", "labels": ["Entertainments"], "expect": "drop", "reason": "label:entertainments"},
     {"name": "label lifestyles", "role": "evidence", "url": "https://www.example-news.com/2026/12/03/lifestyles-item", "headline": "Atlas 2 comes to kitchen gadgets", "labels": ["Homes & Lifestyles"], "expect": "drop", "reason": "label:lifestyles"},
     {"name": "label advertorials", "role": "evidence", "url": "https://www.example-news.com/2026/12/03/advertorials-item", "headline": "Acme Cloud powers new retail apps", "labels": ["Advertorials"], "expect": "drop", "reason": "label:advertorials"},
+    {"name": "label shopping deals", "role": "evidence", "url": "https://www.example-news.com/2026/12/03/atlas-sale", "headline": "Atlas laptop falls to a new low", "labels": ["Shopping Deals"], "expect": "drop", "reason": "label:shopping deals"},
+    {"name": "label product reviews", "role": "evidence", "url": "https://www.example-news.com/2026/12/03/atlas-test", "headline": "Atlas laptop tested for a week", "labels": ["Product Reviews"], "expect": "drop", "reason": "label:product reviews"},
 
     {"name": "headline question", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-best", "headline": "Is Atlas 2 the best model yet?", "labels": [], "expect": "unsure", "reason": "headline_question"},
     {"name": "headline question inside quotes", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-ready", "headline": "“Are we ready for Atlas 2?” ", "labels": [], "expect": "unsure", "reason": "headline_question"},
     {"name": "headline listicle", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-things", "headline": "10 things Atlas 2 can do", "labels": [], "expect": "unsure", "reason": "headline_listicle"},
+    {"name": "headline percentage discount", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-off", "headline": "Atlas laptop is 40% off this week", "labels": [], "expect": "unsure", "reason": "headline_listicle"},
     {"name": "headline listicle, upper case after a quote", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-ways", "headline": "\"5 Ways Atlas 2 changes coding", "labels": [], "expect": "unsure", "reason": "headline_listicle"},
     {"name": "clickbait you won't believe", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-price", "headline": "You won’t believe the price of Atlas 2", "labels": [], "expect": "unsure", "reason": "headline_clickbait:you won't believe"},
     {"name": "clickbait this one trick", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-trick", "headline": "Developers cut costs with this one trick", "labels": [], "expect": "unsure", "reason": "headline_clickbait:this one trick"},
@@ -43,6 +48,8 @@
     {"name": "clickbait here's why", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-why", "headline": "Acme delayed Atlas 2, and HERE'S WHY", "labels": [], "expect": "unsure", "reason": "headline_clickbait:here's why"},
     {"name": "clickbait here's what", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-what", "headline": "Atlas 2 is out: here’s what changes", "labels": [], "expect": "unsure", "reason": "headline_clickbait:here's what"},
     {"name": "clickbait everything you need to know", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-all", "headline": "Atlas 2: everything  you need to know", "labels": [], "expect": "unsure", "reason": "headline_clickbait:everything you need to know"},
+    {"name": "clickbait best deals", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-best-deals", "headline": "The best deals on Atlas laptops this week", "labels": [], "expect": "unsure", "reason": "headline_clickbait:best deals"},
+    {"name": "clickbait review:", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-review", "headline": "Atlas laptop review: light and fast", "labels": [], "expect": "unsure", "reason": "headline_clickbait:review:"},
     {"name": "discovery item, headline question", "role": "discovery", "url": "https://news.ycombinator.com/item?id=4242", "headline": "Is Atlas 2 the best model yet?", "labels": [], "expect": "unsure", "reason": "headline_question"},
 
     {"name": "two weak signals: listicle and clickbait", "role": "evidence", "url": "https://www.example-news.com/tech/atlas-10", "headline": "10 things you won't believe Atlas 2 can do", "labels": [], "expect": "drop", "reason": "headline_listicle+headline_clickbait:you won't believe"},

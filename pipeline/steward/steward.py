@@ -8,8 +8,8 @@ This module holds **setup mode** (T-M1-06, FR-STW-01): build the first Source Re
 2. Test each candidate: fetch (through `SafeFetcher`), parse, count items and recent items. The
    first feed with enough recent items is recorded as `feed_url`; a source with none is recorded
    as failed (`feed_url` null, `health.fail_streak` 1, the reason logged), never guessed.
-3. Owner groups marked *confirm* are **not** confirmed here: that needs `judge_source` (AI,
-   M2). Each keeps the outlet's own name as its owner group and is logged as a warning.
+3. Keep the configured owner group for every seed. Log a warning for each pending ownership
+   review without splitting its feeds into separate groups.
 4. Check the registry (FR-STW-03) and write it through the store access layer
    (validate-then-swap). A rejected registry is not written; a current one stays.
 
