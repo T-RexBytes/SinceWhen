@@ -98,7 +98,7 @@
       ],
       "facts": [
         {
-          "text": "Northwind Labs released Lantern with 40 billion parameters",
+          "text": "Lantern from Northwind Labs has 40 billion parameters",
           "entities": ["Northwind Labs", "Lantern"],
           "number": "40 billion parameters",
           "attributed_to": null,

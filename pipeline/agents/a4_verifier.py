@@ -20,12 +20,13 @@
    surviving quotes go to `rules/facts.py` (`label_fact`), which labels the fact Confirmed,
    Figures differ or Claim and discards a fact no evidence item states.
 
-**The AI seam (T-M2-07).** `extract_facts` is not wired in yet. `FactExtractor` is the typed hook:
-T-M2-07 passes an implementation that builds the `extract_facts` job's input from an
-`ExtractionRequest` and returns its output as `ProposedFact`s. With no extractor, or when
-`ctx.no_ai` is set, or when the AI is unavailable (`ProviderError`, `QuotaExhausted`), a story
-gets no facts and is still printable (the plain fallback writes it). Whatever the extractor
-returns is untrusted: it only ever goes through the match-back and the label rules.
+**The AI seam (T-M2-07).** `FactExtractor` is the typed hook; `a4_extractor.AiFactExtractor(ctx)`
+is the implementation: it builds the `extract_facts` job's input from an `ExtractionRequest`, runs
+it through `ctx.ai` and returns the output as `ProposedFact`s. The caller passes it as `extractor`;
+`run` never calls one when `ctx.no_ai` is set. With no extractor, or when the AI is unavailable
+(`ProviderError`, `QuotaExhausted`), a story gets no facts and is still printable (the plain
+fallback writes it). Whatever the extractor returns is untrusted: it only ever goes through the
+match-back and the label rules.
 
 **Article text** is bulky third-party content: it is held in memory in `SourceText` (hidden from
 `repr`), never logged and never put in a checkpoint: a checkpoint stores `SourceText.sha256`
@@ -154,7 +155,7 @@ class ProposedFact:
 
 
 class FactExtractor(Protocol):
-    """The `extract_facts` hook. TODO(T-M2-07): an implementation backed by `ctx.ai`.
+    """The `extract_facts` hook (`a4_extractor.AiFactExtractor` is the one backed by `ctx.ai`).
 
     It returns the facts most important first. It may raise `ProviderError` or `QuotaExhausted`
     (the story then gets no facts) and `DeadlineReached` (the story is left unenriched).
@@ -643,7 +644,6 @@ def run(
     *,
     fetcher: SafeFetcher | None = None,
     extractor: FactExtractor | None = None,
-    proposer: FactExtractor | None = None,
 ) -> list[VerifiedCandidate]:
     """The agent entry point (TRD §5.2): every candidate with its bar, and Print stories with
     their article texts and labelled facts.
@@ -651,16 +651,15 @@ def run(
     `items` are every item of the edition (A2's output), so `republished_of` links resolve;
     `registry` gives each source's owner group, tier, name, role and paywall flag. `fetcher`
     defaults to a `SafeFetcher` for this run. `extractor` is the `extract_facts` hook (module doc)
-    and is ignored when `ctx.no_ai` is set. `proposer` supplies fact proposals that are not AI
-    output (stubs in tests): it is used whatever `ctx.no_ai` says, and its proposals go through
-    the same truncation, match-back and labelling, so the rules run with the AI off too. The
-    result keeps the input order.
+    and is never called when `ctx.no_ai` is set: there is no other way to supply proposals, so
+    the AI-off build cannot reach an AI-backed callback. Tests supply fixture proposals through
+    a fake `extractor` with `no_ai` off. The result keeps the input order.
     """
     if ctx.block != "a4_verifier":
         ctx = ctx.for_step("a4_verifier")
     candidates = list(inp)
     env = _build_env(ctx, items, registry)
-    active = proposer if proposer is not None else (None if ctx.no_ai else extractor)
+    active = None if ctx.no_ai else extractor
 
     # Part 1: the bar, for every candidate. Cheap and rules only, so the deadline never gates it.
     decided: list[_Decided] = []
