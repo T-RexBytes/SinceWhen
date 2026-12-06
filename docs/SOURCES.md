@@ -1,12 +1,12 @@
 # Since When — Starting Sources
 
-The starting list the Source Steward turns into the first registry (setup mode, T-M1-06). It becomes `config/seed_sources.yaml`. After setup, the **Steward maintains the registry automatically** (PRD FR-SRC-07); this file is not edited to manage sources day to day.
+The starting list in `config/seed_sources.yaml` has 86 enabled sources. A build runs the Source Steward's setup when the registry is missing, its newest entry is more than seven days old, or an enabled seed ID is missing. Setup records failed feeds under their seed IDs, so their failures alone do not trigger setup the next day. A rejected setup leaves the existing registry in use. The Steward handles day-to-day maintenance (PRD FR-SRC-07).
 
 **Feed addresses are not listed here on purpose.** Feed URLs change. In setup mode the Steward finds each source's current RSS/Atom feed, tests it, and records it. A source whose feed can't be found or read is recorded as failed, not guessed. Where an address was checked by hand, `seed_sources.yaml` carries it as an optional `feed_hint`; the Steward tries the hint first and falls back to discovery from the homepage (feed `<link>` tags, `/feed`, `/rss`). A hint is a starting point, never a guarantee: it is tested like any other candidate. `cbc` and `moneycontrol` have no hint: the hand-checked address for CBC could not be fetched and Moneycontrol's returned HTTP 403, so both rely on discovery.
 
-**Owner groups** marked *confirm* are checked by the Steward at setup (publisher "About" pages). Getting them right matters: same-owner outlets count as **one** independent source (FR-SRC-05).
+**Owner groups** marked *confirm* need ownership review. Setup logs them and preserves the configured owner group. Same-owner outlets and different feeds from one outlet count as **one** independent source (FR-SRC-05). The new feed hints were supplied from checks on 2026-12-07.
 
-**In `seed_sources.yaml`**, an owner group marked *confirm* has `confirm_owner: true` (it is written as the outlet's own name until confirmed), and Paywalled "partly" and "yes" are both `paywalled: true` (facts are confirmed only from visible text, FR-SRC-09), with the difference kept in `notes`. A source in §5 has `enabled: false` and a `disabled_reason`: it stays in the file and in the tables, but the Steward does not put it in the registry. A test checks that the file matches the tables below.
+**In `seed_sources.yaml`**, an owner group marked *confirm* has `confirm_owner: true`. Paywalled "partly" and "yes" both use `paywalled: true` (facts are confirmed only from visible text, FR-SRC-09), with the difference kept in `notes`. A source in §5 has `enabled: false` and a `disabled_reason`: it stays in the file and in the tables, but the Steward does not put it in the registry. A test checks that the file matches the tables below.
 
 ---
 
@@ -50,6 +50,16 @@ Can verify stories and confirm facts; shown to readers as sources.
 | `zdnet` | ZDNet | zdnet.com | tech | ziff-davis | 2 | no |
 | `404media` | 404 Media | 404media.co | tech | 404-media | 2 | partly |
 | `restofworld` | Rest of World | restofworld.org | industry_policy | rest-of-world | 2 | no |
+| `engadget` | Engadget | engadget.com | tech | yahoo | 2 | no |
+| `bleepingcomputer` | BleepingComputer | bleepingcomputer.com | tech | bleeping-computer | 2 | no |
+| `therecord` | The Record | therecord.media | tech, industry_policy | recorded-future | 2 | no |
+| `cyberscoop` | CyberScoop | cyberscoop.com | tech, industry_policy | scoop-news-group | 2 | no |
+| `securityweek` | SecurityWeek | securityweek.com | tech | securityweek | 2 | no |
+| `siliconangle` | SiliconANGLE | siliconangle.com | tech, tools_agents, industry_policy | siliconangle | 2 | no |
+| `geekwire` | GeekWire | geekwire.com | tech, industry_policy | geekwire | 2 | no |
+| `tomshardware` | Tom's Hardware | tomshardware.com | tech | future-plc | 2 | no |
+
+Engadget uses the existing `yahoo` key. TechCrunch shares that key pending ownership review, so the two cannot corroborate each other in the meantime.
 
 ### 1.3 Business, industry and policy
 | id | Name | Homepage | Sections | Owner group | Tier | Paywalled |
@@ -73,10 +83,36 @@ Reuters and AP business coverage comes through the same sources as §1.1 (same o
 | `newscientist` | New Scientist | newscientist.com | research | *confirm* | 2 | partly |
 | `quanta` | Quanta Magazine | quantamagazine.org | research | simons-foundation | 2 | no |
 | `sciam` | Scientific American | scientificamerican.com | research | springer-nature | 2 | partly |
+| `livescience` | Live Science | livescience.com | research | future-plc | 2 | no |
+| `space` | Space.com | space.com | research | future-plc | 2 | no |
+| `statnews` | STAT | statnews.com | research | boston-globe-media | 2 | **yes** (headline + excerpt only) |
 
-Nature and Scientific American share an owner group, so together they count as one independent source.
+Nature and Scientific American share `springer-nature`. Tom's Hardware, Live Science and Space.com share `future-plc`. Each group counts once.
 
 Other shared owner groups in the lists above: Ars Technica and Wired (conde-nast); Hindustan Times and Mint (ht-media). Each pair counts as one.
+
+### 1.5 Section feeds of existing outlets
+
+These feeds use the same reader-facing name, owner group, role, tier and paywall flag as the outlet's main entry.
+
+| id | Name | Homepage | Sections | Owner group | Tier | Paywalled |
+|---|---|---|---|---|---|---|
+| `bbc-tech` | BBC News | bbc.com/news | tech | bbc | 1 | no |
+| `bbc-science` | BBC News | bbc.com/news | research | bbc | 1 | no |
+| `guardian-tech` | The Guardian | theguardian.com | tech, industry_policy | guardian-media-group | 1 | no |
+| `guardian-science` | The Guardian | theguardian.com | research | guardian-media-group | 1 | no |
+| `npr-tech` | NPR | npr.org | tech | npr | 1 | no |
+| `npr-science` | NPR | npr.org | research | npr | 1 | no |
+| `dw-science` | Deutsche Welle | dw.com | research | dw | 1 | no |
+| `thehindu-tech` | The Hindu | thehindu.com | tech, industry_policy | the-hindu-group | 1 | partly |
+| `thehindu-science` | The Hindu | thehindu.com | research | the-hindu-group | 1 | partly |
+| `indianexpress-tech` | The Indian Express | indianexpress.com | tech | indian-express-group | 1 | partly |
+| `hindustantimes-tech` | Hindustan Times | hindustantimes.com | tech | ht-media | 2 | no |
+| `cnbc-tech` | CNBC | cnbc.com | tech, industry_policy | cnbc (*confirm*) | 1 | no |
+| `mint-tech` | Mint | livemint.com | tech, industry_policy | ht-media | 1 | partly |
+| `economictimes-tech` | The Economic Times | economictimes.indiatimes.com | tech, industry_policy | times-group | 1 | partly |
+| `ft-tech` | Financial Times | ft.com | tech, industry_policy | ft (*confirm*) | 1 | **yes** (headline + excerpt only) |
+| `france24-tech` | France 24 | france24.com | tech, industry_policy | france-medias-monde | 1 | no |
 
 ---
 
@@ -106,8 +142,12 @@ Help notice stories and count toward "found in 2+ places". **Never** evidence, *
 | `hf-blog` | Hugging Face blog | huggingface.co/blog | tools_agents, research | company_blog | hugging-face |
 | `mistral-blog` | Mistral AI news | mistral.ai/news | tools_agents | company_blog | mistral-ai |
 | `github-blog` | GitHub blog | github.blog | tools_agents | company_blog | microsoft |
+| `github-changelog` | GitHub Changelog | github.blog/changelog | tools_agents | company_blog | microsoft |
+| `google-research` | Google Research blog | research.google/blog | research, tools_agents | company_blog | google |
+| `aws-news` | AWS News Blog | aws.amazon.com/blogs/aws | tech, tools_agents | company_blog | amazon |
+| `apple-newsroom` | Apple Newsroom | apple.com/newsroom | tech | company_blog | apple |
 
-Owner groups merge discovery sources run by one company (same owner = one place, FR-SRC-05): the four subreddits are one place (Reddit), the three arXiv listings one (arXiv), Google and Google DeepMind one (Google), and GitHub trending, the GitHub blog and Microsoft's blogs one (Microsoft, GitHub's owner).
+Discovery sources run by the same owner count as one place (FR-SRC-05). This applies to the four subreddits, the three arXiv listings, the Google blogs, the Microsoft and GitHub feeds and listing, and the Amazon blogs.
 
 Subreddits and GitHub trending may block requests from cloud servers. They are discovery only, so losing them never breaks an edition.
 
@@ -128,7 +168,7 @@ Outlets whose editorial line is set by a government are excluded. **Public broad
 **Editorial note (2026-12-04).** With no wire services available (§5), several world outlets are publicly funded: BBC, DW, NPR, CBC, ABC Australia, France 24 and Al Jazeera. They have different owner groups and different funders, so they are independent of each other and the bar is unaffected. Al Jazeera is funded by the state of Qatar; it is included at tier 2, with that noted in the registry.
 
 ### 3.3 Always excluded
-Opinion and analysis sections of any outlet, clickbait, entertainment, tabloids, state-directed media, content farms, press-release aggregators, and forum or social threads other than the discovery list above.
+Opinion and analysis sections of any outlet, clickbait, entertainment, tabloids, state-directed media, content farms, press-release aggregators, and forum or social threads other than the discovery list above. A2 also checks for shopping deals and product reviews in feed labels, URL paths and headlines.
 
 ---
 
@@ -138,13 +178,11 @@ Every section must have evidence sources from **at least 3 different owner group
 
 | Section | Evidence owner groups in the starting list |
 |---|---|
-| World News | bbc, guardian, npr, dw, the-hindu-group, indian-express-group, al-jazeera-media-network, france-medias-monde, abc-australia, cbc-radio-canada, adani-group, ht-media, scroll |
-| Tools & Agents | conde-nast, vox-media, yahoo, infoq, the-new-stack, mit |
-| Research | bbc, conde-nast, ieee, mit, springer-nature, aaas, simons-foundation |
-| Tech News | bbc, guardian, npr, indian-express-group, conde-nast, vox-media, yahoo, ieee, mit, cnbc, ht-media, ziff-davis, 404-media |
-| Industry & Policy | guardian, the-hindu-group, yahoo, cnbc, politico, ht-media, bloomberg, ft, network18-reliance, times-group, rest-of-world |
-
-(Owner groups marked *confirm* above are shown under their outlet names until the Steward confirms them.)
+| World News | abc-australia, adani-group, al-jazeera-media-network, bbc, cbc-radio-canada, dw, france-medias-monde, guardian-media-group, ht-media, indian-express-group, npr, scroll, the-hindu-group |
+| Tools & Agents | conde-nast, infoq, mit, siliconangle, the-new-stack, vox-media, yahoo |
+| Research | aaas, bbc, boston-globe-media, conde-nast, dw, future-plc, guardian-media-group, ieee, mit, npr, simons-foundation, springer-nature, the-hindu-group |
+| Tech News | 404-media, bbc, bleeping-computer, cnbc, conde-nast, france-medias-monde, ft, future-plc, geekwire, guardian-media-group, ht-media, ieee, indian-express-group, mit, npr, recorded-future, scoop-news-group, securityweek, siliconangle, the-hindu-group, times-group, vox-media, yahoo, ziff-davis |
+| Industry & Policy | bloomberg, cnbc, france-medias-monde, ft, geekwire, guardian-media-group, ht-media, network18-reliance, politico, recorded-future, rest-of-world, scoop-news-group, siliconangle, the-hindu-group, times-group, yahoo |
 
 Disabled sources (§5) are left out of this table.
 

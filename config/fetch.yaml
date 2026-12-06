@@ -16,7 +16,7 @@ timeouts:
 max_response_bytes: 5000000   # 5 MB
 max_feed_items: 300
 max_redirects: 5
-max_parallel_sources: 8
+max_parallel_sources: 12    # 86 enabled seeds, including the multi-request Hacker News reader
 
 # A1's time window: from the previous edition's build start minus the overlap; with no
 # previous edition, the last first_run_hours. The window is never shorter than first_run_hours.

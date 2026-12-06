@@ -2,6 +2,7 @@
 
 import shutil
 from collections.abc import Callable
+from math import ceil
 from pathlib import Path
 from typing import Any
 
@@ -209,7 +210,7 @@ def test_seed_ids_match_sources_md() -> None:
 def test_seed_evidence_matches_sources_md() -> None:
     seeds = _seeds()
     rows = _table_rows("## 1.")
-    assert len(rows) == 42
+    assert len(rows) == 69
     for sid, name, homepage, sections, owner, tier, paywalled in rows:
         seed = seeds[sid.strip("`")]
         assert seed.role == "evidence"
@@ -256,7 +257,7 @@ def test_feed_hints_are_https_feed_addresses_on_rss_sources_only() -> None:
 def test_seed_discovery_matches_sources_md() -> None:
     seeds = _seeds()
     rows = _table_rows("## 2.")
-    assert len(rows) == 20
+    assert len(rows) == 24
     for sid, name, _where, sections, category, owner in rows:
         seed = seeds[sid.strip("`")]
         assert seed.role == "discovery"
@@ -264,6 +265,14 @@ def test_seed_discovery_matches_sources_md() -> None:
         assert seed.sections == sections.split(", "), sid
         assert seed.category == category
         assert seed.owner_group == owner
+
+
+def test_seed_collection_fits_a1_fetch_budget() -> None:
+    config = load_config()
+    enabled = sum(seed.enabled for seed in config.seed_sources.sources)
+    # Reserve one slot for Hacker News, which makes more than one request.
+    waves = ceil((enabled - 1) / (config.fetch.max_parallel_sources - 1))
+    assert waves * config.fetch.timeouts.total_s < config.budget.steps_min.a1_collector * 60
 
 
 # ---- Invalid files fail with the file and the field named -----------------------------------

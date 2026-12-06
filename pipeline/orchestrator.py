@@ -158,7 +158,7 @@ def _already_staged(stores: Stores, key: str) -> bool:
 
 
 def _registry(ctx: RunContext, deps: BuildDeps, fetcher: SafeFetcher, state: _State) -> Registry:
-    """The registry to build from: the stored one if it is recent, else a fresh setup run.
+    """Use a recent registry that includes every enabled seed, or run setup again.
 
     A rejected setup falls back to an older registry; with none at all the build fails.
     """
@@ -170,10 +170,18 @@ def _registry(ctx: RunContext, deps: BuildDeps, fetcher: SafeFetcher, state: _St
         current = stores.registry.read()
     except StoreCorrupt:
         current = None
-    max_age = timedelta(days=config.steward.registry_max_age_days)
-    if current is not None and ctx.now() - max(s.added_at for s in current.sources) <= max_age:
-        return current
-    ctx.log.info("registry.setup", reason="missing" if current is None else "too old")
+    reason = "missing"
+    if current is not None:
+        # Setup keeps failed sources in the registry, so their IDs count as present.
+        source_ids = {s.id for s in current.sources}
+        if any(seed.enabled and seed.id not in source_ids for seed in config.seed_sources.sources):
+            reason = "missing enabled seeds"
+        else:
+            max_age = timedelta(days=config.steward.registry_max_age_days)
+            if ctx.now() - max(s.added_at for s in current.sources) <= max_age:
+                return current
+            reason = "too old"
+    ctx.log.info("registry.setup", reason=reason)
     # Setup reads the same feeds as A1, so it gets A1's time budget.
     deadline = ctx.now() + timedelta(minutes=config.budget.steps_min.a1_collector)
     result = deps.setup(

@@ -523,6 +523,38 @@ def test_a_missing_registry_is_built_by_setup(ws: Workspace) -> None:
     assert (ws.data / "registry" / "sources.json").is_file()
 
 
+def test_a_fresh_registry_missing_an_enabled_seed_is_rebuilt_once(ws: Workspace) -> None:
+    store = ws.stores().registry
+    registry = store.read()
+    store.write(
+        registry.model_copy(update={"sources": [s for s in registry.sources if s.id != "science"]})
+    )
+    setup = FakeSetup()
+    deps = make_deps(ws.web, setup=setup)
+
+    assert ws.build(deps=deps).staged
+    assert setup.calls == 1
+    assert next(s for s in store.read().sources if s.id == "science").feed_url is None
+
+    ws.clock.advance(timedelta(days=1))
+    assert ws.build(deps=deps, dry_run=True).staged
+    assert setup.calls == 1
+
+
+def test_a_rejected_refresh_for_a_missing_seed_keeps_the_old_registry(ws: Workspace) -> None:
+    store = ws.stores().registry
+    registry = store.read()
+    old = registry.model_copy(
+        update={"sources": [s for s in registry.sources if s.id != "science"]}
+    )
+    store.write(old)
+    setup = FakeSetup(accept=False)
+
+    assert ws.build(deps=make_deps(ws.web, setup=setup)).staged
+    assert setup.calls == 1
+    assert store.read() == old
+
+
 def test_a_rejected_setup_keeps_the_old_registry(ws: Workspace) -> None:
     ws.stores().registry.write(make_registry(added_at=NOW - timedelta(days=30)))
     setup = FakeSetup(accept=False)
