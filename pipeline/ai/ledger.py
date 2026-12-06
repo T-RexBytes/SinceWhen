@@ -6,12 +6,13 @@ from decimal import Decimal
 from zoneinfo import ZoneInfo
 
 from pipeline.ai.base import Usage
+from pipeline.ai.capacity import INF, Pool
 from pipeline.ai.gate import CallKind
 from pipeline.ai.pacing import WINDOW_S, Entry, Pacer
 from pipeline.clock import Clock
 from pipeline.config import Provider, ProvidersConfig, ResetsAt
 from pipeline.schemas.common import parse_edition_key
-from pipeline.schemas.stores import LedgerCall, LedgerHeadroom, LedgerModel, LedgerUsage
+from pipeline.schemas.stores import AiUse, LedgerCall, LedgerHeadroom, LedgerModel, LedgerUsage
 from pipeline.stores.ledger_store import LedgerStore
 
 _ZERO = LedgerUsage(requests=0, tokens=0, neurons=0)
@@ -77,13 +78,11 @@ class QuotaLedgerGate:
     def _share(self, provider: Provider, limit: int) -> int:
         return int(Decimal(str(provider.edition_share)) * limit)
 
-    def _fits(
-        self, provider: Provider, configured: int | None, daily: int, edition: int, need: int
-    ) -> bool:
+    def _remaining_limit(
+        self, provider: Provider, configured: int | None, daily: int, edition: int
+    ) -> float:
         limit = self._limit(configured)
-        return limit is None or (
-            daily + need <= limit and edition + need <= self._share(provider, limit)
-        )
+        return INF if limit is None else min(limit - daily, self._share(provider, limit) - edition)
 
     def _pool(self, slot: str, provider: Provider, now: datetime) -> LedgerModel:
         limits = self._config.models[slot].limits
@@ -110,6 +109,41 @@ class QuotaLedgerGate:
                 update={"window_start": start, "requests": 0, "tokens": 0, "neurons": 0}
             )
         return pool.model_copy(update={**limits.model_dump(), "resets_at": provider.resets_at})
+
+    def remaining(self) -> tuple[dict[str, Pool], AiUse]:
+        """Read the daily pools within the edition shares and the edition's total charges.
+
+        Minute pacing stays with the router. Neurons have no conversion to calls or tokens.
+        """
+        now = self._clock.now()
+        pools: dict[str, Pool] = {}
+        for slot, model in self._config.models.items():
+            provider = self._providers[slot.split("/", 1)[0]]
+            pool = self._pool(slot, provider, now)
+            used = pool.editions.get(self._edition, _ZERO)
+            pools[slot] = Pool(0, 0)
+            if (
+                model.name is None
+                or pool.npd is not None
+                or (pool.rpd is None and pool.tpd is None)
+                or 0 in map(self._limit, (pool.rpd, pool.tpd, pool.rpm, pool.tpm))
+            ):
+                continue
+            requests_left = self._remaining_limit(provider, pool.rpd, pool.requests, used.requests)
+            reported = pool.headroom
+            if (
+                reported is not None
+                and reported.window_start == pool.window_start
+                and reported.requests_left is not None
+            ):
+                requests_left = min(requests_left, reported.requests_left)
+            tokens_left = self._remaining_limit(provider, pool.tpd, pool.tokens, used.tokens)
+            pools[slot] = Pool(max(0, requests_left), max(0, tokens_left))
+        charges = [pool.editions.get(self._edition, _ZERO) for pool in self._ledger.models.values()]
+        return pools, AiUse(
+            calls=sum(used.requests for used in charges),
+            tokens=sum(used.tokens for used in charges),
+        )
 
     def allows(self, slot: str, est_input_tokens: int, est_output_tokens: int) -> bool:
         model = self._config.models.get(slot)
@@ -138,11 +172,10 @@ class QuotaLedgerGate:
                 worker.editions.get(self._edition, _ZERO).neurons for worker in workers
             )
         return (
-            self._fits(provider, pool.rpd, pool.requests, used.requests, 1)
-            and self._fits(
-                provider, pool.tpd, pool.tokens, used.tokens, est_input_tokens + est_output_tokens
-            )
-            and self._fits(provider, pool.npd, daily_neurons, edition_neurons, 1)
+            self._remaining_limit(provider, pool.rpd, pool.requests, used.requests) >= 1
+            and self._remaining_limit(provider, pool.tpd, pool.tokens, used.tokens)
+            >= est_input_tokens + est_output_tokens
+            and self._remaining_limit(provider, pool.npd, daily_neurons, edition_neurons) >= 1
         )
 
     def wait_for(self, slot: str, tokens: int) -> float:

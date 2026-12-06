@@ -568,6 +568,8 @@ class Ladder(StrictModel):
     safety_factor: Annotated[float, Field(gt=0, le=1)]
     # Level 2: stories ranked this or lower in a section get a short brief (PF §5.2).
     short_brief_from_rank: PositiveInt
+    card_tokens_saved: NonNegativeInt
+    short_brief_tokens_saved: NonNegativeInt
 
 
 class ParagraphDedupe(StrictModel):

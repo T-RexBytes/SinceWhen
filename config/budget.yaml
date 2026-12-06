@@ -52,6 +52,9 @@ steward_weekly: {calls: 40, tokens: 60000}
 ladder:
   safety_factor: 0.85
   short_brief_from_rank: 6
+  # Estimated write tokens saved per story by omitting or shortening the brief.
+  card_tokens_saved: 150
+  short_brief_tokens_saved: 100
 
 # A4 Verifier: most tokens of relevant article paragraphs sent per story, across sources,
 # after identical paragraphs are removed (TRD §6.7 item 3).
