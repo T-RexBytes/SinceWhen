@@ -14,11 +14,11 @@ Show the live edition exactly as `Theme.md` describes, with the text from `CONTE
 ## Structure (`site/src/`)
 | Module | Job |
 |---|---|
-| `main.ts` | Boot: apply theme (no flash), load data, start router |
+| `main.ts` | Boot: wire theme and settings, load data, start router |
 | `router.ts` | Hash routes: `#/`, `#/story/<id>`, `#/editions`, `#/edition/<key>`, `#/about`, `#/legal`; unknown → `#/` |
 | `data.ts` | Fetch `data/index.json`, editions, `status.json`; time gating |
 | `time.ts` | Server time from the `Date` header; IST formatting; relative times |
-| `prefs.ts` | Consent + `localStorage` (`sw.consent`, `sw.prefs`), validation, pruning, clear |
+| `prefs.ts` | Consent, `localStorage` (`sw.prefs`), validation, clear |
 | `render/*.ts` | One renderer per component (masthead, nav, card, section, story, editions, about, legal, settings, states) |
 | `render/dom.ts` | DOM construction with `textContent`, validated fragments and HTTPS source links |
 | `content.ts` | All strings from `CONTENT.md` (one place; no literals in renderers) |
@@ -44,9 +44,9 @@ The masthead shows the next active daily release from `config/schedule.yaml`, in
 The loading line appears after one second. A missing or unreadable index, or an index with no released edition, shows the edition error and retry action. About and Legal are readable without edition data, and About adds the latest run numbers when available. The archive lists released entries within the configured retention window and loads the selected edition when opened.
 
 ## Preferences (TRD §11.4)
-- Nothing stored until **Yes** on the consent line (CONTENT §2)
-- `sw.prefs = {v:1, hidden, theme, lastVisit, read}`; `read` pruned to IDs in the last 7 days; invalid → discarded
-- "Since your last visit" uses `lastVisit` (capped at 7 days); `lastVisit` updates when the page is hidden or closed
+- Nothing stored until **Yes** on the consent line or **Remember my choices on this device** is turned on in Settings (CONTENT §2).
+- `sw.prefs = {v:1, hidden, theme}`. The same-origin `public/theme.js` head script applies a valid saved theme before paint. Invalid or unreadable storage falls back to defaults.
+- T-M4-04 adds `read` and `lastVisit` for read marking and "Since your last visit" (capped at 7 days).
 
 ## Pages and components
 Follow TH §7 (front page), §8 (card), §9 (story page), §10 (other pages), §11 (states) exactly. On Sunday the weekly paper renders Today, The week with its story timelines, then Still forming. The Legal page (`#/legal`) holds CONTENT §6 (Disclaimer, Privacy Policy, AI policy) and is linked from the footer.
@@ -54,7 +54,7 @@ Follow TH §7 (front page), §8 (card), §9 (story page), §10 (other pages), §
 Story routes read from the edition already loaded. Source titles remain plain text when the URL cannot be used as an HTTPS link. Copy link announces the result, including when clipboard access is unavailable.
 
 ## Tests
-- Vitest: time gating, relative times, prefs (consent, validation, pruning, clear), router
+- Vitest: time gating, relative times, prefs (consent, validation, clear), settings, layout structure, router
 - Playwright at 375 / 768 / 1280 px, light and dark: every page and state; section layout (full-row lead, two columns, rank order L→R); Trending (lead + 4); Forming quieter styles; read marking; hidden sections removed from page and nav; Copy link
 - axe: zero violations on every page, both themes
 - Performance budgets (TRD §11.6) on the fixture edition

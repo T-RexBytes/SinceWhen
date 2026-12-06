@@ -7,6 +7,7 @@ import { renderLegal } from "../src/render/legal";
 import { renderFooter, renderMasthead } from "../src/render/masthead";
 import { followScroll, renderNav, setNavLocation } from "../src/render/nav";
 import { renderEditionSections } from "../src/render/section";
+import { renderSettings, renderStorageConsent } from "../src/render/settings";
 import { renderDelayed, renderError, renderLoading, renderStoryGone } from "../src/render/states";
 import { findEditionStory, renderStory } from "../src/render/story";
 import type { ArchiveEntry, Edition, Story } from "../src/types";
@@ -21,11 +22,14 @@ class TestElement {
   target = "";
   rel = "";
   rowSpan = 1;
+  checked = false;
+  type = "";
   dateTime = "";
   title = "";
   top = 0;
   isConnected = true;
   click?: () => void;
+  change?: () => void;
   private text = "";
 
   constructor(readonly tag: string) {}
@@ -53,6 +57,7 @@ class TestElement {
 
   addEventListener(type: string, listener: () => void): void {
     if (type === "click") this.click = listener;
+    if (type === "change") this.change = listener;
   }
 
   setAttribute(name: string, value: string): void {
@@ -352,7 +357,12 @@ describe("reader pages and states", () => {
     expect(page.textContent).toContain(
       "Open Settings and choose Clear my data, or clear this site's data in your browser settings.",
     );
-    expect(page.descendants("ul").map((el) => el.descendants("li").length)).toEqual([4, 3, 3]);
+    const [stored, ...policies] = page.descendants("ul");
+    expect(stored?.descendants("li").map((el) => el.textContent)).toEqual([
+      "the sections you've hidden",
+      "your theme (device, light or dark)",
+    ]);
+    expect(policies.map((el) => el.descendants("li").length)).toEqual([3, 3]);
   });
 
   it("announces loading after one second", () => {
@@ -427,13 +437,14 @@ describe("reader pages and states", () => {
       const browserDocument = {
         createElement: (tag: string) => new TestElement(tag),
         getElementById: () => app,
+        documentElement: new TestElement("html"),
         title: "",
       };
       vi.stubGlobal("document", browserDocument);
       vi.stubGlobal("window", {
         location,
         document: browserDocument,
-        matchMedia: () => ({ matches: false }),
+        matchMedia: () => ({ matches: false, addEventListener: () => undefined }),
         addEventListener: (event: string, listener: () => void) => {
           if (event === "hashchange") hashchange = listener;
         },
@@ -662,6 +673,34 @@ describe("story cards", () => {
 });
 
 describe("edition sections", () => {
+  it("keeps the rule and named heading in a compact, linked empty section", () => {
+    const world = renderEditionSections(edition, now)
+      .map(inspect)
+      .find((el) => el.id === "world");
+    expect(world?.className).toContain("empty-section");
+    expect(world?.children.map((node) => (node instanceof TestElement ? node.tag : node))).toEqual([
+      "hr",
+      "div",
+    ]);
+    expect(world?.attributes.get("aria-labelledby")).toBe("world-title");
+    expect(world?.descendants("h2")[0]?.id).toBe("world-title");
+    expect(world?.descendants("p")[0]?.textContent).toBe(
+      "No confirmed stories in this section this edition.",
+    );
+    expect(inspect(renderNav()).descendants("a")[1]?.href).toBe("#world");
+  });
+
+  it("omits hidden sections from the edition and nav in their original order", () => {
+    const hidden = ["trending", "research", "forming"] as const;
+    const visible = ["world", "tools_agents", "tech", "industry_policy"];
+    expect(renderEditionSections(edition, now, hidden).map((el) => el.id)).toEqual(visible);
+    expect(
+      inspect(renderNav("#research", undefined, hidden))
+        .descendants("a")
+        .map((el) => el.href),
+    ).toEqual(visible.map((id) => `#${id}`));
+  });
+
   it("keeps ranked leads and supporting cards in reading order without repeating Trending", () => {
     const supporting = Array.from({ length: 4 }, (_, index) => ({
       ...trending,
@@ -717,5 +756,67 @@ describe("edition sections", () => {
     );
     expect(sections.at(-1)?.textContent).toBe("FORMINGReported, not yet verified");
     expect(sections.at(-1)?.descendants("article")).toEqual([]);
+  });
+});
+
+describe("reader settings", () => {
+  it("renders a named sheet with one checkbox per section and synchronizes its controls", () => {
+    const change = vi.fn();
+    const actions = { visible: vi.fn(), theme: vi.fn(), remember: vi.fn(), clear: vi.fn() };
+    const sheet = renderSettings(actions);
+    const dialog = inspect(sheet.dialog);
+    expect(dialog.tag).toBe("dialog");
+    expect(dialog.attributes.get("aria-labelledby")).toBe(dialog.descendants("h2")[0]?.id);
+    expect(dialog.descendants("label").map((label) => label.textContent)).toEqual([
+      "Trending",
+      "World News",
+      "Tools & Agents",
+      "Research",
+      "Tech News",
+      "Industry & Policy",
+      "Forming",
+      "Remember my choices on this device",
+    ]);
+    const boxes = dialog.descendants("input");
+    expect(boxes.map((input) => input.type)).toEqual(Array.from({ length: 8 }, () => "checkbox"));
+    sheet.update({ consent: "allowed", hidden: ["trending"], theme: "dark" });
+    expect(boxes.map((box) => box.checked)).toEqual([
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+    ]);
+    const buttons = dialog.descendants("button");
+    expect(buttons.map((button) => button.textContent)).toEqual([
+      "Device",
+      "Light",
+      "Dark",
+      "Clear my data",
+      "Done",
+    ]);
+    expect(buttons.slice(0, 3).map((button) => button.attributes.get("aria-pressed"))).toEqual([
+      "false",
+      "false",
+      "true",
+    ]);
+    boxes[0]?.change?.();
+    buttons[1]?.click?.();
+    boxes.at(-1)?.change?.();
+    buttons[3]?.click?.();
+    expect(actions.visible).toHaveBeenCalledWith("trending", false);
+    expect(actions.theme).toHaveBeenCalledWith("light");
+    expect(actions.remember).toHaveBeenCalledWith(true);
+    expect(actions.clear).toHaveBeenCalledOnce();
+
+    const consent = inspect(renderStorageConsent(change));
+    const answers = consent.descendants("button");
+    expect(answers.map((button) => button.textContent)).toEqual(["Yes", "No"]);
+    answers[1]?.click?.();
+    answers[0]?.click?.();
+    expect(change.mock.calls).toEqual([[false], [true]]);
   });
 });

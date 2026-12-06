@@ -100,7 +100,7 @@ In `story.next`, use the full section name in title case, such as Tech News.
 
 | Key | Text |
 |---|---|
-| `consent.line` | Remember your sections, read stories and theme on this device? |
+| `consent.line` | Remember your sections and theme on this device? |
 | `consent.yes` | Yes |
 | `consent.no` | No |
 | `settings.title` | Settings |
@@ -109,7 +109,7 @@ In `story.next`, use the full section name in title case, such as Tech News.
 | `settings.theme` | Theme |
 | `settings.theme.options` | Device · Light · Dark |
 | `settings.remember` | Remember my choices on this device |
-| `settings.remember.help` | Stores your hidden sections, read stories, last visit and theme in this browser only. Nothing is sent anywhere. |
+| `settings.remember.help` | Stores your hidden sections and theme in this browser only. Nothing is sent anywhere. |
 | `settings.clear` | Clear my data |
 | `settings.cleared` | Cleared |
 | `settings.done` | Done |
@@ -171,7 +171,7 @@ Headlines lead with the most important confirmed fact. They never ask questions,
 {{items}} items read · {{found}} stories found · {{printed}} printed · {{forming}} forming · {{N}} sources reached{{, M unreachable}}.
 
 **PRIVACY**
-No accounts, no ads, no analytics, no tracking. If you agree, your browser remembers your hidden sections, read stories, last visit and theme. That information stays on your device. See Disclaimer & Privacy.
+No accounts, no ads, no analytics, no tracking. If you agree, your browser remembers your hidden sections and theme. That information stays on your device. See Disclaimer & Privacy.
 
 **OPEN SOURCE**
 The code behind Since When is open source under the MIT licence: github.com/t-rexbytes/SinceWhen
@@ -212,10 +212,8 @@ If you are a publisher or rights holder and want a summary or link removed, open
 Since When has no accounts, no ads, no analytics and no tracking. It doesn't collect personal information.
 
 **WHAT IS STORED, AND WHERE**
-Nothing is stored when you visit. If you choose **Yes** when asked whether to remember your choices, your browser stores these four things on your device:
+Nothing is stored unless you agree. If you choose **Yes** on the consent line or turn on **Remember my choices on this device** in Settings, your browser stores these choices on your device:
 - the sections you've hidden
-- the stories you've opened
-- the time of your last visit
 - your theme (device, light or dark)
 
 They are kept in your browser's local storage, not in cookies. They are never sent to Since When or to anyone else; the site reads them only inside your browser.

@@ -37,6 +37,21 @@ export const copy = {
 
 export type EditionFrequency = "daily" | "weekly";
 
+export const settingsCopy = {
+  consent: "Remember your sections and theme on this device?",
+  yes: "Yes",
+  no: "No",
+  sectionsHelp: "Hidden sections are removed from the front page and the menu.",
+  theme: "Theme",
+  device: "Device",
+  remember: "Remember my choices on this device",
+  rememberHelp:
+    "Stores your hidden sections and theme in this browser only. Nothing is sent anywhere.",
+  clear: "Clear my data",
+  cleared: "Cleared",
+  done: "Done",
+};
+
 export const stateCopy = {
   loading: "Loading the edition…",
   delayed: (expected: EditionFrequency, current: EditionFrequency, date: string): string =>
@@ -89,7 +104,7 @@ export const aboutCopy = {
   thisEdition: "THIS EDITION",
   privacy: "PRIVACY",
   privacyBeforeLink:
-    "No accounts, no ads, no analytics, no tracking. If you agree, your browser remembers your hidden sections, read stories, last visit and theme. That information stays on your device. See ",
+    "No accounts, no ads, no analytics, no tracking. If you agree, your browser remembers your hidden sections and theme. That information stays on your device. See ",
   openSource: "OPEN SOURCE",
   openSourceBeforeLink: "The code behind Since When is open source under the MIT licence: ",
   repository: "github.com/t-rexbytes/SinceWhen",
@@ -140,13 +155,8 @@ export const legalCopy = {
       ],
       [
         "WHAT IS STORED, AND WHERE",
-        "Nothing is stored when you visit. If you choose Yes when asked whether to remember your choices, your browser stores these four things on your device:",
-        [
-          "the sections you've hidden",
-          "the stories you've opened",
-          "the time of your last visit",
-          "your theme (device, light or dark)",
-        ],
+        "Nothing is stored unless you agree. If you choose Yes on the consent line or turn on Remember my choices on this device in Settings, your browser stores these choices on your device:",
+        ["the sections you've hidden", "your theme (device, light or dark)"],
         "They are kept in your browser's local storage, not in cookies. They are never sent to Since When or to anyone else; the site reads them only inside your browser.",
       ],
       [
@@ -249,9 +259,9 @@ export const sectionOrder = [
   "industry_policy",
 ] as const;
 export const sectionLinks = [
-  { id: "trending", nav: "Trending", title: "TRENDING" },
+  { id: "trending", nav: "Trending", title: "TRENDING", name: "Trending" },
   ...sectionOrder.map((id) => ({ id, ...sectionNames[id] })),
-  { id: "forming", nav: "Forming", title: copy.forming },
+  { id: "forming", nav: "Forming", title: copy.forming, name: "Forming" },
 ] as const;
 
 const numbers = new Intl.NumberFormat("en-IN");

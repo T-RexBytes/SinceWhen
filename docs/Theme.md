@@ -133,7 +133,7 @@ Every text colour meets WCAG AA on its background (the lowest is 5.2 : 1), so al
 ### 3.3 Theme behaviour
 - **Default:** follows the device setting (`prefers-color-scheme`).
 - **Switch:** a text button in the masthead toggles *Light / Dark*. The choice is saved in opt-in device storage (`TRD.md` §11.4).
-- **No flash:** a tiny script in `<head>` applies the saved theme before the page paints.
+- **No flash:** a small, same-origin script in `<head>` applies the saved theme before the page paints.
 - **Instant switch:** no fade or transition.
 - `color-scheme` is set so browser controls (scrollbars, form fields) match the theme.
 
@@ -172,7 +172,8 @@ Base unit **4px**. Only these steps are used:
 | Between bullets | 6 (the one half-step, for tight lists) |
 | Between stories in a column | 32 (with a hairline at the midpoint) |
 | Section title → section lead | 24 |
-| Between sections | 96 desktop / 64 phone |
+| Between sections | 64 tablet and desktop / 48 phone |
+| Between consecutive empty sections | 12 |
 | Page side margin | 48 desktop / 32 tablet / 20 phone |
 
 ### 5.2 Grid
@@ -296,7 +297,7 @@ Hidden sections (from settings) are removed from both the page and the nav.
 
 ### 7.3 Phone
 - Everything becomes one column, in the same order.
-- Trending: the lead first, then the 4 supporting stories as a list with dividers.
+- Trending: the lead first, then the supporting stories as a list with dividers.
 - The section nav scrolls sideways; the active section is underlined in the accent colour.
 - The masthead edition line wraps onto two lines; Settings and Dark stay in the top right corner.
 
@@ -326,14 +327,14 @@ Show **Today** (the usual Trending and sections), **The week** (archived stories
 
 ### 7.7 Trending
 - **Lead story:** full content width with the `lead` headline style. Any bullets are in a single column at most 66 characters wide. The label row is above the headline with meta on the right.
-- **Supporting stories:** 4 in one row on desktop (separated by vertical column rules), 2 × 2 on tablet, a list on phones. Use the `headline` style and show any bullets below it.
+- **Supporting stories:** one row on desktop with one column per story (up to 4), two columns on tablet with an unpaired final story spanning both, and a list on phones. Vertical rules separate adjacent columns. Use the `headline` style and show any bullets below it.
 - Trending stories carry their section name in the label row (*UPDATE · TECH NEWS*) and are **not repeated** in their section.
 
 ### 7.8 Sections (World News → Industry & Policy)
-- **Section title:** `section-title` style above a 1px `--ink` rule.
+- **Section title:** `section-title` style below a 1px `--ink` rule.
 - **Section lead:** the top-ranked story in the section, **across the full row**, `section-lead` headline; bullets at most 66 characters wide. A full-width `--rule` divider below it.
-- **The rest:** the remaining stories (up to 7) in **two newspaper columns** separated by a vertical `--rule`. They fill **in rank order, left to right then down** (2 → left, 3 → right, 4 → left, …), so the two columns stay level.
-- **Empty section** (nothing passed the bar): the title, then one `meta` line: *No confirmed stories in this section this edition.*
+- **The rest:** the remaining stories (up to 7) in **two newspaper columns** separated by a vertical `--rule`. They fill **in rank order, left to right then down**. An unpaired final story spans both columns with no vertical rule.
+- **Empty section** (nothing passed the bar): a section rule followed by the title and the `meta` text *No confirmed stories in this section this edition.* on the same row from tablet up. On phones, the message wraps below the title. This also applies to empty Trending.
 
 ### 7.9 Forming
 - Same structure as other sections, but quieter:
@@ -341,7 +342,7 @@ Show **Today** (the usual Trending and sections), **The week** (archived stories
   - Rule above in `--rule` instead of `--ink`
   - Headlines in `--ink-2` instead of `--ink`
   - Each card's label row reads *FORMING* (`--muted`)
-- No lead story: every Forming story uses the standard card in two columns.
+- No lead story: every Forming story uses the standard card in two columns, with an unpaired final story spanning both. When empty, Forming shows its title and subtitle in a compact row.
 - Same background, fonts and spacing as every other section.
 
 ### 7.10 Footer
@@ -481,7 +482,7 @@ Slim masthead; one reading column; plain prose with `section-title` sub-heads:
 
 ### 10.4 Storage consent
 - Shown once, **not as a banner over the content**: a single line under the masthead.
-  *Remember your sections, read stories and theme on this device?  Yes · No*
+  *Remember your sections and theme on this device?  Yes · No*
 - Until the reader answers, nothing is stored. *No* is remembered only for the current visit (storing a refusal would itself need storage).
 
 ---

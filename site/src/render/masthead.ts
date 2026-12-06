@@ -4,6 +4,11 @@ import { formatIstDate, formatIstTime12, formatIstWeekday, nextScheduledRelease 
 import type { Edition, EditionStats } from "../types";
 import { element, fragmentLink } from "./dom";
 
+interface MastheadActions {
+  settings: () => void;
+  toggleTheme: () => void;
+}
+
 export function renderSlimMasthead(isPageHeading = false): HTMLElement {
   const header = element("header", "page");
   header.append(
@@ -18,17 +23,21 @@ export function renderMasthead(
   now: number | null,
   past = false,
   dark = false,
+  actions?: MastheadActions,
 ): HTMLElement {
   const header = element("header", "page");
   const masthead = element("div", "masthead");
   const controls = element("div", "masthead-controls");
-  // T-M3-07 enables the Settings sheet and theme switch.
-  for (const text of [copy.settings, dark ? copy.light : copy.dark]) {
-    const button = element("button", "t-ui", text);
-    button.type = "button";
-    button.disabled = true;
-    controls.append(button);
+  const settings = element("button", "t-ui settings-toggle", copy.settings);
+  settings.type = "button";
+  settings.setAttribute("aria-haspopup", "dialog");
+  const theme = element("button", "t-ui theme-toggle", themeSwitchLabel(dark));
+  theme.type = "button";
+  if (actions !== undefined) {
+    settings.addEventListener("click", actions.settings);
+    theme.addEventListener("click", actions.toggleTheme);
   }
+  controls.append(settings, theme);
   masthead.append(controls, element("h1", "t-nameplate", copy.name));
 
   if (edition !== null) {
@@ -55,6 +64,10 @@ export function renderMasthead(
 
   header.append(masthead, element("hr", "rule-ink"));
   return header;
+}
+
+export function themeSwitchLabel(dark: boolean): string {
+  return dark ? copy.light : copy.dark;
 }
 
 export function updateNextRelease(line: HTMLElement, now: number): void {

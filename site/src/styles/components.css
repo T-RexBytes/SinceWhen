@@ -24,10 +24,6 @@
   padding-inline: var(--s-1);
 }
 
-.masthead-controls button:disabled {
-  color: var(--ink-2);
-}
-
 .edition-line {
   text-transform: uppercase;
   text-wrap: balance;
@@ -93,7 +89,22 @@ main section > .t-meta {
   color: var(--muted);
 }
 
-#forming .t-section-title {
+.empty-section + .empty-section {
+  margin-block-start: var(--s-3);
+}
+
+.empty-section-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1) var(--s-3);
+  padding-block-start: var(--s-2);
+}
+
+.empty-section-row p {
+  color: var(--muted);
+}
+
+#forming > .t-section-title {
   margin-block-end: var(--s-2);
 }
 
@@ -238,6 +249,11 @@ main section > .t-meta {
 }
 
 @media (width >= 720px) {
+  .empty-section-row {
+    flex-flow: row wrap;
+    align-items: baseline;
+  }
+
   .masthead {
     position: relative;
     padding-block-start: var(--s-5);
@@ -256,10 +272,23 @@ main section > .t-meta {
 
 @media (width >= 1080px) {
   #trending .columns {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--trending-columns, 4), minmax(0, 1fr));
+  }
+
+  #trending .columns:has(> :only-child) {
+    --trending-columns: 1;
+  }
+
+  #trending .columns:has(> :last-child:nth-child(2)) {
+    --trending-columns: 2;
+  }
+
+  #trending .columns:has(> :last-child:nth-child(3)) {
+    --trending-columns: 3;
   }
 
   #trending .columns > .story-card {
+    grid-column: auto;
     padding-inline: calc(var(--gutter) / 2);
     border-inline-end: var(--rule-w) solid var(--rule);
   }

@@ -1,10 +1,16 @@
 import { copy, sectionLinks } from "../content";
+import type { ReaderSection } from "../prefs";
 import { element, fragmentLink } from "./dom";
 
-export function renderNav(hash = "", onJump?: (hash: string) => void): HTMLElement {
+export function renderNav(
+  hash = "",
+  onJump?: (hash: string) => void,
+  hidden: readonly ReaderSection[] = [],
+): HTMLElement {
   const nav = element("nav", "section-nav page t-ui");
   nav.setAttribute("aria-label", copy.navLabel);
   for (const section of sectionLinks) {
+    if (hidden.includes(section.id)) continue;
     const link = fragmentLink(`#${section.id}`, "", section.nav);
     if (onJump !== undefined) {
       link.addEventListener("click", (event) => {
