@@ -65,8 +65,8 @@ def test_named_literals_are_all_rendered() -> None:
         assert f"export type {name} =" in text
 
 
-def test_bullets_are_a_three_tuple() -> None:
-    assert "  bullets: [string, string, string];" in render()
+def test_bullets_are_a_variable_length_array() -> None:
+    assert "  bullets: string[];" in render()
 
 
 def test_check_mode_reports_stale_and_current(

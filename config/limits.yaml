@@ -5,7 +5,7 @@ headline:
   max_chars: 90
 
 bullets:
-  count: 3          # exactly 3 (FR-CNT-01)
+  count: 3          # exact for AI, maximum for plain (FR-CNT-01)
   max_sentences: 1
   max_chars: 140
   eligible_sentences: 12   # plain fallback: only the first 12 sentences of an article

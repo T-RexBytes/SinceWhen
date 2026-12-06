@@ -79,6 +79,18 @@ def test_fixture_edition_assembles(
     }
 
 
+@pytest.mark.parametrize("count", range(4))
+def test_assembly_preserves_plain_cards(ctx: RunContext, inp: AssemblyInput, count: int) -> None:
+    trending, tech, forming = inp.stories
+    assert tech.written_by == "plain"
+    bullets = tech.bullets[:count]
+    card = tech.model_copy(update={"bullets": bullets, "brief": None})
+    edition = run(ctx, replace(inp, stories=[trending, card, forming]))
+    assert len(bullets) == count
+    assert edition.sections.tech == [card]
+    assert edition.stats.printed == 2
+
+
 def test_assembly_is_byte_deterministic(ctx: RunContext, inp: AssemblyInput) -> None:
     trending = inp.stories[0]
     extra = trending.model_copy(update={"id": "fffffffffe"})

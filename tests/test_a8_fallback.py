@@ -599,10 +599,8 @@ def test_a_source_sentence_that_states_a_confirmed_fact_is_used_verbatim() -> No
         ids=[thin.id, thin2.id],
     )
     items = (thin, thin2)
-    result = run(items, (roads,))
-    # The fact is not in the evidence text, so it cannot be used: only two sentences exist.
-    assert result.dropped
-    assert any("bullets" in reason for reason in result.reasons)
+    text = written(run(items, (roads,)))
+    assert set(text.bullets) == {thin.excerpt, thin2.excerpt}
     backed = item(
         "t3",
         "bbc",
@@ -612,25 +610,6 @@ def test_a_source_sentence_that_states_a_confirmed_fact_is_used_verbatim() -> No
     more = (thin, thin2, backed)
     text = written(run(more, (roads,)))
     assert "Many Nepal flood homes were swept away in Nepal." in text.bullets
-
-
-def test_fewer_than_three_usable_sentences_drops_the_story() -> None:
-    sparse = item(
-        "s1",
-        "reuters",
-        "Nepal rescuers search villages cut off by floods",
-        "Nepal flood roads are closed.",
-    )
-    other = item(
-        "s2",
-        "aljazeera",
-        "Nepal rescue update from the western region today",
-        "Many Nepal flood homes were swept away.",
-    )
-    result = run((sparse, other), ())
-    assert result.dropped
-    assert result.text is None
-    assert result.reasons == ("bullets: 2 of 3 sentences pass",)
 
 
 def test_bullet_count_and_length_come_from_the_config() -> None:
@@ -766,6 +745,28 @@ def story(body: str, other: str = GOOD_SENTENCES) -> tuple[Item, Item]:
     return first, second
 
 
+@pytest.mark.parametrize("count", range(4))
+def test_plain_story_keeps_only_passing_bullets(count: int) -> None:
+    passing = split_sentences(GOOD_SENTENCES)[:count]
+    rejected = "Nepal flood rescue workers reached 300 villages."
+    items = story(" ".join([rejected, *passing[:2]]), " ".join([rejected, *passing[2:]]))
+    text = written(run(items, hint=TOPIC))
+    assert text.headline == items[0].headline
+    assert sorted(text.bullets) == sorted(passing)
+    assert [source.url for source in text.sources] == [entry.url for entry in items]
+
+
+def test_plain_story_drops_when_all_headlines_fail() -> None:
+    first, second = story(GOOD_SENTENCES)
+    items = (
+        first.model_copy(update={"headline": f"{first.headline}?"}),
+        second.model_copy(update={"headline": f"{second.headline}!"}),
+    )
+    result = run(items, hint=TOPIC)
+    assert result.dropped
+    assert result.reasons == ("headline: every candidate failed checks [2]",)
+
+
 BOILERPLATE = [
     ("site_notice", "To watch this Nepal flood content, you may need to disable it on this site."),
     ("tracking", "To display this Nepal flood video, you must enable advertisement tracking."),
@@ -858,14 +859,12 @@ def test_only_the_first_sentences_of_an_article_are_eligible() -> None:
     body = f"{filler} {late} {late_more} {GOOD_SENTENCES}"
     first = item("q1", "reuters", "Nepal flood rescue teams search villages", body, 5)
     second = item("q2", "aljazeera", "Nepal flood rescue workers reach villages", "Roads.", 0)
-    result = run((first, second), (), hint=TOPIC)
-    assert result.dropped
-    assert result.reasons == ("bullets: 0 of 3 sentences pass",)
+    text = written(run((first, second), (), hint=TOPIC))
+    assert text.bullets == ()
     early = " ".join(["Nothing happened today."] * (limit - 1))
     kept = item("q1", "reuters", "Nepal flood rescue teams search villages", f"{early} {late}", 5)
-    again = run((kept, second), (), hint=TOPIC)
-    assert again.dropped  # one sentence in the window is not three
-    assert again.reasons == ("bullets: 1 of 3 sentences pass",)
+    again = written(run((kept, second), (), hint=TOPIC))
+    assert again.bullets == (late,)
 
 
 def test_the_brief_follows_the_same_sentence_rules() -> None:
@@ -1234,8 +1233,9 @@ def test_article_text_gives_more_to_choose_from() -> None:
         ("Nepal flood rescue teams", "Nepal officials", "Nepal flood roads")
     )
     assert text.brief is not None
-    excerpt_only = run((thin, other), ())
-    assert excerpt_only.dropped
+    excerpt_only = written(run((thin, other), ()))
+    assert excerpt_only.bullets == (thin.excerpt,)
+    assert excerpt_only.brief is None
 
 
 def test_an_excerpt_text_is_not_mistaken_for_an_article() -> None:
@@ -1252,7 +1252,9 @@ def test_an_excerpt_text_is_not_mistaken_for_an_article() -> None:
         "Rain is forecast.",
     )
     texts = {thin.id: SourceText(thin.id, "excerpt", "0" * 64, f"{thin.headline}\n{thin.excerpt}")}
-    assert run((thin, other), (), texts=texts).dropped
+    text = written(run((thin, other), (), texts=texts))
+    assert text.bullets == (thin.excerpt,)
+    assert text.brief is None
 
 
 # ---- Determinism ------------------------------------------------------------------------------

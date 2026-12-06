@@ -51,10 +51,13 @@ export function renderCard(
   meta.append(copy.sources(story.independent_count), copy.separator, disclosure);
   row.append(labels, meta);
 
-  const lead = variant === "trending-lead" || variant === "section-lead";
-  const bullets = element("ul", lead ? "t-bullet measure" : "t-bullet");
-  for (const bullet of story.bullets) bullets.append(element("li", "", bullet));
-  link.append(headline, bullets);
+  link.append(headline);
+  if (story.bullets.length > 0) {
+    const lead = variant === "trending-lead" || variant === "section-lead";
+    const bullets = element("ul", lead ? "t-bullet measure" : "t-bullet");
+    for (const bullet of story.bullets) bullets.append(element("li", "", bullet));
+    link.append(bullets);
+  }
   card.append(row, link);
   return card;
 }

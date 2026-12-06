@@ -21,7 +21,7 @@
 
 ## 2. Goal
 
-A free, fully automated website that publishes a **checked newspaper once a day** (a weekly paper on Sundays): only stories found in several independent places and verified by established outlets, each with a sharp headline, three bullets, a full brief and its sources.
+A free, fully automated website that publishes a **checked newspaper once a day** (a weekly paper on Sundays): only stories found in several independent places and verified by established outlets. Stories have a sharp headline, bullets, a brief when available and links to their sources (FR-CNT-01).
 
 ### 2.1 Goals
 | ID | Goal |
@@ -112,7 +112,7 @@ Cadence approved by the owner on 2026-12-06.
 ### 5.5 Story content (CNT)
 | ID | Requirement | Acceptance check | Trace |
 |---|---|---|---|
-| FR-CNT-01 | Each story has a headline, exactly 3 bullets, a full brief, and its evidence sources. | Schema validation. | IDEA §8 |
+| FR-CNT-01 | Each story has a headline and lists its evidence sources. AI-written stories have exactly 3 bullets and a full brief subject to the quality ladder. For plain-written stories (**owner decision 2026-12-06**), a passing headline and at least one evidence source suffice. Include 0 to 3 bullets using only sentences that pass the checks. Add a short brief when it passes and the story is eligible. | Schema and plain writer tests. | IDEA §8 |
 | FR-CNT-02 | **Headline rule: sharp, and never false.** Lead with the most newsworthy concrete fact, active verb, specific names; a number only if Confirmed. Never: questions, exclamation marks, loaded or hype words, a claim written as fact (claims attributed: "…, X says"), or unsupported words. | Auditor rule tests for each banned case; every published headline passes. | IDEA §6.5 |
 | FR-CNT-03 | Headline: 6–14 words and ≤ 90 characters. | Auditor check. | §7 |
 | FR-CNT-04 | Each bullet: one sentence, ≤ 140 characters. | Auditor check. | §7 |
@@ -229,7 +229,7 @@ Cadence approved by the owner on 2026-12-06.
 | Item | Limit |
 |---|---|
 | Headline | 6–14 words, ≤ 90 characters, sharp and never false (FR-CNT-02) |
-| Bullets | Exactly 3; each one sentence, ≤ 140 characters |
+| Bullets | Exactly 3 for AI-written stories, 0 to 3 for plain-written stories. Each is one sentence of ≤ 140 characters. |
 | What it is | 60–120 words |
 | Why it matters | 40–90 words |
 | Source reason | ≤ 100 characters |

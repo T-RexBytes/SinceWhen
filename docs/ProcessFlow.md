@@ -418,7 +418,7 @@ flowchart TD
 ```
 
 - **Rules do the main checks** (text and number matching). AI acts as a second reviewer for tone and claim wording.
-- **Plain fallback:** headline and bullets built directly from evidence sentences, with no AI wording.
+- **Plain fallback:** use a passing evidence headline, its evidence links and up to 3 passing evidence sentences as bullets. A headline may appear with zero bullets.
 - Approved stories are written to **Story Memory**.
 
 ### 6.9 A9 Assembler
@@ -431,7 +431,7 @@ flowchart TD
 | **Trending** | Top 5 cards |
 | **Sections** | World News, Tools & Agents, Research, Tech News, Industry & Policy, in that order |
 | **Forming** | Up to 5 cards, labelled unconfirmed |
-| **Every story** | ID, card (headline, 3 bullets, source count, new/update), full brief, evidence sources with reasons and links, first-seen and updated times |
+| **Every story** | ID, card (headline, bullets as specified in FR-CNT-01, source count, new/update), brief if available, evidence sources with reasons and links, first-seen and updated times |
 | **Run numbers** | Items collected → stories found → printed → forming, sources unreachable |
 
 On Sunday the same build produces one `weekly` edition, with these parts in order:
