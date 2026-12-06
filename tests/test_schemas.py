@@ -32,7 +32,10 @@ from pipeline.schemas import (
     Fact,
     FactValue,
     Item,
+    LedgerCall,
+    LedgerHeadroom,
     LedgerModel,
+    LedgerUsage,
     MemoryStory,
     QuotaLedger,
     Registry,
@@ -87,6 +90,9 @@ CASES: list[tuple[type[Contract], str, Path_]] = [
     (QuotaLedger, "ledger.json", ()),
     (LedgerModel, "ledger.json", ("models", "gemini/model-a")),
     (LedgerModel, "ledger.json", ("models", "groq/model-c")),
+    (LedgerUsage, "ledger.json", ("models", "gemini/model-a", "editions", "2026-12-04-daily")),
+    (LedgerCall, "ledger.json", ("models", "gemini/model-a", "recent", 0)),
+    (LedgerHeadroom, "ledger.json", ("models", "groq/model-c", "headroom")),
     (RunLog, "run-log.json", ()),
     (RunStep, "run-log.json", ("steps", 1)),
     (StepAi, "run-log.json", ("steps", 1, "ai")),
@@ -381,7 +387,8 @@ def test_time_in_the_wrong_zone_or_form_is_rejected(
 def test_wrong_schema_version_is_rejected(
     model: type[Contract], fixture: str, version: Any
 ) -> None:
-    rejects(model, put(load(fixture), ("schema_version",), version))
+    wrong = 1 if model is QuotaLedger and type(version) is int and version == 2 else version
+    rejects(model, put(load(fixture), ("schema_version",), wrong))
 
 
 def test_schema_version_message_names_both_versions() -> None:
@@ -867,9 +874,25 @@ RULE_CASES: list[tuple[str, type[Contract], str, Path_, Any, str]] = [
         "unknown zone",
         QuotaLedger,
         "ledger.json",
-        ("models", "groq/model-c", "reset_tz"),
+        ("models", "groq/model-c", "resets_at", "tz"),
         "Mars/Base",
         "time zone",
+    ),
+    (
+        "bad reset time",
+        QuotaLedger,
+        "ledger.json",
+        ("models", "groq/model-c", "resets_at", "time"),
+        "24:00",
+        "HH:MM",
+    ),
+    (
+        "negative edition neurons",
+        QuotaLedger,
+        "ledger.json",
+        ("models", "gemini/model-a", "editions", "2026-12-04-daily", "neurons"),
+        -1,
+        "neurons",
     ),
     (
         "negative requests",

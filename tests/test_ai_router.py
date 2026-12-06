@@ -7,6 +7,7 @@ import io
 import json
 from collections.abc import Callable, Collection, Mapping
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -22,7 +23,8 @@ from pipeline.ai.base import (
     Usage,
 )
 from pipeline.ai.base import RateLimited as RateLimitedError
-from pipeline.ai.gate import InMemoryGate, UnlimitedGate
+from pipeline.ai.gate import InMemoryGate, QuotaGate, UnlimitedGate
+from pipeline.ai.ledger import QuotaLedgerGate
 from pipeline.ai.output import K, make_decoder
 from pipeline.ai.pacing import Pacer
 from pipeline.ai.prompt_loader import Prompt
@@ -40,6 +42,8 @@ from pipeline.ai.router import JobSpec, Router, RunOutcome
 from pipeline.config import ProvidersConfig, load_config
 from pipeline.errors import DeadlineReached, NoIndependentReviewer, ProviderError, QuotaExhausted
 from pipeline.log import Logger
+from pipeline.schemas import QuotaLedger
+from pipeline.stores import LedgerStore
 
 CONFIG = load_config().providers
 JOBS = sorted(type(CONFIG.chains).model_fields)
@@ -158,7 +162,7 @@ def build(
     *,
     config: ProvidersConfig = CONFIG,
     providers: dict[str, ModelFake] | None = None,
-    gate: InMemoryGate | UnlimitedGate | None = None,
+    gate: QuotaGate | None = None,
     time: Time | None = None,
     deadline_s: float | None = None,
     log: Logger | None = None,
@@ -510,6 +514,48 @@ def test_gate_request_cap_moves_work_to_the_next_slot() -> None:
     router, _, _ = build(gate=gate)
     slots = [router.run("write_story", VARS).slot for _ in range(3)]
     assert slots == ["gemini/flash", "gemini/flash", "gemini/flash-lite"]
+
+
+@pytest.mark.parametrize("first_call", [unavailable(), invalid_json()])
+def test_live_ledger_blocks_retries_and_repairs_at_the_edition_cap(
+    tmp_path: Path, first_call: Outcome
+) -> None:
+    config = with_models(CONFIG, gemini__flash={"limits": {"rpd": 2}})
+    store = LedgerStore(tmp_path)
+    store.write(QuotaLedger(schema_version=2, models={}))
+    time = Time()
+    gate = QuotaLedgerGate(config, store, "2026-12-04-daily", clock=_WallClock(time))
+    router, fake, _ = build(config=config, gate=gate, time=time)
+    fake["gemini"].script(first_call)
+
+    assert router.run("write_story", VARS).slot == "gemini/flash-lite"
+    assert fake["gemini"].models == [
+        config.models[slot].name for slot in ("gemini/flash", "gemini/flash-lite")
+    ]
+
+
+def test_ledger_fallback_preserves_provider_and_maker_exclusions(tmp_path: Path) -> None:
+    config = with_models(
+        CONFIG,
+        openrouter__main={"maker": "openai"},
+        **{"gemini__flash-lite-2": {"limits": {"rpd": 0}}},
+    )
+    config.chains.review_story[:] = [
+        "openrouter/main",
+        "groq/qwen",
+        "gemini/flash-lite-2",
+        "gemini/flash-lite",
+    ]
+    time = Time()
+    gate = QuotaLedgerGate(
+        config, LedgerStore(tmp_path), "2026-12-04-daily", clock=_WallClock(time)
+    )
+    router, fake, _ = build(config=config, gate=gate, time=time)
+
+    result = router.run("review_story", VARS, exclude_providers={"groq"}, exclude_makers={"openai"})
+    assert result.slot == "gemini/flash-lite"
+    assert not fake["openrouter"].models
+    assert not fake["groq"].models
 
 
 def test_all_denied_is_quota_exhausted_with_a_summary() -> None:

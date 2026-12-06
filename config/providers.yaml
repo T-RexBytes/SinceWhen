@@ -20,28 +20,28 @@
 #   00:00 UTC (05:30 IST), before the daily build.
 # `timeout_s`: per-call timeout (TRD §6.4). `max_response_bytes`: a client refuses a longer reply.
 # `edition_share`: the fraction of each model's daily pool one edition may use (TRD §6.5).
-#   The share is capped at 0.5 until T-M2-21 updates the two-allocation capacity model.
+#   The cap is 0.9 for one scheduled build and 0.5 for two.
 
 providers:
   gemini:
     base_url: https://generativelanguage.googleapis.com/v1beta
     secrets: [GEMINI_API_KEY]
     resets_at: {time: "00:00", tz: America/Los_Angeles}
-    edition_share: 0.5
+    edition_share: 0.9
     timeout_s: 60
     max_response_bytes: 1000000
   groq:
     base_url: https://api.groq.com/openai/v1
     secrets: [GROQ_API_KEY]
     resets_at: {time: "00:00", tz: UTC}   # assumed; not shown in the console
-    edition_share: 0.5
+    edition_share: 0.9
     timeout_s: 60
     max_response_bytes: 1000000
   workers_ai:
     base_url: https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai
     secrets: [CF_AI_TOKEN, CF_ACCOUNT_ID]
     resets_at: {time: "00:00", tz: UTC}
-    edition_share: 0.5
+    edition_share: 0.9
     timeout_s: 60
     max_response_bytes: 1000000
   # Backup writer or reviewer from a different company. Free models only. Free limits: about
@@ -51,7 +51,7 @@ providers:
     base_url: https://openrouter.ai/api/v1
     secrets: [OPENROUTER_API_KEY]
     resets_at: {time: "00:00", tz: UTC}
-    edition_share: 0.5
+    edition_share: 0.9
     timeout_s: 60
     max_response_bytes: 1000000
 
@@ -148,7 +148,7 @@ chains:
   # Starts on the Gemini pool that writing does not use first; never spends 3.8 Flash.
   extract_facts: [gemini/flash-lite-2, gemini/flash-lite, groq/gpt-oss-120b, openrouter/main]
   new_facts: [groq/gpt-oss-120b, groq/qwen, gemini/gemma, workers_ai/main]
-  # 3.8 Flash has about 8 calls per edition, so A7 writes the most important stories first.
+  # 3.8 Flash has 18 calls per edition, so A7 writes the most important stories first.
   write_story: [gemini/flash, gemini/flash-lite, gemini/flash-lite-2, groq/gpt-oss-120b, openrouter/main]
   # Never the writer's provider or maker (FR-AI-02): the router skips those models. When
   # 120b's per-minute tokens run out the next pool (qwen) takes over. Workers AI is not a

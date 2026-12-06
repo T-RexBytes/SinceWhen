@@ -8,11 +8,11 @@ tests and dry runs). Neither knows about resets, shares or stores.
 from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from typing import Literal, Protocol
+from typing import Literal, Protocol, runtime_checkable
 
 from pipeline.ai.base import Usage
 
-__all__ = ["CallKind", "InMemoryGate", "QuotaGate", "Recorded", "UnlimitedGate"]
+__all__ = ["CallKind", "InMemoryGate", "PacingGate", "QuotaGate", "Recorded", "UnlimitedGate"]
 
 # "call": the first call of a job; "retry": a call repeated after a 429, 5xx or timeout;
 # "repair": the one repair call after invalid output (TRD §6.3). All count against quota.
@@ -32,6 +32,13 @@ class QuotaGate(Protocol):
         """One provider call was made (also a failed one: then `usage` has zero tokens and,
         for a 429, the rate-limit headers). Count one request plus the tokens."""
         ...
+
+
+@runtime_checkable
+class PacingGate(Protocol):
+    """A quota gate that also knows about minute usage from prior runs."""
+
+    def wait_for(self, slot: str, tokens: int) -> float: ...
 
 
 class UnlimitedGate:

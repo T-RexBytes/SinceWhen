@@ -1,7 +1,7 @@
 """The empty stores a fresh `data` branch starts with are valid (T-M0-06, T-M1-01, TRD §4.7).
 
-`fixtures/stores/empty/` holds the exact files committed to the `data` branch when it was
-created. Each is validated against its `pipeline/schemas/` model, the way the stores read it.
+`fixtures/stores/empty/` holds the current empty store shapes. Each is validated against
+its `pipeline/schemas/` model, the way the stores read it.
 """
 
 import json
@@ -122,11 +122,16 @@ def test_models_accept_well_formed_entries() -> None:
         "window_start": "2026-12-04T00:00:00+00:00",
         "requests": 3,
         "tokens": 4200,
+        "neurons": 0,
         "rpd": 1000,
         "tpd": 500000,
         "rpm": 30,
         "tpm": 6000,
-        "reset_tz": "UTC",
+        "npd": None,
+        "resets_at": {"time": "00:00", "tz": "UTC"},
+        "editions": {},
+        "recent": [],
+        "headroom": None,
         "last_429": None,
     }
     _validate("quota/ledger.json", _load("quota/ledger.json") | {"models": {"groq/llama": usage}})

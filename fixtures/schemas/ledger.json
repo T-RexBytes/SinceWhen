@@ -1,27 +1,42 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "models": {
     "gemini/model-a": {
-      "window_start": "2026-12-03T08:00:00+00:00",
       "requests": 112,
       "tokens": 390411,
+      "neurons": 0,
+      "window_start": "2026-12-03T08:00:00+00:00",
       "rpd": 250,
       "tpd": 1000000,
+      "npd": null,
       "rpm": 10,
       "tpm": 250000,
-      "reset_tz": "America/Los_Angeles",
-      "last_429": "2026-12-04T01:55:42+00:00"
+      "resets_at": {"time": "00:00", "tz": "America/Los_Angeles"},
+      "last_429": "2026-12-04T01:55:42+00:00",
+      "editions": {"2026-12-04-daily": {"requests": 112, "tokens": 390411, "neurons": 0}},
+      "recent": [{"at": "2026-12-04T01:55:42+00:00", "tokens": 0}],
+      "headroom": null
     },
     "groq/model-c": {
-      "window_start": "2026-12-04T00:00:00+00:00",
       "requests": 0,
       "tokens": 0,
+      "neurons": 0,
+      "window_start": "2026-12-04T00:00:00+00:00",
       "rpd": 1000,
       "tpd": 500000,
+      "npd": null,
       "rpm": 30,
       "tpm": 6000,
-      "reset_tz": "UTC",
-      "last_429": null
+      "resets_at": {"time": "00:00", "tz": "UTC"},
+      "last_429": null,
+      "editions": {},
+      "recent": [],
+      "headroom": {
+        "window_start": "2026-12-04T00:00:00+00:00",
+        "requests_left": 1000,
+        "tokens_left": 6000,
+        "observed_at": "2026-12-04T01:55:42+00:00"
+      }
     }
   }
 }

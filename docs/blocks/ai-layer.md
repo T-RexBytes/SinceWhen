@@ -6,7 +6,7 @@
 | **Implements** | FR-AI-01, FR-AI-02, FR-AI-05, FR-AI-06, SEC-09 |
 | **Refs** | PF §11 · AR §6, §7 · TRD §6 (§6.7 savings, §6.8 switches) · `PROMPTS.md` |
 | **Code** | `pipeline/ai/` |
-| **Tasks** | T-M0-08, T-M2-01 … T-M2-05, T-M2-13, T-M2-14, T-M2-18, T-M2-19 |
+| **Tasks** | T-M0-08, T-M2-01 … T-M2-05, T-M2-13, T-M2-14, T-M2-18, T-M2-19, T-M2-21 |
 
 ## Purpose
 One way for every block to call AI: a job name, a prompt, a schema → validated output, with provider chains, rate pacing, quota tracking and fallbacks. It routes each job to the right free pool and keeps the edition inside its share of every pool.
@@ -110,7 +110,7 @@ Limits measured by the owner on 2026-12-05 (RUNBOOK §3). Request-limited pools 
 | workers_ai (llama 3.3 70B) | 300 / none / none / 10,000 neurons | not counted (neurons cannot be turned into calls) |
 | openrouter (nemotron, `:free`) | 20 / 50 / none / none | 21 calls |
 
-These tables record the previous 0.5-share capacity baseline. T-M2-21 reruns the capacity check for the launch job mix at 0.9. The `gate_unsure` and `group_confirm` jobs are deferred after launch. Rewrites count with `write_story`.
+These tables record the previous 0.5-share capacity baseline. The capacity test checks the full job mix at the configured 0.9 share and the Steward against what Sunday's build leaves. The `gate_unsure` and `group_confirm` jobs are deferred after launch. Rewrites count with `write_story`.
 
 | Job | Needs (calls / tokens) | Placed on | Minutes at chain rpm / tpm vs step budget |
 |---|---|---|---|
@@ -141,7 +141,7 @@ Principles:
 7. Decode compact response keys to the full fields (`PROMPTS.md` §0.4), then return the output plus `provider` and model slot (recorded by A7, used by A8 to exclude the writer's provider and maker).
 
 ## Ledger
-`quota/ledger.json` (TRD §4.7; T-M2-13 is the one task that changes its schema, and until then the schema, `pipeline/schemas/stores.py` and `tests/test_schemas.py` keep `reset_tz`). One pool per model. Each model has limits `rpm`, `rpd`, `tpm`, `tpd` and (Workers AI) `npd` neurons/day, any of which may be null (no limit), and a `limit_kind` (`requests` or `tokens`). Day windows follow the provider's `resets_at` (a time and an IANA zone). Gemini resets after the daily build. Groq and Workers AI reset at 00:00 UTC, as OpenRouter is provisionally configured to do. Each daily pool serves one build. Each build may use up to `edition_share` of that pool (0.9 maximum, or 0.5 in a future twice-a-day mode). Written at step end and on exit. If the ledger is missing or corrupt → rebuild with zero usage and conservative limits (half of configured) for the run.
+`QuotaLedgerGate` opens `quota/ledger.json` through `LedgerStore` and exposes `save()` for step boundaries and run exit. Version 2 stores a pool per model slot, including the provider's local `resets_at`, day usage, minute history, edition usage and last 429 (TRD §4.7). Daily usage resets at the provider boundary. The same edition keeps its allowance across a reset or resume. Calls, retries and repairs all pass through the gate. Groq's reported headroom can further restrict requests and tokens for a slot. Workers AI's neuron cap applies across its account. A missing, version-1 or corrupt ledger with no valid recovery copy starts empty and uses half the configured limits for the run. The configured edition share is 0.9 with one scheduled build and validation sets a ceiling of 0.5 with two.
 
 ## Rules
 - Never send reader data; only source text and story data (FR-AI-05).

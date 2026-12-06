@@ -8,7 +8,7 @@ an injected monotonic clock: the router does the sleeping, so tests never wait.
 """
 
 from collections import deque
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from typing import Final
 
@@ -28,11 +28,18 @@ class Entry:
 
 
 class Pacer:
-    def __init__(self, rpm: int | None, tpm: int | None, monotonic: Callable[[], float]) -> None:
+    def __init__(
+        self,
+        rpm: int | None,
+        tpm: int | None,
+        monotonic: Callable[[], float],
+        *,
+        entries: Iterable[Entry] = (),
+    ) -> None:
         self._rpm = rpm or None
         self._tpm = tpm or None
         self._mono = monotonic
-        self._entries: deque[Entry] = deque()
+        self._entries = deque(entries)
 
     def _prune(self, now: float) -> None:
         while self._entries and now - self._entries[0].at >= WINDOW_S - _EPS:
