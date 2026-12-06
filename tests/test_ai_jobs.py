@@ -599,7 +599,7 @@ def test_extract_facts_good_merged_figures_label_figures_differ() -> None:
                 "source_id": src,
                 "role": "evidence",
                 "url": f"https://{src}.example/{i}",
-                "headline": "Lantern",
+                "headline": f"Lantern {i}",
                 "excerpt": "",
                 "published_at": "2026-12-04T03:00:00+00:00",
                 "owner_group": owner,

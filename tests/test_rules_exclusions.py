@@ -137,6 +137,13 @@ def test_url_signals_list_every_match_in_config_order() -> None:
     )
 
 
+def test_videos_path_is_a_signal_like_video() -> None:
+    assert url_signals("https://www.example-news.com/news/videos/atlas-clip", RULES) == (
+        "url_pattern:/videos/",
+    )
+    assert "/videos/" in CONFIG.url_path_patterns
+
+
 def test_url_without_path_has_no_signal() -> None:
     assert url_signals("https://opinion.example", RULES) == ()
 

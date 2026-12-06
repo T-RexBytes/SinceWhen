@@ -27,10 +27,26 @@ for its own owner group. Each owner group counts at most once:
   for the discovery owner group as a place only: it adds nothing to `independent_count`, and
   does not count for its publisher either.
 
+**Merging** (a second, merge-only step; it can only lower a count, never below 1 when the plain
+count is at least 1; `places_found` and `independent_count` only, `place_groups` and
+`evidence_groups` stay the plain counted groups). Within one story's items, a union-find over
+the counted owner groups joins:
+
+- the counted groups of any two kept items whose normalised headlines are identical (case,
+  whitespace, quote style and punctuation ignored; whatever the excerpts say), because two
+  outlets that each wrote their own excerpt under one headline are copies, not two places;
+- an item's counted group with the wire it explicitly credits (`(Reuters)`, `— AP`, `AFP`), so a
+  credited copy linked through an unrelated wire item to another agency is still one place with
+  its wire.
+
+The unions are built from all kept items (discovery and evidence) and the same components serve
+both counts: the count is the number of distinct components among the counted groups.
+
 Dropped items (`kept = False`) never count and are never originals.
 """
 
 import re
+import unicodedata
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from collections.abc import Set as AbstractSet
 from dataclasses import dataclass
@@ -190,20 +206,81 @@ def counted_group(
     return node.owner_group, evidence, False
 
 
+_QUOTES = re.compile(
+    "[\"'`\u2018\u2019\u201a\u201b\u201c\u201d\u201e\u201f\u00ab\u00bb\u2039\u203a]"
+)
+_NOT_WORD = re.compile(r"[\W_]+")
+
+
+def normalised_headline(headline: str) -> str:
+    """The headline with case, whitespace, quote style and punctuation ignored (TRD §7.2).
+
+    Quote marks and apostrophes are removed (`don't` -> `dont`); any other run of punctuation or
+    whitespace becomes one space.
+    """
+    text = unicodedata.normalize("NFKC", headline).casefold()
+    return _NOT_WORD.sub(" ", _QUOTES.sub("", text)).strip()
+
+
+def _merged_components(
+    counted: Mapping[str, str],
+    items: Sequence[Item],
+    wire_credits: Sequence[WireCredit],
+) -> dict[str, str]:
+    """Union-find over owner groups within one story: group -> its component's representative.
+
+    Only merges (TRD §7.2): starting from each kept item's counted group, join the counted groups
+    of any two kept items whose normalised headlines are identical, and join an item's counted
+    group with the wire it explicitly credits. Built from every kept item, discovery and
+    evidence, so places and independent counts use the same components.
+    """
+    parent: dict[str, str] = {}
+
+    def find(group: str) -> str:
+        parent.setdefault(group, group)
+        while parent[group] != group:
+            parent[group] = parent[parent[group]]
+            group = parent[group]
+        return group
+
+    def union(a: str, b: str) -> None:
+        root_a, root_b = find(a), find(b)
+        if root_a != root_b:
+            # The smaller name is the representative, so the result never depends on item order.
+            parent[max(root_a, root_b)] = min(root_a, root_b)
+
+    first_by_headline: dict[str, str] = {}
+    for item in items:
+        if not item.kept:
+            continue
+        group = counted[item.id]
+        find(group)
+        union(group, first_by_headline.setdefault(normalised_headline(item.headline), group))
+        credited = wire_credit_group(item, wire_credits)
+        if credited is not None:
+            union(group, credited)
+    return {group: find(group) for group in list(parent)}
+
+
 def _counted(
     items: Sequence[Item],
     lookup: Mapping[str, Item] | None,
     wire_credits: Sequence[WireCredit],
     evidence_owners: AbstractSet[str] | None,
-) -> frozenset[str]:
-    """Counted groups; with `evidence_owners`, only those that count as evidence."""
+) -> tuple[frozenset[str], int]:
+    """The counted owner groups and the number of merged components they fall into.
+
+    With `evidence_owners`, only groups that count as evidence. The components are built from
+    all kept items (see `_merged_components`), so places and evidence counts agree on them."""
     _check_unique_ids(items)
     known: dict[str, Item] = dict(lookup or {})
     known.update((item.id, item) for item in items)
     groups: set[str] = set()
+    group_of: dict[str, str] = {}
     for item in items:
         if item.kept:
             group, evidence, credited = counted_group(item, known, wire_credits)
+            group_of[item.id] = group
             # For evidence, a wire credit counts only if the wire is an evidence owner group in
             # the registry in use now (config load checks only the seed list; a wire demoted
             # to discovery later must contribute nothing).
@@ -212,7 +289,8 @@ def _counted(
             )
             if evidence_owners is None or counts_as_evidence:
                 groups.add(group)
-    return frozenset(groups)
+    component = _merged_components(group_of, items, wire_credits)
+    return frozenset(groups), len({component[group] for group in groups})
 
 
 def place_groups(
@@ -221,8 +299,8 @@ def place_groups(
     wire_credits: Sequence[WireCredit],
     lookup: Mapping[str, Item] | None = None,
 ) -> frozenset[str]:
-    """The owner groups the kept items count for, discovery and evidence."""
-    return _counted(items, lookup, wire_credits, None)
+    """The owner groups the kept items count for, discovery and evidence, before merging."""
+    return _counted(items, lookup, wire_credits, None)[0]
 
 
 def evidence_groups(
@@ -232,11 +310,11 @@ def evidence_groups(
     evidence_owners: AbstractSet[str],
     lookup: Mapping[str, Item] | None = None,
 ) -> frozenset[str]:
-    """The owner groups the kept evidence items count for.
+    """The owner groups the kept evidence items count for, before merging.
 
     `evidence_owners` = owner groups of the evidence sources in the registry in use.
     """
-    return _counted(items, lookup, wire_credits, evidence_owners)
+    return _counted(items, lookup, wire_credits, evidence_owners)[0]
 
 
 def places_found(
@@ -245,13 +323,13 @@ def places_found(
     wire_credits: Sequence[WireCredit],
     lookup: Mapping[str, Item] | None = None,
 ) -> int:
-    """Distinct owner groups across discovery + evidence items, copies counted for their
-    originals (TRD §7.2).
+    """Distinct merged components of the owner groups across discovery + evidence items, copies
+    counted for their originals (TRD §7.2); never more than the distinct owner groups.
 
     `items` are one story's items; `lookup` holds any other items their `republished_of` links
     may point at (normally every item of the edition).
     """
-    return len(place_groups(items, wire_credits=wire_credits, lookup=lookup))
+    return _counted(items, lookup, wire_credits, None)[1]
 
 
 def independent_count(
@@ -261,16 +339,12 @@ def independent_count(
     evidence_owners: AbstractSet[str],
     lookup: Mapping[str, Item] | None = None,
 ) -> int:
-    """Distinct owner groups among evidence items, copies counted for their originals
-    (TRD §7.2).
+    """Distinct merged components of the owner groups among evidence items, copies counted for
+    their originals (TRD §7.2); never more than the distinct evidence owner groups.
 
     For a fact, pass the items stating it: the fact is backed by this many independent
     evidence sources (TRD §7.6). Discovery items never count. `evidence_owners` = owner
     groups of the evidence sources in the registry in use; a wire credit naming any other
     group adds nothing.
     """
-    return len(
-        evidence_groups(
-            items, wire_credits=wire_credits, evidence_owners=evidence_owners, lookup=lookup
-        )
-    )
+    return _counted(items, lookup, wire_credits, evidence_owners)[1]

@@ -39,6 +39,7 @@ For each candidate:
 1. Collapse items by `owner_group` from the current registry for every registered source. A republished copy counts for its original's owner group.
 2. `places_found` = distinct owner groups across discovery + evidence items.
 3. `independent_count` = distinct owner groups across **evidence** items.
+   Both counts are taken after a merge-only step (TRD §7.2): counted groups of two items with identical normalised headlines are joined, and an item's group is joined with the wire it explicitly credits. The unions are built from all the story's items (discovery and evidence) and serve both counts, so the counts can only be lower than the plain distinct-group counts, never below 1 when those are at least 1. The same counts decide fact labels.
 4. `verified` = `independent_count ≥ 1`.
 5. **Print** if `places_found ≥ 2` **and** `verified`; else **Forming**.
 
@@ -76,6 +77,8 @@ The bar (Part 1) is decided for every candidate. AI work is done only for storie
 | 2 discovery places, no evidence | Forming |
 | 2 outlets, same owner, no other place | Forming |
 | Wire story + 3 republished copies, nothing else | Counts as 1 place → Forming |
+| Two outlets, one headline, different excerpts | Counts as 1 place → Forming |
+| Wire original + its credited copy, with the wire's first item an unrelated reprint of another agency | Counts as 1 place → Forming |
 | 1 discovery + 1 evidence (different owners) | Print |
 | Day 1 Forming, day 3 independent corroboration | Passes the same bar on day 3; first print is New |
 | Carry-over copy, same current owner or missing source | No extra independent place |
