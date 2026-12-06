@@ -308,7 +308,7 @@ flowchart TD
 **Job:** one event = one story.
 
 - **Rules first:** items sharing key names, products, organisations and close publish times are grouped.
-- **Doubtful groups:** rules leave uncertain items separate at launch. AI help is deferred after launch.
+- **Doubtful groups:** strong headline overlap can corroborate a join when timing, entities and headline claims agree under TRD §7.3. Remaining uncertain items stay separate. AI help is deferred after launch.
 - **Output:** candidate stories, each with all its items attached.
 
 ### 6.4 A4 Verifier (the heart of the paper)
@@ -556,7 +556,7 @@ flowchart TD
 | Scheduler, Orchestrator, Publisher, Watchdog | Everything | Nothing |
 | A1 Collector | Everything | Nothing |
 | A2 Gatekeeper | Source and type filtering, including unsure items | Deferred after launch |
-| A3 Grouper | Grouping; uncertain items stay separate | Deferred after launch |
+| A3 Grouper | Grouping with headline corroboration; remaining uncertain items stay separate | Deferred after launch |
 | A4 Verifier | **The bar, counting, labels** | Extract facts (always matched back) |
 | A5 Historian | Matching, importance | Judge "real new facts" |
 | A6 Editor | Scoring, ranking, caps | Section tie-breaks |

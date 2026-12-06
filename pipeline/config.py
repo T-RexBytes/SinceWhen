@@ -730,6 +730,12 @@ class AgencyCopiesConfig(StrictModel):
         return self
 
 
+class DoubtfulMatch(StrictModel):
+    headline_min: Similarity
+    min_items: Annotated[int, Field(ge=2)]
+    window_hours: PositiveInt
+
+
 class GroupingConfig(StrictModel):
     same_story: Similarity
     uncertain_min: Similarity
@@ -740,6 +746,7 @@ class GroupingConfig(StrictModel):
     wire_credits: Annotated[list[WireCreditConfig], Field(min_length=1)]
     agency_copies: AgencyCopiesConfig
     memory_match: MemoryMatch
+    doubtful_match: DoubtfulMatch | None = None
 
     @model_validator(mode="after")
     def _ordered(self) -> Self:

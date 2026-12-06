@@ -2,11 +2,18 @@
 # a3-grouper.md, a5-historian.md). Similarities are cosine similarities from 0 to 1.
 
 # A3 Grouper: two items are the same event at >= same_story with at least
-# min_shared_entities key entities in common; from uncertain_min up to same_story the
-# AI is asked (group_confirm); below uncertain_min they are different stories.
+# min_shared_entities key entities in common. Doubtful pairs stay separate unless the
+# event details below corroborate them.
 same_story: 0.80
 uncertain_min: 0.65
 min_shared_entities: 1
+
+# IDF-weighted headline corroboration for pairs in the uncertain similarity band.
+# The headline threshold was measured on one saved day.
+doubtful_match:
+  headline_min: 0.50
+  min_items: 20
+  window_hours: 24
 
 # Only items published within this many hours of each other are compared.
 window_hours: 48

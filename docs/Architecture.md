@@ -369,7 +369,7 @@ Every agent: reads its input checkpoint → does its job → writes its output c
 
 ### 8.3 A3 Grouper (PF §6.3)
 - **Module:** `a3_grouper.py`. **AI:** deferred after launch.
-- **Method:** local embeddings of headline + excerpt → similarity clustering within a time window → boosted by shared entities (spaCy). Rules keep items in the uncertain band separate at launch. AI help is deferred after launch.
+- **Method:** local embeddings of headline + excerpt and shared entities (spaCy) produce baseline clusters within a time window. Run-wide IDF weights headline overlap for doubtful pairs, and checks on entities, timing and headline claims govern added joins under TRD §7.3. AI help for remaining uncertain pairs is deferred after launch.
 - **Output:** `candidates[]` (each with its items) → checkpoint `a3`.
 
 ### 8.4 A4 Verifier (PF §6.4)

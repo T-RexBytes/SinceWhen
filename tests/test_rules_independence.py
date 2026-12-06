@@ -712,6 +712,16 @@ def test_different_headlines_still_count_separately() -> None:
     assert independent_count([first, second]) == 2
 
 
+def test_headlines_with_the_same_words_in_another_order_count_once() -> None:
+    first = make("a", "outlet-a", headline="Search resumes for missing ship, families say")
+    second = make(
+        "b", "outlet-b", minutes=5, headline="Search for missing ship resumes, families say"
+    )
+    third = make("c", "outlet-c", minutes=9, headline="Search for missing ship resumes, owners say")
+    assert independent_count([first, second]) == 1
+    assert independent_count([first, second, third]) == 2
+
+
 def test_identical_headlines_of_one_owner_change_nothing() -> None:
     first = make("a", "outlet-a", headline="Harbour closes")
     second = make("b", "outlet-a", minutes=5, headline="Harbour closes")

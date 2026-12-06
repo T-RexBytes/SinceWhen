@@ -33,7 +33,7 @@ count is at least 1; `places_found` and `independent_count` only, `place_groups`
 the counted owner groups joins:
 
 - the counted groups of any two kept items whose normalised headlines are identical (case,
-  whitespace, quote style and punctuation ignored; whatever the excerpts say), because two
+  whitespace, quotes, punctuation and word order ignored; whatever the excerpts say), because two
   outlets that each wrote their own excerpt under one headline are copies, not two places;
 - an item's counted group with the wire it explicitly credits (`(Reuters)`, `— AP`, `AFP`), so a
   credited copy linked through an unrelated wire item to another agency is still one place with
@@ -285,7 +285,9 @@ def _merged_components(
             continue
         group = counted[item.id]
         find(group)
-        union(group, first_by_headline.setdefault(normalised_headline(item.headline), group))
+        # The same words in another order are one agency report with a lightly edited headline.
+        words = " ".join(sorted(normalised_headline(item.headline).split()))
+        union(group, first_by_headline.setdefault(words, group))
         credited = wire_credit_group(item, wire_credits)
         if credited is not None:
             union(group, credited)
