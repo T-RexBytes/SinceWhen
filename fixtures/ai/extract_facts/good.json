@@ -1,7 +1,7 @@
 {
   "f": [
     {
-      "t": "Northwind Labs released the Lantern model on Monday.",
+      "t": "Northwind Labs released Lantern on Monday.",
       "e": [
         "Northwind Labs",
         "Lantern"
@@ -13,7 +13,7 @@
         },
         {
           "i": "i3",
-          "q": "Lantern launched on Monday, released by Northwind Labs."
+          "q": "Northwind Labs released Lantern on Monday."
         }
       ]
     },

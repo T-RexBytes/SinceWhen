@@ -13,21 +13,22 @@ Run agents A1 → A9 in order for one edition, save a checkpoint after each step
 
 ## CLI
 ```
-python -m pipeline build --edition <key> [--resume] [--dry-run] [--no-ai] [--fixtures <dir>]
+python -m pipeline build --edition <key> [--resume] [--dry-run] (--no-ai | --ai) [--fixtures <dir>]
 python -m pipeline replay --edition <key>
 ```
 
 ## First live version (2026-12-06)
-These decisions override the rest of this page until the AI steps and checkpoints exist. `pipeline/orchestrator.py` builds one edition, `pipeline/publisher.py` stages it, `.github/workflows/build.yml` runs it and deploys.
+These decisions describe the current build. `pipeline/orchestrator.py` builds one edition, `pipeline/publisher.py` stages it, and `.github/workflows/build.yml` runs it and deploys.
 1. **No checkpoints and no resume.** A failed build is simply run again. On failure it publishes nothing, writes nothing to `data` (the workflow commits only after a good build), leaves the live site as it was and exits non-zero. This replaces "commit the stores and the withheld Run Log" in Behaviour step 4.
-2. **Command:** `python -m pipeline build [--edition <key>] [--dry-run] --no-ai [--data-dir data] [--site-dir site/dist] [--deploy-dir deploy]`. Steps: A1, A2, A3, A4, the plain writer (A8), A6, A9, then the Publisher. A5 and A7 do not exist: every story is `new` and the quality level is 4 (plain fallback text, TRD §6.6). Without `--no-ai` it exits with "not built yet". The default key is the edition of the moment the build starts (`clock.edition_key_at`); the kind and times come from `schedule.yaml`, never from the code. `--redeploy` builds nothing and lays out the editions now in the data folder again (used after a hand edit of `data`).
+2. **Command** `python -m pipeline build [--edition <key>] [--dry-run] (--no-ai | --ai) [--data-dir data] [--site-dir site/dist] [--deploy-dir deploy]`. The build runs A1, A2, A3, A4, the plain writer (A8), A6, A9 and the Publisher in that order. Every story is `new` and the edition records quality level 4 (plain fallback text, TRD §6.6). The default key follows the time the build starts (`clock.edition_key_at`) and the schedule in `schedule.yaml`. The separate `--redeploy` mode lays out the editions already in the data folder after a hand edit.
 3. **Order of the writer and the layout.** The plain writer runs before A6, so a story with no usable text never holds a slot that another confirmed story could have had: every Print candidate is written, Forming candidates in rank order until `forming_cap` of them succeed, then A6 lays out only the candidates that have text. The bar, A6's rules and A9's no-backfill rule are unchanged.
 4. **Registry.** The Steward runs setup if the registry is missing, lacks an enabled seed ID, or its newest entry is older than `steward.yaml` `registry_max_age_days` (7). Failed feeds retain their IDs, so their failure alone does not trigger setup again. If setup is rejected, the build uses the existing registry.
 5. **Already staged:** a real run whose key is in the index with a valid edition logs it and exits 0, building nothing. A dry run still builds. If no story printed, nothing is published and the exit code is 1.
 6. **Late is better than missing:** the run deadline is the later of the cutoff and the start plus the step budgets, so a build that finishes after 8:00 still publishes.
-7. **Dry run:** works on a scratch copy of the data folder, so `data` is never touched; the deploy folder is still produced, for the Cloudflare preview.
+7. **Dry run** works on a scratch copy of the data folder and produces a deploy folder for preview. The quota ledger is saved in scratch after any step with provider calls and again on exit. The next build starts from the persisted ledger it copied, so dry-run attempts still consume provider quota for the current window even though the next build's local ledger has no record of them.
 8. **Not built yet:** Story Memory and pending Forming evidence are not saved (no A5), the weekly paper, `replay`, a separate `publish` command, and the `--fixtures` option.
-9. **Job summary:** counts per section, dropped stories with reasons, failed sources and timings. Article text never goes into a store, a log or an artifact; the only text of an article that is stored is the sentences the plain writer prints in an edition.
+9. **Job summary** lists section counts, dropped stories with reasons, failed sources and timings. AI dry runs also report calls and tokens by step and provider, how many A4 stories had matched facts, and how many facts received each label. The AI report contains counts only.
+10. **AI preview** requires `--ai --dry-run` until the owner approves a sample (T-M2-12). A4 extracts and labels facts under its step deadline. The plain writer, layout and edition use the rules-only candidates while the AI writing and audit path is under development. The router uses configured providers with keys, warns about unavailable providers, and switches off extraction if no configured provider can serve it. Provider failures and quota exhaustion leave the affected story without facts. `--no-ai` opens no provider clients and leaves the quota ledger untouched.
 
 `build.yml` (first live version): `workflow_dispatch` (inputs `edition`, `dry_run` default true, `redeploy`) and `schedule` at 00:47, 01:17 and 02:17 UTC (06:17, 06:47, 07:47 IST); the later runs exit early once the edition is staged. The schedule runs only when the repository variable `PUBLISH_ENABLED` is `true`. Jobs: build (read-only) → deploy to Cloudflare Pages → commit `data` (`contents: write`) and the GitHub Pages mirror (`pages: write`, `id-token: write`). Only the Cloudflare deploy step reads secrets (`CF_API_TOKEN`, `CF_ACCOUNT_ID`).
 
@@ -60,7 +61,7 @@ These decisions override the rest of this page until the AI steps and checkpoint
 
 ### Ladder selector (T-M2-11)
 
-`pipeline.ai.ladder.select_level` is ready to call before A7 and after each story. Build integration follows T-M2-10. Pass A6's layout, the latest Run Logs, and the previous level when re-checking. The estimate covers the remaining writer slots and any AI drafts still awaiting audit, using the original section ranks to price short briefs. Estimated savings per card and short brief come from `budget.yaml`.
+The AI preview calls `pipeline.ai.ladder.select_level` after the final A6 layout and logs the selected level, remaining pool quota and remaining edition caps. The preview uses configured writing and review estimates. Below level 4, A7 drafts the selected stories and A8 audits them. Only approved drafts replace the plain text prepared before the layout, with the facts they were checked against. The layout and every Print or Forming decision are the same as without AI. With no approved draft the edition records level 4. When re-checking during writing, pass A6's layout, the latest Run Logs and the previous level. The estimate covers the remaining writer slots and pending audits, using the original section ranks to price short briefs. Estimated savings per card and short brief come from `budget.yaml`.
 
 The selector reads A7's AI totals from the seven most recent Run Logs. It reads review and rewrite costs from the A8 step's `counts` entries `review_story_calls`, `review_story_tokens`, `rewrites_calls`, and `rewrites_tokens`. Jobs without measured use keep their configured defaults. Level 3 drops second review and keeps an allowance for rule-triggered rewrites. All estimates fit against an edition-scoped ledger snapshot with the safety factor, and against the active edition caps after subtracting prior attempts.
 
@@ -82,7 +83,7 @@ Re-fetching article text on a resume costs build minutes, and a page may have ch
 `budget.yaml` (step budgets, caps including `batching.edition_caps`, safety factor, ladder thresholds), `schedule.yaml` (one 06:30–07:45 IST build window). Both edition kinds use the daily slot. The IST date determines whether the key ends in `-daily` or `-weekly`.
 
 ## Logging
-`build.start`, `build.resume {from_step}`, `step.start/end {block, counts, ms}`, `ladder.level {level, estimate, capacity}`, `deadline.reached`, `build.end {printed, forming, quality_level}`.
+`build.start`, `build.resume {from_step}`, `step.start/end {block, counts, ms}`, `ladder.level {selected_level, remaining, edition_calls_left, edition_tokens_left}`, `deadline.reached`, `build.end {printed, forming, quality_level}`.
 
 ## Tests
 - Kill after step 4, resume → identical edition to an uninterrupted run (fixtures, fixed clock), with article text re-fetched from fixtures

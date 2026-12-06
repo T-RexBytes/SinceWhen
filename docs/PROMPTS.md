@@ -21,7 +21,7 @@ The prompts for all 8 AI jobs. Each becomes `pipeline/ai/prompts/<job>.md` in th
 | `review_story` | A8 | 0.0 | 600 | Groq gpt-oss-120b → Groq Qwen → Gemini 3.1 Flash-Lite → OpenRouter `:free` (never the writer's provider or maker; Workers AI is not a reviewer) |
 | `judge_source` | Steward | 0.1 | 500 | Gemini 3.1 Flash-Lite → Gemini 3.5 Flash-Lite → Gemini Gemma |
 
-**Versions:** `write_story`, `review_story`, `extract_facts`, `gate_unsure` and `section_tiebreak` are at version 2 (prompts v2, from the live smoke runs); the other jobs are at version 1.
+**Versions:** `extract_facts` is at version 3. `write_story`, `review_story`, `gate_unsure` and `section_tiebreak` are at version 2 from the live smoke runs. The other jobs are at version 1.
 
 Few, large calls (`extract_facts`, `write_story`) go to request-limited Gemini pools. Many small calls go to token-limited Groq pools, with Workers AI as backup (TRD §6.4). The reviewer is always from a different company from the writer.
 
@@ -200,21 +200,23 @@ Group these items by event.
 
 Task: list the key facts in these sources about the event "{{event}}".
 
-A fact is one specific, checkable statement: who did what, when, how much, how many.
+A fact is one short, checkable statement about one action or state, with at most one figure.
+Use the sources' own words. Prefer content words that ALL the stating sources share.
+Keep the exact meaning, including "not", hedges such as "may" or "plans to", and directions such as "up" or "down".
 For each fact:
-- "stated_by": every source that states it, each with an EXACT quote copied from that source (no paraphrase in the quote). Include the fact's entities and any relevant figure together in the quote.
+- "stated_by": every source that directly states the fact, each with an EXACT quote copied from that source (no paraphrase in the quote). Choose a clause that contains the fact's content words, names and figure together, with the same negation, hedge and direction.
 - "number": if the fact contains a number, "raw" is the exact figure span from the quote, including its scale word, symbol and unit word (e.g. "$1.2bn", "40 billion parameters", "40 per cent"). Never cut the scale or unit word off.
-- "attributed_to": if the source presents it as someone's statement ("the company said", "according to officials"), name who. Otherwise null.
+- "attributed_to": whenever a source attributes the statement ("the company said", "according to officials"), include that attribution in its quote and name who in "attributed_to". Never omit attribution to make a fact look stronger. Use null when no source attributes it.
 
 If two sources state the same thing, list it as ONE fact with one "stated_by" entry per source.
 If two sources give different numbers for the same thing, list it as ONE fact and include both sources with their own quotes. Never split them into two facts. Use the first source's figure in "text" and "number".
 List at most {{max_facts_per_story}} facts, most important first. Skip opinions, predictions and background that is not about this event.
 
 Example (made-up names and figures):
-Sources: i1 "Orion launched on Tuesday. Orion has 40 billion parameters." i2 "Orion was released on Tuesday. Orion has 45 billion parameters."
+Sources: i1 "Orion launched on Tuesday. Orion has 40 billion parameters." i2 "Orion launched on Tuesday. Orion has 45 billion parameters."
 Output:
-{"f": [{"t": "Orion launched on Tuesday.", "e": ["Orion"], "s": [{"i": "i1", "q": "Orion launched on Tuesday."}, {"i": "i2", "q": "Orion was released on Tuesday."}]}, {"t": "Orion has 40 billion parameters.", "e": ["Orion"], "n": {"r": "40 billion parameters", "u": "parameters"}, "s": [{"i": "i1", "q": "Orion has 40 billion parameters."}, {"i": "i2", "q": "Orion has 45 billion parameters."}]}]}
-The first fact carries both agreeing quotes. The second is ONE fact, not two, and carries both differing figures in the quotes.
+{"f": [{"t": "Orion launched on Tuesday.", "e": ["Orion"], "s": [{"i": "i1", "q": "Orion launched on Tuesday."}, {"i": "i2", "q": "Orion launched on Tuesday."}]}, {"t": "Orion has 40 billion parameters.", "e": ["Orion"], "n": {"r": "40 billion parameters", "u": "parameters"}, "s": [{"i": "i1", "q": "Orion has 40 billion parameters."}, {"i": "i2", "q": "Orion has 45 billion parameters."}]}]}
+With independent sources, the rules label the first fact Confirmed. The second is ONE fact, not two, with both differing figures in the quotes. The rules label it Figures differ.
 
 Schema:
 {"f": [{"t": text, "e": [entities], "n": {"r": raw, "u": unit_hint}, "s": [{"i": source_id, "q": quote}], "a": attributed_to}]}

@@ -4,6 +4,11 @@
 # Triggers: a manual run (`workflow_dispatch`) and a schedule. Never pull_request or push.
 #   - Manual run: `dry_run` defaults to true. A dry run deploys ONLY to the Cloudflare preview
 #     branch `preview`, writes nothing to `data` and never touches GitHub Pages.
+#   - AI test paper: a manual run with `ai` ticked, `dry_run` ticked and `redeploy` unticked builds
+#     the edition WITH the AI writers (`--ai --dry-run`). It deploys NOWHERE (not even to the
+#     preview branch), because its text is not approved yet: it only keeps the 1-day `deploy`
+#     artifact. Any other mix with `ai` fails at the input check, and a scheduled run can never
+#     use AI.
 #   - Schedule (real publish): 00:47, 01:17 and 02:17 UTC (06:17, 06:47 and 07:47 IST). The later
 #     runs exit early once the day's edition is staged. The schedule does nothing until the
 #     repository variable PUBLISH_ENABLED is "true" (Settings > Secrets and variables > Actions >
@@ -13,8 +18,10 @@
 # Cloudflare Pages -> commit `data` and GitHub Pages mirror. If any step before the Cloudflare
 # deploy fails, nothing is published and the live site is as it was. The code comes from `main`
 # only; the `data` branch is store content and is never executed. Secrets exist only in the
-# `production` environment and only the Cloudflare deploy step reads them. Actions are pinned to
-# full commit SHAs (SEC-04); inputs reach the shell through `env:` and are checked first (SEC-05).
+# `production` environment. Only two steps read them: the Cloudflare deploy step (its two secrets)
+# and the AI build step, which runs only for an AI test paper (the provider keys, nothing else).
+# The default build step has none. Actions are pinned to full commit SHAs (SEC-04); inputs reach
+# the shell through `env:` and are checked first (SEC-05).
 
 name: build
 
@@ -33,6 +40,11 @@ on:
         default: true
       redeploy:
         description: "Build nothing: deploy the editions now on the data branch again (after a hand edit)"
+        type: boolean
+        required: false
+        default: false
+      ai:
+        description: "AI test paper: build with the AI writers. Needs dry_run ticked and redeploy unticked. Deploys nowhere: only a 1-day artifact"
         type: boolean
         required: false
         default: false
@@ -60,13 +72,17 @@ jobs:
     environment: production
     permissions:
       contents: read
-    timeout-minutes: 60
+    # The AI steps have budgets of up to 70 minutes together (config/budget.yaml).
+    timeout-minutes: ${{ inputs.ai && 90 || 60 }}
     env:
       UV_LOCKED: "1"
     outputs:
-      staged: ${{ steps.build.outputs.staged }}
-      edition: ${{ steps.build.outputs.edition }}
+      # Exactly one of the two build steps runs (and so sets its outputs); the other is skipped
+      # and its outputs are empty.
+      staged: ${{ steps.build.outputs.staged || steps.build_ai.outputs.staged }}
+      edition: ${{ steps.build.outputs.edition || steps.build_ai.outputs.edition }}
       dry_run: ${{ steps.check.outputs.dry_run }}
+      ai: ${{ steps.check.outputs.ai }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -87,6 +103,7 @@ jobs:
           EDITION: ${{ inputs.edition }}
           DRY_RUN: ${{ inputs.dry_run }}
           REDEPLOY: ${{ inputs.redeploy }}
+          AI: ${{ inputs.ai }}
         run: |
           if [[ -n "$EDITION" && ! "$EDITION" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z]+$ ]]; then
             echo "::error::edition must look like 2026-12-07-daily (or -weekly on a Sunday), or be empty"
@@ -112,9 +129,21 @@ jobs:
             echo "::error::a redeploy builds nothing, so leave edition empty"
             exit 2
           fi
+          if [[ "$EVENT" != "workflow_dispatch" || -z "$AI" ]]; then
+            AI=false        # a scheduled run can never use AI
+          fi
+          if [[ "$AI" != "true" && "$AI" != "false" ]]; then
+            echo "::error::ai must be true or false"
+            exit 2
+          fi
+          if [[ "$AI" == "true" && ( "$DRY_RUN" != "true" || "$REDEPLOY" != "false" ) ]]; then
+            echo "::error::an AI test paper needs dry_run ticked and redeploy unticked"
+            exit 2
+          fi
           echo "edition=$EDITION" >> "$GITHUB_OUTPUT"
           echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
           echo "redeploy=$REDEPLOY" >> "$GITHUB_OUTPUT"
+          echo "ai=$AI" >> "$GITHUB_OUTPUT"
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
@@ -152,6 +181,7 @@ jobs:
       # No provider keys and no deploy secrets here: nothing leaves the runner in this step.
       - name: Build and stage the edition
         id: build
+        if: steps.check.outputs.ai != 'true'
         env:
           EDITION: ${{ steps.check.outputs.edition }}
           DRY_RUN: ${{ steps.check.outputs.dry_run }}
@@ -171,9 +201,38 @@ jobs:
           fi
           uv run python -m pipeline build "${args[@]}"
 
+      # The AI test paper (manual, dry run only): the only step with the provider keys, the names
+      # the providers in config/providers.yaml need. The check above guarantees dry_run is true,
+      # so nothing is written to `data`. Its text is not approved, so nothing deploys it.
+      - name: Build the AI test paper
+        id: build_ai
+        if: steps.check.outputs.ai == 'true' && github.event_name == 'workflow_dispatch'
+        env:
+          EDITION: ${{ steps.check.outputs.edition }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          args=(--ai --dry-run --data-dir data --site-dir site/dist --deploy-dir deploy)
+          if [[ -n "$EDITION" ]]; then
+            args+=(--edition "$EDITION")
+          fi
+          uv run python -m pipeline build "${args[@]}"
+
+      - name: Say that the AI test paper is not deployed
+        if: steps.build_ai.outputs.staged == 'true'
+        run: |
+          {
+            echo ""
+            echo "AI test paper: nothing was deployed. Its text is not approved."
+            echo "The folder is the 1-day artifact named deploy."
+          } >> "$GITHUB_STEP_SUMMARY"
+
       # Public content only: the site and the editions it shows (1 day).
       - name: Keep the folder to deploy
-        if: steps.build.outputs.staged == 'true'
+        if: steps.build.outputs.staged == 'true' || steps.build_ai.outputs.staged == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: deploy
@@ -193,7 +252,7 @@ jobs:
   deploy-main:
     name: "Deploy to Cloudflare Pages"
     needs: build
-    if: needs.build.outputs.staged == 'true'
+    if: needs.build.outputs.staged == 'true' && needs.build.outputs.ai != 'true'
     runs-on: ubuntu-latest
     environment: production
     permissions: {}
@@ -251,7 +310,9 @@ jobs:
   commit-data:
     name: "Commit the stores to data"
     needs: [build, deploy-main]
-    if: needs.build.outputs.staged == 'true' && needs.build.outputs.dry_run == 'false'
+    if: >-
+      needs.build.outputs.staged == 'true' && needs.build.outputs.dry_run == 'false' &&
+      needs.build.outputs.ai != 'true'
     runs-on: ubuntu-latest
     environment: production
     permissions:
@@ -289,7 +350,9 @@ jobs:
   deploy-mirror:
     name: "Deploy the GitHub Pages mirror"
     needs: [build, deploy-main]
-    if: needs.build.outputs.staged == 'true' && needs.build.outputs.dry_run == 'false'
+    if: >-
+      needs.build.outputs.staged == 'true' && needs.build.outputs.dry_run == 'false' &&
+      needs.build.outputs.ai != 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -56,7 +56,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     build = commands.add_parser(
         "build",
-        help="build and stage one edition (first live version: --no-ai only)",
+        help="build and stage one edition",
         description="Build one edition with A1-A4, A6, the plain writer and A9, stage it in the "
         "stores and lay out the deploy folder (site + data). Nothing is deployed from here. "
         "A failed build publishes nothing and exits non-zero.",
@@ -72,7 +72,9 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="write nothing to the data folder (works on a scratch copy)",
     )
-    build.add_argument("--no-ai", action="store_true", help="build without AI (required for now)")
+    ai = build.add_mutually_exclusive_group()
+    ai.add_argument("--no-ai", action="store_true", help="build without AI")
+    ai.add_argument("--ai", action="store_true", help="extract facts in a dry run")
     build.add_argument("--data-dir", type=Path, default=Path("data"), help="the data branch folder")
     build.add_argument("--site-dir", type=Path, default=Path("site/dist"), help="the built site")
     build.add_argument("--deploy-dir", type=Path, default=Path("deploy"), help="folder to deploy")
@@ -137,8 +139,8 @@ def _write_ci_outputs(result: BuildResult) -> None:
 
 def _run_build(args: argparse.Namespace) -> int:
     if args.redeploy:
-        if args.edition or args.dry_run:
-            print("--redeploy takes no --edition and no --dry-run", file=sys.stderr)
+        if args.edition or args.dry_run or args.ai:
+            print("--redeploy takes no --edition, --dry-run or --ai", file=sys.stderr)
             return 2
         result = run_redeploy(
             data_dir=args.data_dir, site_dir=args.site_dir, deploy_dir=args.deploy_dir
@@ -146,11 +148,8 @@ def _run_build(args: argparse.Namespace) -> int:
         print(result.summary)
         _write_ci_outputs(result)
         return result.exit_code
-    if not args.no_ai:
-        print(
-            "build with AI is not built yet: use --no-ai (the AI writer and reviewer come with M2)",
-            file=sys.stderr,
-        )
+    if not (args.no_ai or args.ai):
+        print("build requires either --no-ai or --ai", file=sys.stderr)
         return 2
     try:
         result = run_build(
@@ -159,6 +158,7 @@ def _run_build(args: argparse.Namespace) -> int:
             deploy_dir=args.deploy_dir,
             key=args.edition,
             dry_run=args.dry_run,
+            ai=args.ai,
         )
     except (ValueError, ConfigError) as exc:
         print(exc, file=sys.stderr)

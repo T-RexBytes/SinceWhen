@@ -1,6 +1,7 @@
 """Quota Ledger: per-slot usage and provider reset windows (TRD §6.5)."""
 
-from collections.abc import Mapping
+from collections import Counter
+from collections.abc import Collection, Mapping
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from zoneinfo import ZoneInfo
@@ -56,11 +57,20 @@ class QuotaLedgerGate:
     """A quota gate for one edition. Call save at step boundaries and at run exit."""
 
     def __init__(
-        self, config: ProvidersConfig, store: LedgerStore, edition: str, *, clock: Clock
+        self,
+        config: ProvidersConfig,
+        store: LedgerStore,
+        edition: str,
+        *,
+        clock: Clock,
+        available_providers: Collection[str] | None = None,
     ) -> None:
         parse_edition_key(edition)
         self._config = config
         self._providers: dict[str, Provider] = dict(config.providers.items())
+        self._available = frozenset(
+            self._providers if available_providers is None else available_providers
+        )
         self._store = store
         self._edition = edition
         self._clock = clock
@@ -118,12 +128,14 @@ class QuotaLedgerGate:
         now = self._clock.now()
         pools: dict[str, Pool] = {}
         for slot, model in self._config.models.items():
-            provider = self._providers[slot.split("/", 1)[0]]
+            name = slot.split("/", 1)[0]
+            provider = self._providers[name]
             pool = self._pool(slot, provider, now)
             used = pool.editions.get(self._edition, _ZERO)
             pools[slot] = Pool(0, 0)
             if (
                 model.name is None
+                or name not in self._available
                 or pool.npd is not None
                 or (pool.rpd is None and pool.tpd is None)
                 or 0 in map(self._limit, (pool.rpd, pool.tpd, pool.rpm, pool.tpm))
@@ -139,11 +151,23 @@ class QuotaLedgerGate:
                 requests_left = min(requests_left, reported.requests_left)
             tokens_left = self._remaining_limit(provider, pool.tpd, pool.tokens, used.tokens)
             pools[slot] = Pool(max(0, requests_left), max(0, tokens_left))
-        charges = [pool.editions.get(self._edition, _ZERO) for pool in self._ledger.models.values()]
+        charges = self.usage_by_provider().values()
         return pools, AiUse(
-            calls=sum(used.requests for used in charges),
+            calls=sum(used.calls for used in charges),
             tokens=sum(used.tokens for used in charges),
         )
+
+    def usage_by_provider(self) -> dict[str, AiUse]:
+        """This edition's charges across all slots, including failed calls and repairs."""
+        calls: Counter[str] = Counter()
+        tokens: Counter[str] = Counter()
+        for slot, pool in self._ledger.models.items():
+            used = pool.editions.get(self._edition)
+            if used is not None:
+                name = slot.split("/", 1)[0]
+                calls[name] += used.requests
+                tokens[name] += used.tokens
+        return {name: AiUse(calls=count, tokens=tokens[name]) for name, count in calls.items()}
 
     def allows(self, slot: str, est_input_tokens: int, est_output_tokens: int) -> bool:
         model = self._config.models.get(slot)
@@ -151,6 +175,8 @@ class QuotaLedgerGate:
             return False
         now = self._clock.now()
         name = slot.split("/", 1)[0]
+        if name not in self._available:
+            return False
         provider = self._providers[name]
         pool = self._pool(slot, provider, now)
         if 0 in map(self._limit, (pool.rpd, pool.tpd, pool.npd, pool.rpm, pool.tpm)):

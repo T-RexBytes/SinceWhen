@@ -8,31 +8,41 @@ blocks sockets): feeds and article pages are served by an `httpx.MockTransport` 
 
 import io
 import json
+import os
 import shutil
-from collections.abc import Callable
-from dataclasses import dataclass, field
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from email.utils import format_datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Never
+from uuid import uuid4
 
 import httpx
 import pytest
 
 from pipeline.__main__ import main
-from pipeline.agents import a8_auditor
+from pipeline.agents import a7_writer, a8_auditor
+from pipeline.agents.a1_collector import _item_id
 from pipeline.agents.a4_verifier import VerifiedCandidate
 from pipeline.agents.a8_auditor import FallbackResult
+from pipeline.ai.ledger import QuotaLedgerGate
+from pipeline.ai.providers import ProviderSet, build_providers
+from pipeline.ai.providers.fake import FakeProvider, ok, rate_limited
+from pipeline.ai.router import Router, RunOutcome
 from pipeline.clock import FrozenClock, edition_key_at
-from pipeline.config import SECTION_ORDER, Config, load_config
+from pipeline.config import SECTION_ORDER, Config, ProvidersConfig, load_config
+from pipeline.context import RunContext
+from pipeline.errors import DeadlineReached
 from pipeline.fetch import SafeFetcher
 from pipeline.local_models.fakes import FakeEmbedder, FakeEntityExtractor
 from pipeline.log import Logger
 from pipeline.orchestrator import BuildDeps, BuildResult, run_build, run_redeploy
-from pipeline.schemas import Edition, Registry, Source
+from pipeline.schemas import Edition, QuotaLedger, Registry, RunLog, Source
 from pipeline.schemas.source import SourceHealth
+from pipeline.schemas.story import Story
 from pipeline.steward.steward import SetupResult
-from pipeline.stores import Stores
+from pipeline.stores import LedgerStore, StoreFile, Stores
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG: Config = load_config()
@@ -223,9 +233,11 @@ class Workspace:
         self,
         *,
         dry_run: bool = False,
+        ai: bool = False,
         deps: BuildDeps | None = None,
         key: str | None = None,
         config: Config = CONFIG,
+        environ: Mapping[str, str] | None = None,
     ) -> BuildResult:
         return run_build(
             data_dir=self.data,
@@ -233,11 +245,12 @@ class Workspace:
             deploy_dir=self.deploy,
             key=key,
             dry_run=dry_run,
+            ai=ai,
             deps=deps if deps is not None else make_deps(self.web),
             clock=self.clock,
             config=config,
             log_stream=self.log,
-            environ={},
+            environ={} if environ is None else environ,
         )
 
     def snapshot(self) -> dict[str, bytes]:
@@ -264,6 +277,262 @@ def files(folder: Path) -> list[str]:
     return sorted(
         str(p.relative_to(folder)).replace("\\", "/") for p in folder.rglob("*") if p.is_file()
     )
+
+
+# ---- AI previews ----------------------------------------------------------------------------
+
+
+def reply_for_chile() -> str:
+    place, hazard, _team = EVENTS[0]
+    quote = TEMPLATES[-1].format(p=place, h=hazard)
+    return json.dumps(
+        {
+            "f": [
+                {
+                    "t": quote,
+                    "e": [place],
+                    "s": [
+                        {"i": _item_id(event_entry(0, source)[1]), "q": quote} for source in FEEDS
+                    ],
+                }
+            ]
+        }
+    )
+
+
+def test_ai_preview_preserves_bar_and_plain_edition(
+    ws: Workspace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    gemini, groq = FakeProvider("gemini"), FakeProvider("groq")
+    gemini.script(rate_limited(), rate_limited())
+    groq.script(ok(reply_for_chile()))
+    deps = replace(
+        make_deps(ws.web), providers=lambda *_: ProviderSet({"gemini": gemini, "groq": groq})
+    )
+    models = {
+        slot: model.model_copy(update={"limits": model.limits.model_copy(update={"rpm": 0})})
+        for slot, model in CONFIG.providers.models.items()
+    }
+    no_quota = CONFIG.model_copy(
+        update={"providers": CONFIG.providers.model_copy(update={"models": models})}
+    )
+
+    def build(*, ai: bool, config: Config = CONFIG) -> tuple[BuildResult, list[dict[str, Any]]]:
+        ws.log.seek(0)
+        ws.log.truncate()
+        result = ws.build(dry_run=True, ai=ai, deps=deps, config=config, environ={})
+        assert result.staged, result.summary
+        events = [json.loads(line) for line in ws.log.getvalue().splitlines()]
+        return result, events
+
+    off, off_events = build(ai=False)
+    on, on_events = build(ai=True)
+    failed, failed_events = build(ai=True)  # no scripted replies remain
+    exhausted, exhausted_events = build(ai=True, config=no_quota)
+
+    def wait_would_cross_deadline(*args: object, **kwargs: object) -> Never:
+        raise DeadlineReached("next provider wait would cross the deadline")
+
+    monkeypatch.setattr(Router, "run", wait_would_cross_deadline)
+    timed, timed_events = build(ai=True)
+
+    bar = [e["data"] for e in off_events if e["event"] == "verify.story"]
+    assert {decision["bar"] for decision in bar} == {"print", "forming"}
+    assert off.edition is not None
+    for result, events in (
+        (on, on_events),
+        (failed, failed_events),
+        (exhausted, exhausted_events),
+        (timed, timed_events),
+    ):
+        assert [e["data"] for e in events if e["event"] == "verify.story"] == bar
+        edition = result.edition
+        assert edition is not None
+        assert edition.model_copy(update={"stats": off.edition.stats}) == off.edition
+        assert edition.quality_level == 4
+    assert on.edition is not None
+    assert on.edition.stats.ai_calls >= 3  # A4's three, and the writer that then fails
+    assert on.edition.stats.ai_tokens > 0
+    assert "| a4_verifier | All providers | 3 |" in on.summary
+    assert "| a4_verifier | gemini | 2 | 0 |" in on.summary
+    assert "| a4_verifier | groq | 1 |" in on.summary
+    assert "Stories with facts 1. Confirmed 1, figures differ 0, claim 0." in on.summary
+    assert "Stories with facts 0." in failed.summary
+    assert failed.edition is not None
+    assert failed.edition.stats.ai_calls == 3
+    assert "Stories with facts 0." in exhausted.summary
+    assert exhausted.edition is not None
+    assert exhausted.edition.stats.ai_calls == 0
+    assert "All providers" not in off.summary
+    assert SENTINEL not in on.summary
+    ladder = next(e["data"] for e in on_events if e["event"] == "ladder.level")
+    assert ladder["selected_level"] in range(5)
+    assert ladder["remaining"]["openrouter/main"] == {"calls": 0, "tokens": 0}
+
+
+def all_stories(edition: Edition) -> list[Story]:
+    sections = [story for name in SECTION_ORDER for story in edition.sections.get(name)]
+    return [*edition.trending, *sections, *edition.forming]
+
+
+def test_ai_preview_prints_only_audited_drafts(
+    ws: Workspace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    gemini = FakeProvider("gemini")
+    gemini.script(ok(reply_for_chile()))
+    deps = replace(make_deps(ws.web), providers=lambda *_: ProviderSet({"gemini": gemini}))
+    plain = ws.build(dry_run=True, deps=deps, environ={}).edition
+    assert plain is not None
+
+    def approve_one(ctx: RunContext, inp: a8_auditor.AuditInput) -> a8_auditor.AuditResult:
+        key = next(k for k, v in inp.writer.candidates.items() if v.facts)
+        story = next(s for s in all_stories(plain) if key.startswith(s.id))
+        draft = a7_writer.Draft(
+            headline="An audited headline",
+            bullets=("One audited point.", "Two audited points.", "Three audited points."),
+            brief=None,
+            sources=tuple(story.sources),
+            ai_provider="gemini",
+            writer_slot="gemini/main",
+            writer_maker="google",
+        )
+        return a8_auditor.AuditResult({key: draft}, ())
+
+    monkeypatch.setattr(a8_auditor, "run", approve_one)
+    result = ws.build(dry_run=True, ai=True, deps=deps, environ={})
+    assert result.edition is not None, result.summary
+    stories = all_stories(result.edition)
+    (written,) = [s for s in stories if s.written_by == "ai"]
+    assert written.headline == "An audited headline"
+    assert written.ai_provider == "gemini"
+    assert [fact.label for fact in written.facts] == ["confirmed"]
+    others = [s for s in stories if s.id != written.id]
+    assert others == [s for s in all_stories(plain) if s.id != written.id]
+    assert "Stories written by AI and approved: 1." in result.summary
+
+
+def test_ai_off_never_builds_providers_or_opens_the_ledger(
+    ws: Workspace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def unexpected(*args: object) -> Never:
+        pytest.fail("the AI-off build touched the AI dependencies")
+
+    monkeypatch.setattr(LedgerStore, "read", unexpected)
+    monkeypatch.setattr(LedgerStore, "write", unexpected)
+    assert ws.build(deps=replace(make_deps(ws.web), providers=unexpected)).staged
+
+
+def test_ai_preview_without_keys_falls_back(ws: Workspace) -> None:
+    before = ws.snapshot()
+    result = ws.build(dry_run=True, ai=True, environ={})
+    assert result.staged
+    assert "ai.unavailable" in ws.log.getvalue()
+    assert result.edition is not None
+    assert result.edition.stats.ai_calls == 0
+    assert "Stories with facts 0." in result.summary
+    assert ws.snapshot() == before
+
+
+def test_ai_ledger_saves_at_step_end_and_after_later_failure(
+    ws: Workspace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake = FakeProvider("gemini")
+    fake.script(ok(reply_for_chile()))
+    clients: list[httpx.Client] = []
+
+    def providers(
+        config: ProvidersConfig, env: Mapping[str, str], http: httpx.Client
+    ) -> ProviderSet:
+        clients.append(http)
+        return ProviderSet({"gemini": fake})
+
+    charges: list[int] = []
+    original_save = QuotaLedgerGate.save
+    ledger_reads: list[Path] = []
+    original_read = LedgerStore.read
+
+    def read(store: LedgerStore) -> QuotaLedger:
+        ledger_reads.append(store.path)
+        return original_read(store)
+
+    def save(gate: QuotaLedgerGate) -> None:
+        original_save(gate)
+        saved = QuotaLedger.model_validate_json(ledger_reads[0].read_bytes())
+        charges.append(sum(pool.requests for pool in saved.models.values()))
+
+    def later_failure(*args: object, **kwargs: object) -> Never:
+        assert charges == [1]
+        raise RuntimeError("plain writer failure")
+
+    monkeypatch.setattr(QuotaLedgerGate, "save", save)
+    monkeypatch.setattr(LedgerStore, "read", read)
+    monkeypatch.setattr(a8_auditor, "write_plain", later_failure)
+    before = ws.snapshot()
+    result = ws.build(
+        ai=True, dry_run=True, deps=replace(make_deps(ws.web), providers=providers), environ={}
+    )
+    assert result.status == "failed", result.summary
+    assert "plain writer failure" in result.summary
+    assert charges == [1, 1]
+    assert clients[0].is_closed
+    assert ws.snapshot() == before
+
+
+def test_ai_preview_keeps_secrets_out_of_logs_summary_and_stores(
+    ws: Workspace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    credential = uuid4().hex
+    monkeypatch.setenv("GEMINI_API_KEY", credential)
+    fake = FakeProvider("gemini")
+    reply = json.loads(reply_for_chile())
+    reply["f"][0]["a"] = credential
+    fake.script(ok(json.dumps(reply)))
+
+    def providers(
+        config: ProvidersConfig, env: Mapping[str, str], http: httpx.Client
+    ) -> ProviderSet:
+        real = build_providers(config, env, http)
+        assert "gemini" in real.providers
+        assert env["GEMINI_API_KEY"] == credential
+        return ProviderSet({"gemini": fake})
+
+    writes: list[bytes] = []
+    run_logs: list[RunLog] = []
+    original_write = StoreFile.write
+
+    def write(store: StoreFile[Any], model: Any) -> None:
+        original_write(store, model)
+        writes.append(store.path.read_bytes())
+        if isinstance(model, RunLog):
+            run_logs.append(RunLog.model_validate_json(writes[-1]))
+
+    observed_deadlines: list[datetime | None] = []
+    original_run = Router.run
+
+    def run(router: Router, job: str, vars: Mapping[str, str], **kwargs: Any) -> RunOutcome:
+        observed_deadlines.append(kwargs.get("deadline"))
+        return original_run(router, job, vars, **kwargs)
+
+    monkeypatch.setattr(StoreFile, "write", write)
+    monkeypatch.setattr(Router, "run", run)
+    result = ws.build(
+        ai=True,
+        dry_run=True,
+        deps=replace(make_deps(ws.web), providers=providers),
+        environ=os.environ,
+    )
+    assert result.staged, result.summary
+    a4_deadline = NOW + timedelta(minutes=CONFIG.budget.steps_min.a4_verifier)
+    assert observed_deadlines[0] == a4_deadline
+    assert "Stories with facts 1. Confirmed 0, figures differ 0, claim 1." in result.summary
+    assert credential not in ws.log.getvalue()
+    assert credential not in result.summary
+    assert writes
+    assert all(credential.encode() not in raw for raw in writes)
+    assert all(credential.encode() not in (ws.deploy / f).read_bytes() for f in files(ws.deploy))
+    a4 = next(step for step in run_logs[0].steps if step.block == "a4_verifier")
+    assert a4.ai.calls == a4.ai.by_provider["gemini"].calls == 1
+    assert a4.ai.tokens == a4.ai.by_provider["gemini"].tokens > 0
 
 
 # ---- A full build ----------------------------------------------------------------------------
@@ -668,9 +937,19 @@ def test_the_redeploy_command_takes_no_edition(capsys: pytest.CaptureFixture[str
 # ---- The command line ------------------------------------------------------------------------
 
 
-def test_build_without_no_ai_says_it_is_not_built_yet(capsys: pytest.CaptureFixture[str]) -> None:
+def test_build_requires_an_ai_mode(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["build", "--edition", KEY]) == 2
-    assert "not built yet" in capsys.readouterr().err
+    assert "--no-ai" in capsys.readouterr().err
+    with pytest.raises(SystemExit) as raised:
+        main(["build", "--no-ai", "--ai", "--dry-run"])
+    assert raised.value.code == 2
+
+
+def test_ai_requires_dry_run(ws: Workspace, capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["build", "--ai"]) == 2
+    assert "--ai requires --dry-run" in capsys.readouterr().err
+    with pytest.raises(ValueError, match="--ai requires --dry-run"):
+        ws.build(ai=True)
 
 
 def test_build_with_a_bad_key_exits_2(capsys: pytest.CaptureFixture[str], tmp_path: Path) -> None:
