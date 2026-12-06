@@ -60,7 +60,7 @@ from dataclasses import dataclass, field
 from itertools import combinations
 
 from pipeline.rules.entities import EntityMatcher, capitalised_names
-from pipeline.rules.independence import WireCredit, independent_count
+from pipeline.rules.independence import CopyEvidence, WireCredit, independent_count
 from pipeline.rules.matchback import normalise_for_match
 from pipeline.rules.numbers import (
     Comparison,
@@ -111,6 +111,9 @@ class LabelRules:
     matcher: EntityMatcher
     outlets: Mapping[str, str]
     lookup: Mapping[str, Item] = field(default_factory=dict)
+    # What the downloaded pages say about agency copies (`independence.CopyEvidence`): the same
+    # evidence as the bar uses, so a fact is never confirmed by two copies of one report.
+    copies: CopyEvidence = field(default_factory=CopyEvidence)
 
 
 @dataclass(frozen=True)
@@ -238,6 +241,7 @@ def _independent(items: Iterable[Item], rules: LabelRules) -> int:
         wire_credits=rules.wire_credits,
         evidence_owners=rules.evidence_owners,
         lookup=rules.lookup,
+        copies=rules.copies,
     )
 
 

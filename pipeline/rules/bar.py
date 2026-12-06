@@ -20,7 +20,7 @@ from collections.abc import Mapping, Sequence
 from collections.abc import Set as AbstractSet
 from dataclasses import dataclass
 
-from pipeline.rules.independence import WireCredit, independent_count, places_found
+from pipeline.rules.independence import CopyEvidence, WireCredit, independent_count, places_found
 from pipeline.schemas.item import Item
 from pipeline.schemas.story import MIN_PLACES_TO_PRINT, Bar
 
@@ -60,15 +60,22 @@ def assess_bar(
     wire_credits: Sequence[WireCredit],
     evidence_owners: AbstractSet[str],
     lookup: Mapping[str, Item] | None = None,
+    copies: CopyEvidence | None = None,
 ) -> BarDecision:
     """The bar for one story's `items` (TRD §7.2 counting).
 
     `evidence_owners` = owner groups of the evidence sources in the registry in use now;
-    `lookup` = every item of the edition, so `republished_of` links can be followed.
+    `lookup` = every item of the edition, so `republished_of` links can be followed; `copies` =
+    what the downloaded article pages say about agency copies. It only merges owner groups, so
+    it can lower a count and never raise one: a Forming story stays Forming.
     """
     return decide_bar(
-        places_found(items, wire_credits=wire_credits, lookup=lookup),
+        places_found(items, wire_credits=wire_credits, lookup=lookup, copies=copies),
         independent_count(
-            items, wire_credits=wire_credits, evidence_owners=evidence_owners, lookup=lookup
+            items,
+            wire_credits=wire_credits,
+            evidence_owners=evidence_owners,
+            lookup=lookup,
+            copies=copies,
         ),
     )

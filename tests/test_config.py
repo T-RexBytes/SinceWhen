@@ -870,6 +870,11 @@ CROSS_FILE_CASES = [
         set_(("wire_credits", 2, "owner_group"), "google"),
         ["owner_group 'google'", "has only discovery sources"],
     ),
+    (
+        "grouping.yaml",
+        set_(("agency_copies", "agencies", 2, "owner_group"), "agence-france-presse"),
+        ["wire_credits: owner_group 'afp'", "is not in agency_copies.agencies"],
+    ),
 ]
 
 

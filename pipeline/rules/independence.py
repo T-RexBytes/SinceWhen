@@ -42,14 +42,24 @@ the counted owner groups joins:
 The unions are built from all kept items (discovery and evidence) and the same components serve
 both counts: the count is the number of distinct components among the counted groups.
 
+**Copies found in article pages** (`CopyEvidence`, built by `rules/copies.py` from the pages A4
+downloads): a third kind of union, again merge-only. Within one story, the counted group of an
+item whose page credits an agency for the whole report is joined with that agency's owner group
+(with several agencies credited, the one most named in the story, so two agencies never merge
+through an outlet that cites both),
+and the counted groups of two items whose pages carry substantially the same text are joined.
+Evidence naming an item that is not in the story's kept items is ignored. With no evidence (a
+page that could not be downloaded) counting is exactly as above.
+
 Dropped items (`kept = False`) never count and are never originals.
 """
 
 import re
 import unicodedata
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from collections.abc import Set as AbstractSet
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from pipeline.config import WireCreditConfig
 from pipeline.schemas.item import Item
@@ -72,6 +82,23 @@ def compile_wire_credits(credits: Iterable[WireCreditConfig]) -> tuple[WireCredi
         pattern = re.compile(before + re.escape(credit.text) + after)
         compiled.append(WireCredit(pattern, credit.owner_group))
     return tuple(compiled)
+
+
+@dataclass(frozen=True)
+class CopyEvidence:
+    """What the downloaded article pages of one story (or edition) say about copies.
+
+    `credits`: item ID -> owner groups of the agencies its page credits for the whole report.
+    `same_text`: pairs of item IDs whose pages carry substantially the same text. Counting only
+    ever merges owner groups with it (`_merged_components`), so it can only lower a count.
+    """
+
+    credits: Mapping[str, frozenset[str]] = field(default_factory=dict)
+    same_text: tuple[tuple[str, str], ...] = ()
+
+    @property
+    def empty(self) -> bool:
+        return not self.credits and not self.same_text
 
 
 Similarity = Callable[[Item, Item], float]
@@ -226,13 +253,16 @@ def _merged_components(
     counted: Mapping[str, str],
     items: Sequence[Item],
     wire_credits: Sequence[WireCredit],
+    copies: CopyEvidence | None = None,
 ) -> dict[str, str]:
     """Union-find over owner groups within one story: group -> its component's representative.
 
     Only merges (TRD §7.2): starting from each kept item's counted group, join the counted groups
     of any two kept items whose normalised headlines are identical, and join an item's counted
-    group with the wire it explicitly credits. Built from every kept item, discovery and
-    evidence, so places and independent counts use the same components.
+    group with the wire it explicitly credits. With `copies`, also join the counted group of an
+    item with each agency its page credits, and the counted groups of two items whose pages carry
+    the same text. Built from every kept item, discovery and evidence, so places and independent
+    counts use the same components.
     """
     parent: dict[str, str] = {}
 
@@ -259,6 +289,20 @@ def _merged_components(
         credited = wire_credit_group(item, wire_credits)
         if credited is not None:
             union(group, credited)
+    if copies is not None:
+        # Only unions, and only between items that are in this story: counts can only fall.
+        credited_items = {i: a for i, a in copies.credits.items() if i in counted}
+        # An item crediting several agencies depends on them but does not make them one place,
+        # so it joins only one: the agency most named in this story (as a place or in a credit),
+        # ties by name, which never depends on item order.
+        named = Counter(counted.values())
+        named.update(agency for agencies in credited_items.values() for agency in agencies)
+        for item_id, agencies in sorted(credited_items.items()):
+            if agencies:
+                union(counted[item_id], min(agencies, key=lambda a: (-named[a], a)))
+        for first, second in copies.same_text:
+            if first in counted and second in counted:
+                union(counted[first], counted[second])
     return {group: find(group) for group in list(parent)}
 
 
@@ -267,6 +311,7 @@ def _counted(
     lookup: Mapping[str, Item] | None,
     wire_credits: Sequence[WireCredit],
     evidence_owners: AbstractSet[str] | None,
+    copies: CopyEvidence | None = None,
 ) -> tuple[frozenset[str], int]:
     """The counted owner groups and the number of merged components they fall into.
 
@@ -289,7 +334,7 @@ def _counted(
             )
             if evidence_owners is None or counts_as_evidence:
                 groups.add(group)
-    component = _merged_components(group_of, items, wire_credits)
+    component = _merged_components(group_of, items, wire_credits, copies)
     return frozenset(groups), len({component[group] for group in groups})
 
 
@@ -322,14 +367,16 @@ def places_found(
     *,
     wire_credits: Sequence[WireCredit],
     lookup: Mapping[str, Item] | None = None,
+    copies: CopyEvidence | None = None,
 ) -> int:
     """Distinct merged components of the owner groups across discovery + evidence items, copies
     counted for their originals (TRD §7.2); never more than the distinct owner groups.
 
     `items` are one story's items; `lookup` holds any other items their `republished_of` links
-    may point at (normally every item of the edition).
+    may point at (normally every item of the edition); `copies` is what the article pages say
+    about copies (merge-only).
     """
-    return _counted(items, lookup, wire_credits, None)[1]
+    return _counted(items, lookup, wire_credits, None, copies)[1]
 
 
 def independent_count(
@@ -338,6 +385,7 @@ def independent_count(
     wire_credits: Sequence[WireCredit],
     evidence_owners: AbstractSet[str],
     lookup: Mapping[str, Item] | None = None,
+    copies: CopyEvidence | None = None,
 ) -> int:
     """Distinct merged components of the owner groups among evidence items, copies counted for
     their originals (TRD §7.2); never more than the distinct evidence owner groups.
@@ -347,4 +395,4 @@ def independent_count(
     groups of the evidence sources in the registry in use; a wire credit naming any other
     group adds nothing.
     """
-    return _counted(items, lookup, wire_credits, evidence_owners)[1]
+    return _counted(items, lookup, wire_credits, evidence_owners, copies)[1]

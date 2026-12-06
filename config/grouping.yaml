@@ -37,6 +37,42 @@ wire_credits:
   - text: "AFP"
     owner_group: afp
 
+# A4 Verifier: agency copies found in the downloaded article page (TRD §7.2). Rules only; the
+# result can only merge owner groups, so a count can only fall. A page that could not be
+# downloaded (paywalled, robots.txt, error) is not checked: counting stays as before.
+#
+# Signal 1, an agency credit for the whole report: a dateline at the start of a paragraph
+# ("PARIS (AFP) -"), or a short byline / closing line that is only the credit ("By Reuters Staff",
+# "- PTI", "(FRANCE 24 with AFP)"). "told Reuters", "Reuters reported" or a photo credit inside
+# an outlet's own reporting is not a credit. Names are matched case-sensitively, whole words.
+#
+# Signal 2, substantially the same article text: both pages have at least min_words words, and
+# the share of the shorter page's shingle_words-word sequences found in the other page is at
+# least same_text_containment. Independent reports of one event shared at most 0.15 on
+# 2026-12-06 (shared quotes); lightly edited reprints share 0.7 and more.
+agency_copies:
+  agencies:
+    - owner_group: thomson-reuters      # the owner group of the wire's own sources, if it has any
+      names: ["Reuters", "Thomson Reuters"]
+    - owner_group: associated-press
+      names: ["AP", "Associated Press"]
+    - owner_group: afp
+      names: ["AFP", "Agence France-Presse"]
+    - owner_group: press-trust-of-india
+      names: ["PTI", "Press Trust of India"]
+    - owner_group: asian-news-international
+      names: ["ANI", "Asian News International"]
+    - owner_group: indo-asian-news-service
+      names: ["IANS", "Indo-Asian News Service"]
+    - owner_group: bloomberg
+      names: ["Bloomberg", "Bloomberg News"]
+  head_chars: 1500            # datelines and bylines are looked for in the first this many characters
+  tail_chars: 400             # closing credit lines in the last this many characters
+  max_credit_line_chars: 90   # a byline or closing line longer than this is not a credit line
+  shingle_words: 8
+  min_words: 100
+  same_text_containment: 0.5
+
 # A5 Historian: a story matches one in Story Memory at this similarity with at least
 # this many shared key entities.
 memory_match:

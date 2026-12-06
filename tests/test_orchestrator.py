@@ -130,7 +130,10 @@ OUTLET_WORD = {"bbc": "Chilean", "guardian": "Andean", "npr": "regional"}
 def body(source_id: str, slug: str) -> str:
     place, hazard, _team = PLACES[slug]
     word = OUTLET_WORD[source_id]
-    return "".join(f"<p>{line.format(a=word, p=place, h=hazard)}</p>" for line in TEMPLATES)
+    # Each outlet has its own paragraphs: the same text at two outlets is one copy (TRD §7.2).
+    own = TEMPLATES[:-1][list(OUTLET_WORD).index(source_id) :: len(OUTLET_WORD)]
+    lines = (*own, TEMPLATES[-1])
+    return "".join(f"<p>{line.format(a=word, p=place, h=hazard)}</p>" for line in lines)
 
 
 @dataclass

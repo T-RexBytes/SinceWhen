@@ -1269,3 +1269,265 @@ def test_print_decision_is_the_same_whatever_the_extractor_does(
             expected.verified,
             expected.bar,
         )
+
+
+# ---- Agency copies found in the downloaded pages (FR-SRC-05, FR-BAR-01, FR-BAR-08) --------------
+
+
+def body(topic: str, count: int = 14) -> list[str]:
+    """Invented paragraphs about `topic`; no run of words is shared with another topic."""
+    return [" ".join(f"{topic}{n}w{j}" for j in range(12)) + "." for n in range(count)]
+
+
+def copy_story(
+    pages: dict[str, list[str]], *, sources: dict[str, str] | None = None
+) -> list[dict[str, Any]]:
+    """One story: an evidence outlet per name in `pages`, each serving its own page."""
+    chosen = sources or {}
+    return [
+        {"name": name, "source": chosen.get(name, name), "minutes": 5 * n, "page": page}
+        for n, (name, page) in enumerate(pages.items())
+    ]
+
+
+def plain_bar(specs: Sequence[dict[str, Any]]) -> tuple[int, int, str]:
+    """Today's bar for the same items: counting with no page evidence."""
+    items = [make_item(s) for s in specs if s.get("kept", True)]
+    owners = frozenset(s.owner_group for s in REGISTRY.sources if s.role == "evidence")
+    credits = compile_wire_credits(CONFIG.grouping.wire_credits)
+    decision = assess_bar(
+        items, wire_credits=credits, evidence_owners=owners, lookup={i.id: i for i in items}
+    )
+    return decision.places_found, decision.independent_count, decision.bar
+
+
+def view(result: VerifiedCandidate) -> tuple[int, int, str]:
+    return result.places_found, result.independent_count, result.bar
+
+
+def test_two_outlets_crediting_one_agency_in_their_pages_are_one_place() -> None:
+    specs = copy_story(
+        {
+            "bbc": ["PARIS (AFP) - " + body("buoy")[0], *body("buoy")[1:]],
+            "dw": [*body("harbour"), "(FRANCE 24 with AFP)"],
+        }
+    )
+    assert plain_bar(specs) == (2, 2, "print")  # the headlines and excerpts do not show it
+    out = verify(specs)
+    (result,) = out.results
+    assert view(result) == (1, 1, "forming")
+    assert set(result.copies.credits) == {item_id("bbc"), item_id("dw")}
+    assert dict(result.texts) == {}  # a Forming story carries the bar only
+    assert out.web.fetched("bbc")
+    assert out.web.fetched("dw")
+
+
+def test_a_byline_and_a_dateline_naming_the_same_agency_merge() -> None:
+    specs = copy_story(
+        {
+            "bbc": ["By PTI", *body("buoy")],
+            "dw": ["New Delhi, Dec 6 (PTI) - " + body("harbour")[0], *body("harbour")[1:]],
+        }
+    )
+    assert view(verify(specs).results[0]) == (1, 1, "forming")
+
+
+def test_an_outlet_crediting_the_wire_in_its_page_merges_with_the_wire_item() -> None:
+    specs = copy_story(
+        {
+            "reuters": ["LONDON (Reuters) - " + body("buoy")[0], *body("buoy")[1:]],
+            "bbc": [*body("harbour"), "(With Reuters inputs)"],
+        }
+    )
+    assert plain_bar(specs) == (2, 2, "print")
+    assert view(verify(specs).results[0]) == (1, 1, "forming")
+
+
+def test_the_same_text_at_two_outlets_is_one_place_whatever_the_credit() -> None:
+    page = body("buoy", 20)
+    specs = copy_story({"bbc": page, "dw": [body("lead")[0], *page[2:18], "A closing line."]})
+    assert plain_bar(specs) == (2, 2, "print")
+    assert view(verify(specs).results[0]) == (1, 1, "forming")
+
+
+def test_independent_pages_keep_the_story_in_print_with_its_texts() -> None:
+    quote = "We will not rest until every reading beside every pier is checked twice."
+    specs = copy_story(
+        {
+            "bbc": [quote, *body("harbour"), "Photo: Reuters"],
+            "dw": [*body("estuary"), quote],
+        }
+    )
+    out = verify(specs)
+    (result,) = out.results
+    assert view(result) == (2, 2, "print") == plain_bar(specs)
+    assert result.copies.empty
+    assert set(result.texts) == {item_id("bbc"), item_id("dw")}
+
+
+def test_a_passing_attribution_does_not_make_a_copy() -> None:
+    told = "Divers told Reuters the lantern buoy had drifted, and Reuters reported the same."
+    specs = copy_story({"bbc": [told, *body("harbour")], "dw": [*body("estuary"), told]})
+    assert view(verify(specs).results[0]) == (2, 2, "print")
+
+
+def test_a_page_that_could_not_be_downloaded_keeps_todays_count() -> None:
+    page = ["PARIS (AFP) - " + body("buoy")[0], *body("buoy")[1:]]
+    specs = copy_story({"bbc": page, "dw": page})
+    web = Web(specs)
+    del web.pages[("dw.example", "/dw")]  # dw answers 404
+    out = verify(specs, web=web)
+    assert view(out.results[0]) == (2, 2, "print") == plain_bar(specs)
+    assert set(out.results[0].copies.credits) == {item_id("bbc")}  # one page alone merges nothing
+
+
+def test_a_paywalled_page_is_not_read_and_keeps_todays_count() -> None:
+    paywalled = next(s.id for s in REGISTRY.sources if s.paywalled and s.role == "evidence")
+    page = ["PARIS (AFP) - " + body("buoy")[0], *body("buoy")[1:]]
+    specs = copy_story({"bbc": page, "wall": page}, sources={"wall": paywalled})
+    out = verify(specs)
+    assert not out.web.fetched("wall")
+    assert view(out.results[0]) == (2, 2, "print")
+
+
+def test_a_page_blocked_by_robots_is_not_read_and_keeps_todays_count() -> None:
+    page = ["PARIS (AFP) - " + body("buoy")[0], *body("buoy")[1:]]
+    specs = copy_story({"bbc": page, "dw": page})
+    specs[1]["robots"] = "User-agent: *\nDisallow: /"
+    out = verify(specs)
+    assert not out.web.fetched("dw")
+    assert view(out.results[0]) == (2, 2, "print")
+
+
+def test_an_excerpt_is_never_compared_as_page_text() -> None:
+    """The fallback for a failed page is the feed's excerpt: too short to fingerprint, and the
+    headline/excerpt credit rules of A2 already ran on it."""
+    specs = copy_story({"bbc": body("buoy"), "dw": body("buoy")})
+    for spec in specs:
+        spec["page"] = None
+        spec["excerpt"] = "Short excerpt."
+    out = verify(specs)
+    assert view(out.results[0]) == plain_bar(specs) == (2, 2, "print")
+
+
+def test_copies_leave_independent_outlets_in_the_story_counted() -> None:
+    specs = copy_story(
+        {
+            "bbc": ["By PTI", *body("buoy")],
+            "dw": ["By PTI", *body("harbour")],
+            "cbc": body("estuary"),
+        }
+    )
+    out = verify(specs)
+    assert plain_bar(specs) == (3, 3, "print")
+    assert view(out.results[0]) == (2, 2, "print")
+    assert set(out.results[0].texts) == {item_id(n) for n in ("bbc", "dw", "cbc")}
+
+
+def test_copy_detection_is_logged_without_page_text() -> None:
+    specs = copy_story({"bbc": ["By AFP", *body("buoy")], "dw": ["By AFP", *body("harbour")]})
+    out = verify(specs)
+    line = log_event(out.ctx, "verify.copies")
+    assert line == {
+        "checked": 1,
+        "with_evidence": 1,
+        "lowered": 1,
+        "forming": 1,
+    }
+    assert "buoy" not in "".join(str(entry) for entry in log_lines(out.ctx))
+
+
+def _fact(items: Sequence[str], quote_by: dict[str, str]) -> ProposedFact:
+    return ProposedFact(
+        text="Northwind Labs released Lantern with 40 billion parameters",
+        entities=("Northwind Labs", "Lantern"),
+        number="40 billion parameters",
+        attributed_to=None,
+        stated_by=tuple(ProposedQuote(item_id(i), quote_by[i]) for i in items),
+    )
+
+
+def _fact_story() -> tuple[list[dict[str, Any]], dict[str, str]]:
+    said = {
+        "bbc": "Northwind Labs released Lantern, a model with 40 billion parameters.",
+        "dw": "Lantern from Northwind Labs has 40 billion parameters, the company said.",
+        "cbc": "Northwind Labs says Lantern has 40 billion parameters.",
+    }
+    specs = copy_story(
+        {
+            "bbc": ["By PTI", said["bbc"], *body("buoy")],
+            "dw": ["By PTI", said["dw"], *body("harbour")],
+            "cbc": [said["cbc"], *body("estuary")],
+        }
+    )
+    return specs, said
+
+
+def test_a_fact_stated_only_by_two_copies_of_one_agency_is_a_claim() -> None:
+    specs, said = _fact_story()
+    fact = _fact(["bbc", "dw"], said)
+    (result,) = verify(specs, extractor=FakeExtractor([fact])).results
+    assert view(result) == (2, 2, "print")
+    (labelled,) = result.facts
+    assert labelled.label == "claim"  # two PTI copies are one source
+    # Without the page evidence the same two quotes confirm it: the old count is the ceiling.
+    plain = verify(
+        [{**s, "page": [p for p in s["page"] if p != "By PTI"]} for s in specs],
+        extractor=FakeExtractor([fact]),
+    ).results[0]
+    assert [f.label for f in plain.facts] == ["confirmed"]
+
+
+def test_a_fact_stated_by_a_copy_and_an_independent_outlet_is_confirmed() -> None:
+    specs, said = _fact_story()
+    fact = _fact(["bbc", "cbc"], said)
+    (result,) = verify(specs, extractor=FakeExtractor([fact])).results
+    assert [f.label for f in result.facts] == ["confirmed"]
+
+
+def test_copy_detection_is_the_same_with_the_ai_off() -> None:
+    specs, _ = _fact_story()
+    on = verify(specs, extractor=FakeExtractor()).results[0]
+    off = verify(specs, no_ai=True).results[0]
+    assert view(on) == view(off)
+    assert on.copies == off.copies
+
+
+@settings(
+    max_examples=60,
+    deadline=None,
+    suppress_health_check=[HealthCheck.too_slow],
+)
+@given(stories(), st.data())
+def test_page_evidence_never_raises_a_count_or_prints_a_forming_story(
+    specs: list[dict[str, Any]], data: st.DataObject
+) -> None:
+    """FR-BAR-08: whatever the pages say, the counts are at most today's and never Print when
+    today's bar is Forming."""
+    pages: list[list[str] | None] = [
+        None,
+        ["Too short to fingerprint."],
+        ["By AFP", *body("buoy")],
+        ["PARIS (AFP) - " + body("harbour")[0], *body("harbour")[1:]],
+        body("buoy"),
+        body("estuary"),
+    ]
+    for spec in specs:
+        spec["page"] = data.draw(st.sampled_from(pages))
+    if not any(s["kept"] for s in specs):
+        return
+    plain_places, plain_independent, plain = plain_bar(specs)
+    ctx = make_ctx()
+    (result,) = run(
+        ctx,
+        [candidate_of(specs)],
+        [make_item(s) for s in specs],
+        REGISTRY,
+        fetcher=make_fetcher(Web(specs), ctx),
+    )
+    assert result.places_found <= plain_places
+    assert result.independent_count <= plain_independent
+    assert (result.places_found >= 1) == (plain_places >= 1)
+    assert result.verified == (plain_independent >= 1)
+    if plain == "forming":
+        assert result.bar == "forming"
