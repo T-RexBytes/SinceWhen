@@ -492,6 +492,14 @@ def test_monday_window_keeps_the_overlap_from_sundays_weekly(tmp_path: Path) -> 
     assert collection_window(world.ctx) == (sunday - timedelta(hours=2), monday)
 
 
+def test_a_build_soon_after_another_still_covers_a_full_day(tmp_path: Path) -> None:
+    monday = datetime(2026, 12, 7, 1, 0, tzinfo=UTC)
+    late = monday - timedelta(hours=6)  # Sunday's paper was published after midnight IST
+    world = World(tmp_path, at=monday, key="2026-12-07-daily")
+    world.stores.logs.write(make_log("2026-12-06-weekly", late, late))
+    assert collection_window(world.ctx) == (monday - timedelta(hours=24), monday)
+
+
 def test_an_edition_that_was_never_staged_does_not_move_the_window(tmp_path: Path) -> None:
     world = World(tmp_path)
     staged = datetime(2026, 12, 1, 1, 0, tzinfo=UTC)

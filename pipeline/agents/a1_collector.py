@@ -259,15 +259,15 @@ def previous_build_start(ctx: RunContext) -> datetime | None:
 def collection_window(ctx: RunContext) -> tuple[datetime, datetime]:
     """`(start, end)` of the items A1 keeps: previous build start minus the overlap, up to now.
 
-    With no previous edition the window is the last `first_run_hours`. It never reaches back
-    further than the retention period.
+    It covers at least the last `first_run_hours`, so a build soon after another one (a late or
+    manual publish) still makes a full paper, and never more than the retention period.
     """
     now = ctx.now()
     window = ctx.config.fetch.window
     previous = previous_build_start(ctx)
-    if previous is None:
-        return now - timedelta(hours=window.first_run_hours), now
-    start = previous - timedelta(hours=window.overlap_hours)
+    start = now - timedelta(hours=window.first_run_hours)
+    if previous is not None:
+        start = min(start, previous - timedelta(hours=window.overlap_hours))
     return max(start, now - timedelta(days=ctx.config.schedule.retention_days)), now
 
 
