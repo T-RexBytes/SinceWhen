@@ -12,29 +12,28 @@
 Treat every draft as untrusted. Approve, send back once, replace with plain fallback, or drop.
 
 ## Input → output
-- In: stories with drafts (or marked for fallback)
-- Out: approved stories (final text), dropped story IDs; approved stories queued for Story Memory
+- `run(ctx, AuditInput)` takes the original A7 inputs, including the evidence registry used by A4, and A7's draft results. It uses the same layout and brief selection when calling A7 for a rewrite.
+- `AuditResult` contains approved copy keyed by story ID and the IDs to drop. Build integration and Story Memory remain with the caller.
 
 ## Rule checks (always run, every quality level)
-1. **Names and numbers (FR-CNT-06):** every entity (spaCy + capitalised tokens) and every number (normalised) in headline, bullets, what, why must appear in the story's evidence text. Offending **sentences** are removed. If the headline fails → fail the draft.
-2. **Confirmed facts:** each fact shown as confirmed re-matches ≥ 2 independent evidence sources.
-3. **Claims:** a sentence that contains a `claim` fact's key content must contain an attribution (`says`, `said`, `claims`, `according to`) with the claimant → else fail.
-4. **Figures differ:** a sentence may not state just one of the differing values without "figures differ"/range wording → else fail.
+1. **Names and numbers (FR-CNT-06):** check the headline and each sentence of every bullet, *what* and *why* against both eligible evidence and labelled facts. Check each source reason against its own evidence item and the facts that cite it. The generic “Evidence report” label carries no factual assertion. Use spaCy, capitalised tokens, aliases, and the existing number rules for value, unit and what the number measures. Any offending sentence fails the draft.
+2. **Confirmed facts:** re-match the names and figures of each Confirmed fact in statements from at least two of its cited, independent evidence sources. Count copies and wire credits using the evidence from A4. Quotes in the draft must match source text verbatim under the existing match-back normalisation.
+3. **Claims:** a sentence matching a Claim must name the claimant as the speaker using its own attribution (`says`, `said`, `claims`, `according to`). An attributed claim can support its own figures in the body. Headline figures still require Confirmed facts.
+4. **Figures differ:** reject sentences that use a disputed value. Drafts can describe the disagreement in words, subject to review.
 5. **Headline (TRD §7.8):** all 7 checks.
-6. **Limits (TRD §7.9):** exactly 3 bullets for AI drafts, 0 to 3 for plain fallback. Each bullet is one sentence of ≤ 140 characters. Check what/why word counts (or short-brief limits) and source lines (≤ 100 characters).
-
-Removing sentences can break limits (e.g. *what* drops under 60 words): that's a fail.
+6. **Limits (TRD §7.9):** exactly 3 bullets for AI drafts, 0 to 3 for plain fallback. Each bullet is one sentence of ≤ 140 characters and the first must add information beyond the headline. Check the brief against its layout. A full *what* keeps the 60-word minimum when *why* is null under the writer prompt. Source lines must refer to eligible evidence and stay within 100 characters.
 
 ## AI second review
-- **Rules first, always.** `review_story` is called only after every rule check has passed. A draft that fails a rule goes straight to the rewrite path with the rule reasons as `reviewer_notes`, and no review call is made (TRD §6.7 item 4). This is **not output-identical**: the rewrite lacks the notes a reviewer would have added, so the text can differ. The bar and layout are unchanged, and the eval harness (T-M2-18) checks text quality.
-- After rule checks pass, at quality levels 0–2: `review_story` with `exclude_providers = {story.ai_provider}` and `exclude_makers = {the writer model's maker}`: the reviewer is a different company from the writer (FR-AI-02). Missing writer provenance → no independent review is possible, so skip the review. The draft stays eligible to print (rules already passed), and the skip is logged with its reason.
-- **Batching** (`batching.review_story`, default off): review 3–4 rule-passing drafts per call (`review_drafts_per_call`), grouped so the reviewer's provider and maker differ from every writer in the batch. Turn it on only if the eval harness scores it at or above the baseline.
-- Level 3+: skipped (rules only).
-- AI unavailable → skipped (rules already passed).
+- **Rules first, always.** `review_story` is called only after every rule check has passed. A draft that fails a rule goes straight to the rewrite path with the rule reasons as `reviewer_notes`, and no review call is made (TRD §6.7 item 4). When the facts themselves fail their re-check, a rewrite cannot help, so the story goes straight to plain text. A sentence that drops or adds a "not" against the fact closest to it in words fails by rule. This is **not output-identical**: the rewrite lacks the notes a reviewer would have added, so the text can differ. The bar and layout are unchanged, and the eval harness (T-M2-18) checks text quality.
+- After rules pass at quality levels 0–2, call `review_story` with both the draft's writer provider and writer maker excluded (FR-AI-02). Recompute exclusions from the rewritten draft. The compact reply must decode to `pass: true` with no problems to approve. Empty, malformed and contradictory replies provide no approval.
+- The reviewer checks semantic support, including the action an actor took, the object a number describes, whether a denial was preserved, and whether *why* adds a cause. It gets the labelled facts and the draft, never article text: the rule checks compare quotes, names and numbers with the articles. This keeps outside text away from the last gate and a review at about 2,000 tokens.
+- Skip review at level 3, when writer provenance is missing, or when the router has no available independent reviewer. Log the reason. A rule-passing draft remains eligible when its copy consists of whole Confirmed statements found verbatim in the evidence and its source reasons use the generic evidence label. Otherwise use `write_plain`. Level 4 and no-AI runs use `write_plain` directly.
+- **Batching** is deferred to T-M2-19, after the evaluation harness.
 
 ## Outcomes
 ```
 pass rules + pass review        → approved
+review skipped                  → approve verbatim confirmed copy, otherwise plain fallback
 fail (first time)               → back to A7 once, with reasons as reviewer_notes
 fail (second time)              → plain fallback
 plain fallback fails rules      → drop (logged)
@@ -57,7 +56,7 @@ plain fallback fails rules      → drop (logged)
 - Rewrite path then pass; rewrite path then fallback; fallback failing → drop
 - Writer exclusion respected (provider and maker)
 - A draft that fails a rule never reaches `review_story` (FakeProvider records no call)
-- Batched review: no draft is reviewed by its writer's company
+- Scripted reviewer rejections for semantic defects and no article text in the review
 - Fixture editions: **0 unsupported names or numbers** in approved stories
 
 ## Done when

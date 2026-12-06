@@ -601,7 +601,7 @@ def test_chains_stage_google_writer_gets_a_reviewer_that_is_neither_gemini_nor_g
 
 
 def test_chains_stage_openai_writer_on_groq_gets_a_reviewer_of_another_maker() -> None:
-    env = make_env()
+    env = make_env(step=1.0)  # calls take time, so one minute's tokens do not cover them all
     providers, fakes = provider_set()
     report = run_chains_stage(env, providers)
     check = check_named(report, OPENAI_INDEPENDENCE)
@@ -635,7 +635,7 @@ def test_chains_stage_openai_writer_on_openrouter_counts_as_the_same_maker() -> 
     models = dict(cfg.providers.models)
     models["openrouter/main"] = models["openrouter/main"].model_copy(update={"maker": "openai"})
     cfg = cfg.model_copy(update={"providers": cfg.providers.model_copy(update={"models": models})})
-    env = make_env(config=cfg)
+    env = make_env(step=1.0, config=cfg)
     providers, _ = provider_set(config=cfg)
     report = run_chains_stage(env, providers)
     check = check_named(report, OPENAI_INDEPENDENCE)

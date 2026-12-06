@@ -91,6 +91,7 @@ __all__ = [
     "states_claim",
     "states_fact",
     "unconfirmed_numbers",
+    "unsupported_numbers",
     "unsupported_terms",
 ]
 
@@ -477,12 +478,16 @@ def unconfirmed_numbers(text: str, facts: Sequence[Fact]) -> tuple[str, ...]:
     for the same quantity (see `_confirms`); a number word or an unread digit token is held
     only when a confirmed fact has it as written.
     """
-    confirmed = [fact for fact in facts if fact.label == "confirmed"]
-    held = [figures(fact.text) for fact in confirmed]
+    return unsupported_numbers(text, [fact for fact in facts if fact.label == "confirmed"])
+
+
+def unsupported_numbers(text: str, facts: Sequence[Fact]) -> tuple[str, ...]:
+    """Numbers without a match for the same quantity in the caller's eligible facts."""
+    held = [figures(fact.text) for fact in facts]
     wanted = figures(text)
     missing: list[str] = []
     for occurrence in _occurrences(text):
-        if not any(_confirms(occurrence, fact) for fact in confirmed):
+        if not any(_confirms(occurrence, fact) for fact in facts):
             missing.append(_label(occurrence.quantity))
     for token in sorted(wanted.unread):
         if not any(token in item.unread for item in held):

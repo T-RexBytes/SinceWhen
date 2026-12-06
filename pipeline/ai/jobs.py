@@ -474,6 +474,18 @@ def _fact_lines(facts: Rows) -> str:
     return "\n".join(out)
 
 
+def _story_sources(evidence: Rows) -> str:
+    return "\n".join(
+        wrap_source(
+            row["item_id"],
+            row["outlet"],
+            row["published_at"],
+            f"HEADLINE: {row['headline']}\n{row['relevant_paragraphs']}",
+        )
+        for row in evidence
+    )
+
+
 def write_story_values(
     *,
     section: str,
@@ -499,15 +511,6 @@ def write_story_values(
             f"Summary: {_flat(summary_of_change)}"
         )
         update_timeline = "PREVIOUS TIMELINE:\n" + _lines(timeline, "- {at}: {text}") + "\n"
-    blocks = [
-        wrap_source(
-            r["item_id"],
-            r["outlet"],
-            r["published_at"],
-            f"HEADLINE: {r['headline']}\n{r['relevant_paragraphs']}",
-        )
-        for r in evidence
-    ]
     notes = ""
     if reviewer_notes:
         listed = "\n".join(f"- {_esc(n)}" for n in reviewer_notes)
@@ -519,16 +522,22 @@ def write_story_values(
         "update_note": update_note,
         "facts": _fact_lines(facts),
         "update_timeline": update_timeline,
-        "evidence": "\n".join(blocks),
+        "evidence": _story_sources(evidence),
         "reviewer_notes": notes,
     }
 
 
 def review_story_values(
-    *, facts: Rows, headline: str, bullets: Sequence[str], what: str, why: str | None
+    *,
+    facts: Rows,
+    headline: str,
+    bullets: Sequence[str],
+    what: str,
+    why: str | None,
+    source_reasons: Rows = (),
 ) -> dict[str, str]:
-    """The draft is the writer's own output, not source text, so it is not source-wrapped
-    (PROMPTS.md §7); literal source tags are still neutralised. `bullets`: exactly 3."""
+    """The draft and the labelled facts only, with literal tags escaped. Article text never reaches
+    the reviewer: the rule checks compare the draft with it."""
     if len(bullets) != 3:
         raise ValueError("review_story needs exactly 3 bullets")
     return {
@@ -539,6 +548,7 @@ def review_story_values(
         "bullet_3": _esc(bullets[2]),
         "what": _esc(what),
         "why": _esc(why or ""),
+        "source_reasons": _lines(source_reasons, "- {item_id}: {why}"),
     }
 
 
