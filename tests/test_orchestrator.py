@@ -21,6 +21,7 @@ from uuid import uuid4
 import httpx
 import pytest
 
+from pipeline import orchestrator
 from pipeline.__main__ import main
 from pipeline.agents import a7_writer, a8_auditor
 from pipeline.agents.a1_collector import _item_id
@@ -43,6 +44,8 @@ from pipeline.schemas.source import SourceHealth
 from pipeline.schemas.story import Story
 from pipeline.steward.steward import SetupResult
 from pipeline.stores import LedgerStore, StoreFile, Stores
+
+pytestmark = pytest.mark.usefixtures("public_dns")
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG: Config = load_config()
@@ -610,6 +613,47 @@ def test_the_summary_has_counts_timings_and_failed_sources_and_no_article_text(
     assert "Failed sources" in result.summary  # the seed sources with no feed in this world
     assert "Timings (seconds)" in result.summary
     assert SENTINEL not in result.summary
+
+
+def test_no_ai_build_scrubs_the_success_summary(ws: Workspace) -> None:
+    first = ws.build(environ={"GEMINI_API_KEY": "Result: staged"})
+    assert first.staged
+    assert "[redacted]" in first.summary
+    assert "Result: staged" not in first.summary
+
+    again = ws.build(environ={"GEMINI_API_KEY": "already staged"})
+    assert again.status == "already_staged"
+    assert "Result: [redacted]" in again.summary
+    assert "already staged" not in again.summary
+
+
+@pytest.mark.parametrize("redeploy", [False, True])
+def test_failed_build_and_redeploy_scrub_error_and_summary(
+    ws: Workspace, monkeypatch: pytest.MonkeyPatch, redeploy: bool
+) -> None:
+    sentinel = uuid4().hex
+    monkeypatch.setenv("GEMINI_API_KEY", sentinel)
+
+    def fail(*_args: object) -> Never:
+        raise RuntimeError(f"fixture failure {sentinel}")
+
+    monkeypatch.setattr(orchestrator, "build_deploy_folder", fail)
+    if redeploy:
+        result = run_redeploy(
+            data_dir=ws.data,
+            site_dir=ws.site,
+            deploy_dir=ws.deploy,
+            config=CONFIG,
+            clock=ws.clock,
+            log_stream=ws.log,
+        )
+    else:
+        result = ws.build(environ=os.environ)
+    assert result.status == "failed"
+    assert result.error == "RuntimeError: fixture failure [redacted]"
+    assert "fixture failure [redacted]" in result.summary
+    assert sentinel not in result.summary
+    assert sentinel not in ws.log.getvalue()
 
 
 def test_no_article_text_reaches_a_store_a_log_or_the_summary(ws: Workspace) -> None:

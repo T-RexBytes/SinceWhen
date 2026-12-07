@@ -42,6 +42,8 @@ from pipeline.schemas import Item, Registry, RunLog
 from pipeline.schemas.stores import RunStep, StepAi
 from pipeline.stores import Stores
 
+pytestmark = pytest.mark.usefixtures("public_dns")
+
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "fixtures" / "collector"
 NOW = datetime(2026, 12, 4, 1, 0, tzinfo=UTC)  # 06:30 IST, the daily build starts
