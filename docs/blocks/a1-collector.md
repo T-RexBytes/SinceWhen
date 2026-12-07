@@ -45,6 +45,8 @@ Subreddit feeds are RSS. Posts linking elsewhere use the linked URL; text posts 
 ## Safety (TRD §12)
 HTTPS only; ≤ 5 redirects, never to http; 5 MB cap; 300 items per feed; timeouts from `fetch.yaml`; per-domain rate limit; user agent `SinceWhenBot/1.0 (+<site>/#/about)`. Feeds don't need a robots check; article pages do (that's A4). Refused as well: private or local hosts, URLs with credentials, a body over the cap (read is aborted mid-stream), and XML with a DTD, entity or external reference (`UnsafeXmlError`, logged as `unsafe_feed`). All in `pipeline/fetch.py`.
 
+Before connecting, including on redirects, the fetcher resolves the host and requires every returned address to be public (TRD §12). DNS failure counts as a source fetch error. DNS rebinding between the check and HTTPX's connection remains possible.
+
 ## Parallelism
 A1 fetches up to 12 sources at once and still applies the per-domain limit. Its 8-minute budget comes from `budget.yaml` `steps_min.a1_collector` via the step-scoped context. A1 stops starting sources when the budget runs out, and the multi-request Hacker News reader checks the budget between requests. A1 counts those sources as unreachable (`budget`) and keeps items from its successful reads. The 45-second `timeouts.total_s` in `fetch.yaml` caps the time for a single fetch across all redirect hops and the body, excluding rate-limit waits. This guards against a server that drips bytes below the per-chunk `read_s` timeout (`FetchDeadlineError`).
 

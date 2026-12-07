@@ -27,6 +27,7 @@ Show the live edition exactly as `Theme.md` describes, with the text from `CONTE
 
 ## Rules
 - **Relative URLs only** (works at `/` and `/SinceWhen/`), Vite `base: './'`.
+- **CSP and security headers** follow TRD §11.7. Cloudflare Pages uses `site/public/_headers`. The built HTML carries the mirror's CSP before the external theme script and font preloads.
 - **`textContent` only** for any data-derived text (lint rule bans `innerHTML`).
 - **Every string** comes from `content.ts`, matching `CONTENT.md` exactly.
 - **Banned styles** enforced by Stylelint (TRD §11.5); no images, no icons.

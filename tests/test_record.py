@@ -32,6 +32,8 @@ from pipeline.record import (
 )
 
 REPO = Path(__file__).resolve().parent.parent
+pytestmark = pytest.mark.usefixtures("public_dns")
+
 FIXTURES = REPO / "fixtures"
 NOW = datetime(2026, 12, 4, 1, 0, tzinfo=UTC)
 CONFIG = load_config()
