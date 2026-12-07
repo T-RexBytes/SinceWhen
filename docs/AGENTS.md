@@ -8,6 +8,7 @@ You are building **Since When**: a free, fully automated newspaper that publishe
 
 ## 1. Before every task
 
+0. New here? Read `docs/HANDOVER.md`: what runs live, the owner's decisions, what was learned and the order of work.
 1. Read `docs/TASKS.md` and take **the first task whose dependencies are done** and that isn't marked done. Work on **one task at a time**.
 2. Open the block spec named in the task (`docs/blocks/<block>.md`) and every section it references.
 3. Note the requirement IDs on the task. Your work is done only when their acceptance checks pass.
