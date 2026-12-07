@@ -14,7 +14,7 @@ Start every build, watchdog check, Steward run and snapshot at the right time, f
 ## Times
 | Event | IST | UTC | Primary (Worker cron) | Backup (GitHub schedule) |
 |---|---|---|---|---|
-| Daily build | 6:30 AM | 01:00 | `0 1 * * *` | `15 1 * * *` |
+| Daily build | 6:30, 7:00, 7:30 AM | 01:00, 01:30, 02:00 | `0,30 1 * * *`, `0 2 * * *` | `47 0`, `17 1` and `17 2 * * *` |
 | Watchdog | 7:50 AM | 02:20 | `20 2 * * *` | `25 2 * * *` |
 | Post-release check | 8:10 AM | 02:40 | — | `40 2 * * *` |
 | Steward | Sun 9:00 AM | Sun 03:30 | `30 3 * * 0` | `45 3 * * 0` |
@@ -24,13 +24,13 @@ Stage by 7:45 AM and release at 8:00 AM IST, including Sunday. IST has no daylig
 
 ## Worker behaviour
 1. `scheduled(event)` receives the cron string and time.
-2. Map: `0 1 * * *` → `build.yml`; `20 2 * * *` → `watchdog.yml`; `30 3 * * 0` → `steward.yml` with `mode: weekly`.
+2. Map: `0,30 1 * * *` and `0 2 * * *` → `build.yml` (three tries, one paper, since 2026-12-07). Later: `20 2 * * *` → `watchdog.yml`; `30 3 * * 0` → `steward.yml` with `mode: weekly`.
 3. **Edition key:** convert event time to IST; `kind` = `weekly` on Sunday and `daily` on other days. `morning` and `evening` are reserved; key = `YYYY-MM-DD-<kind>` (IST date).
-4. `POST https://api.github.com/repos/t-rexbytes/SinceWhen/actions/workflows/<file>/dispatches` with `{"ref":"main","inputs":{"edition":"<key>"}}` and headers `Authorization: Bearer <GH_DISPATCH_TOKEN>`, `Accept: application/vnd.github+json`, `User-Agent: SinceWhen-Trigger`.
+4. `POST https://api.github.com/repos/t-rexbytes/SinceWhen/actions/workflows/<file>/dispatches` with `{"ref":"main","inputs":{"edition":"<key>","dry_run":"false","timer":"true"}}` and headers `Authorization: Bearer <GH_DISPATCH_TOKEN>`, `Accept: application/vnd.github+json`, `User-Agent: SinceWhen-Trigger`.
 5. Retry twice on failure (2 s, 8 s). Log the outcome (status code only; never the token).
 
 ## Backup trigger behaviour
-- The build and Steward backup schedules run 15 minutes after the primary. The Watchdog backup time is in the table above.
+- On 2026-12-07 GitHub's schedule did not fire at all, so it is a backup only. The Steward backup runs 15 minutes after the primary. The Watchdog backup time is in the table above.
 - For schedule events, the workflow computes the edition key itself (same rule as step 3).
 - The build exits successfully at once if the key is already **staged** (`archive/index.json`) or a build for it is running (`concurrency` group `build-<key>`).
 

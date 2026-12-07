@@ -13,6 +13,8 @@
 #     runs exit early once the day's edition is staged. The schedule does nothing until the
 #     repository variable PUBLISH_ENABLED is "true" (Settings > Secrets and variables > Actions >
 #     Variables). A manual run does not need it.
+#   - Cloudflare timer (worker/trigger, the primary): 06:30, 07:00 and 07:30 IST, a dispatch with
+#     `timer` set, which obeys PUBLISH_ENABLED like the schedule.
 #
 # Order, so a failure never leaves a half-published day: build (nothing leaves the runner) ->
 # Cloudflare Pages -> commit `data` and GitHub Pages mirror. If any step before the Cloudflare
@@ -48,6 +50,11 @@ on:
         type: boolean
         required: false
         default: false
+      timer:
+        description: "Set by the Cloudflare timer only: the run then obeys PUBLISH_ENABLED like the schedule"
+        type: boolean
+        required: false
+        default: false
   schedule:
     - cron: "47 0 * * *"
     - cron: "17 1 * * *"
@@ -67,7 +74,7 @@ jobs:
     # Only from main. The schedule runs only when the owner has switched publishing on.
     if: >-
       github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' || vars.PUBLISH_ENABLED == 'true')
+      ((github.event_name == 'workflow_dispatch' && !inputs.timer) || vars.PUBLISH_ENABLED == 'true')
     runs-on: ubuntu-latest
     environment: production
     permissions:
