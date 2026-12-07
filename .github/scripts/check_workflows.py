@@ -18,6 +18,8 @@ ALLOWED_WRITE: dict[str, set[str]] = {
     # contents: the job that commits the stores to `data`; pages and id-token: the job that deploys
     # the GitHub Pages mirror. Every other job in build.yml is read-only (checked by its tests).
     "build.yml": {"contents", "pages", "id-token"},
+    "watchdog.yml": {"actions"},  # Request one build or redeploy per edition.
+    "backup.yml": {"contents"},  # Publish snapshots and update data in the snapshot job.
 }
 
 WORKFLOWS = Path(".github/workflows")

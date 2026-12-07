@@ -1,6 +1,6 @@
 """CLI entry: `python -m pipeline <command>` (TRD §2, §15.2).
 
-Commands (publish, watchdog, replay) are added by the tasks that implement them; see
+Commands (publish, replay) are added by the tasks that implement them; see
 docs/TASKS.md. `record` (T-M1-05) records live feeds and articles into `fixtures/`. `build`
 (T-M1-18/19, first live version) builds and stages one edition without AI.
 """
@@ -11,6 +11,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from pipeline import watchdog
 from pipeline.clock import SystemClock
 from pipeline.config import load_config
 from pipeline.errors import ConfigError
@@ -85,6 +86,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     steward.add_parser(commands)
     smoke_runner.add_parser(commands)
+    watchdog.add_parser(commands)
     return parser
 
 
@@ -179,6 +181,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return steward.run_cli(args)
     if args.command == "smoke":
         return smoke_runner.run_cli(args)
+    if args.command == "watchdog":
+        return watchdog.run_cli(args)
     parser.print_help()
     return 0
 

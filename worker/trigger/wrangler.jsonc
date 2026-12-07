@@ -1,4 +1,5 @@
-// 6:30, 7:00 and 7:30 AM IST. GitHub's own schedule in build.yml is the backup.
+// Build 6:30, 7:00, 7:30; watchdog 7:45, 8:15; backup Sunday 9:45 AM IST.
+// Cloudflare numbers weekdays from 1 (Sunday), GitHub from 0: use SUN here.
 // The secret GH_DISPATCH_TOKEN is set in the Cloudflare dashboard (RUNBOOK §2.3), never here.
 {
   "name": "since-when-trigger",
@@ -7,5 +8,5 @@
   "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": true },
-  "triggers": { "crons": ["0,30 1 * * *", "0 2 * * *"] }
+  "triggers": { "crons": ["0,30 1 * * *", "0 2 * * *", "15,45 2 * * *", "15 4 * * SUN"] }
 }
