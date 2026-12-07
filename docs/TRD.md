@@ -575,8 +575,8 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 - Builds the site and deploys it with the editions in `archive/index.json` to both hosts. Withheld or never-released editions stay on `data` and are never deployed.
 
 ### 9.7 Trigger Worker
-- Cron strings: `0 1 * * *`, `20 2 * * *`, `30 3 * * 0`.
-- Maps each cron to a workflow + inputs; computes the edition key in IST; `POST /repos/{owner}/{repo}/actions/workflows/{file}/dispatches` with `{ref: "main", inputs}`.
+- Cron strings today: `0,30 1 * * *` and `0 2 * * *` (6:30, 7:00 and 7:30 AM IST), all for `build.yml`. A staged day exits early, so this gives one paper. `20 2 * * *` (Watchdog) and `30 3 * * 0` (Steward) come with those workflows.
+- Sends `dry_run: false` and `timer: true`, so the run obeys `PUBLISH_ENABLED`. Computes the edition key in IST; `POST /repos/{owner}/{repo}/actions/workflows/{file}/dispatches` with `{ref: "main", inputs}`.
 - Secret: `GH_DISPATCH_TOKEN`. Retries a failed dispatch twice (2 s, 8 s). Logs outcome (no token in logs).
 
 ### 9.8 `smoke.yml`

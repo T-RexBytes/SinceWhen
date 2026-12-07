@@ -1,0 +1,11 @@
+// 6:30, 7:00 and 7:30 AM IST. GitHub's own schedule in build.yml is the backup.
+// The secret GH_DISPATCH_TOKEN is set in the Cloudflare dashboard (RUNBOOK §2.3), never here.
+{
+  "name": "since-when-trigger",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["0,30 1 * * *", "0 2 * * *"] }
+}
