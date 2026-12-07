@@ -4,7 +4,7 @@ Everything needed to build, run and maintain **Since When**: a free, fully autom
 
 This folder is `docs/` in the public repository **`github.com/T-RexBytes/SinceWhen`** (owner: Sourish Panda). `AGENTS.md` is kept at the repository root as well, with identical content. Site: <https://since-when.pages.dev>, mirror <https://t-rexbytes.github.io/SinceWhen/>.
 
-**Where the project is:** milestone M1 (Pipeline without AI). Done: the collector, gatekeeper and grouper (rules only), their rules, the stores, the source list, the rules for facts and labels, the site router. Next: the Verifier (T-M1-14), then T-M1-14a to T-M1-22. Open owner task: T-M0-08 (measure provider limits). The live list is `TASKS.md`.
+**Where the project is:** live since 2026-12-07. A paper is built without AI and published every morning. What runs, what was learned and what comes next: `HANDOVER.md`. The full task list: `TASKS.md`.
 
 **Security in brief:** public repo, no secrets in code; secrets only in the `production` environment (main only) and the Worker secret `GH_DISPATCH_TOKEN`; `main` takes pull requests only, with `ci` and `secret-scan` required. See `TRD.md` §14 and `RUNBOOK.md`.
 
@@ -15,7 +15,7 @@ This folder is `docs/` in the public repository **`github.com/T-RexBytes/SinceWh
 | If you are… | Read, in order |
 |---|---|
 | **The owner** | `IDEA.md` → `PRD.md` → `RUNBOOK.md` |
-| **A coding agent** | `AGENTS.md` → `TASKS.md` → the block spec for your task in `blocks/` → the sections it references |
+| **A coding agent** | `AGENTS.md` → `HANDOVER.md` → `TASKS.md` → the block spec for your task in `blocks/` → the sections it references |
 | **Reviewing a design change** | `Theme.md` → `CONTENT.md` |
 | **Reviewing AI behaviour** | `PROMPTS.md` → `blocks/ai-layer.md` |
 
@@ -43,6 +43,7 @@ This folder is `docs/` in the public repository **`github.com/T-RexBytes/SinceWh
 | File | What it answers |
 |---|---|
 | `AGENTS.md` | How coding agents work in this repo: rules, commands, where to look |
+| `HANDOVER.md` | What runs today, the owner's decisions, what was learned, what to do next, and prompts to paste into another AI |
 | `TASKS.md` | The ordered task backlog for milestones M0–M6, each task tied to requirement IDs |
 | `blocks/` | One detailed spec per block (18 files) |
 | `RUNBOOK.md` | One-time setup, measuring free limits, and day-to-day operations (delays, replays, key rotation) |
