@@ -4,9 +4,9 @@ Everything the pipeline reads from the internet goes through here (docs/blocks/a
 
 - **HTTPS only.** A plain-`http` URL is refused, and so is a redirect to one. At most
   `max_redirects` redirects are followed, each hop re-checked.
-- **No private targets.** Literal private/loopback/link-local IPs and local host names are
-  refused (SSRF guard). Names are not resolved here: that would need the network and would not
-  stop DNS rebinding anyway; hosts come from the reviewed registry and from feed links.
+- **Public targets only.** Local names and non-public IP literals are refused. The resolver must
+  return only public addresses before each request. HTTPX resolves again when it connects, so
+  DNS rebinding between the check and the connection remains possible.
 - **Size cap.** The body is streamed and the read is aborted the moment it passes
   `max_response_bytes` (decoded bytes, so a compression bomb is stopped too). `Content-Length`
   is only a shortcut, never trusted.
@@ -32,6 +32,7 @@ import io
 import ipaddress
 import math
 import re
+import socket
 import threading
 import time
 from collections.abc import Callable, Iterator
@@ -146,7 +147,7 @@ def _host_is_local(host: str) -> bool:
     if not host:
         return True
     try:
-        return not ipaddress.ip_address(host).is_global
+        return not _is_public_address(host)
     except ValueError:
         pass
     if host == "localhost" or host.endswith(_LOCAL_SUFFIXES) or "." not in host:
@@ -154,6 +155,23 @@ def _host_is_local(host: str) -> bool:
     # "2130706433", "0x7f.1" and the like are IP addresses to the resolver but not to `ipaddress`.
     last = host.rsplit(".", 1)[-1]
     return last.isdigit() or last.startswith("0x")
+
+
+def _is_public_address(value: str) -> bool:
+    address = ipaddress.ip_address(value)
+    return (
+        address.is_global
+        and not address.is_multicast
+        and not address.is_reserved
+        and not (
+            isinstance(address, ipaddress.IPv6Address)
+            and (address.ipv4_mapped is not None or address.is_site_local)
+        )
+    )
+
+
+def _resolve_addresses(host: str) -> list[str]:
+    return [str(info[4][0]) for info in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)]
 
 
 def normalise_url(url: str, tracking_params: list[str]) -> str:
@@ -512,7 +530,8 @@ class SafeFetcher:
     """GET over HTTPS with the safety rules in the module docstring. Thread-safe.
 
     Build one per run (`from_context`) so the robots.txt cache lives for the run (TRD §12).
-    Tests pass a `client` over `httpx.MockTransport` and a `sleep` that advances a `FrozenClock`.
+    Tests can pass a `client` over `httpx.MockTransport`, a fake `resolver`, and a `sleep`
+    that advances a `FrozenClock`.
     """
 
     def __init__(
@@ -522,12 +541,14 @@ class SafeFetcher:
         clock: Clock,
         log: Logger,
         client: httpx.Client | None = None,
+        resolver: Callable[[str], list[str]] | None = None,
         sleep: Callable[[float], None] = time.sleep,
         monotonic: Callable[[], float] = time.monotonic,
     ) -> None:
         self._config = config
         self._log = log
         self._monotonic = monotonic
+        self._resolver = resolver if resolver is not None else _resolve_addresses
         self._token = robots_token(config.user_agent)
         self._limiter = DomainRateLimiter(config.per_domain_interval_s, clock, sleep)
         self._owns_client = client is None
@@ -543,6 +564,7 @@ class SafeFetcher:
         ctx: "RunContext",
         *,
         client: httpx.Client | None = None,
+        resolver: Callable[[str], list[str]] | None = None,
         sleep: Callable[[float], None] = time.sleep,
         monotonic: Callable[[], float] = time.monotonic,
     ) -> Self:
@@ -551,6 +573,7 @@ class SafeFetcher:
             clock=ctx.clock,
             log=ctx.log,
             client=client,
+            resolver=resolver,
             sleep=sleep,
             monotonic=monotonic,
         )
@@ -656,6 +679,21 @@ class SafeFetcher:
 
     def _request(self, url: str, hop: int, deadline: float) -> "FetchResponse | str":
         """One request: the response, or the absolute URL to redirect to."""
+        self._remaining(url, deadline)
+        try:
+            target = httpx.URL(url)
+        except (httpx.InvalidURL, ValueError):
+            raise SourceFetchError(f"refused malformed URL {url!r}") from None
+        host = target.raw_host.decode("ascii")
+        try:
+            addresses = self._resolver(host)
+            public = all(_is_public_address(address) for address in addresses)
+        except (OSError, ValueError):
+            raise SourceFetchError(f"DNS resolution failed for {host!r}") from None
+        if not addresses:
+            raise SourceFetchError(f"DNS resolution failed for {host!r}")
+        if not public:
+            raise SourceFetchError(f"refused non-public DNS address for {host!r}")
         headers = {"User-Agent": self._config.user_agent, "Accept": _ACCEPT}
         # No single wait may outlast what is left of the whole fetch's time.
         remaining = self._remaining(url, deadline)
@@ -667,7 +705,9 @@ class SafeFetcher:
             pool=min(timeouts.connect_s, remaining),
         )
         try:
-            with self._client.stream("GET", url, headers=headers, timeout=timeout) as response:
+            with self._client.stream(
+                "GET", target, headers=headers, timeout=timeout, follow_redirects=False
+            ) as response:
                 if response.status_code in _REDIRECT_STATUSES:
                     return self._redirect_target(url, response)
                 if not response.is_success:

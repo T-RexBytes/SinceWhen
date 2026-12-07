@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { preferenceKey } from "../../src/prefs";
@@ -121,6 +122,9 @@ test("keeps preferences for the page only until consent, then revokes and clears
 });
 
 test("applies the saved theme before the app starts under the existing CSP", async ({ page }) => {
+  const headers = readFileSync(new URL("../../public/_headers", import.meta.url), "utf8");
+  const policy = /^ {2}Content-Security-Policy: (.+)$/m.exec(headers)?.[1];
+  expect(policy).toBeDefined();
   await page.emulateMedia({ colorScheme: "light" });
   await page.addInitScript((key) => {
     localStorage.setItem(key, '{"v":1,"hidden":[],"theme":"dark"}');
@@ -132,7 +136,7 @@ test("applies the saved theme before the app starts under the existing CSP", asy
       response,
       headers: {
         ...response.headers(),
-        "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'",
+        "Content-Security-Policy": policy ?? "",
       },
     });
   });

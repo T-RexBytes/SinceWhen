@@ -160,7 +160,12 @@ class Web:
 def make_fetcher(web: Callable[[httpx.Request], httpx.Response], ctx: RunContext) -> SafeFetcher:
     client = httpx.Client(transport=httpx.MockTransport(web))
     return SafeFetcher(
-        CONFIG.fetch, clock=ctx.clock, log=ctx.log, client=client, sleep=lambda _s: None
+        CONFIG.fetch,
+        clock=ctx.clock,
+        log=ctx.log,
+        client=client,
+        resolver=lambda _host: ["1.1.1.1"],
+        sleep=lambda _s: None,
     )
 
 
@@ -1072,7 +1077,12 @@ class TrackedFetcher(SafeFetcher):
 def tracked_fetcher(web: Web, ctx: RunContext) -> TrackedFetcher:
     client = httpx.Client(transport=httpx.MockTransport(web))
     return TrackedFetcher(
-        CONFIG.fetch, clock=ctx.clock, log=ctx.log, client=client, sleep=lambda _s: None
+        CONFIG.fetch,
+        clock=ctx.clock,
+        log=ctx.log,
+        client=client,
+        resolver=lambda _host: ["1.1.1.1"],
+        sleep=lambda _s: None,
     )
 
 
