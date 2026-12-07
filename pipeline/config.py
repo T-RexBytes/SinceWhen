@@ -465,10 +465,16 @@ class Chains(StrictModel):
     judge_source: Chain
 
 
+class CircuitBreaker(StrictModel):
+    failures: PositiveInt = 2
+    cooldown_s: PositiveInt = 300
+
+
 class ProvidersConfig(StrictModel):
     providers: dict[ProviderName, Provider]
     models: dict[ModelKey, AiModel]
     chains: Chains
+    circuit_breaker: CircuitBreaker = Field(default_factory=CircuitBreaker)
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
@@ -927,12 +933,31 @@ class ShortBriefLimits(StrictModel):
     what: WordRange
 
 
+class AiDraftLimits(StrictModel):
+    few_facts_threshold: PositiveInt = 4
+    few_facts_what_min_words: PositiveInt = 1
+    trimmed_min_bullets: PositiveInt = 1
+    trimmed_what_min_words: PositiveInt = 1
+
+
 class LimitsConfig(StrictModel):
     headline: HeadlineLimits
     bullets: BulletLimits
     brief: BriefLimits
     short_brief: ShortBriefLimits
     source_reason_max_chars: PositiveInt
+    ai_draft: AiDraftLimits = Field(default_factory=AiDraftLimits)
+
+    @model_validator(mode="after")
+    def _ai_draft_minimums(self) -> Self:
+        draft = self.ai_draft
+        if draft.trimmed_min_bullets > self.bullets.count:
+            raise ValueError("ai_draft.trimmed_min_bullets exceeds bullets.count")
+        if max(draft.few_facts_what_min_words, draft.trimmed_what_min_words) > min(
+            self.short_brief.what.min, self.brief.what.min
+        ):
+            raise ValueError("ai_draft What minimums exceed the brief minimums")
+        return self
 
 
 # ---- fetch.yaml (TRD §12, A1) ----------------------------------------------------------------

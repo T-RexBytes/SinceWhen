@@ -304,7 +304,7 @@ These figures assume the savings of §7.4. Four of them are exact; two (paragrap
 | A4 fact extraction | ~32 | ~96k | Unchanged repeats, stories that cannot be shown, and duplicate paragraphs are skipped (§7.4) |
 | A5 new facts | ~6 | ~9k | Only changed stories in memory whose facts do not already match by rule; sends stored facts, not old text |
 | A6 tie-breaks | ~2 | ~3k | Rare |
-| A7 writing | ~40 | ~150k | One call per story returns headline, bullets, brief, source lines together |
+| A7 writing | ~40 | ~150k | One call per story returns headline, bullets and brief |
 | A8 second review | ~34 | ~68k | Only drafts that already passed the rule checks; sends the draft + only the facts it cites |
 | Rewrites | ~6 | ~20k | About 15% of stories |
 | **Edition caps** | **150** | **380k** | `budget.yaml` |
@@ -402,7 +402,7 @@ Every agent: reads its input checkpoint → does its job → writes its output c
 ### 8.7 A7 Writer (PF §6.7)
 - **Module:** `a7_writer.py`. **AI:** Gemini 3.8 Flash first (chain in §6.2).
 - **Input per story:** evidence items' relevant paragraphs, labelled facts, earlier timeline (updates only). Discovery items are never sent.
-- **One call → one schema:** headline, 3 bullets, brief (what / why / numbers / confirmed vs claimed / timeline), one source line per evidence source.
+- **One call → one schema:** headline, 1 to 3 bullets and brief text. A7 assembles the source references and fact lists.
 - **Order:** Trending first, then each section by rank, then Forming. The best quota goes to the most important stories.
 - **Forming:** at quality level 0 a shown Forming story gets a full write; from level 1 only a card (headline + bullets). Only Forming stories that will be shown (top 5) are written.
 - **Record:** the draft keeps which model wrote it, so A8 can pick an independent reviewer.

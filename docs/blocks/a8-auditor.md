@@ -21,21 +21,21 @@ Treat every draft as untrusted. Approve, send back once, replace with plain fall
 3. **Claims:** a sentence matching a Claim must name the claimant as the speaker using its own attribution (`says`, `said`, `claims`, `according to`). An attributed claim can support its own figures in the body. Headline figures still require Confirmed facts.
 4. **Figures differ:** reject sentences that use a disputed value. Drafts can describe the disagreement in words, subject to review.
 5. **Headline (TRD §7.8):** all 7 checks.
-6. **Limits (TRD §7.9):** exactly 3 bullets for AI drafts, 0 to 3 for plain fallback. Each bullet is one sentence of ≤ 140 characters and the first must add information beyond the headline. Check the brief against its layout. A full *what* keeps the 60-word minimum when *why* is null under the writer prompt. Source lines must refer to eligible evidence and stay within 100 characters.
+6. **Limits (TRD §7.9):** 1 to 3 bullets for AI drafts, 0 to 3 for plain fallback. Each bullet is one sentence of ≤ 140 characters and the first must add information beyond the headline. Check the brief against its layout. Few-fact and trimmed copy may use the configured lower minima. The applicable maxima still hold. Source lines must refer to eligible evidence and stay within 100 characters.
 
 ## AI second review
-- **Rules first, always.** `review_story` is called only after every rule check has passed. A draft that fails a rule goes straight to the rewrite path with the rule reasons as `reviewer_notes`, and no review call is made (TRD §6.7 item 4). When the facts themselves fail their re-check, a rewrite cannot help, so the story goes straight to plain text. A sentence that drops or adds a "not" against the fact closest to it in words fails by rule. This is **not output-identical**: the rewrite lacks the notes a reviewer would have added, so the text can differ. The bar and layout are unchanged, and the eval harness (T-M2-18) checks text quality.
+- **Rules first, always.** `review_story` is called only after every rule check has passed. A8 may delete failing bullets, individual What sentences or the whole Why, plus following sentences that lean on removed text. It rechecks the remainder with the same headline, at least one bullet and non-empty What. If it still fails, A8 rewrites once with the rule reasons, checks and tries trimming again, then uses plain fallback (TRD §6.7 item 4). When the facts themselves fail their re-check, a rewrite cannot help, so the story goes straight to plain text. A sentence that drops or adds a "not" against the fact closest to it in words fails by rule. This is **not output-identical**: the rewrite lacks the notes a reviewer would have added, so the text can differ. The bar and layout are unchanged, and the eval harness (T-M2-18) checks text quality.
 - After rules pass at quality levels 0–2, call `review_story` with both the draft's writer provider and writer maker excluded (FR-AI-02). Recompute exclusions from the rewritten draft. The compact reply must decode to `pass: true` with no problems to approve. Empty, malformed and contradictory replies provide no approval.
 - The reviewer checks semantic support, including the action an actor took, the object a number describes, whether a denial was preserved, and whether *why* adds a cause. It gets the labelled facts and the draft, never article text: the rule checks compare quotes, names and numbers with the articles. This keeps outside text away from the last gate and a review at about 2,000 tokens.
-- Skip review at level 3, when writer provenance is missing, or when the router has no available independent reviewer. Log the reason. A rule-passing draft remains eligible when its copy consists of whole Confirmed statements found verbatim in the evidence and its source reasons use the generic evidence label. Otherwise use `write_plain`. Level 4 and no-AI runs use `write_plain` directly.
+- Skip review at level 3, when writer provenance is missing, or when the router has no available independent reviewer. Log the reason. An untrimmed standard draft remains eligible when it passes rules, uses whole Confirmed statements found verbatim in the evidence and has generic evidence reasons. Use `write_plain` for other drafts when review is skipped. Level 4 and no-AI runs use `write_plain` directly.
 - **Batching** is deferred to T-M2-19, after the evaluation harness.
 
 ## Outcomes
 ```
-pass rules + pass review        → approved
-review skipped                  → approve verbatim confirmed copy, otherwise plain fallback
-fail (first time)               → back to A7 once, with reasons as reviewer_notes
-fail (second time)              → plain fallback
+pass rules (possibly after trim) + pass review        → approved
+review skipped                  → approve untrimmed verbatim confirmed copy, otherwise plain fallback
+fail after check and trim (first draft)               → back to A7 once, with reasons as reviewer_notes
+fail after check and trim (rewrite)              → plain fallback
 plain fallback fails rules      → drop (logged)
 ```
 
@@ -49,7 +49,7 @@ plain fallback fails rules      → drop (logged)
 - **Drop:** when no candidate headline passes or there is no usable evidence item, `FallbackResult.text = None` with the reasons and the caller logs the drop.
 
 ## Logging
-`audit.story {id, result: approved|rewrite|fallback|dropped, checks_failed[]}`, `audit.end {approved, rewrites, fallbacks, dropped}`.
+`audit.story {id, result: approved|trimmed|rewrite|fallback|dropped, checks_failed[], check_samples}`, `audit.end {approved, rewrites, fallbacks, dropped}`.
 
 ## Tests
 - One fixture per rule check failure (incl. each bad headline in `PROMPTS.md` §6.1)
@@ -63,7 +63,7 @@ plain fallback fails rules      → drop (logged)
 All tests pass and the regression check reports zero violations on every fixture edition.
 
 ## Prompt v2 (T-M2-20)
-`review_story` v2 checks support against FACTS. Unsupported details include added descriptors, speculation or significance in `why` that no FACT states, and outside knowledge. Details supported by FACTS can still trigger other checks, such as a claim written without attribution. The 60-word `what` minimum is unchanged: a story whose FACTS cannot support it goes to the plain fallback card.
+`review_story` checks support against FACTS. Unsupported details include added descriptors, speculation or significance in `why` that no FACT states, and outside knowledge. Details supported by FACTS can still trigger other checks, such as a claim written without attribution. Trimmed copy requires independent approval.
 
 ## Don't
 - Skip rule checks at any level

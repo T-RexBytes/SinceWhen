@@ -194,8 +194,7 @@ class SectionTiebreakWire(_Model):
 
 # ---- 6. write_story -----------------------------------------------------------------------
 
-Bullets = Annotated[list[Annotated[str, Field(min_length=1)]], Field(min_length=3, max_length=3)]
-WhyLine = Annotated[str, Field(min_length=1, max_length=100)]
+Bullets = Annotated[list[Annotated[str, Field(min_length=1)]], Field(min_length=1, max_length=3)]
 Text = Annotated[str, Field(min_length=1)]
 
 
@@ -205,21 +204,10 @@ class Brief(_Model):
     numbers_note: Text | None
 
 
-class SourceLine(_Model):
-    item_id: Id
-    why: WhyLine
-
-
 class WriteStory(_Model):
     headline: Text
     bullets: Bullets
     brief: Brief
-    source_lines: list[SourceLine]
-
-
-class SourceLineWire(_Model):
-    i: Id
-    w: WhyLine
 
 
 class WriteStoryWire(_Model):
@@ -228,7 +216,6 @@ class WriteStoryWire(_Model):
     w: Text
     y: Text | None = None
     n: Text | None = None
-    l: list[SourceLineWire] = []  # noqa: E741  (the wire key from PROMPTS.md §0.4)
 
 
 # ---- 7. review_story ----------------------------------------------------------------------
@@ -322,7 +309,6 @@ KEYMAPS: Final[dict[str, KeyMap]] = {
         "w": "brief.what",
         "y": "brief.why",
         "n": "brief.numbers_note",
-        "l": K("source_lines", sub={"i": "item_id", "w": "why"}, fill=[]),
     },
     "review_story": {
         "p": "pass",
@@ -492,6 +478,9 @@ def write_story_values(
     facts: Rows,
     evidence: Rows,
     short_brief: bool = False,
+    few_facts: bool = False,
+    bullet_max: int = 3,
+    what_words: tuple[int, int] | None = None,
     summary_of_change: str | None = None,
     timeline: Rows = (),
     reviewer_notes: Sequence[str] = (),
@@ -515,10 +504,27 @@ def write_story_values(
     if reviewer_notes:
         listed = "\n".join(f"- {_esc(n)}" for n in reviewer_notes)
         notes = f"REVIEWER NOTES (fix these problems):\n{listed}"
+    low, high = what_words or ((30, 60) if short_brief else (60, 120))
+    what = f"{low}\u2013{high} words."
+    if few_facts:
+        what += " Use one or two sentences if that covers the facts."
+    elif short_brief:
+        what = f"(Short brief: {what})"
+    bullets = (
+        ("1 bullet" if bullet_max == 1 else f"1 to {bullet_max} bullets")
+        if few_facts
+        else f"{bullet_max} bullets"
+    )
     return {
         "section": _esc(section),
-        "short_brief_what": "(Short brief: 30\u201360 words.)" if short_brief else "",
-        "short_brief_why": "(Short brief: null.)" if short_brief else "",
+        "bullet_target": bullets,
+        "short_brief_what": what,
+        "short_brief_why": (
+            "(Short brief: null.)"
+            if short_brief
+            else "40\u201390 words. Include only when a FACT explicitly states a reason. "
+            "Otherwise null."
+        ),
         "update_note": update_note,
         "facts": _fact_lines(facts),
         "update_timeline": update_timeline,
@@ -538,14 +544,12 @@ def review_story_values(
 ) -> dict[str, str]:
     """The draft and the labelled facts only, with literal tags escaped. Article text never reaches
     the reviewer: the rule checks compare the draft with it."""
-    if len(bullets) != 3:
-        raise ValueError("review_story needs exactly 3 bullets")
+    if not 1 <= len(bullets) <= 3:
+        raise ValueError("review_story needs 1 to 3 bullets")
     return {
         "facts": _fact_lines(facts),
         "headline": _esc(headline),
-        "bullet_1": _esc(bullets[0]),
-        "bullet_2": _esc(bullets[1]),
-        "bullet_3": _esc(bullets[2]),
+        "bullets": "\n".join(f"bullets[{i}]: {_esc(bullet)}" for i, bullet in enumerate(bullets)),
         "what": _esc(what),
         "why": _esc(why or ""),
         "source_reasons": _lines(source_reasons, "- {item_id}: {why}"),

@@ -58,9 +58,9 @@ TABLE = {
 }
 # Versions above 1.
 VERSIONS = {
-    "write_story": 2,
-    "review_story": 2,
-    "extract_facts": 3,
+    "write_story": 3,
+    "review_story": 3,
+    "extract_facts": 4,
     "gate_unsure": 2,
     "section_tiebreak": 2,
 }
@@ -178,12 +178,13 @@ def test_rendered_content_samples() -> None:
     assert 'section_label="Technology"' in gate.user
 
 
-def test_review_story_needs_three_bullets() -> None:
+@pytest.mark.parametrize("bullets", [[], ["a", "b", "c", "d"]])
+def test_review_story_needs_one_to_three_bullets(bullets: list[str]) -> None:
     inp = load("review_story", "input")
-    inp["bullets"] = ["a", "b"]
-    with pytest.raises(ValueError, match="3 bullets"):
-        values_of("review_story")(**inp)
-    ok_values = values_of("review_story")(**load("review_story", "input"))
+    with pytest.raises(ValueError, match="1 to 3 bullets"):
+        values_of("review_story")(**(inp | {"bullets": bullets}))
+    ok_values = values_of("review_story")(**(inp | {"bullets": ["one", "two"]}))
+    assert ok_values["bullets"] == "bullets[0]: one\nbullets[1]: two"
     assert ok_values["why"] == ""
 
 
@@ -238,6 +239,7 @@ def test_omitted_keys_are_filled() -> None:
     num = decode_full("extract_facts", load("extract_facts", "good")).model_dump()["facts"][1]
     assert num["number"] == {"raw": "40 billion parameters", "unit_hint": "parameters"}
     story = decode_full("write_story", load("write_story", "good")).model_dump()
+    assert set(story) == {"headline", "bullets", "brief"}
     assert story["brief"]["why"] is None
     assert story["brief"]["numbers_note"] is None
     judge = decode_full("judge_source", {"k": "other", "r": False}).model_dump()
@@ -270,6 +272,7 @@ def test_full_form_is_tight() -> None:
     bad("review_story", {"p": False, "x": [{"f": "what", "t": "tone", "d": "x"}]})
     bad("review_story", {"p": False, "x": [{"f": "what", "t": "hype", "d": "x" * 161}]})
     story = load("write_story", "good")
+    bad("write_story", {**story, "b": []})
     bad("write_story", {**story, "b": ["a", "b", "c", "d"]})
     bad("write_story", {**story, "l": [{"i": "i1", "w": "x" * 101}]})
     facts = load("extract_facts", "good")
@@ -454,7 +457,7 @@ def system_of(job: str, **inputs: Any) -> str:
     return load_prompts()[job].render(values_of(job)(**{**load(job, "input"), **inputs})).system
 
 
-def test_write_story_v2_rules_are_in_the_prompt() -> None:
+def test_write_story_v3_rules_are_in_the_prompt() -> None:
     system = system_of("write_story")
     for text in (
         "Every statement, name and number must come from the FACTS.",
@@ -462,15 +465,25 @@ def test_write_story_v2_rules_are_in_the_prompt() -> None:
         "Add no unsupported descriptors.",
         "Each adds a fact beyond the headline, especially bullet 1.",
         "Say what happened, using only FACTS. Never pad or speculate.",
-        "Include only when a FACT states the reason or significance.",
+        "Include only when a FACT explicitly states a reason.",
         "Bad headline:",
         "Bad why:",
+        "Put X directly before says, said or claims",
+        "if a comma, semicolon, colon or dash precedes it",
+        '"According to X, …" or "…, according to X"',
     ):
         assert text in system, text
     assert "FACTS or SOURCES" not in system
     # the bar-side rules stay
     assert "Never state a claim as fact." in system
     assert "Include a number only if it comes from a CONFIRMED fact." in system
+
+
+def test_extract_facts_requires_complete_exact_quotes_from_every_source() -> None:
+    system = system_of("extract_facts")
+    assert 'Copy names and figures into "text" exactly as written in the source.' in system
+    assert "Copy one continuous span starting and ending at whole words." in system
+    assert "Check each source before moving to the next fact." in system
 
 
 def test_review_story_v2_covers_unsupported_and_judges_against_facts_only() -> None:

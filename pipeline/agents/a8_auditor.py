@@ -129,6 +129,7 @@ _OPENERS = "\"'([" + chr(0x201C) + chr(0x2018)
 _TERMINATED = re.compile(rf"[.!?][{re.escape(_CLOSERS)}]*$")
 _CUT = ("..", chr(0x2026))  # a sentence that ends like this was cut short
 # A sentence that starts with one of these leans on the sentence before it.
+_OPENER = re.compile(r"[^\w]*([\w']+)")
 _LEANS = frozenset(
     {
         "he",
@@ -154,6 +155,13 @@ _LEANS = frozenset(
         "so",
     }
 )
+
+
+def _leaning_opener(sentence: str) -> bool:
+    opener = _OPENER.match(sentence)
+    return opener is not None and opener.group(1).casefold() in _LEANS
+
+
 _REASON_FALLBACK = "Source report"
 _NUMBER_CHECK = 5  # TRD §7.8 check 5
 _MIN_OUTLETS = 2  # independent owner groups that must state a headline number
@@ -311,7 +319,6 @@ class _Judge:
     def problem(self, sentence: str) -> str | None:
         """Why the source `sentence` cannot be used, or `None`."""
         rules = self.rules.headlines
-        opener = re.match(r"[^\w]*([\w']+)", sentence)
         first = sentence.lstrip(_OPENERS)[:1]
         if not _TERMINATED.search(sentence) or any(cut in sentence for cut in _CUT):
             return "incomplete"
@@ -319,7 +326,7 @@ class _Judge:
             return "mark"
         if not (first.isupper() or first.isdigit()):
             return "fragment"
-        if opener is not None and opener.group(1).casefold() in _LEANS:
+        if _leaning_opener(sentence):
             return "leans_on_context"
         folded = " ".join(sentence.casefold().split())
         if any(pattern.search(folded) for _, pattern in rules.banned):
@@ -684,6 +691,34 @@ class AuditResult:
 _QUOTED = re.compile(r""""([^"]*)"|(?<!\w)'(.+?)'(?!\w)""")
 
 
+@dataclass(frozen=True, slots=True)
+class _Issue:
+    check: str
+    samples: tuple[str, ...] = ()
+    sentence: int | None = None
+
+
+def _check_samples(issues: Sequence[_Issue]) -> dict[str, list[str]]:
+    samples: dict[str, list[str]] = {}
+    for issue in issues:
+        found = samples.setdefault(issue.check, [])
+        for term in issue.samples:
+            if (
+                len(found) < 3
+                and len(term) <= 36
+                and len(term.split()) <= 4
+                and "@" not in term
+                and "\n" not in term
+                and term not in found
+            ):
+                found.append(term)
+    return samples
+
+
+def _issue_codes(issues: Sequence[_Issue]) -> tuple[str, ...]:
+    return tuple(dict.fromkeys(issue.check for issue in issues))
+
+
 def _draft_fields(draft: Draft) -> dict[str, str]:
     fields = {"headline": draft.headline}
     fields.update((f"bullets[{index}]", bullet) for index, bullet in enumerate(draft.bullets))
@@ -763,26 +798,48 @@ def _check_draft(
     *,
     short: bool,
     card: bool,
-) -> tuple[str, ...]:
+    trimmed: bool = False,
+) -> list[_Issue]:
     limits = rules.limits
-    failed = list(check_bullets(draft.bullets, limits))
+    ai = limits.ai_draft
+    few = len(facts) <= ai.few_facts_threshold
+    bullet_count = len(draft.bullets)
+    bullet_max = min(len(facts), limits.bullets.count, 3)
+    bullet_min = min(ai.trimmed_min_bullets, bullet_max) if trimmed else (1 if few else bullet_max)
+    bullet_lengths = {f"bullets[{i}].chars": len(bullet) for i, bullet in enumerate(draft.bullets)}
+    failed = [
+        _Issue(problem, (f"{bullet_lengths[problem]} characters",))
+        if problem in bullet_lengths
+        else _Issue(problem)
+        for problem in check_bullets(draft.bullets, limits)
+        if problem != "bullets.count"
+    ]
+    if not bullet_min <= bullet_count <= bullet_max:
+        failed.append(_Issue("bullets.count", (f"{bullet_count} bullets",)))
     if card != (draft.brief is None):
-        failed.append("brief.shape")
+        failed.append(_Issue("brief.shape"))
     if draft.brief is not None:
         failed.extend(
-            problem
+            _Issue(problem, (f"{count_words(draft.brief.why or '')} words",))
             for problem in check_brief(draft.brief.what, draft.brief.why, limits, short=short)
-            if problem != "why.present"  # PROMPTS §6 permits null Why in a full-length brief.
+            if problem not in {"why.present", "what.words"}
         )
+        what = limits.short_brief.what if short or few else limits.brief.what
+        what_min = ai.few_facts_what_min_words if few else what.min
+        if trimmed:
+            what_min = min(what_min, ai.trimmed_what_min_words)
+        what_count = count_words(draft.brief.what)
+        if not what_min <= what_count <= what.max:
+            failed.append(_Issue("what.words", (f"{what_count} words",)))
         for field, ids in (
             ("numbers", [fact.id for fact in facts if fact.value is not None or fact.values]),
             ("confirmed", [fact.id for fact in facts if fact.label == "confirmed"]),
             ("claimed", [fact.id for fact in facts if fact.label == "claim"]),
         ):
             if getattr(draft.brief, field) != ids:
-                failed.append(f"brief.{field}")
+                failed.append(_Issue(f"brief.{field}"))
     if not draft.sources or len({source.item_id for source in draft.sources}) != len(draft.sources):
-        failed.append("sources.items")
+        failed.append(_Issue("sources.items"))
     for source in draft.sources:
         entry = evidence.get(source.item_id)
         if entry is None or (source.outlet, source.title, source.url, source.published_at) != (
@@ -791,18 +848,21 @@ def _check_draft(
             entry.item.url,
             entry.item.published_at,
         ):
-            failed.append("sources.evidence")
-        failed.extend(check_source_reason(source.why, limits))
+            failed.append(_Issue("sources.evidence", (source.item_id,)))
+        failed.extend(
+            _Issue(problem, (f"{len(source.why)} characters",))
+            for problem in check_source_reason(source.why, limits)
+        )
     if {key for fact in facts for key in fact.source_item_ids} - {s.item_id for s in draft.sources}:
-        failed.append("sources.citations")
+        failed.append(_Issue("sources.citations"))
     if draft.bullets and (headline_words := key_stems(draft.headline)):
         bullet_words = key_stems(draft.bullets[0])
         if headline_words <= bullet_words and not (bullet_words - headline_words - _WEEKDAYS):
-            failed.append("bullets[0].repeats_headline")
+            failed.append(_Issue("bullets[0].repeats_headline", tuple(sorted(headline_words)[:3])))
     statements = [
-        (field, sentence)
+        (field, index, sentence)
         for field, text in _draft_fields(draft).items()
-        for sentence in ([text] if field == "headline" else split_sentences(text))
+        for index, sentence in enumerate([text] if field == "headline" else split_sentences(text))
     ]
     source_texts = [entry.full for entry in evidence.values()]
     reason_evidence: dict[str, _Evidence] = {}
@@ -810,12 +870,13 @@ def _check_draft(
         if source.why != "Evidence report" and (entry := evidence.get(source.item_id)) is not None:
             field = f"sources[{source.item_id}].why"
             reason_evidence[field] = entry
-            statements.extend((field, sentence) for sentence in split_sentences(source.why))
-    named = entities.extract([sentence for _, sentence in statements])
-    for (field, sentence), found in zip(statements, named, strict=True):
+            statements.extend((field, 0, sentence) for sentence in split_sentences(source.why))
+    named = entities.extract([sentence for _, _, sentence in statements])
+    for (field, index, sentence), found in zip(statements, named, strict=True):
         entry = reason_evidence.get(field)
         failed.extend(
-            _check_sentence(
+            replace(issue, sentence=index)
+            for issue in _check_sentence(
                 field,
                 sentence,
                 facts
@@ -826,7 +887,7 @@ def _check_draft(
                 [entity.text for entity in found],
             )
         )
-    return tuple(dict.fromkeys(failed))
+    return failed
 
 
 _WEEKDAYS = key_stems("Monday Tuesday Wednesday Thursday Friday Saturday Sunday")
@@ -853,34 +914,45 @@ def _check_sentence(
     source_texts: Sequence[str],
     rules: HeadlineRules,
     names: Sequence[str],
-) -> list[str]:
-    failed: list[str] = []
+) -> list[_Issue]:
+    failed: list[_Issue] = []
+    allow_samples = not re.search(
+        r"(?i)@|\b(?:bearer|authorization|cookie|password|api[-_ ]?key)\b", sentence
+    )
     if field == "headline":
-        failed.extend(
-            f"headline.check_{check}"
-            for check in check_headline(sentence, source_texts, facts, rules, names).failed
-        )
-    elif unsupported_terms(sentence, source_texts, rules, names):
-        failed.append(f"{field}.unsupported_evidence")
+        verdict = check_headline(sentence, source_texts, facts, rules, names)
+        for check, detail in zip(verdict.failed, verdict.details, strict=True):
+            sample = detail.partition(": ")[2]
+            if check == 6:
+                sample = "missing attribution"
+            failed.append(_Issue(f"headline.check_{check}", tuple(sample.split(", "))))
+    elif missing := unsupported_terms(sentence, source_texts, rules, names):
+        failed.append(_Issue(f"{field}.unsupported_evidence", missing))
     fact_texts = [fact.text for fact in facts]
     fact_texts.extend(fact.claimed_by for fact in facts if fact.claimed_by is not None)
-    if unsupported_terms(sentence, fact_texts, rules, names):
-        failed.append(f"{field}.unsupported_fact_terms")
+    if missing := unsupported_terms(sentence, fact_texts, rules, names):
+        failed.append(_Issue(f"{field}.unsupported_fact_terms", missing))
     if not field.startswith("sources[") and _reverses_fact(sentence, facts):
-        failed.append(f"{field}.negation")
+        failed.append(
+            _Issue(
+                f"{field}.negation", ("added negation" if denies(sentence) else "missing negation",)
+            )
+        )
     eligible = [fact for fact in facts if fact.label == "confirmed"]
     for fact in facts:
         if fact.label == "figures_differ" and states_fact(
             sentence, fact.model_copy(update={"entities": []}), rules
         ):
-            failed.append(f"{field}.disputed_figure")
+            failed.append(_Issue(f"{field}.disputed_figure", unconfirmed_numbers(sentence, ())))
         if fact.label == "claim" and states_claim(sentence, fact, rules):
             if fact.claimed_by is None or not attributed(sentence, fact.claimed_by, rules):
-                failed.append(f"{field}.unattributed_claim")
+                failed.append(
+                    _Issue(f"{field}.unattributed_claim", (fact.claimed_by or "missing claimant",))
+                )
             else:
                 eligible.append(fact)
-    if field != "headline" and unsupported_numbers(sentence, eligible):
-        failed.append(f"{field}.unsupported_quantity")
+    if field != "headline" and (missing := unsupported_numbers(sentence, eligible)):
+        failed.append(_Issue(f"{field}.unsupported_quantity", missing))
     normalised = normalise_for_match(sentence)
     if _unbalanced(sentence) or any(
         not quote_in_text(
@@ -888,8 +960,62 @@ def _check_sentence(
         )
         for quote in _QUOTED.finditer(normalised)
     ):
-        failed.append(f"{field}.quote")
-    return failed
+        failed.append(_Issue(f"{field}.quote", ("unbalanced or unmatched quote",)))
+    return failed if allow_samples else [replace(issue, samples=()) for issue in failed]
+
+
+_THE_COMPANY = re.compile(r"[^\w]*the\s+company\b", re.IGNORECASE)
+
+
+def _trim_draft(draft: Draft, issues: Sequence[_Issue]) -> Draft | None:
+    """Delete failing body copy, retaining the original headline and evidence."""
+    brief = draft.brief
+    if brief is None:
+        return None
+    bullets_to_cut: set[str] = set()
+    what_to_cut: set[int] = set()
+    cut_why = False
+    for issue in issues:
+        field = issue.check.partition(".")[0]
+        if field.startswith("bullets["):
+            bullets_to_cut.add(field)
+        elif field == "what" and issue.sentence is not None:
+            what_to_cut.add(issue.sentence)
+        elif field == "why":
+            cut_why = True
+        elif issue.check not in {"bullets.count", "what.words"}:
+            return None
+
+    removed = False
+
+    def keep(sentence: str, cut: bool) -> bool:
+        nonlocal removed
+        removed = cut or (
+            removed and (_leaning_opener(sentence) or _THE_COMPANY.match(sentence) is not None)
+        )
+        return not removed
+
+    bullets = tuple(
+        bullet
+        for index, bullet in enumerate(draft.bullets)
+        if keep(bullet, f"bullets[{index}]" in bullets_to_cut)
+    )
+    sentences = split_sentences(brief.what)
+    remaining = [
+        sentence for index, sentence in enumerate(sentences) if keep(sentence, index in what_to_cut)
+    ]
+    if not bullets or not remaining:
+        return None
+    what = brief.what if remaining == sentences else " ".join(remaining)
+    why_sentences = split_sentences(brief.why or "")
+    if why_sentences and not keep(why_sentences[0], cut_why):
+        cut_why = True
+    why = None if cut_why else brief.why
+    if (bullets, what, why) == (draft.bullets, brief.what, brief.why):
+        return None
+    return replace(
+        draft, bullets=bullets, brief=brief.model_copy(update={"what": what, "why": why})
+    )
 
 
 def _verbatim_copy(draft: Draft, facts: Sequence[Fact], evidence: Mapping[str, _Evidence]) -> bool:
@@ -994,7 +1120,7 @@ def run(ctx: RunContext, inp: AuditInput) -> AuditResult:
     rewrites = fallbacks = 0
     for key, short, card in selected_stories(ctx, writer):
         candidate = writer.candidates[key]
-        last_checks: tuple[str, ...] = ()
+        issues: list[_Issue] = []
         draft = None if ctx.no_ai or writer.quality_level == 4 else inp.result.drafts.get(key)
         if draft is not None:
             evidence = {
@@ -1005,28 +1131,55 @@ def run(ctx: RunContext, inp: AuditInput) -> AuditResult:
             fact_checks = _check_fact_sources(candidate, evidence, audit_items, registry, rules)
             if entities is None:
                 entities = SpacyEntityExtractor(ctx.config.models)
-            last_checks = fact_checks
+            issues = [_Issue(check) for check in fact_checks]
             # A rewrite cannot repair the facts themselves, so those go straight to plain text.
             for attempt in range(0 if fact_checks else 2):
-                failed = _check_draft(
+                issues = _check_draft(
                     draft, candidate.facts, evidence, rules, entities, short=short, card=card
                 )
-                last_checks = failed
-                notes = failed
-                if not failed:
+                trimmed = False
+                while issues and (smaller := _trim_draft(draft, issues)) is not None:
+                    ctx.log.info(
+                        "audit.story",
+                        id=key,
+                        result="trimmed",
+                        checks_failed=_issue_codes(issues),
+                        check_samples=_check_samples(issues),
+                    )
+                    draft = smaller
+                    trimmed = True
+                    issues = _check_draft(
+                        draft,
+                        candidate.facts,
+                        evidence,
+                        rules,
+                        entities,
+                        short=short,
+                        card=card,
+                        trimmed=True,
+                    )
+                notes = _issue_codes(issues)
+                if not issues:
                     review = _review_draft(
                         ctx, draft, candidate, evidence, rules_only=writer.quality_level >= 3
                     )
                     if review == () or (
-                        review is None and _verbatim_copy(draft, candidate.facts, evidence)
+                        review is None
+                        and not trimmed
+                        and len(candidate.facts) > rules.limits.ai_draft.few_facts_threshold
+                        and _verbatim_copy(draft, candidate.facts, evidence)
                     ):
                         approved[key] = draft
                         ctx.log.info("audit.story", id=key, result="approved", checks_failed=[])
                         break
                     if review is None:
-                        last_checks = ("review.unavailable",)
+                        issues = [_Issue("review.unavailable")]
                         break
-                    last_checks = ("review",)
+                    issues = [
+                        _Issue(
+                            "review", tuple(": ".join(note.split(": ", 2)[:2]) for note in review)
+                        )
+                    ]
                     notes = review
                 if attempt or ctx.deadline_reached():
                     break
@@ -1034,7 +1187,8 @@ def run(ctx: RunContext, inp: AuditInput) -> AuditResult:
                     "audit.story",
                     id=key,
                     result="rewrite",
-                    checks_failed=list(last_checks),
+                    checks_failed=_issue_codes(issues),
+                    check_samples=_check_samples(issues),
                 )
                 rewrites += 1
                 rewrite_ctx = ctx.for_step("a7_writer")
@@ -1056,12 +1210,19 @@ def run(ctx: RunContext, inp: AuditInput) -> AuditResult:
                 "audit.story",
                 id=key,
                 result="dropped",
-                checks_failed=[*last_checks, *plain.reasons],
+                checks_failed=[*_issue_codes(issues), *plain.reasons],
+                check_samples=_check_samples(issues),
             )
         else:
             approved[key] = plain.text
             fallbacks += 1
-            ctx.log.info("audit.story", id=key, result="fallback", checks_failed=list(last_checks))
+            ctx.log.info(
+                "audit.story",
+                id=key,
+                result="fallback",
+                checks_failed=_issue_codes(issues),
+                check_samples=_check_samples(issues),
+            )
     ctx.log.info(
         "audit.end",
         approved=len(approved),

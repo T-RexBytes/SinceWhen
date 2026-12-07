@@ -5,7 +5,7 @@ headline:
   max_chars: 90
 
 bullets:
-  count: 3          # exact for AI, maximum for plain (FR-CNT-01)
+  count: 3          # maximum for AI and plain (FR-CNT-01)
   max_sentences: 1
   max_chars: 140
   eligible_sentences: 12   # plain fallback: only the first 12 sentences of an article
@@ -18,6 +18,12 @@ brief:
 # Short brief (quality level 2): shorter What, no Why.
 short_brief:
   what: {min: 30, max: 60}    # words
+
+ai_draft:
+  few_facts_threshold: 4     # use the short What maximum at or below this many facts
+  few_facts_what_min_words: 1
+  trimmed_min_bullets: 1
+  trimmed_what_min_words: 1
 
 # One-line reason each published source was used (sources[].why).
 source_reason_max_chars: 100

@@ -154,8 +154,8 @@ class MemoryStory(Contract):
             raise ValueError("timeline must be newest first")
         if (self.status == "update") != (self.previous_edition is not None):
             raise ValueError("previous_edition is required for an update and must be null for new")
-        if self.written_by == "ai" and len(self.bullets) != 3:
-            raise ValueError("bullets must contain exactly 3 entries when written_by = ai")
+        if self.written_by == "ai" and not self.bullets:
+            raise ValueError("bullets must contain 1 to 3 entries when written_by = ai")
         if self.written_by == "plain" and not self.sources:
             raise ValueError("sources must include at least one evidence source for a plain story")
         if self.written_by == "ai" and self.ai_provider is None:

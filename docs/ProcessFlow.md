@@ -389,7 +389,7 @@ flowchart TD
 | Produces | Rules |
 |---|---|
 | **Headline** | Sharp and never false: leads with the most newsworthy concrete fact, active verb, specific names, a number only if confirmed. No questions, exclamation marks, loaded or hype words; claims attributed ("…, X says") |
-| **3 bullets** | Short, factual, enough to make the reader want to open it |
+| **1 to 3 bullets** | Short, factual, capped by the available facts |
 | **Brief** | What it is → Why it matters → Key numbers (with labels) → Confirmed vs claimed → Timeline (updates only) |
 | **Source lines** | One line per evidence source explaining why it was used |
 
@@ -402,15 +402,16 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    W["Writer output"] --> C1{"Every name and number<br/>found in sources?"}
-    C1 -->|"No"| STRIP["Remove offending lines"]
-    STRIP --> C2
-    C1 -->|"Yes"| C2{"Confirmed facts re-match<br/>2 evidence sources?"}
-    C2 -->|"No"| FAIL["Fail"]
-    C2 -->|"Yes"| C3{"Claims written as claims?<br/>Headline plain?"}
-    C3 -->|"No"| FAIL
-    C3 -->|"Yes"| PASS["Approved"]
-    FAIL --> RW{"First failure?"}
+    W["Writer output"] --> CHECK{"All rule checks pass?"}
+    CHECK -->|"Yes"| REVIEW{"Independent review passes?"}
+    CHECK -->|"No"| STRIP{"Remove eligible failing body<br/>copy and recheck all rules"}
+    STRIP -->|"Pass"| REVIEW
+    STRIP -->|"Fail"| RW{"Rewrite available?"}
+    REVIEW -->|"Yes"| PASS["Approved"]
+    REVIEW -->|"Reject"| RW
+    REVIEW -->|"Skip"| VERBATIM{"Eligible verbatim copy?"}
+    VERBATIM -->|"Yes"| PASS
+    VERBATIM -->|"No"| FB
     RW -->|"Yes"| REWRITE["Send back to Writer once"] --> W
     RW -->|"No"| FB{"Plain fallback possible<br/>from source text?"}
     FB -->|"Yes"| PLAIN["Use plain fallback"] --> PASS

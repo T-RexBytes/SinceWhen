@@ -479,8 +479,10 @@ def run_chains_stage(
     wrappers = {name: ForcedFailureProvider(p, calls) for name, p in providers.providers.items()}
     gate = InMemoryGate()
     tap = AttemptTap(env.log, env.clock, env.sanitizer.text)
+    # The forced failures are simulated: they must not cool a slot down for the next case.
+    no_breaker = env.config.providers.circuit_breaker.model_copy(update={"failures": 1_000_000})
     router = Router(
-        env.config.providers,
+        env.config.providers.model_copy(update={"circuit_breaker": no_breaker}),
         ProviderSet(dict(wrappers), providers.unavailable),
         env.jobs,
         gate=gate,

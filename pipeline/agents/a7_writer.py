@@ -160,11 +160,17 @@ def _write_story(
 
     key = candidate.candidate_id
     update = inp.updates.get(key)
+    limits = ctx.config.limits
+    few_facts = len(candidate.facts) <= limits.ai_draft.few_facts_threshold
+    what = limits.short_brief.what if short_brief or few_facts else limits.brief.what
     values = write_story_values(
         section=inp.layout.stories[key].section,
         facts=[fact_row(fact, outlets) for fact in candidate.facts],
         evidence=evidence_rows(candidate, evidence, outlets, ctx.config.budget),
         short_brief=short_brief or card_only,
+        few_facts=few_facts,
+        bullet_max=min(len(candidate.facts), limits.bullets.count, 3),
+        what_words=(limits.ai_draft.few_facts_what_min_words if few_facts else what.min, what.max),
         summary_of_change=update.summary_of_change if update is not None else None,
         timeline=[{"at": entry.at.isoformat(), "text": entry.text} for entry in update.timeline]
         if update is not None
@@ -190,7 +196,6 @@ def _write_story(
             confirmed=[f.id for f in candidate.facts if f.label == "confirmed"],
             claimed=[f.id for f in candidate.facts if f.label == "claim"],
         )
-    reasons = {line.item_id: line.why.strip() for line in output.source_lines}
     sources = tuple(
         SourceRef(
             item_id=item.id,
@@ -198,7 +203,7 @@ def _write_story(
             title=item.headline,
             url=item.url,
             published_at=item.published_at,
-            why=reasons.get(item.id) or "Evidence report",
+            why="Evidence report",
         )
         for item in evidence
     )

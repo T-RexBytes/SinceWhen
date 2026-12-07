@@ -168,6 +168,7 @@ def run_prompt[W: BaseModel, F: BaseModel](
     wire_schema: type[W],
     full_schema: type[F],
     decode: Callable[[object], object] | None = None,
+    repair: bool = True,
 ) -> PromptRun[F]:
     """Run `prompt` on `provider`/`model` with at most one repair call (module docstring)."""
     rendered = prompt.render(values)
@@ -207,12 +208,13 @@ def run_prompt[W: BaseModel, F: BaseModel](
         return None, result.raw_text, problem
 
     output, raw, problem = attempt(rendered.user)
-    if output is None:
+    if output is None and repair:
         echo = raw[:_MAX_REPLY_ECHO]
-        repair = f"{rendered.user}{_BREAK}{REPAIR_INSTRUCTION.format(error=problem, reply=echo)}"
-        output, raw, problem = attempt(repair)
-        if output is None:
-            raise InvalidOutput(
-                f"invalid after one repair attempt: {problem}", raw, sum_usage(tuple(usages))
-            )
+        repair_user = (
+            f"{rendered.user}{_BREAK}{REPAIR_INSTRUCTION.format(error=problem, reply=echo)}"
+        )
+        output, raw, problem = attempt(repair_user)
+    if output is None:
+        prefix = "invalid after one repair attempt" if repair else "invalid trial output"
+        raise InvalidOutput(f"{prefix}: {problem}", raw, sum_usage(tuple(usages)))
     return PromptRun(output, raw, provider.name, model, tuple(usages))

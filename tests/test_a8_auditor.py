@@ -117,9 +117,8 @@ def writer() -> WriterInput:
     )
 
 
-def wire(writer: WriterInput, draft: dict[str, object] = GOOD) -> str:
-    lines = [{"i": item.id, "w": "Evidence report"} for item in writer.items]
-    return json.dumps(draft | {"l": lines})
+def wire(draft: dict[str, object] = GOOD) -> str:
+    return json.dumps(draft)
 
 
 def rejection(field: str, detail: str) -> str:
@@ -129,7 +128,7 @@ def rejection(field: str, detail: str) -> str:
 def test_rule_failures_skip_review_then_rewrite(
     ctx: RunContext, providers: dict[str, FakeProvider], writer: WriterInput
 ) -> None:
-    providers["gemini"].script(ok(wire(writer, GOOD | {"h": "Shocking!"})), ok(wire(writer)))
+    providers["gemini"].script(ok(wire(GOOD | {"h": "Shocking!"})), ok(wire()))
     providers["groq"].script(ok(PASS))
     original = write(ctx, writer)
     result = run(ctx, AuditInput(writer, original))
@@ -138,6 +137,74 @@ def test_rule_failures_skip_review_then_rewrite(
     assert GOOD["h"] in providers["groq"].calls[0].user
     assert "REVIEWER NOTES" in providers["gemini"].calls[1].user
     assert "headline" in providers["gemini"].calls[1].user
+
+
+def test_trimmed_copy_rechecks_and_reaches_independent_review(
+    ctx: RunContext, providers: dict[str, FakeProvider], writer: WriterInput, capsys: Any
+) -> None:
+    kept = "Northwind Labs says Lantern beats similar-sized open models on coding tests."
+    bad = "Lantern has 95 million parameters."
+    providers["gemini"].script(
+        ok(
+            json.dumps(
+                GOOD
+                | {
+                    "b": [bad, "It released the Lantern model on Monday.", kept],
+                    "w": f"{bad} The company released Lantern on Monday. {kept}",
+                    "y": "Northwind Labs opened a base on Mars.",
+                }
+            )
+        )
+    )
+    providers["groq"].script(ok(PASS))
+    result = run(ctx, AuditInput(writer, write(ctx, writer)))
+    approved = result.approved[KEY]
+    assert approved.written_by == "ai"
+    assert approved.headline == GOOD["h"]
+    assert approved.bullets == (kept,)
+    assert approved.brief is not None
+    assert approved.brief.what == kept
+    assert approved.brief.why is None
+    [review] = providers["groq"].calls
+    assert kept in review.user
+    assert all(term not in review.user for term in (bad, "The company", "It released", "Mars"))
+    assert len(providers["gemini"].calls) == 1
+    events = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    [trimmed] = [e["data"] for e in events if e["data"].get("result") == "trimmed"]
+    assert "figure 9.5e+07" in trimmed["check_samples"]["what.unsupported_quantity"]
+    assert bad not in json.dumps(trimmed)
+
+
+def test_every_body_sentence_fails_then_falls_back(
+    ctx: RunContext, providers: dict[str, FakeProvider], writer: WriterInput
+) -> None:
+    bad = "Lantern has 95 million parameters."
+    response = json.dumps(GOOD | {"b": [bad] * 3, "w": bad, "y": bad})
+    providers["gemini"].script(ok(response), ok(response))
+    assert run(ctx, AuditInput(writer, write(ctx, writer))).approved[KEY].written_by == "plain"
+    assert len(providers["gemini"].calls) == 2
+    assert not providers["groq"].calls
+
+
+def test_few_fact_copy_uses_short_what_and_fixed_source_reasons(
+    ctx: RunContext, providers: dict[str, FakeProvider], writer: WriterInput
+) -> None:
+    candidate = writer.candidates[KEY]
+    writer = replace(writer, candidates={KEY: replace(candidate, facts=candidate.facts[:2])})
+    bullet = candidate.facts[1].text
+    providers["gemini"].script(ok(json.dumps({"h": GOOD["h"], "b": [bullet], "w": bullet})))
+    providers["groq"].script(ok(PASS))
+    approved = run(ctx, AuditInput(writer, write(ctx, writer))).approved[KEY]
+    assert approved.written_by == "ai"
+    assert approved.bullets == (bullet,)
+    assert approved.brief is not None
+    assert approved.brief.what == bullet
+    assert {source.why for source in approved.sources} == {"Evidence report"}
+    [call] = providers["gemini"].calls
+    assert "1 to 2 bullets" in call.system
+    assert "1\u201360 words" in call.system
+    assert '"l"' not in call.system
+    assert len(providers["groq"].calls) == 1
 
 
 @pytest.mark.parametrize(
@@ -172,7 +239,7 @@ def test_rejects_adversarial_bullets(
     bullet: str,
     review_needed: bool,
 ) -> None:
-    bad = wire(writer, GOOD | {"b": [bullet, *GOOD["b"][1:]]})
+    bad = wire(GOOD | {"b": [bullet, *GOOD["b"][1:]]})
     providers["gemini"].script(ok(bad), ok(bad))
     providers["groq"].script(
         *(ok(rejection("bullets[0]", "Unsupported statement.")) for _ in range(2))
@@ -180,7 +247,11 @@ def test_rejects_adversarial_bullets(
     result = run(ctx, AuditInput(writer, write(ctx, writer)))
     assert result.approved[KEY].written_by == "plain"
     assert len(providers["gemini"].calls) == 2
-    assert len(providers["groq"].calls) == (2 if review_needed else 0)
+    assert len(providers["groq"].calls) == 2
+    for review in providers["groq"].calls:
+        assert (f"bullets[0]: {bullet}" in review.user) is review_needed
+        if not review_needed:
+            assert f"bullets[0]: {GOOD['b'][1]}" in review.user
 
 
 @pytest.mark.parametrize("case", DATA["cases"][:3], ids=lambda case: case["defect"])
@@ -193,10 +264,7 @@ def test_rejects_v2_bad_drafts(
     name_claimant: bool,
 ) -> None:
     response = case["wire"] | {"w": GOOD["w"]} if name_claimant else case["wire"]
-    item_ids = {f"i{index}": item.id for index, item in enumerate(writer.items, 1)}
-    bad = json.dumps(
-        response | {"l": [line | {"i": item_ids[line["i"]]} for line in response["l"]]}
-    )
+    bad = wire(response)
     providers["gemini"].script(ok(bad), ok(bad))
     providers["groq"].script(*(ok(rejection(case["field"], case["why"])) for _ in range(2)))
     result = run(ctx, AuditInput(writer, write(ctx, writer)))
@@ -205,7 +273,10 @@ def test_rejects_v2_bad_drafts(
         assert len(providers["groq"].calls) == 2
         assert "cut prices" in providers["groq"].calls[0].user
     elif case["field"] == "bullets[0]":
-        assert providers["groq"].calls == []
+        assert len(providers["groq"].calls) == 2
+        for review in providers["groq"].calls:
+            assert f"bullets[0]: {response['b'][0]}" not in review.user
+            assert f"bullets[0]: {response['b'][1]}" in review.user
 
 
 def test_article_text_never_reaches_the_reviewer_and_an_invented_cause_is_reviewed(
@@ -217,7 +288,6 @@ def test_article_text_never_reaches_the_reviewer_and_an_invented_cause_is_review
     texts = {item.id: SourceText(item.id, "article", "", item.excerpt + "\n" + injected)}
     writer = replace(writer, candidates={KEY: replace(candidate, texts=texts)})
     bad = wire(
-        writer,
         GOOD
         | {
             "y": (
@@ -227,7 +297,7 @@ def test_article_text_never_reaches_the_reviewer_and_an_invented_cause_is_review
             )
         },
     )
-    providers["gemini"].script(ok(bad), ok(wire(writer)))
+    providers["gemini"].script(ok(bad), ok(wire()))
     providers["groq"].script(ok(rejection("why", "The reason is unsupported.")), ok(PASS))
     result = run(ctx, AuditInput(writer, write(ctx, writer)))
     assert result.approved[KEY].written_by == "ai"
@@ -242,8 +312,8 @@ def test_article_text_never_reaches_the_reviewer_and_an_invented_cause_is_review
 def test_rewrite_excludes_new_provider_and_maker(
     ctx: RunContext, providers: dict[str, FakeProvider], gate: InMemoryGate, writer: WriterInput
 ) -> None:
-    providers["gemini"].script(ok(wire(writer)), ok(PASS))
-    providers["groq"].script(ok(rejection("headline", "Rewrite.")), ok(wire(writer)))
+    providers["gemini"].script(ok(wire()), ok(PASS))
+    providers["groq"].script(ok(rejection("headline", "Rewrite.")), ok(wire()))
     original = write(ctx, writer)
     gate.denied.update(
         slot for slot in CONFIG.providers.chains.write_story if slot.startswith("gemini/")
@@ -261,7 +331,7 @@ def test_rewrite_excludes_new_provider_and_maker(
 def test_reviewer_excludes_writer_maker_across_providers(
     ctx: RunContext, providers: dict[str, FakeProvider], gate: InMemoryGate, writer: WriterInput
 ) -> None:
-    providers["gemini"].script(ok(wire(writer)))
+    providers["gemini"].script(ok(wire()))
     original = write(ctx, writer)
     models = CONFIG.providers.models.copy()
     first, second, *_ = CONFIG.providers.chains.review_story
@@ -290,7 +360,7 @@ def test_reviewer_excludes_writer_maker_across_providers(
 def test_malformed_or_empty_review_never_approves(
     ctx: RunContext, providers: dict[str, FakeProvider], writer: WriterInput, reply: str
 ) -> None:
-    providers["gemini"].script(ok(wire(writer)), ok(wire(writer)))
+    providers["gemini"].script(ok(wire()), ok(wire()))
     for provider in (providers["groq"], providers["openrouter"]):
         provider.script(*(ok(reply) for _ in range(8)))
     result = run(ctx, AuditInput(writer, write(ctx, writer)))
@@ -300,7 +370,7 @@ def test_malformed_or_empty_review_never_approves(
 def test_no_independent_reviewer_uses_plain_fallback(
     ctx: RunContext, providers: dict[str, FakeProvider], gate: InMemoryGate, writer: WriterInput
 ) -> None:
-    providers["gemini"].script(ok(wire(writer)))
+    providers["gemini"].script(ok(wire()))
     original = write(ctx, writer)
     gate.denied.update(CONFIG.providers.chains.review_story)
     result = run(ctx, AuditInput(writer, original))
@@ -332,7 +402,7 @@ def test_rules_only_approves_verbatim_confirmed_card(
         "b": [candidate.facts[i].text for i in (1, 3, 6)],
         "w": "Card only",
     }
-    providers["gemini"].script(ok(wire(writer, response)))
+    providers["gemini"].script(ok(wire(response)))
     original = write(ctx, writer)
     result = run(ctx, AuditInput(writer, original))
     assert result.approved[KEY] == original.drafts[KEY]
@@ -342,7 +412,7 @@ def test_rules_only_approves_verbatim_confirmed_card(
 def test_confirmed_citations_must_rematch_independent_evidence(
     ctx: RunContext, providers: dict[str, FakeProvider], writer: WriterInput
 ) -> None:
-    providers["gemini"].script(ok(wire(writer)), ok(wire(writer)))
+    providers["gemini"].script(ok(wire()), ok(wire()))
     original = write(ctx, writer)
     first, second = writer.items
     second = second.model_copy(update={"excerpt": "Nothing else was reported."})
@@ -363,7 +433,7 @@ def test_confirmed_citation_uses_number_precision(
         update={"excerpt": second.excerpt.replace("12 billion", "12,003,000,000")}
     )
     writer = replace(writer, items=[first, second], candidates={KEY: candidate})
-    providers["gemini"].script(ok(wire(writer)))
+    providers["gemini"].script(ok(wire()))
     providers["groq"].script(ok(PASS))
     original = write(ctx, writer)
     assert run(ctx, AuditInput(writer, original)).approved[KEY] == original.drafts[KEY]
@@ -373,10 +443,13 @@ def test_confirmed_citation_uses_number_precision(
 def test_unsupported_source_reason_skips_review(
     ctx: RunContext, providers: dict[str, FakeProvider], writer: WriterInput
 ) -> None:
-    bad = json.dumps(GOOD | {"l": [{"i": writer.items[0].id, "w": "Credits Acme for 50 awards"}]})
-    providers["gemini"].script(ok(bad), ok(wire(writer)))
+    providers["gemini"].script(ok(wire()), ok(wire()))
     providers["groq"].script(ok(PASS))
-    assert run(ctx, AuditInput(writer, write(ctx, writer))).approved[KEY].written_by == "ai"
+    written = write(ctx, writer)
+    draft = written.drafts[KEY]
+    source = draft.sources[0].model_copy(update={"why": "Credits Acme for 50 awards"})
+    written.drafts[KEY] = replace(draft, sources=(source, *draft.sources[1:]))
+    assert run(ctx, AuditInput(writer, written)).approved[KEY].written_by == "ai"
     assert len(providers["gemini"].calls) == 2
     [review] = providers["groq"].calls
     assert "Acme" not in review.user
@@ -401,7 +474,8 @@ def test_single_disputed_figure_never_prints_and_failed_fallback_drops(
         for item, headline in zip(writer.items, ("What?", "Why?"), strict=True)
     ]
     writer = replace(writer, items=items, candidates={KEY: candidate})
-    providers["gemini"].script(ok(wire(writer)), ok(wire(writer)))
+    bad = wire(GOOD | {"b": [GOOD["b"][1]] * 3})
+    providers["gemini"].script(ok(bad), ok(bad))
     result = run(ctx, AuditInput(writer, write(ctx, writer)))
     assert result.approved == {}
     assert result.dropped == (KEY,)

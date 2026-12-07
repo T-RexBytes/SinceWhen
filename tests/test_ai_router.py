@@ -420,7 +420,10 @@ def test_429_at_exactly_twenty_seconds_is_honoured() -> None:
 def test_5xx_and_timeout_retry_after_1s_then_4s_then_next_slot(
     failure: Callable[[], Outcome],
 ) -> None:
-    router, fake, time = build()
+    config = CONFIG.model_copy(
+        update={"circuit_breaker": CONFIG.circuit_breaker.model_copy(update={"failures": 4})}
+    )
+    router, fake, time = build(config=config)
     gate = InMemoryGate()
     router._gate = gate
     fake["gemini"].script(failure(), failure(), failure())
@@ -432,11 +435,61 @@ def test_5xx_and_timeout_retry_after_1s_then_4s_then_next_slot(
 
 
 def test_5xx_that_recovers_on_the_last_retry_is_served() -> None:
-    router, fake, time = build()
+    config = CONFIG.model_copy(
+        update={"circuit_breaker": CONFIG.circuit_breaker.model_copy(update={"failures": 3})}
+    )
+    router, fake, time = build(config=config)
     fake["gemini"].script(unavailable(), unavailable(), ok(REPLY))
     out = router.run("write_story", VARS)
     assert (out.slot, out.calls) == ("gemini/flash", 3)
     assert time.sleeps == [1.0, 4.0]
+
+
+def test_breaker_shares_cooldown_across_jobs_and_uses_one_trial() -> None:
+    clock = Time()
+    logs = io.StringIO()
+    router, fake, _ = build(time=clock, log=Logger(clock, stream=logs))
+    first = CONFIG.chains.extract_facts[0]
+    second = CONFIG.chains.extract_facts[1]
+    fake["gemini"].script(unavailable(), timeout())
+    assert router.run("extract_facts", VARS).slot == second
+    assert clock.sleeps == [1.0]
+    assert router.run("extract_facts", VARS).slot == second
+    assert first in CONFIG.chains.review_story
+    assert router.run("review_story", VARS, exclude_providers={"groq"}).slot != first
+    clock.sleep(300)
+    fake["gemini"].script(timeout())
+    assert router.run("extract_facts", VARS).slot == second
+    assert clock.sleeps == [1.0, 300]
+    assert router.run("extract_facts", VARS).slot == second
+    clock.sleep(300)
+    assert router.run("extract_facts", VARS).slot == first
+    assert router.run("extract_facts", VARS).slot == first
+    assert any(
+        line["event"] == "ai.skip" and line["data"]["reason"] == "cooling_down"
+        for line in map(json.loads, logs.getvalue().splitlines())
+    )
+
+
+def test_breaker_waits_for_first_slot_to_reopen_within_wait_limit() -> None:
+    config = CONFIG.model_copy(
+        update={
+            "chains": CONFIG.chains.model_copy(
+                update={"extract_facts": CONFIG.chains.extract_facts[:2]}
+            )
+        }
+    )
+    router, fake, clock = build(config=config)
+    first, second = config.chains.extract_facts
+    fake["gemini"].script(unavailable(), timeout(), timeout(), unavailable())
+    with pytest.raises(ProviderError):
+        router.run("extract_facts", VARS)
+    with pytest.raises(DeadlineReached):
+        router.run("extract_facts", VARS, deadline=clock.now() + timedelta(seconds=10))
+    clock.sleep(280)
+    assert router.run("extract_facts", VARS).slot == first
+    assert clock.sleeps[-1] == 19.0
+    assert router.run("extract_facts", VARS).slot != second
 
 
 def test_request_error_not_configured_and_too_large_move_on_without_retry() -> None:
@@ -721,7 +774,10 @@ def test_a_wait_that_ends_before_the_deadline_is_kept() -> None:
 
 
 def test_backoff_never_sleeps_past_the_deadline() -> None:
-    router, fake, time = build(deadline_s=3)
+    config = CONFIG.model_copy(
+        update={"circuit_breaker": CONFIG.circuit_breaker.model_copy(update={"failures": 3})}
+    )
+    router, fake, time = build(config=config, deadline_s=3)
     fake["gemini"].script(unavailable(), unavailable())
     out = router.run("write_story", VARS)
     assert time.sleeps == [1.0]  # the 4 s backoff would cross the deadline

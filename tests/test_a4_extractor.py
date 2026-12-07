@@ -8,6 +8,7 @@ is discarded (FR-BAR-07); article text cannot break out of its tag (SEC-09).
 import html
 import json
 from collections.abc import Sequence
+from dataclasses import replace
 from typing import Any
 
 import pytest
@@ -109,6 +110,17 @@ def test_a_fact_the_sources_do_not_contain_is_discarded() -> None:
     result, _, _ = run_with([ok(wire([invented]))])
     assert result.extracted
     assert result.facts == ()
+
+
+def test_exact_quotes_from_two_outlets_can_still_be_a_claim() -> None:
+    [proposal] = proposals_of(CASE)
+    only_one = replace(proposal, stated_by=proposal.stated_by[:1])
+    attributed = replace(proposal, attributed_to="Northwind Labs")
+    for proposed, citations in ((only_one, 1), (attributed, 2)):
+        result, _, _ = run_with([ok(wire([proposed]))])
+        [fact] = result.facts
+        assert fact.label == "claim"
+        assert len(fact.source_item_ids) == citations
 
 
 @pytest.mark.parametrize("case", BAR_CASES, ids=[c["name"] for c in BAR_CASES])
