@@ -1,4 +1,12 @@
 {
   "schema_version": 1,
-  "editions": []
+  "editions": [
+    {
+      "key": "2026-12-06-weekly",
+      "kind": "weekly",
+      "release_at": "2026-12-06T08:00:00+05:30",
+      "path": "editions/2026-12-06-weekly.json",
+      "printed": 13
+    }
+  ]
 }

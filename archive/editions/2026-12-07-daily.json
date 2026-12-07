@@ -1,0 +1,1132 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-07-daily",
+  "kind": "daily",
+  "date": "2026-12-07",
+  "release_at": "2026-12-07T08:00:00+05:30",
+  "built_at": "2026-12-07T03:00:33.581363+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "3daf3ed59a",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-06T16:15:25+00:00",
+      "updated": "2026-12-07T01:05:11+00:00",
+      "item_ids": [
+        "c1a36754fe96",
+        "369635a804d0",
+        "232517142c93",
+        "774466a40b14",
+        "7a283cb6d81d",
+        "60376254b7a2"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-07T03:00:33.581363+00:00",
+          "text": "Saudi Arabia's landmark skyscraper hit by Houthis"
+        }
+      ],
+      "headline": "Saudi Arabia's landmark skyscraper hit by Houthis",
+      "bullets": [
+        "The latest Houthi attack on the Saudi capital comes after coalition struck Sanaa.",
+        "The Houthis called Sunday’s strike retaliation for a Saudi attack on Yemen’s rebel-held capital, Sana’a, on Saturday.",
+        "The Saudi civil defence agency said the drone attack on Al Faisaliah Tower caused limited damage and no injuries."
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/international/world-news/saudi-arabia-skyscraper-al-faisaliah-tower-hit-by-yemens-houthi-rebels-riyadh-attack-iran-war-live/articleshow/136504320.cms",
+          "title": "Saudi Arabia's landmark skyscraper hit by Houthis",
+          "published_at": "2026-12-06T16:16:40+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "369635a804d0"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/skyscraper-in-saudi-arabias-capital-hit-by-yemens-houthi-rebels/article71784649.ece",
+          "title": "Skyscraper in Saudi Arabia's capital hit by Yemen's Houthi rebels",
+          "published_at": "2026-12-06T16:47:55+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "232517142c93"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/06/g-s1-157736/skyscraper-saudi-arabia-capital-iran-backed-houthis",
+          "title": "A skyscraper in Saudi Arabia's capital is hit in attack claimed by Iran-backed Houthis",
+          "published_at": "2026-12-06T17:13:38+00:00",
+          "why": "Report from NPR",
+          "item_id": "774466a40b14"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/07/houthis-drone-strike-al-faisaliah-tower-riyadh-farasan-island-power-plant-saudi-arabia",
+          "title": "Houthis strike Riyadh’s Al Faisaliah Tower and power plant on Saudi resort island",
+          "published_at": "2026-12-07T01:05:11+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "60376254b7a2"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/houthis-target-landmark-faisaliah-tower-in-saudi-arabia-s-capital-riyadh-101796573507803.html",
+          "title": "Houthis target landmark Faisaliah tower in Saudi Arabia’s capital Riyadh",
+          "published_at": "2026-12-06T16:15:25+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "c1a36754fe96"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/6/houthi-drone-strikes-iconic-riyadh-tower?traffic_source=rss",
+          "title": "Houthi drone strikes iconic Riyadh tower",
+          "published_at": "2026-12-06T20:24:16+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "7a283cb6d81d"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 12.63889456842435,
+      "previous_edition": null,
+      "brief": {
+        "what": "A skyscraper in Saudi Arabia's capital was hit Sunday by Iran-backed Houthis based in neighboring Yemen, in the latest high-profile attack by the rebels in the most recent front in the Iran war.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "0e4ba01f63",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-06T20:48:21+00:00",
+      "updated": "2026-12-07T00:00:00+00:00",
+      "item_ids": [
+        "b6db0c81064b",
+        "a7dbc613dc17",
+        "f9c8c9fcfd16",
+        "140a125dd267",
+        "2461dbbb5751",
+        "ce9fc054cfaa"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-07T03:00:33.581363+00:00",
+          "text": "F-16 fighter jet went down after ‘incorrect targeting’ by US aircraft, military says"
+        }
+      ],
+      "headline": "F-16 fighter jet went down after ‘incorrect targeting’ by US aircraft, military says",
+      "bullets": [
+        "A preliminary US assessment supports Iran's claim that another US aircraft targeted the fighter jet.",
+        "The pilot remains in good condition, US Central Command said, adding that a full investigation is underway.",
+        "A US Air Force F-16 pilot ejected after another American aircraft mistakenly targeted the jet amid Iranian drone and missile threats."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/f-16-crashed-in-west-asia-after-incorrect-targeting-by-another-us-aircraft-military-says/article71784998.ece",
+          "title": "F-16 crashed in West Asia after ‘incorrect targeting’ by another U.S. aircraft, military says",
+          "published_at": "2026-12-06T22:45:50+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "a7dbc613dc17"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/06/f-16-downing-incorrect-targeting",
+          "title": "F-16 fighter jet went down after ‘incorrect targeting’ by US aircraft, military says",
+          "published_at": "2026-12-06T23:12:36+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "f9c8c9fcfd16"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/us-f-16-downed-near-iran-mistakenly-targeted-by-own-side-us-says/a-80154172?maca=en-rss-en-all-1573-rdf",
+          "title": "US F-16 downed near Iran mistakenly targeted by own side, US says",
+          "published_at": "2026-12-06T23:26:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "140a125dd267"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/us-f-16-pilot-ejected-near-strait-of-hormuz-after-incorrect-targeting-by-another-us-aircraft-centcom-says-101796589668367.html",
+          "title": "US F-16 pilot ejected near Strait of Hormuz after 'incorrect targeting' by another US aircraft, CENTCOM says",
+          "published_at": "2026-12-06T20:48:21+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "b6db0c81064b"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/6/us-says-f-16-likely-downed-by-incorrect-targeting-near-iran?traffic_source=rss",
+          "title": "US says F-16 likely downed by ‘incorrect targeting’ near Iran",
+          "published_at": "2026-12-06T23:36:49+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "2461dbbb5751"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/7/iran-war-live-us-says-f-16-downed-near-hormuz-hit-by-another-us-aircraft?traffic_source=rss",
+          "title": "Iran war live: US says F-16 downed near Hormuz hit by another US aircraft",
+          "published_at": "2026-12-07T00:00:00+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "ce9fc054cfaa"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.772225405280718,
+      "previous_edition": null,
+      "brief": {
+        "what": "The US military said on Sunday that \"incorrect targeting\" by another American aircraft likely brought down a US F-16 fighter jet near the Strait of Hormuz on Friday. The US Central Command (CENTCOM) said a preliminary assessment indicated that the pilot had to conduct an emergency ejection after being mistakenly targeted by another US aircraft.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "6d75215c42",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-06T11:20:17+00:00",
+      "updated": "2026-12-06T17:21:36+00:00",
+      "item_ids": [
+        "76212016a8fe",
+        "dbec65b0ee56",
+        "fed28f1365b3",
+        "c06af998a93d"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-07T03:00:33.581363+00:00",
+          "text": "Chuck Schumer to retire from US Senate in 2029"
+        }
+      ],
+      "headline": "Chuck Schumer to retire from US Senate in 2029",
+      "bullets": [
+        "Schumer has faced questions about whether he could win another term in New York, with some Democrats demanding a change at the top.",
+        "Schumer’s office also confirmed his retirement plans to the Associated Press.",
+        "“I’m not going to be a lifer,” Schumer told reporters at a news conference in New York."
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/06/chuck-schumer-to-step-aside-in-2028-after-bid-to-oust-him-senate-democratic-leader",
+          "title": "Chuck Schumer to retire in 2028 after bid to oust him as Senate Democratic leader",
+          "published_at": "2026-12-06T15:34:04+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "dbec65b0ee56"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/chuck-schumer-to-retire-from-us-senate-in-2029/a-80153184?maca=en-rss-en-all-1573-rdf",
+          "title": "Chuck Schumer to retire from US Senate in 2029",
+          "published_at": "2026-12-06T15:55:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "fed28f1365b3"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/06/schumer-2028-senate-ocasio-cortez-congress.html",
+          "title": "Senate Democratic leader Chuck Schumer won't seek reelection in 2028, ending long run on his own terms",
+          "published_at": "2026-12-06T17:21:36+00:00",
+          "why": "Report from CNBC",
+          "item_id": "c06af998a93d"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-senate-democratic-leader-chuck-schumer-to-retire-in-2028-report-101796555702210.html",
+          "title": "US Senate Democratic leader Chuck Schumer to retire in 2028: Report",
+          "published_at": "2026-12-06T11:20:17+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "76212016a8fe"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.520497842201253,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "88ac72f0b0",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-06T10:59:25+00:00",
+      "updated": "2026-12-06T23:02:51+00:00",
+      "item_ids": [
+        "78742e9e7f93",
+        "b6756d8987e1",
+        "c82c6d3133bf",
+        "71a95c3ea43e",
+        "a5e773790cea"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-07T03:00:33.581363+00:00",
+          "text": "Eisenkot faces deadline to form a new Israeli government and unseat Netanyahu"
+        }
+      ],
+      "headline": "Eisenkot faces deadline to form a new Israeli government and unseat Netanyahu",
+      "bullets": [
+        "Gadi Eisenkot, leader of the centrist Yashar party, will now seek parliament's approval to unseat Benjamin Netanyahu.",
+        "Israeli opposition leader Gadi Eisenkot has until midnight to cobble together a coalition government.",
+        "If he succeeds, Eisenkot would wrest power from Benjamin Netanyahu, the longest-serving prime minister in Israel’s history."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/eisenkot-has-until-midnight-to-form-new-israeli-government-unseat-netanyahu/article71783664.ece",
+          "title": "Eisenkot has until December 6 to form new Israeli government, unseat Netanyahu",
+          "published_at": "2026-12-06T13:05:30+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "b6756d8987e1"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/eisenkot-faces-deadline-to-form-a-new-israeli-government-and-unseat-netanyahu",
+          "title": "Eisenkot faces deadline to form a new Israeli government and unseat Netanyahu",
+          "published_at": "2026-12-06T14:29:20+00:00",
+          "why": "Report from France 24",
+          "item_id": "c82c6d3133bf"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/israel-new-government-announcement-eisenkot-netanyahu/article71784863.ece",
+          "title": "Israel’s Eisenkot says ready for minority government to oust Netanyahu",
+          "published_at": "2026-12-06T23:02:51+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "a5e773790cea"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/israels-gadi-eisenkot-has-until-midnight-to-form-new-government-unseat-benjamin-netanyahu-101796554372325.html",
+          "title": "Israel’s Gadi Eisenkot has until midnight to form new government, unseat Benjamin Netanyahu",
+          "published_at": "2026-12-06T10:59:25+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "78742e9e7f93"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/israel-coalition-live-eisenkot-reaches-agreement-to-form-new-government?traffic_source=rss",
+          "title": "Israel coalition live: Eisenkot reaches agreement to form new government",
+          "published_at": "2026-12-06T19:37:35+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "71a95c3ea43e"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.513009827382797,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "b7f79555c7",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-06T19:54:17+00:00",
+      "updated": "2026-12-07T02:30:09+00:00",
+      "item_ids": [
+        "984e772d19da",
+        "31b53a897dbe",
+        "861bbf4dec39",
+        "303ab834f231",
+        "a453c3044e7b"
+      ],
+      "independent_count": 3,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-07T03:00:33.581363+00:00",
+          "text": "NSA Mulls Curbs on AI-Backed Cryptography Work, Reuters Says"
+        }
+      ],
+      "headline": "NSA Mulls Curbs on AI-Backed Cryptography Work, Reuters Says",
+      "bullets": [
+        "Alphabet's Google, OpenAI and Anthropic already have paused AI-powered cryptography research at the request of the NSA, the sources said.",
+        "Cybersecurity experts told Reuters they don’t believe the NSA’s plan is feasible."
+      ],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-06/nsa-mulls-curbs-on-ai-powered-cryptography-work-reuters-says",
+          "title": "NSA Mulls Curbs on AI-Backed Cryptography Work, Reuters Says",
+          "published_at": "2026-12-06T20:32:02+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "861bbf4dec39"
+        },
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/us-nsa-weighing-restrictions-on-ai-powered-cryptography-work/articleshow/136512785.cms",
+          "title": "US NSA weighing restrictions on AI-powered cryptography work",
+          "published_at": "2026-12-07T02:30:09+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "a453c3044e7b"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/us-nsa-weighing-restrictions-on-ai-powered-cryptography-work-101796586858329.html",
+          "title": "US NSA weighing restrictions on AI-powered cryptography work",
+          "published_at": "2026-12-06T19:54:17+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "984e772d19da"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/06/nsa-told-ai-labs-to-halt-ai-enabled-encryption-research-as-it-mulls-tighter-restrictions/",
+          "title": "NSA told AI labs to halt AI-enabled encryption research as it mulls tighter restrictions",
+          "published_at": "2026-12-07T01:47:37+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "303ab834f231"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.743768765052375,
+      "previous_edition": null,
+      "brief": {
+        "what": "The potential rules include requiring US government-issued security clearances for sensitive cryptography work by people in the AI industry and steps to limit the ability of commercial AI users to find weaknesses in cryptographic algorithms, according to the sources, who spoke on condition of anonymity.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "65902b2ebf",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-06T19:30:00+00:00",
+        "updated": "2026-12-07T01:35:31+00:00",
+        "item_ids": [
+          "da29069324b1",
+          "8f95b2154870",
+          "4e911aa03743"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-07T03:00:33.581363+00:00",
+            "text": "Gadi Eisenkot: A former IDF general and Israel's next prime minister"
+          }
+        ],
+        "headline": "Gadi Eisenkot: A former IDF general and Israel's next prime minister",
+        "bullets": [
+          "Eisenkot’s greatest strength came in “not being Benjamin Netanyahu”, he said."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/gadi-eisenkot-a-former-idf-general-and-israel-s-next-prime-minister/a-80119153?maca=en-rss-en-all-1573-rdf",
+            "title": "Gadi Eisenkot: A former IDF general and Israel's next prime minister",
+            "published_at": "2026-12-06T19:30:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "da29069324b1"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/06/gadi-eisenkot-uphill-battle-reset-israel-relationship-us",
+            "title": "Gadi Eisenkot faces uphill battle to reset Israel’s damaged relationship with US",
+            "published_at": "2026-12-06T20:20:17+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "8f95b2154870"
+          },
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/news/world/who-is-gadi-eisenkot-meet-former-idf-chief-of-staff-who-is-set-to-form-the-government-oust-netanyahu-11796606488813.html",
+            "title": "Who is Gadi Eisenkot? Meet former IDF chief of staff who is set to form the government, oust Netanyahu",
+            "published_at": "2026-12-07T01:35:31+00:00",
+            "why": "Report from Mint",
+            "item_id": "4e911aa03743"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.731331438283712,
+        "previous_edition": null,
+        "brief": {
+          "what": "The Israeli opposition leader, Gadi Eisenkot, looks likely to have ousted Benjamin Netanyahu, the prime minister who has both captivated and frustrated successive US administrations and increasingly turned American public opinion against Israel.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "730bc1c835",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-06T14:45:23+00:00",
+        "updated": "2026-12-06T16:37:53+00:00",
+        "item_ids": [
+          "30aeb572f6b8",
+          "99fab8fbbe5f",
+          "428154cc87dd"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-07T03:00:33.581363+00:00",
+            "text": "Israeli strike kills Hamas military chief in Gaza"
+          }
+        ],
+        "headline": "Israeli strike kills Hamas military chief in Gaza",
+        "bullets": [
+          "A senior Hamas official confirmed the death of the militant group’s military chief in an Israeli strike.",
+          "Bassem Naim, a senior Hamas official, said that Nafiz Sobaih was killed in the strike early Sunday along with other leaders.",
+          "Earlier Sunday, Israeli Prime Minister Benjamin Netanyahu and Defense Minister Israel Katz announced the strike in a joint statement."
+        ],
+        "sources": [
+          {
+            "outlet": "NPR",
+            "url": "https://www.npr.org/2026/12/06/nx-s1-6067055/israeli-strike-kills-hamas-military-chief-in-gaza",
+            "title": "Israeli strike kills Hamas military chief in Gaza",
+            "published_at": "2026-12-06T14:55:35+00:00",
+            "why": "Report from NPR",
+            "item_id": "99fab8fbbe5f"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/israeli-military-kills-chief-of-hamas-armed-wing-in-gaza-strike",
+            "title": "Israeli military kills chief of Hamas' armed wing in Gaza strike",
+            "published_at": "2026-12-06T16:37:53+00:00",
+            "why": "Report from France 24",
+            "item_id": "428154cc87dd"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/india-news/israel-kills-hamas-military-chief-nafiz-sobaih-in-gaza-strike-third-commander-slain-since-sinwar-101796558053270.html",
+            "title": "Israel kills Hamas military chief Nafiz Sobaih in Gaza strike, third commander slain since Sinwar",
+            "published_at": "2026-12-06T14:45:23+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "30aeb572f6b8"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.600172010307005,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "9330a94af0",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-06T07:12:37+00:00",
+        "updated": "2026-12-07T01:35:32+00:00",
+        "item_ids": [
+          "dae5098fcc5e",
+          "3bec26a54201",
+          "a2fb96eb5db3",
+          "bfca73366898"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-07T03:00:33.581363+00:00",
+            "text": "Search for missing MH370 plane resumes, families say"
+          }
+        ],
+        "headline": "Search for missing MH370 plane resumes, families say",
+        "bullets": [
+          "The current search, led by exploration firm Ocean Infinity, resumed on Sunday, the families said in a statement.",
+          "\"We remain hopeful that this renewed search effort will bring us closer to the answers we have all been waiting for.\"",
+          "Subsequent search efforts, including by Ocean Infinity, have failed to yield results."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/search-for-missing-mh370-plane-resumes-families-say/article71783266.ece",
+            "title": "Search for missing MH370 plane resumes, families say",
+            "published_at": "2026-12-06T07:12:37+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "dae5098fcc5e"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/search-resumes-for-missing-mh370-plane-families-say/a-80151713?maca=en-rss-en-all-1573-rdf",
+            "title": "Search resumes for missing MH370 plane, families say",
+            "published_at": "2026-12-06T09:40:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "3bec26a54201"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/cmz9d05ypvzqo?at_medium=RSS&at_campaign=rss",
+            "title": "Search for missing MH370 plane resumes, families say, as they 'remain hopeful'",
+            "published_at": "2026-12-07T01:35:32+00:00",
+            "why": "Report from BBC News",
+            "item_id": "bfca73366898"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/search-for-long-missing-flight-mh370-resumes-victims-families-101796556566416.html",
+            "title": "Search for long-missing flight MH370 resumes: Victims' families",
+            "published_at": "2026-12-06T11:41:20+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "a2fb96eb5db3"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.438252400686412,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "f7caac1b19",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-06T23:48:53+00:00",
+        "updated": "2026-12-06T23:53:31+00:00",
+        "item_ids": [
+          "b80ebb184279",
+          "a0c684309094"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-07T03:00:33.581363+00:00",
+            "text": "NSW man with possible Ebola transported to biocontainment facility for testing"
+          }
+        ],
+        "headline": "NSW man with possible Ebola transported to biocontainment facility for testing",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/australia-news/2026/dec/07/nsw-man-isolating-as-possible-first-ebola-case-in-australia",
+            "title": "NSW man with possible Ebola transported to biocontainment facility for testing",
+            "published_at": "2026-12-06T23:53:31+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "a0c684309094"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/6/traveller-returning-from-drc-tested-for-possible-ebola-in-australia?traffic_source=rss",
+            "title": "Traveller returning from DRC tested for possible Ebola in Australia",
+            "published_at": "2026-12-06T23:48:53+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "b80ebb184279"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 4.875370174556816,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "288b7aef8f",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-06T23:24:58+00:00",
+        "updated": "2026-12-07T01:28:00+00:00",
+        "item_ids": [
+          "40b33ab17791",
+          "2da6885a2907"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-07T03:00:33.581363+00:00",
+            "text": "US military kills 2 in strike on alleged drug boat in Caribbean"
+          }
+        ],
+        "headline": "US military kills 2 in strike on alleged drug boat in Caribbean",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/06/military-strike-boat-caribbean",
+            "title": "US military kills 2 in strike on alleged drug boat in Caribbean",
+            "published_at": "2026-12-06T23:24:58+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "40b33ab17791"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/us-military-kills-2-in-caribbean-boat-strike/a-80154239?maca=en-rss-en-all-1573-rdf",
+            "title": "US military kills 2 in Caribbean boat strike",
+            "published_at": "2026-12-07T01:28:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "2da6885a2907"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 4.860951400338257,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "e69865b1ce",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-06T21:45:56+00:00",
+        "updated": "2026-12-07T01:30:55+00:00",
+        "item_ids": [
+          "6d59b7f3be7a",
+          "3e1c48ef95b4"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-07T03:00:33.581363+00:00",
+            "text": "Kevin Godley: 10cc star and music video pioneer dies aged 81"
+          }
+        ],
+        "headline": "Kevin Godley: 10cc star and music video pioneer dies aged 81",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/cqrmg8m28gd2o?at_medium=RSS&at_campaign=rss",
+            "title": "Kevin Godley: 10cc star and music video pioneer dies aged 81",
+            "published_at": "2026-12-06T21:45:56+00:00",
+            "why": "Report from BBC News",
+            "item_id": "6d59b7f3be7a"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/music/2026/dec/07/kevin-godley-10cc-drummer-singer-songwriter-dies-aged-81",
+            "title": "Kevin Godley, 10cc drummer, singer-songwriter and music video director, dies aged 81",
+            "published_at": "2026-12-07T01:30:55+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "3e1c48ef95b4"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 4.803731219422753,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "771dcab132",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-06T19:40:55+00:00",
+        "updated": "2026-12-07T01:13:36+00:00",
+        "item_ids": [
+          "1f68d54ffc95",
+          "37f1d602c201"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-07T03:00:33.581363+00:00",
+            "text": "Israel's Gadi Eisenkot Ready To Form Government, Oust Benjamin Netanyahu"
+          }
+        ],
+        "headline": "Israel's Gadi Eisenkot Ready To Form Government, Oust Benjamin Netanyahu",
+        "bullets": [
+          "Israel's parliament, the Knesset, is expected to vote on the proposed government in the coming days.",
+          "Gadi Eisenkot announced Sunday that he had put together a new government and submitted it for parliamentary approval."
+        ],
+        "sources": [
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/israels-gadi-eisenkot-forms-new-government-before-deadline-seeks-parliamentary-approval-to-oust-netanyahu-101796585721318.html",
+            "title": "Israel's Gadi Eisenkot forms new government before deadline, seeks parliamentary approval to oust Netanyahu",
+            "published_at": "2026-12-06T19:40:55+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "1f68d54ffc95"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/israels-gadi-eisenkot-ready-to-form-government-oust-benjamin-netanyahu-12426974",
+            "title": "Israel's Gadi Eisenkot Ready To Form Government, Oust Benjamin Netanyahu",
+            "published_at": "2026-12-07T01:13:36+00:00",
+            "why": "Report from NDTV",
+            "item_id": "37f1d602c201"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 4.736896744149926,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "0b3959dc93",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-06T19:20:00+00:00",
+        "updated": "2026-12-06T21:30:14+00:00",
+        "item_ids": [
+          "e8560c5baebd",
+          "a80721213012"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-07T03:00:33.581363+00:00",
+            "text": "Israel: Gadi Eisenkot tells president he can form government"
+          }
+        ],
+        "headline": "Israel: Gadi Eisenkot tells president he can form government",
+        "bullets": [
+          "Eisenkot , who heads the center-right Yashar party, had had until a midnight deadline to put together a governing coalition."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/israel-gadi-eisenkot-tells-president-he-can-form-government/a-80110414?maca=en-rss-en-all-1573-rdf",
+            "title": "Israel: Gadi Eisenkot tells president he can form government",
+            "published_at": "2026-12-06T19:20:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "e8560c5baebd"
+          },
+          {
+            "outlet": "Financial Times",
+            "url": "https://www.ft.com/content/eac8f57d-7651-45ce-8bb8-2742109e5ed6",
+            "title": "Israel’s Eisenkot says he can form government",
+            "published_at": "2026-12-06T21:30:14+00:00",
+            "why": "Report from Financial Times",
+            "item_id": "a80721213012"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 4.726270341332774,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [
+      {
+        "id": "747575d3ab",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-06T10:28:41+00:00",
+        "updated": "2026-12-06T13:50:04+00:00",
+        "item_ids": [
+          "49bafcd74f2a",
+          "819eccdeb0d2"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-07T03:00:33.581363+00:00",
+            "text": "UK business secretary rejects calls for new law to regulate AI"
+          }
+        ],
+        "headline": "UK business secretary rejects calls for new law to regulate AI",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
+            "title": "UK business secretary rejects calls for new law to regulate AI",
+            "published_at": "2026-12-06T10:28:41+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "49bafcd74f2a"
+          },
+          {
+            "outlet": "Financial Times",
+            "url": "https://www.ft.com/content/cfb56b85-d80f-4131-9e1e-b71332489116?syn-25a6b1a6=1",
+            "title": "UK business secretary rejects calls to regulate frontier AI models",
+            "published_at": "2026-12-06T13:50:04+00:00",
+            "why": "Report from Financial Times",
+            "item_id": "819eccdeb0d2"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 4.502176880430797,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": []
+  },
+  "forming": [
+    {
+      "id": "247216e144",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-07T02:48:52+00:00",
+      "updated": "2026-12-07T02:48:52+00:00",
+      "item_ids": [
+        "33c8027f6c1c"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-07T03:00:33.581363+00:00",
+          "text": "Schumer’s Exit Means Both Parties Are Remaking Themselves—at the Same Time"
+        }
+      ],
+      "headline": "Schumer’s Exit Means Both Parties Are Remaking Themselves—at the Same Time",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/schumers-exit-means-both-parties-are-remaking-themselves-at-the-same-time-101796611712749.html",
+          "title": "Schumer’s Exit Means Both Parties Are Remaking Themselves—at the Same Time",
+          "published_at": "2026-12-07T02:48:52+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "33c8027f6c1c"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 2.9919128786203237,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "caf73cf4c4",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-07T02:47:29+00:00",
+      "updated": "2026-12-07T02:47:29+00:00",
+      "item_ids": [
+        "2d1dec20350e"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-07T03:00:33.581363+00:00",
+          "text": "U.S. says it disabled tanker trying to run Iran blockade as Hormuz talks stall"
+        }
+      ],
+      "headline": "U.S. says it disabled tanker trying to run Iran blockade as Hormuz talks stall",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/07/iran-trump-war-hormuz-oil.html",
+          "title": "U.S. says it disabled tanker trying to run Iran blockade as Hormuz talks stall",
+          "published_at": "2026-12-07T02:47:29+00:00",
+          "why": "Report from CNBC",
+          "item_id": "2d1dec20350e"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 2.990960456894681,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "2d91bf7d63",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-07T02:41:19+00:00",
+      "updated": "2026-12-07T02:41:19+00:00",
+      "item_ids": [
+        "53d6a2ae7ffb"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-07T03:00:33.581363+00:00",
+          "text": "The stock market has become impossible to value"
+        }
+      ],
+      "headline": "The stock market has become impossible to value",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/the-stock-market-has-become-impossible-to-value-101796611166823.html",
+          "title": "The stock market has become impossible to value",
+          "published_at": "2026-12-07T02:41:19+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "53d6a2ae7ffb"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 2.986725834155086,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "98c24a754c",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-07T02:34:23+00:00",
+      "updated": "2026-12-07T02:34:23+00:00",
+      "item_ids": [
+        "9381f269e692"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-07T03:00:33.581363+00:00",
+          "text": "Bangladesh factories chase the sun as fuel crisis hits"
+        }
+      ],
+      "headline": "Bangladesh factories chase the sun as fuel crisis hits",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/international/business/hurt-by-iran-war-bangladeshs-colossal-clothing-industry-pushes-for-solar-energy/articleshow/136512733.cms",
+          "title": "Bangladesh factories chase the sun as fuel crisis hits",
+          "published_at": "2026-12-07T02:34:23+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "9381f269e692"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 2.9819863510135205,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "3194576d15",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-07T02:33:03+00:00",
+      "updated": "2026-12-07T02:33:03+00:00",
+      "item_ids": [
+        "41b0090e36f1"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-07T03:00:33.581363+00:00",
+          "text": "Taiwan working with US to investigate transshipment of AI servers to China"
+        }
+      ],
+      "headline": "Taiwan working with US to investigate transshipment of AI servers to China",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/taiwan-working-with-us-to-investigate-transshipment-of-ai-servers-to-china/articleshow/136512824.cms",
+          "title": "Taiwan working with US to investigate transshipment of AI servers to China",
+          "published_at": "2026-12-07T02:33:03+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "41b0090e36f1"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 2.9810775252098294,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 570,
+    "items_kept": 498,
+    "stories_found": 447,
+    "printed": 14,
+    "forming": 5,
+    "sources_ok": 75,
+    "sources_unreachable": 0,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}
