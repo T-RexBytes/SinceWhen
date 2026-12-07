@@ -1,9 +1,14 @@
 // Cloudflare Worker: cron -> workflow dispatch (TRD §9.7; docs/blocks/scheduler.md).
-// It only asks GitHub to start build.yml. A day that is already staged exits early there, so
-// firing three times gives one paper. The token is a Worker secret and is never logged.
+// A day that is already staged exits early in build.yml, so firing three times gives one paper.
+// The token is a Worker secret and is never logged.
 
-const DISPATCH_URL =
-  "https://api.github.com/repos/T-RexBytes/SinceWhen/actions/workflows/build.yml/dispatches";
+const WORKFLOWS_URL = "https://api.github.com/repos/T-RexBytes/SinceWhen/actions/workflows";
+export const CRON_WORKFLOWS = new Map([
+  ["0,30 1 * * *", "build.yml"],
+  ["0 2 * * *", "build.yml"],
+  ["15,45 2 * * *", "watchdog.yml"],
+  ["15 4 * * SUN", "backup.yml"],
+]);
 const IST_OFFSET_MS = 330 * 60_000;
 const RETRY_DELAYS_MS = [2_000, 8_000];
 
@@ -34,13 +39,22 @@ const pause = (ms: number): Promise<void> =>
   });
 
 export async function dispatch(
+  cron: string,
   time: number,
   env: Env,
   send: typeof fetch = fetch,
   wait: (ms: number) => Promise<void> = pause,
 ): Promise<void> {
+  const workflow = CRON_WORKFLOWS.get(cron);
+  if (!workflow) throw new Error("Unknown cron expression");
   const edition = editionKey(time);
   if (!env.GH_DISPATCH_TOKEN) throw new Error("GH_DISPATCH_TOKEN is not set");
+  const inputs =
+    workflow === "backup.yml"
+      ? { dry_run: "false" }
+      : workflow === "watchdog.yml"
+        ? { edition, post_release: String(new Date(time).getUTCMinutes() === 45) }
+        : { edition, dry_run: "false", timer: "true" }; // timer obeys PUBLISH_ENABLED
   const request: Request = {
     method: "POST",
     headers: {
@@ -50,29 +64,28 @@ export async function dispatch(
       "User-Agent": "SinceWhen-Trigger",
       "X-GitHub-Api-Version": "2022-11-28",
     },
-    // `timer` makes the run obey PUBLISH_ENABLED, like GitHub's own schedule.
-    body: JSON.stringify({ ref: "main", inputs: { edition, dry_run: "false", timer: "true" } }),
+    body: JSON.stringify({ ref: "main", inputs }),
   };
   for (const delay of [0, ...RETRY_DELAYS_MS]) {
     if (delay > 0) await wait(delay);
     let outcome: string;
     try {
-      const response = await send(DISPATCH_URL, request);
+      const response = await send(`${WORKFLOWS_URL}/${workflow}/dispatches`, request);
       outcome = String(response.status);
       if (response.ok) {
-        console.log(`dispatch ${edition}: ${outcome}`);
+        console.log(`dispatch ${workflow} ${edition}: ${outcome}`);
         return;
       }
     } catch {
       outcome = "network error";
     }
-    console.log(`dispatch ${edition} failed: ${outcome}`);
+    console.log(`dispatch ${workflow} ${edition} failed: ${outcome}`);
   }
-  throw new Error(`dispatch ${edition} failed 3 times`);
+  throw new Error(`dispatch ${workflow} ${edition} failed 3 times`);
 }
 
 export default {
-  async scheduled(event: { scheduledTime: number }, env: Env): Promise<void> {
-    await dispatch(event.scheduledTime, env);
+  async scheduled(event: { cron: string; scheduledTime: number }, env: Env): Promise<void> {
+    await dispatch(event.cron, event.scheduledTime, env);
   },
 };

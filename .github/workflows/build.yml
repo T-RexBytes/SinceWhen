@@ -26,6 +26,9 @@
 # the shell through `env:` and are checked first (SEC-05).
 
 name: build
+# Actions does not expose dispatch inputs on run listings. The watchdog uses this name
+# to find earlier repair dispatches, including a failed or cancelled repair.
+run-name: ${{ inputs.watchdog && format('Watchdog {0} {1}', inputs.redeploy && 'redeploy' || 'build', inputs.edition) || github.workflow }}
 
 on:
   workflow_dispatch:
@@ -51,7 +54,12 @@ on:
         required: false
         default: false
       timer:
-        description: "Set by the Cloudflare timer only: the run then obeys PUBLISH_ENABLED like the schedule"
+        description: "Set by the Cloudflare timer or watchdog: obeys PUBLISH_ENABLED like the schedule"
+        type: boolean
+        required: false
+        default: false
+      watchdog:
+        description: "Set by the watchdog to identify a repair for the given edition"
         type: boolean
         required: false
         default: false
@@ -111,6 +119,8 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           REDEPLOY: ${{ inputs.redeploy }}
           AI: ${{ inputs.ai }}
+          TIMER: ${{ inputs.timer }}
+          WATCHDOG: ${{ inputs.watchdog }}
         run: |
           if [[ -n "$EDITION" && ! "$EDITION" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z]+$ ]]; then
             echo "::error::edition must look like 2026-12-07-daily (or -weekly on a Sunday), or be empty"
@@ -132,7 +142,20 @@ jobs:
             echo "::error::redeploy must be true or false"
             exit 2
           fi
-          if [[ "$REDEPLOY" == "true" && -n "$EDITION" ]]; then
+          if [[ "$WATCHDOG" == "true" ]]; then
+            if [[ "$TIMER" != "true" || "$DRY_RUN" != "false" || "$AI" == "true" || ! "$EDITION" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}-(daily|weekly)$ ]]; then
+              echo "::error::a watchdog repair needs a real timer run and an edition key"
+              exit 2
+            fi
+            weekday=$(date -u -d "${EDITION:0:10}" +%u 2>/dev/null) || weekday=""
+            if [[ -z "$weekday" || ( "$weekday" == "7" && "$EDITION" != *-weekly ) || ( "$weekday" != "7" && "$EDITION" != *-daily ) ]]; then
+              echo "::error::a watchdog repair needs a real date with the scheduled edition kind"
+              exit 2
+            fi
+            if [[ "$REDEPLOY" == "true" ]]; then
+              EDITION=""  # used in the run name only; redeploy uses the whole archive
+            fi
+          elif [[ "$REDEPLOY" == "true" && -n "$EDITION" ]]; then
             echo "::error::a redeploy builds nothing, so leave edition empty"
             exit 2
           fi

@@ -16,8 +16,8 @@ steward:
   day: sun
   time: "09:00"
 
-# The Watchdog checks the staged edition this many minutes before release (07:50 IST).
-watchdog_offset_min: -10
+# The Watchdog checks the staged edition this many minutes before release (07:45 IST).
+watchdog_offset_min: -15
 
 # Stories, editions and logs are kept this many days (FR-CON-04).
 retention_days: 7

@@ -47,6 +47,17 @@ def test_the_schedule_does_nothing_until_publishing_is_switched_on() -> None:
         assert "staged == 'true'" in JOBS[later]["if"]
 
 
+def test_watchdog_repairs_are_named_by_kind_and_edition() -> None:
+    assert WORKFLOW["run-name"] == (
+        "${{ inputs.watchdog && format('Watchdog {0} {1}', "
+        "inputs.redeploy && 'redeploy' || 'build', inputs.edition) || github.workflow }}"
+    )
+    assert TRIGGERS["workflow_dispatch"]["inputs"]["watchdog"]["default"] is False
+    check = step_named("build", "Check the inputs")
+    assert check["env"]["WATCHDOG"] == "${{ inputs.watchdog }}"
+    assert 'EDITION=""  # used in the run name only' in check["run"]
+
+
 def test_the_code_comes_from_main_and_data_is_never_run() -> None:
     checkouts = [s for s in steps("build") if str(s.get("uses", "")).startswith("actions/checkout")]
     assert [c["with"]["ref"] for c in checkouts] == ["main", "data"]
