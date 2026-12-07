@@ -2,6 +2,8 @@
 
 from dataclasses import asdict, replace
 from datetime import UTC, datetime, timedelta
+from io import StringIO
+from json import loads
 from pathlib import Path
 
 import pytest
@@ -13,6 +15,7 @@ from pipeline.clock import FrozenClock
 from pipeline.config import SectionId, load_config
 from pipeline.context import RunContext
 from pipeline.rules.bar import decide_bar
+from pipeline.rules.grouping import DoubtfulGroup
 from pipeline.schemas import Edition, Item, Registry
 
 NOW = datetime(2026, 12, 4, 1, tzinfo=UTC)
@@ -315,7 +318,7 @@ def test_section_checks_current_registry_for_world_news_sources(ctx: RunContext)
             ["world"],
             ["world"],
             ("bbc", "dw"),
-            "tech",
+            "world",
         ),
     ],
 )
@@ -393,10 +396,225 @@ def test_rank_counts_only_confirmed_facts_and_updates_of_important(ctx: RunConte
     entry = _entry(1, "Acme releases a model", age=0)
     candidate = replace(entry[0], facts=tuple(template.facts))
     result = run(ctx, [candidate], entry[1], updates_of_important={candidate.candidate_id})
-    assert result.stories[candidate.candidate_id].rank_score == pytest.approx(2 + 2 + 1 + 1 + 2)
+    weights = ctx.config.sections.scoring.weights
+    assert result.stories[candidate.candidate_id].rank_score == pytest.approx(
+        2 * weights.independent_count
+        + 2 * weights.places_found
+        + 2 * weights.coverage
+        + weights.recency
+        + weights.update_of_important
+        + 2 * weights.confirmed_facts
+    )
+
+
+def test_coverage_counts_capped_evidence_owners_without_changing_bar(ctx: RunContext) -> None:
+    entries = [
+        _entry(1, "A ferry route reopens", age=60),
+        _entry(2, "Ferries resume island services", places=1, independent=1),
+        _entry(3, "An airport adds flights", places=3),
+        _entry(4, "Commuters report ferries running again", places=1, independent=0),
+    ]
+    printed, forming, unrelated, discovery = (candidate for candidate, _ in entries)
+    items = [item for _, members in entries for item in members]
+    # The other clusters have one new evidence owner and one discovery owner.
+    items[2] = items[2].model_copy(update={"owner_group": "owner-new"})
+    items[-1] = items[-1].model_copy(update={"owner_group": "owner-discovery"})
+    group = DoubtfulGroup((printed.item_ids, forming.item_ids, discovery.item_ids))
+    candidates = [printed, forming, unrelated, discovery]
+    original = [(c.bar, c.independent_count, c.verified) for c in candidates]
+    baseline = run(ctx, candidates, items)
+    ranked = run(ctx, candidates, items, doubtful_groups=[group])
+
+    assert baseline.trending == _ids([entries[2], entries[0]])
+    assert ranked.trending == _ids([entries[0], entries[2]])
+    weight = ctx.config.sections.scoring.weights.coverage
+    assert ranked.stories[printed.candidate_id].rank_score == pytest.approx(
+        baseline.stories[printed.candidate_id].rank_score + weight
+    )
+    assert ranked.stories[forming.candidate_id].rank_score == pytest.approx(
+        baseline.stories[forming.candidate_id].rank_score + 2 * weight
+    )
+    assert ranked.stories[unrelated.candidate_id] == baseline.stories[unrelated.candidate_id]
+    assert [(c.bar, c.independent_count, c.verified) for c in candidates] == original
+    assert original == [
+        ("print", 2, True),
+        ("forming", 1, True),
+        ("print", 2, True),
+        ("forming", 0, False),
+    ]
+
+    sections = ctx.config.sections
+    scoring = sections.scoring.model_copy(update={"coverage_cap": 2})
+    config = ctx.config.model_copy(
+        update={"sections": sections.model_copy(update={"scoring": scoring})}
+    )
+    capped = run(replace(ctx, config=config), candidates, items, doubtful_groups=[group])
+    assert (
+        capped.stories[printed.candidate_id].rank_score
+        == baseline.stories[printed.candidate_id].rank_score
+    )
+
+
+def test_topic_caps_refill_slots_and_count_hidden_candidates() -> None:
+    log = StringIO()
+    sections = CONFIG.sections.model_copy(update={"trending_size": 1, "section_cap": 1})
+    ctx = RunContext.create(
+        "2026-12-04-daily",
+        config=CONFIG.model_copy(update={"sections": sections}),
+        stores=object(),
+        ai=NullRouter(),
+        clock=FrozenClock(NOW),
+        environ={},
+        log_stream=log,
+    )
+    winner = _entry(1, "A storm shuts a bridge")
+    runner_up = _entry(2, "Storm closes a crossing", age=1)
+    hidden = _entry(3, "Traffic stops at a flooded bridge", places=1, independent=1)
+    replacement = _entry(4, "A hospital opens a new ward", age=2)
+    over_cap = _entry(5, "A bus route reopens", age=3)
+    can_form = _entry(6, "A bus operator resumes service", places=1, independent=1)
+    duplicate_forming = _entry(
+        7, "Buses run again near the terminal", places=1, independent=1, age=1
+    )
+    groups = [
+        DoubtfulGroup(tuple(c.item_ids for c, _ in [winner, runner_up, hidden])),
+        DoubtfulGroup(tuple(c.item_ids for c, _ in [over_cap, can_form, duplicate_forming])),
+    ]
+    entries = [winner, runner_up, hidden, replacement, over_cap, can_form, duplicate_forming]
+    result = run(
+        ctx,
+        [c for c, _ in entries],
+        [i for _, members in entries for i in members],
+        doubtful_groups=groups,
+    )
+
+    assert result.trending == _ids([winner])
+    assert result.sections["tools_agents"] == _ids([replacement])
+    assert result.forming == _ids([can_form])
+    event = loads(log.getvalue().splitlines()[-1])
+    assert event["data"]["over_topic"] == 3
+    assert event["data"]["over_cap"] == 1
+
+
+def test_forming_writer_attempts_only_eligible_cards_until_full(ctx: RunContext) -> None:
+    sections = ctx.config.sections.model_copy(update={"forming_cap": 2})
+    ctx = replace(ctx, config=ctx.config.model_copy(update={"sections": sections}))
+    printed = _entry(1, "Ballot counting begins")
+    duplicate = _entry(2, "Officials begin counting ballots", places=1, independent=1)
+    failed = _entry(3, "A storm shuts the port", age=1, places=1, independent=1)
+    fallback = _entry(4, "The port closes during the storm", age=2, places=1, independent=1)
+    next_topic = _entry(5, "A bus route reopens", age=3, places=1, independent=1)
+    over_cap = _entry(6, "A school closes", age=4, places=1, independent=1)
+    entries = [printed, duplicate, failed, fallback, next_topic, over_cap]
+    attempts: list[str] = []
+
+    def write(key: str) -> bool:
+        attempts.append(key)
+        return key != failed[0].candidate_id
+
+    result = run(
+        ctx,
+        [c for c, _ in entries],
+        [i for _, members in entries for i in members],
+        doubtful_groups=[
+            DoubtfulGroup((printed[0].item_ids, duplicate[0].item_ids)),
+            DoubtfulGroup((failed[0].item_ids, fallback[0].item_ids)),
+        ],
+        accept_forming=write,
+    )
+
+    assert result.forming == _ids([fallback, next_topic])
+    assert attempts == _ids([failed, fallback, next_topic])
+
+
+@pytest.mark.parametrize(
+    ("headline", "path"),
+    [
+        ("The club names a new coach", "/NEWS/Sport/result"),
+        ("The club names a new coach", "/news/football"),
+        ("Readers choose a favorite café", "/lifestyle/story"),
+        ("A singer announces a tour", "/celebrity/story"),
+        ("Taxes should rise this year", "/opinion/story"),
+        ("How the bridge was built", "/news/story"),
+        ("What we know about the ballot", "/news/story"),
+        ("Who is the next mayor", "/news/story"),
+        ("Robin Ellis: A former pilot returns home", "/news/story"),
+    ],
+)
+def test_soft_majority_yields_trending_and_forming_slots(
+    ctx: RunContext, headline: str, path: str
+) -> None:
+    sections = ctx.config.sections.model_copy(update={"trending_size": 2, "forming_cap": 2})
+    ctx = replace(ctx, config=ctx.config.model_copy(update={"sections": sections}))
+    hard = _entry(1, "Officials reopen a bridge", age=60)
+    tied = _entry(2, "Voters return to the polls", age=30, places=3, independent=2)
+    tied[1][0] = tied[1][0].model_copy(
+        update={"headline": headline, "url": f"https://example.com{path}"}
+    )
+    tied[1][2] = tied[1][0].model_copy(update={"id": tied[1][2].id, "role": "discovery"})
+    soft = _entry(3, headline, places=6, independent=6)
+    soft[1][:] = [item.model_copy(update={"url": f"https://example.com{path}"}) for item in soft[1]]
+    hard_forming = _entry(4, "The bridge reopens to buses", age=60, places=1, independent=1)
+    soft_forming = _entry(5, headline, places=1, independent=1)
+    soft_forming[1][0] = soft_forming[1][0].model_copy(update={"url": f"https://example.com{path}"})
+    extra_forming = _entry(6, "A hospital changes visiting hours", age=60, places=1, independent=1)
+
+    layout = _run(ctx, hard, tied, soft, hard_forming, soft_forming, extra_forming)
+
+    assert set(layout.trending) == set(_ids([hard, tied]))
+    assert (
+        layout.stories[soft[0].candidate_id].rank_score
+        > layout.stories[hard[0].candidate_id].rank_score
+    )
+    assert soft[0].candidate_id in layout.sections["tools_agents"]
+    assert layout.forming == _ids([hard_forming, extra_forming])
+    fallback = _run(ctx, hard, soft, hard_forming, soft_forming)
+    assert fallback.trending == _ids([hard, soft])
+    assert fallback.forming == _ids([hard_forming, soft_forming])
+
+
+@pytest.mark.parametrize("hint", ["tech", "tools_agents", "research"])
+@pytest.mark.parametrize(("sources", "expected"), [("bbc", "world"), ("ft", "industry_policy")])
+def test_only_tech_hints_cannot_move_general_business_evidence(
+    ctx: RunContext, hint: SectionId, sources: str, expected: SectionId
+) -> None:
+    candidate, items = _entry(1, "A ferry approaches an island")
+    items = [
+        item.model_copy(update={"source_id": sources, "section_hints": [hint]}) for item in items
+    ]
+    assert _run(ctx, (candidate, items)).stories[candidate.candidate_id].section == expected
+
+
+@pytest.mark.parametrize("topic", ["zero-day", "vulnerability", "ransomware", "spacecraft"])
+def test_general_tech_topics_override_world_hints(ctx: RunContext, topic: str) -> None:
+    candidate, items = _entry(1, f"Officials issue a statement about the {topic}")
+    items[0] = items[0].model_copy(update={"source_id": "bbc", "section_hints": ["world"]})
+    assert _run(ctx, (candidate, items)).stories[candidate.candidate_id].section == "tech"
 
 
 def test_duplicate_candidate_id_is_rejected(ctx: RunContext) -> None:
     candidate, items = _entry(1, "Acme releases a model")
     with pytest.raises(ValueError, match=r"candidate ID.*appears more than once"):
         run(ctx, [candidate, candidate], items)
+
+
+@pytest.mark.parametrize(
+    ("headline", "source_ids", "expected"),
+    [
+        ("Founders charged in fraud: arrest update", ("bbc", "cnbc"), "world"),
+        ("Cathedral windows unveiled after a long feud", ("bbc", "guardian"), "world"),
+        ("Border agent hurt in crash", ("bbc", "guardian"), "world"),
+        ("Samsung unveiled a folding tablet", ("bbc", "guardian"), "tech"),
+        ("Acme unveiled a folding tablet", ("bbc", "theverge"), "tech"),
+        ("Acme and Orbit call off merger", ("bbc", "guardian"), "industry_policy"),
+    ],
+)
+def test_everyday_words_in_general_news_are_not_tech(
+    ctx: RunContext, headline: str, source_ids: tuple[str, str], expected: SectionId
+) -> None:
+    candidate, items = _entry(1, headline)
+    items = [
+        item.model_copy(update={"source_id": source_id, "section_hints": ["world"]})
+        for item, source_id in zip(items, source_ids, strict=True)
+    ]
+    assert run(ctx, [candidate], items).stories[candidate.candidate_id].section == expected

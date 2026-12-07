@@ -351,14 +351,15 @@ class _Build:
         with_facts = {v.candidate_id: v for v in verified}
         by_item = {item.id: item for item in gated.items}
         rules = a8_auditor.FallbackRules.from_config(config)
-        ranked = a6_editor.run(ctx, plain_candidates, gated.items, registry=registry).stories
+        doubtful_groups = grouped.grouping.doubtful
+        ranked = a6_editor.run(
+            ctx, plain_candidates, gated.items, registry=registry, doubtful_groups=doubtful_groups
+        ).stories
         order = sorted(ranked, key=lambda c: (-ranked[c].rank_score, ranked[c].first_seen, c))
         texts: dict[str, a8_auditor.PlainText] = {}
-        forming_written = 0
-        for cid in order:
+
+        def write(cid: str) -> bool:
             found = by_candidate[cid]
-            if found.bar == "forming" and forming_written >= config.sections.forming_cap:
-                continue  # Forming has its five; the rest are never written
             plain = a8_auditor.write_plain(
                 found, gated.items, registry, rules, card_only=found.bar == "forming"
             )
@@ -366,23 +367,29 @@ class _Build:
                 reason = plain.reasons[0].split(":")[0] if plain.reasons else "unwritten"
                 title = by_item[found.item_ids[0]].headline[:100]
                 state.dropped.append(_Dropped(reason, found.bar, title))
-                continue
+                return False
             texts[cid] = plain.text
-            forming_written += found.bar == "forming"
-        reasons = Counter(d.reason for d in state.dropped)
-        self.record("a8_auditor", started, {"written": len(texts)}, reasons)
+            return True
 
-        started = ctx.now()
+        for cid in order:
+            if by_candidate[cid].bar == "print":
+                write(cid)
+
+        layout_started = ctx.now()
         layout = a6_editor.run(
             ctx,
-            [v for v in plain_candidates if v.candidate_id in texts],
+            [v for v in plain_candidates if v.bar == "forming" or v.candidate_id in texts],
             gated.items,
             registry=registry,
+            doubtful_groups=doubtful_groups,
+            accept_forming=write,
         )
+        reasons = Counter(d.reason for d in state.dropped)
+        self.record("a8_auditor", started, {"written": len(texts)}, reasons)
         sectioned = [cid for ids in layout.sections.values() for cid in ids]
         self.record(
             "a6_editor",
-            started,
+            layout_started,
             {
                 "trending": len(layout.trending),
                 "printed": len(layout.trending) + len(sectioned),

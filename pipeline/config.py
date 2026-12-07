@@ -217,11 +217,22 @@ class ScoringWeights(StrictModel):
     recency: Annotated[float, Field(ge=0)]
     update_of_important: Annotated[float, Field(ge=0)]
     confirmed_facts: Annotated[float, Field(ge=0)]
+    coverage: Annotated[float, Field(ge=0)]
+    soft_news_penalty: Annotated[float, Field(ge=0)]
 
 
 class Scoring(StrictModel):
     weights: ScoringWeights
     recency_hours: Annotated[float, Field(gt=0)]
+    coverage_cap: PositiveInt
+
+
+UrlPathPattern = Annotated[str, Field(pattern=r"^/[a-z0-9-]+/$")]
+
+
+class SoftNews(StrictModel):
+    url_path_patterns: list[UrlPathPattern]
+    headline_patterns: list[Regex]
 
 
 class SectionsConfig(StrictModel):
@@ -230,7 +241,9 @@ class SectionsConfig(StrictModel):
     trending_size: PositiveInt
     section_cap: PositiveInt
     forming_cap: PositiveInt
+    max_per_topic: PositiveInt
     important_top_n: PositiveInt
+    soft_news: SoftNews
     scoring: Scoring
 
     @model_validator(mode="after")
@@ -791,8 +804,6 @@ class ModelsConfig(StrictModel):
 
 
 # ---- exclusions.yaml (TRD §7.1) --------------------------------------------------------------
-
-UrlPathPattern = Annotated[str, Field(pattern=r"^/[a-z0-9-]+/$")]
 
 
 class HeadlineExclusions(StrictModel):
