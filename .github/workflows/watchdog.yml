@@ -1,0 +1,57 @@
+name: watchdog
+
+on:
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: "Edition key, or leave empty for today in IST"
+        type: string
+        required: false
+        default: ""
+      post_release:
+        description: "Fail if the edition is missing after its release time"
+        type: boolean
+        required: false
+        default: false
+  schedule:
+    - cron: "0 3 * * *" # Late backup check, 8:30 AM IST
+
+permissions:
+  contents: read
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && vars.PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: write
+    env:
+      UV_LOCKED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.10.11"
+          enable-cache: true
+      - name: Check the edition on both hosts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EDITION: ${{ inputs.edition }}
+          POST_RELEASE: ${{ github.event_name == 'schedule' || inputs.post_release }}
+        run: |
+          args=()
+          if [[ -n "$EDITION" ]]; then args+=(--edition "$EDITION"); fi
+          case "$POST_RELEASE" in
+            true) args+=(--post-release) ;;
+            false) ;;
+            *) echo "Invalid post_release input"; exit 2 ;;
+          esac
+          uv run python -m pipeline watchdog "${args[@]}"

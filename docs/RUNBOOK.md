@@ -99,19 +99,19 @@ Nothing is needed day to day. The paper runs itself.
 
 | Time (IST) | What happens |
 |---|---|
-| 6:30 AM | Daily build starts |
-| 7:45 AM | Staging cutoff |
-| 7:50 AM | Watchdog check |
+| 6:30, 7:00 and 7:30 AM | Cloudflare asks GitHub to build the paper. A run finishes early if the edition is already ready. |
+| 7:45 AM | The watchdog checks the saved edition and both sites. It waits for any build in progress and asks for a repair when needed. |
 | **8:00 AM** | **Paper goes live (`daily`, or `weekly` on Sunday)** |
+| 8:15 AM | The watchdog checks again and reports a missing paper through a failed GitHub run. |
 | Sunday 9:00 AM | Source Steward |
-| Sunday 9:45 AM | Weekly backup snapshot |
+| Sunday 9:45 AM | GitHub saves and checks a backup, then keeps the four newest copies. |
 
-GitHub emails you when a workflow fails. That's the only alert.
+With GitHub Actions failure notifications enabled, GitHub can email you when a workflow fails. The email links to the run and its logs.
 
 ### 4.1 Running the live paper
 First live version (2026-12-06): the paper is built without AI by the workflow **build** (an AI test paper can be made by hand, below) (`.github/workflows/build.yml`). It reads the sources, prints only stories that independent outlets confirm, and puts them on `https://since-when.pages.dev` (main) and `https://t-rexbytes.github.io/SinceWhen/` (mirror). Every command below can be done in the browser; the `gh` lines do the same from a terminal.
 
-**Switch publishing on and off.** The schedule (6:17, 6:47 and 7:47 AM IST) does nothing until the repository variable `PUBLISH_ENABLED` is `true`.
+**Switch publishing on and off.** The automatic build and watchdog run when the repository variable `PUBLISH_ENABLED` is `true`. Cloudflare provides the main timer. GitHub provides backup timers that can start hours late. Weekly backups run independently of the publishing switch.
 - On: GitHub → the repository → Settings → Secrets and variables → Actions → *Variables* → *New repository variable* → name `PUBLISH_ENABLED`, value `true`. Terminal: `gh variable set PUBLISH_ENABLED --body true --repo T-RexBytes/SinceWhen`
 - Off: delete the variable, or set its value to `false`. Terminal: `gh variable delete PUBLISH_ENABLED --repo T-RexBytes/SinceWhen`
 - Off stops new papers only. The paper already on the site stays until you take it down (below).
@@ -120,14 +120,14 @@ First live version (2026-12-06): the paper is built without AI by the workflow *
 - *dry_run* ticked (the default): a **preview**. Nothing is written to `data` and the real site is not touched. Terminal: `gh workflow run build.yml --repo T-RexBytes/SinceWhen -f dry_run=true`
 - *dry_run* unticked: a **real publish now** (it also works when `PUBLISH_ENABLED` is off). Terminal: `gh workflow run build.yml --repo T-RexBytes/SinceWhen -f dry_run=false`
 - *ai* ticked (a **private AI test paper**): builds the edition with the AI writers, to read the real AI text before it is ever published. It works only with *dry_run* ticked and *redeploy* unticked: any other mix fails at the first step. It deploys **nowhere**, not even to the preview site, because its text is not approved. The result is only the `deploy` artifact of the run (kept 1 day) and a note in the run Summary. A scheduled run never uses AI. Only this run reads the provider keys (`GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `CF_AI_TOKEN`, `CF_ACCOUNT_ID` in the `production` environment), and only in one step. Terminal: `gh workflow run build.yml --repo T-RexBytes/SinceWhen -f dry_run=true -f ai=true`. Note: GitHub lets any signed-in user download the artifacts and read the logs of a public repository, so "private" here means "not on the site", not "hidden".
-- A build takes about 10 to 20 minutes. The first one also builds the source registry, which takes a few minutes more.
+- A live build usually takes about six minutes. The first one can take longer while it builds the source registry.
 
 **Preview it.** Open the finished run. The *Summary* shows how many stories each section has, which stories were dropped and why, which sources failed and how long each step took. The preview is at `https://preview.since-when.pages.dev`. Check the front page, one story page and the sources of a story before a real publish. The site hides an edition until its release time (8:00 AM IST on its date), so a preview built before 8:00 shows nothing new. To preview earlier, give *edition* yesterday's key (for example `2026-12-06-weekly` for a Sunday, otherwise `-daily`) with *dry_run* ticked: it collects up to now and shows as already released. Terminal: `gh workflow run build.yml --repo T-RexBytes/SinceWhen -f dry_run=true -f edition=2026-12-06-weekly`.
 
-**When a morning fails.** GitHub emails you. Nothing wrong is ever published: a failed build leaves the site showing the last paper.
+**When a morning fails.** A failed build can leave a site showing the previous paper. A failed **watchdog** run after release means the saved edition or at least one site failed its checks at that time. The run says what was missing and whether it asked for a repair. Check both site links again before taking action, since a repair may have finished in the meantime.
 1. Actions → **build** → open the failed run → read the red step and the Summary.
 2. A single failed source is normal and does not fail the build. A failure with "nothing printed" means no story had enough independent sources: it is rare, wait for the next run. A failure in "Deploy to Cloudflare Pages" is usually the `CF_API_TOKEN` (Settings → Environments → production).
-3. Run it again: Actions → **build** → *Run workflow* with *dry_run* unticked. A late paper is better than none, and a run for an edition that is already live ends at once without changing anything. The two later schedule runs (6:47 and 7:47) do this automatically.
+3. If the edition is still missing and no repair is running, go to Actions → **build** → *Run workflow* with *dry_run* unticked. The Cloudflare retries and watchdog already try this automatically. The watchdog can ask once for a rebuild and once for a redeploy per edition.
 4. If the Cloudflare deploy worked but a later job failed:
    - the `data` commit failed: run it again the plain way (step 3). It rebuilds and commits.
    - the GitHub Pages mirror failed: once the `data` commit has succeeded, a plain rerun only says "already staged" and does not repair the mirror. Run **build** with **redeploy** ticked and *dry_run* unticked instead. Terminal: `gh workflow run build.yml --repo T-RexBytes/SinceWhen -f dry_run=false -f redeploy=true`
@@ -142,11 +142,10 @@ First live version (2026-12-06): the paper is built without AI by the workflow *
 
 ## 5. When something goes wrong
 
-### 5.1 "The edition is delayed" is showing
-1. GitHub → Actions → **build** → open the run for that edition.
-2. Find the failed step in its log.
-3. If time remains before the next edition: Actions → build → *Run workflow* → `edition: <key>`, `resume: true`. It continues from the last checkpoint.
-4. If the cause was a one-off (a provider outage), do nothing. The next edition replaces the delayed note.
+### 5.1 The previous paper is still showing
+1. On GitHub, open Actions → **watchdog**. Read the failed check and see whether it started a repair.
+2. Open Actions → **build** to see the latest build or redeploy. Follow §4.1 if the edition is still missing after that run finishes. A retry rebuilds the edition when there is no staged copy.
+3. The delayed notice on the site is still pending. Use the GitHub run to check the paper's status.
 
 ### 5.2 An edition looks wrong (a story shouldn't be there, a fact is off)
 1. Note the story ID (from the address: `#/story/<id>`).
@@ -170,11 +169,24 @@ Open `logs/*.json` → `quality_level`. If it's often ≥ 2:
 The Steward demotes it automatically. To act sooner, look at the source's `health` in `registry/sources.json`. Don't hand-edit the registry; the Steward replaces it weekly.
 
 ### 5.6 A store is corrupted
-Builds recover automatically at start (AR §14.2). To restore by hand: Releases → latest `snapshot-YYYY-MM-DD` → download `data.tar.gz` → replace the `data` branch contents → commit.
+Every Sunday, **backup** downloads the saved archive to check it before removing older backups and shortening the `data` branch history. To check the current archive by hand, go to Actions → **backup** → *Run workflow* and leave *dry_run* ticked. This verifies an archive locally without changing the releases or the branch.
+
+The build tries its last good copies first. If it still fails and a whole-branch restore is needed, a backup brings the `data` files back to the date shown on the release. Stories and store changes added later may be absent until rebuilt.
+
+1. Switch publishing off (§4.1) and wait for running **build** and **backup** jobs to finish. A failed **backup** means GitHub could not complete the release, verification or branch update. Open its failed step before choosing a backup.
+2. On GitHub, open **Releases** and choose the newest usable `snapshot-YYYY-MM-DD`. Download the attached `data.tar.gz` from **Assets** and copy the 40-character value after **Data tree** in the release notes. Keep the archive intact.
+3. Open a terminal in a clone of the repository with `main` checked out, Git configured with your usual author identity, and permission to push to `data`. Run the command below with your download path and tree value. The command checks the backup and adds it as a new `data` commit. If `data` changes during restore, the push stops and you can review the new change before retrying.
+
+   ```sh
+   python -m pipeline.restore_snapshot "path/to/data.tar.gz" TREE_VALUE
+   ```
+
+4. Check the `data` branch on GitHub. If the restored archive should appear on the sites, run **build** with *redeploy* ticked and *dry_run* unticked. Check both sites, then switch publishing on again.
 
 ### 5.7 Scheduled runs stopped
 - Cloudflare → Workers → the trigger Worker → logs: are dispatches failing? Usually an expired `GH_DISPATCH_TOKEN` (§6.4).
-- GitHub → Actions: has a workflow been disabled? Re-enable it.
+- GitHub can disable workflows that have a schedule after 60 days with no repository activity. A disabled workflow cannot be started by the Worker either.
+- On GitHub, open **Actions** and select **build**, **watchdog** and **backup** in turn. If the page shows a disabled-workflow banner, click **Enable workflow**. You can also use the workflow's menu to enable it. The next Worker time can then start it again.
 
 ---
 

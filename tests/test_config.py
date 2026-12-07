@@ -68,7 +68,7 @@ def test_schedule_matches_trd() -> None:
     ]
     assert daily.build_minutes == 75
     assert (schedule.steward.day, str(schedule.steward.time)[:5]) == ("sun", "09:00")
-    assert (schedule.watchdog_offset_min, schedule.retention_days) == (-10, 7)
+    assert (schedule.watchdog_offset_min, schedule.retention_days) == (-15, 7)
 
 
 def test_sections_match_prd() -> None:

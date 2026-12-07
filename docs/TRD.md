@@ -514,7 +514,7 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 
 | File | Key contents |
 |---|---|
-| `schedule.yaml` | `timezone: Asia/Kolkata`; `builds_per_day: 1` for quota validation; `editions: {daily: {start: "06:30", cutoff: "07:45", release: "08:00"}}`; the daily slot uses `kind = weekly` on Sunday. `steward: {day: sun, time: "09:00"}`; `watchdog_offset_min: -10`; `retention_days: 7` |
+| `schedule.yaml` | `timezone: Asia/Kolkata`; `builds_per_day: 1` for quota validation; `editions: {daily: {start: "06:30", cutoff: "07:45", release: "08:00"}}`; the daily slot uses `kind = weekly` on Sunday. `steward: {day: sun, time: "09:00"}`; `watchdog_offset_min: -15`; `retention_days: 7` |
 | `sections.yaml` | ordered sections with titles and rule keywords (Tech vs Industry and the others, A6); `trending_size: 5`; `section_cap: 8`; `forming_cap: 5`; `important_top_n: 3`; scoring weights and `recency_hours: 24` (§7.7) |
 | `providers.yaml` | providers (base URL, secret names, `resets_at`, `edition_share`, `timeout_s`, `max_response_bytes`); models (provider name, maker, `limit_kind`, per-model limits); chains per job and circuit breaker settings (§6.4–6.5). Limits were measured by the owner on 2026-12-05 (RUNBOOK §3, T-M0-08) |
 | `budget.yaml` | step timings and margin (§5.2); fallback start; exact and batching edition caps; per-job estimates; the weekly Steward's use (`steward_weekly`); ladder settings; paragraph and fact caps; paragraph-dedupe, near-duplicate and batching switches (§6.6–6.8) |
@@ -554,18 +554,19 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 - **First live version (2026-12-06):** the first `build.yml` follows `docs/blocks/orchestrator.md` and `publisher.md` ("First live version"): no checkpoints or resume, `--no-ai` only, schedule at 00:47, 01:17 and 02:17 UTC behind the repository variable `PUBLISH_ENABLED`, a `dry_run` input (default true) that deploys only to the Cloudflare preview branch, and separate jobs so only the one that pushes `data` has `contents: write` and only the mirror job has `pages: write` and `id-token: write`.
 
 ### 9.2 `watchdog.yml`
-- **Triggers:** `workflow_dispatch` (input `edition`), `schedule` `25 2 * * *` (backup); post-release checks `schedule` `40 2 * * *`.
-- **Permissions:** `contents: write`, `actions: write` (to dispatch a resume).
-- Runs `python -m pipeline watchdog --edition <key> [--post-release]` (AR §12 logic).
+- **Triggers:** Worker dispatch at 7:45 and 8:15 AM IST, manual dispatch with optional `edition` and `post_release`, and a late backup check at `0 3 * * *` UTC. Runs from `main` when `PUBLISH_ENABLED` is `true`.
+- **Permissions:** `contents: read` for the staged archive and `actions: write` for repair dispatches using `GITHUB_TOKEN`. Its concurrency group is `watchdog`.
+- `python -m pipeline watchdog [--edition KEY] [--post-release]` checks the index and edition on `data` and both public hosts. Before release it waits for an active build, with rechecks until release. If idle, it requests one rebuild for a missing or invalid staged edition or one redeploy for a site serving a missing or different copy. Actions run names identify repair attempts per edition.
+- After release an unhealthy edition fails the workflow even if it requests an available repair. The delayed status deployment and on-time Run Log entry are pending.
 
 ### 9.3 `steward.yml`
 - **Triggers:** `workflow_dispatch` (input `mode: weekly|setup`), `schedule` `45 3 * * 0` (backup).
 - **Timeout:** 60 minutes. **Permissions:** `contents: write` only where the registry is written. Use the `production` environment when calling providers.
 
 ### 9.4 `backup.yml`
-- **Trigger:** `schedule` `15 4 * * 0`; `workflow_dispatch`.
-- Creates release `snapshot-YYYY-MM-DD` with `data.tar.gz`; deletes all but the latest 4; then replaces the `data` branch with a single fresh commit of its current tree (force push, this branch only).
-- Shares the `data-branch` concurrency group with `build.yml`, `watchdog.yml` and `steward.yml` commit steps, so it never runs alongside another write to `data`.
+- **Triggers:** Worker dispatch Sunday at `15 4 * * SUN` UTC (Cloudflare numbers weekdays from 1) with `dry_run: false`, GitHub backup schedule at `45 4 * * 0`, and manual dispatch with `dry_run` defaulting to true.
+- `python -m pipeline.backup` archives the full `data` tree. A real run creates or reuses the `snapshot-YYYY-MM-DD` pre-release with `data.tar.gz` and verifies the tree by downloading that asset. Only then does it delete snapshot releases beyond the newest four and replace `data` with a parentless commit of the same tree. The push uses `--force-with-lease` against the snapshot's commit.
+- The snapshot job alone has `contents: write`. Backup shares `data-branch` with the build and other store writers. The restore command verifies the archived tree and appends a commit containing it (RUNBOOK §5.6).
 
 ### 9.5 `ci.yml`
 - **Triggers:** push and pull request.
@@ -578,8 +579,11 @@ Models and loader: `pipeline/config.py`. Each file is read with PyYAML's safe lo
 - Builds the site and deploys it with the editions in `archive/index.json` to both hosts. Withheld or never-released editions stay on `data` and are never deployed.
 
 ### 9.7 Trigger Worker
-- Cron strings today: `0,30 1 * * *` and `0 2 * * *` (6:30, 7:00 and 7:30 AM IST), all for `build.yml`. A staged day exits early, so this gives one paper. `20 2 * * *` (Watchdog) and `30 3 * * 0` (Steward) come with those workflows.
-- Sends `dry_run: false` and `timer: true`, so the run obeys `PUBLISH_ENABLED`. Computes the edition key in IST; `POST /repos/{owner}/{repo}/actions/workflows/{file}/dispatches` with `{ref: "main", inputs}`.
+- `0,30 1 * * *` and `0 2 * * *` dispatch `build.yml` at 6:30, 7:00 and 7:30 AM IST with `edition`, `dry_run: false` and `timer: true`. A staged day exits early.
+- `15,45 2 * * *` dispatches `watchdog.yml` with `edition` and `post_release` at 7:45 and 8:15 AM IST. The latter check sets `post_release: true`.
+- `15 4 * * SUN` dispatches `backup.yml` with `dry_run: false` on Sunday at 9:45 AM IST. The Worker rejects unknown crons. Four expressions fit within the five-expression limit.
+- The Worker is the primary timer. GitHub's schedules can run late and scheduled workflows can be disabled after 60 days of repository inactivity. A disabled workflow also rejects Worker dispatches (RUNBOOK §5.7).
+- Computes the edition key in IST. Sends `POST /repos/{owner}/{repo}/actions/workflows/{file}/dispatches` with `{ref: "main", inputs}`.
 - Secret: `GH_DISPATCH_TOKEN`. Retries a failed dispatch twice (2 s, 8 s). Logs outcome (no token in logs).
 
 ### 9.8 `smoke.yml`
