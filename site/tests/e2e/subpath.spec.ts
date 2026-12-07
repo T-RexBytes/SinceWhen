@@ -221,9 +221,7 @@ test("an hourly refresh keeps the focused link when the edition is unchanged", a
 test.describe("exact story time", () => {
   test.use({ hasTouch: true, viewport: { width: 375, height: 800 } });
 
-  test("opens the exact IST time by touch and keyboard without following the story link", async ({
-    page,
-  }) => {
+  test("opens the exact IST time by touch without following the story link", async ({ page }) => {
     await page.goto(`${origin}${PREFIX}`);
     const card = page.locator("#trending article").first();
     const disclosure = card.locator("details");
@@ -241,7 +239,17 @@ test.describe("exact story time", () => {
     await expect(page).toHaveURL(`${origin}${PREFIX}`);
     await summary.tap();
     await expect(exact).toBeHidden();
+  });
 
+  // A page of its own: Chromium clears the pressed state shortly after a tap, which can cancel
+  // a Space key that is down at that moment.
+  test("opens the exact IST time by keyboard, then the story link", async ({ page }) => {
+    await page.goto(`${origin}${PREFIX}`);
+    const card = page.locator("#trending article").first();
+    const disclosure = card.locator("details");
+    const summary = disclosure.locator("summary");
+    const exact = disclosure.getByText("4 December 2026, 7:10 AM IST", { exact: true });
+    await expect(exact).toBeHidden();
     await summary.focus();
     await page.keyboard.press("Enter");
     await expect(exact).toBeVisible();
