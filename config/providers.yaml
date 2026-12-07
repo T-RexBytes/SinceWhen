@@ -22,6 +22,10 @@
 # `edition_share`: the fraction of each model's daily pool one edition may use (TRD §6.5).
 #   The cap is 0.9 for one scheduled build and 0.5 for two.
 
+circuit_breaker:
+  failures: 2
+  cooldown_s: 300
+
 providers:
   gemini:
     base_url: https://generativelanguage.googleapis.com/v1beta

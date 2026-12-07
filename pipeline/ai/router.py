@@ -19,7 +19,7 @@ deadline cut anything short, else `ProviderError` if any call failed, else `Quot
 import time
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from pydantic import BaseModel
 
@@ -162,6 +162,7 @@ class _Metered:
         est_input = (len(system) + len(user)) // 4 + 1
         entry = self._router._pace(self._run, self._slot, est_input, max_output_tokens)
         used = Usage()
+        outage = False
         try:
             result = self._inner.complete(
                 model, system, user, schema, temperature, max_output_tokens
@@ -175,10 +176,14 @@ class _Metered:
         except RateLimited as exc:
             used = Usage(rate_limit_headers=exc.headers, rate_limited=True)
             raise
+        except (ProviderUnavailable, ProviderTimeout) as exc:
+            outage = not isinstance(exc, ResponseTooLarge)
+            raise
         else:
             used = result.usage
             return result
         finally:
+            self._router._record_health(self._slot, outage)
             self.spent.append(used)
             self._router._settle(self._slot, entry, used, kind)
 
@@ -211,6 +216,8 @@ class Router:
         self._backoff = backoff_s
         self._max_retry_after = max_retry_after_s
         self._pacers: dict[str, Pacer] = {}
+        self._failures: dict[str, int] = {}
+        self._cooldowns: dict[str, datetime] = {}
 
     # ---- public API ---------------------------------------------------------------------
 
@@ -235,10 +242,27 @@ class Router:
         est_out = spec.prompt.max_output_tokens
         skips: list[str] = []
         failed = cut = other = excluded = False
-        for slot in chain:
+        pending = list(reversed(chain))
+        cooling: list[str] = []
+        tried = waited_for_cooldown = False
+        while pending or (cooling and not tried and not waited_for_cooldown):
+            if not pending:
+                slot = min(cooling, key=self._cooldowns.__getitem__)
+                waited_for_cooldown = True
+                try:
+                    self._wait(state, (self._cooldowns[slot] - self._clock.now()).total_seconds())
+                except _Cut as exc:
+                    cut = exc.deadline
+                    break
+            else:
+                slot = pending.pop()
             self._check_deadline(state)
             model = self._config.models[slot]
             reason = self._skip_reason(slot, model, no_providers, no_makers, est_in, est_out)
+            until = self._cooldowns.get(slot)
+            if reason is None and until is not None and until > self._clock.now():
+                reason = "cooling_down"
+                cooling.append(slot)
             if reason is not None:
                 if reason.endswith("excluded"):
                     excluded = True
@@ -250,8 +274,11 @@ class Router:
             assert model.name is not None
             assert model.maker is not None
             provider = self._providers.providers[slot.split("/", 1)[0]]
+            tried = True
             try:
-                return self._serve(state, job, slot, model, provider, spec, vars)
+                return self._serve(
+                    state, job, slot, model, provider, spec, vars, trial=until is not None
+                )
             except _SlotFailed as exc:
                 failed = failed or not exc.cut
                 cut = cut or exc.cut
@@ -298,6 +325,17 @@ class Router:
 
     # ---- one slot: retries ----------------------------------------------------------------
 
+    def _record_health(self, slot: str, outage: bool) -> None:
+        if not outage:
+            self._failures.pop(slot, None)
+            self._cooldowns.pop(slot, None)
+            return
+        count = self._failures.get(slot, 0) + 1
+        breaker = self._config.circuit_breaker
+        self._failures[slot] = count
+        if slot in self._cooldowns or count >= breaker.failures:
+            self._cooldowns[slot] = self._clock.now() + timedelta(seconds=breaker.cooldown_s)
+
     def _serve(
         self,
         state: _Run,
@@ -307,6 +345,8 @@ class Router:
         provider: Provider,
         spec: JobSpec,
         values: Mapping[str, str],
+        *,
+        trial: bool,
     ) -> RunOutcome:
         assert model.name is not None
         assert model.maker is not None
@@ -329,6 +369,7 @@ class Router:
                     wire_schema=spec.wire_schema,
                     full_schema=spec.full_schema,
                     decode=spec.decode,
+                    repair=not trial,
                 )
             except _NoQuota:
                 if calls or metered.spent:
@@ -339,7 +380,9 @@ class Router:
                 raise _SlotFailed(_cut_reason(cut), cut=cut.deadline) from None
             except InvalidOutput as exc:
                 self._log_attempt(job, slot, attempt, "invalid_output", started, metered, exc)
-                raise _SlotFailed("invalid output after repair") from None
+                raise _SlotFailed(
+                    "invalid trial output" if trial else "invalid output after repair"
+                ) from None
             except OutputTruncated as exc:
                 # No repair and no retry: the same call would be cut the same way (FR-AI-01).
                 self._log_attempt(job, slot, attempt, "truncated", started, metered, exc)
@@ -348,7 +391,7 @@ class Router:
                 outcome = "rate_limited"
                 failure = exc
                 wait = exc.retry_after
-                if rate_retried or wait is None or wait > self._max_retry_after:
+                if trial or rate_retried or wait is None or wait > self._max_retry_after:
                     self._log_attempt(job, slot, attempt, outcome, started, metered, exc)
                     raise _SlotFailed("rate limited") from None
                 rate_retried = True
@@ -359,6 +402,9 @@ class Router:
             except (ProviderUnavailable, ProviderTimeout) as exc:
                 outcome = "timeout" if isinstance(exc, ProviderTimeout) else "unavailable"
                 failure = exc
+                if slot in self._cooldowns:
+                    self._log_attempt(job, slot, attempt, outcome, started, metered, exc)
+                    raise _SlotFailed("cooling_down") from None
                 if backoffs >= len(self._backoff):
                     self._log_attempt(job, slot, attempt, outcome, started, metered, exc)
                     raise _SlotFailed(f"{outcome}, retries used") from None

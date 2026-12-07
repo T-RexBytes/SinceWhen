@@ -1,6 +1,6 @@
 ---
 job: review_story
-version: 2
+version: 3
 output_schema: ReviewStoryWire
 temperature: 0.0
 max_output_tokens: 600
@@ -41,9 +41,7 @@ FACTS:
 DRAFT:
 HEADLINE: {{headline}}
 BULLETS:
-1. {{bullet_1}}
-2. {{bullet_2}}
-3. {{bullet_3}}
+{{bullets}}
 WHAT: {{what}}
 WHY: {{why}}
 SOURCE REASONS:

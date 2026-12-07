@@ -80,7 +80,7 @@ Rules for every prompt:
 | `extract_facts` | `{"f":[{"t":text,"e":[entities],"n":{"r":raw,"u":unit_hint},"s":[{"i":source_id,"q":quote}],"a":attributed_to}]}`: `f`→`facts`, `t`→`text`, `e`→`entities`, `n`→`number` (`r`→`raw`, `u`→`unit_hint`), `s`→`stated_by` (`i`→`source_id`, `q`→`quote`), `a`→`attributed_to` |
 | `new_facts` | `{"y":true,"n":[fact ids],"c":summary}`: `y`→`has_new_facts`, `n`→`new_fact_ids`, `c`→`summary_of_change` |
 | `section_tiebreak` | `{"s":"tech"}`: `s`→`section` |
-| `write_story` | `{"h":headline,"b":[3 bullets],"w":what,"y":why,"n":numbers_note,"l":[{"i":item_id,"w":why}]}`: `h`→`headline`, `b`→`bullets`, `w`→`brief.what`, `y`→`brief.why`, `n`→`brief.numbers_note`, `l`→`source_lines` (`i`→`item_id`, `w`→`why`) |
+| `write_story` | `{"h":headline,"b":[1 to 3 bullets],"w":what,"y":why,"n":numbers_note}`: `h`→`headline`, `b`→`bullets`, `w`→`brief.what`, `y`→`brief.why`, `n`→`brief.numbers_note` |
 | `review_story` | `{"p":true,"x":[{"f":field,"t":type,"d":detail}]}`: `p`→`pass`, `x`→`problems`, `f`→`field`, `t`→`type`, `d`→`detail` |
 | `judge_source` | `{"k":publication_type,"r":mostly_reporting,"o":owner_named,"c":[concerns]}`: `k`→`publication_type`, `r`→`mostly_reporting`, `o`→`owner_named`, `c`→`concerns` |
 
@@ -202,9 +202,10 @@ Task: list the key facts in these sources about the event "{{event}}".
 
 A fact is one short, checkable statement about one action or state, with at most one figure.
 Use the sources' own words. Prefer content words that ALL the stating sources share.
+Copy names and figures into "text" exactly as written in the source. Keep the subject, action and object together. Leave out a detail that no single quote supports.
 Keep the exact meaning, including "not", hedges such as "may" or "plans to", and directions such as "up" or "down".
 For each fact:
-- "stated_by": every source that directly states the fact, each with an EXACT quote copied from that source (no paraphrase in the quote). Choose a clause that contains the fact's content words, names and figure together, with the same negation, hedge and direction.
+- "stated_by": every source that directly states the fact, each with an EXACT quote copied from that source (no paraphrase in the quote). Copy one continuous span starting and ending at whole words. Never join fragments with an ellipsis or cut a figure. Choose a clause that contains the fact's content words, names and figure together, with the same negation, hedge and direction. Check each source before moving to the next fact. Quote shared text under the source ID shown with it.
 - "number": if the fact contains a number, "raw" is the exact figure span from the quote, including its scale word, symbol and unit word (e.g. "$1.2bn", "40 billion parameters", "40 per cent"). Never cut the scale or unit word off.
 - "attributed_to": whenever a source attributes the statement ("the company said", "according to officials"), include that attribution in its quote and name who in "attributed_to". Never omit attribution to make a fact look stronger. Use null when no source attributes it.
 
@@ -222,7 +223,7 @@ Schema:
 {"f": [{"t": text, "e": [entities], "n": {"r": raw, "u": unit_hint}, "s": [{"i": source_id, "q": quote}], "a": attributed_to}]}
 - f: the facts, most important first.
 - t: one factual statement, at most 300 characters.
-- e: names of the people, organisations and places in the fact.
+- e: names of the people, organisations and places in the fact. Copy the spellings from "text". Use names that appear in every supporting quote.
 - n: only if the fact contains a number. r: the number exactly as written in the source. u: a short hint for its unit, for example "parameters" or "USD".
 - s: every source that states the fact, at least one. i: the source id. q: an exact quote from that source, at most 200 characters.
 - a: who the source says made the statement. Leave out if nobody.
@@ -334,19 +335,18 @@ KEY FACTS: {{top_facts}}
 
 ## 6. `write_story` (A7 Writer)
 
-**Purpose:** write a story's headline, three bullets, brief and source lines, using only its labelled facts for statements. Evidence provides wording and context.
+**Purpose:** write a story's headline, 1 to 3 bullets and brief using its labelled facts. Evidence provides wording and context. A7 builds the source references with the fixed reason “Evidence report”.
 
 **Output schema (full form; wire form in §0.4)**
 ```json
 {
   "headline": "string",
-  "bullets": ["string", "string", "string"],
+  "bullets": ["string"],
   "brief": {
     "what": "string",
     "why": "string or null",
     "numbers_note": "string or null"
-  },
-  "source_lines": [ { "item_id": "string", "why": "string (≤ 100 chars)" } ]
+  }
 }
 ```
 
@@ -359,7 +359,7 @@ KEY FACTS: {{top_facts}}
 Task: write one story for Since When. Every statement, name and number must come from the FACTS. SOURCES are for wording and context only, as are the change summary, timeline and reviewer notes. No outside knowledge.
 
 - CONFIRMED: two independent sources agree. State as fact.
-- CLAIM (by X): one side states it. Attribute it ("…, X says"). Never state a claim as fact.
+- CLAIM (by X): one side states it. Use the exact claimant name (claimed_by, the name after "CLAIM by") in every sentence that states the claim, including the headline. Put X directly before says, said or claims ("X says …", "…, X said"). You can put X after the verb if a comma, semicolon, colon or dash precedes it ("…, says X"). You can also write "According to X, …" or "…, according to X". Never state a claim as fact.
 - FIGURES DIFFER: say the figures differ or give the range with attribution. Never pick one.
 
 HEADLINE — sharp, and never false:
@@ -368,28 +368,25 @@ HEADLINE — sharp, and never false:
 - Use wording supported by the FACTS. Add no unsupported descriptors.
 - No questions, exclamation marks, hype or loaded words (shocking, stunning, game-changing, revolutionary, destroys, slams, epic), or vague openers (This, Here's, Why, How, What).
 
-BULLETS: exactly 3, one sentence and ≤140 characters each. Each adds a fact beyond the headline, especially bullet 1. A restatement with just the day added is insufficient. Draw readers in without teasing or withholding the point.
+BULLETS: {{bullet_target}}, one sentence and ≤140 characters each. Each adds a fact beyond the headline, especially bullet 1. A restatement with just the day added is insufficient. Draw readers in without teasing or withholding the point.
 
 BRIEF:
-- what: 60–120 words. {{short_brief_what}} Say what happened, using only FACTS. Never pad or speculate.
-- why: 40–90 words. {{short_brief_why}} Include only when a FACT states the reason or significance. Otherwise null. No speculation.
+- what: {{short_brief_what}} Say what happened, using only FACTS. Never pad or speculate.
+- why: {{short_brief_why}} No speculation.
 - numbers_note: one sentence if figures differ, else null.
 {{update_note}}
 
-SOURCE LINES: one per evidence source (≤100 chars). Give the FACT it supports, or "Evidence report" if none is linked.
-
 Examples (made-up):
 - FACT: "Northwind Labs released Lantern on Monday." Good headline: "Northwind Labs releases Lantern on Monday". Bad headline: "Northwind Labs releases open Lantern model" (unsupported descriptors).
-- CLAIM by Northwind Labs: "The weights allow commercial use." Good why wording: "Northwind Labs said the weights allow commercial use." Bad why: "Developers get more choice." (unsupported).
+- CLAIM by Northwind Labs: "The weights allow commercial use." Write "Northwind Labs says the weights allow commercial use." In any later sentence stating that claim, repeat "Northwind Labs says" or use another form above. "The weights allow commercial use" drops attribution. Bad why: "Developers get more choice." (unsupported).
 
 Schema:
-{"h": headline, "b": [bullet, bullet, bullet], "w": what, "y": why, "n": numbers_note, "l": [{"i": item_id, "w": why}]}
+{"h": headline, "b": [bullet], "w": what, "y": why, "n": numbers_note}
 - h: the headline.
-- b: exactly 3 bullets.
+- b: bullets within the count above.
 - w: the "what" paragraph of the brief.
 - y: the "why" paragraph of the brief. Leave out if null.
 - n: the numbers note. Leave out if null.
-- l: one entry per evidence source. i: the source id. w: why the source is useful, at most 100 characters.
 
 {{> compact_output}}
 ```
@@ -479,9 +476,7 @@ FACTS:
 DRAFT:
 HEADLINE: {{headline}}
 BULLETS:
-1. {{bullet_1}}
-2. {{bullet_2}}
-3. {{bullet_3}}
+{{bullets}}
 WHAT: {{what}}
 WHY: {{why}}
 SOURCE REASONS:

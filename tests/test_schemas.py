@@ -559,7 +559,7 @@ RULE_CASES: list[tuple[str, type[Contract], str, Path_, Any, str]] = [
     ("bad fact id", Edition, "edition.json", (*T0, "facts", 0, "id"), "f 1", "id"),
     # Story (TRD §4.4)
     ("short story id", Edition, "edition.json", (*T0, "id"), "3fa9c1e0", "id"),
-    ("AI with 2 bullets", Edition, "edition.json", (*T0, "bullets", 2), DROP, "bullets"),
+    ("AI with no bullets", Edition, "edition.json", (*T0, "bullets"), [], "bullets"),
     ("plain without sources", Edition, "edition.json", (*TECH0, "sources"), [], "sources"),
     (
         "plain with 4 bullets",

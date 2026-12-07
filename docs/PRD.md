@@ -112,11 +112,11 @@ Cadence approved by the owner on 2026-12-06.
 ### 5.5 Story content (CNT)
 | ID | Requirement | Acceptance check | Trace |
 |---|---|---|---|
-| FR-CNT-01 | Each story has a headline and lists its evidence sources. AI-written stories have exactly 3 bullets and a full brief subject to the quality ladder. For plain-written stories (**owner decision 2026-12-06**), a passing headline and at least one evidence source suffice. Include 0 to 3 bullets using only sentences that pass the checks. Add a short brief when it passes and the story is eligible. | Schema and plain writer tests. | IDEA §8 |
+| FR-CNT-01 | Each story has a headline and lists its evidence sources. AI-written stories have 1 to 3 bullets and a brief subject to the quality ladder and the available facts. For plain-written stories (**owner decision 2026-12-06**), a passing headline and at least one evidence source suffice. Include 0 to 3 bullets using only sentences that pass the checks. Add a short brief when it passes and the story is eligible. | Schema and plain writer tests. | IDEA §8 |
 | FR-CNT-02 | **Headline rule: sharp, and never false.** Lead with the most newsworthy concrete fact, active verb, specific names; a number only if Confirmed. Never: questions, exclamation marks, loaded or hype words, a claim written as fact (claims attributed: "…, X says"), or unsupported words. | Auditor rule tests for each banned case; every published headline passes. | IDEA §6.5 |
 | FR-CNT-03 | Headline: 6–14 words and ≤ 90 characters. | Auditor check. | §7 |
 | FR-CNT-04 | Each bullet: one sentence, ≤ 140 characters. | Auditor check. | §7 |
-| FR-CNT-05 | Brief contains, in order: What it is (60–120 words), Why it matters (40–90 words), Key numbers, Confirmed vs claimed, Timeline (updates only), Sources. | Schema + length checks. | IDEA §8.2 |
+| FR-CNT-05 | Brief contains, in order: What it is (60–120 words for a standard brief, shorter when allowed by TRD §7.9), Why it matters (40–90 words when included), Key numbers, Confirmed vs claimed, Timeline (updates only), Sources. | Schema + length checks. | IDEA §8.2 |
 | FR-CNT-06 | **Every name and number in published text must appear in the story's evidence sources.** | Auditor rule check on every story; regression test on fixture editions = 0 violations. | IDEA §12, PF §6.8 |
 | FR-CNT-07 | Text is written only from the collected sources; the AI may not add knowledge of its own. | Auditor checks + fixture with tempting outside facts → removed. | IDEA §12 |
 | FR-CNT-08 | Each story states whether its text was written by AI (and checked) or taken directly from sources. | `written_by` present on every story; disclosure rendered. | TH §9.2 |
@@ -229,9 +229,9 @@ Cadence approved by the owner on 2026-12-06.
 | Item | Limit |
 |---|---|
 | Headline | 6–14 words, ≤ 90 characters, sharp and never false (FR-CNT-02) |
-| Bullets | Exactly 3 for AI-written stories, 0 to 3 for plain-written stories. Each is one sentence of ≤ 140 characters. |
-| What it is | 60–120 words |
-| Why it matters | 40–90 words |
+| Bullets | 1 to 3 for AI-written stories, 0 to 3 for plain-written stories. Each is one sentence of ≤ 140 characters. |
+| What it is | 60–120 words for a standard brief. Shorter limits apply to short, few-fact and trimmed briefs (TRD §7.9). |
+| Why it matters | 40–90 words when included |
 | Source reason | ≤ 100 characters |
 | Trending | 5 stories |
 | Stories per section | ≤ 8 (aim 5–8; never padded) |

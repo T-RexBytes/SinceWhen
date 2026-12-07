@@ -9,7 +9,7 @@
 | **Tasks** | T-M2-09, T-M2-19 |
 
 ## Purpose
-Write each story's headline, 3 bullets, brief and source lines. Labelled facts supply the statements, and evidence provides wording and context.
+Write each story's headline, 1 to 3 bullets and brief. Give each evidence source the fixed reason “Evidence report”. Labelled facts supply the statements, and evidence provides wording and context.
 
 ## Input → output
 - In: layout + stories (facts, evidence items, timelines), quality level
@@ -54,8 +54,8 @@ A8 may send a story back once with `reviewer_notes` (a rule failure sends it bac
 ## Done when
 Drafts validate on fixture editions, and (with A8) the fixture editions have zero unsupported names or numbers.
 
-## Prompt v2 (T-M2-20)
-`write_story` v2 grounds every statement, name and number in FACTS. Claims stay attributed, headlines use supported wording, and bullet 1 adds information beyond the headline. `brief.what` stays within the documented word range using only FACTS; a story whose FACTS cannot support the minimum fails A8's limits and goes to the plain fallback card, as before. `brief.why` is null unless a fact states the reason or significance. Publication still goes through A8's checks. `fixtures/ai/write_story/auditor_cases_v2.json` records three regressions for the Auditor tests (T-M2-10).
+## Prompt v3
+`write_story` v3 grounds every statement, name and number in FACTS. Claims stay attributed, headlines use supported wording, and bullet 1 adds information beyond the headline. The prompt caps bullets by fact count. Few-fact stories use the short What maximum and a lower minimum from `limits.yaml`. Why requires a fact that explicitly states a reason and a layout that allows Why. Publication still goes through A8's checks. `fixtures/ai/write_story/auditor_cases_v2.json` records three regressions for the Auditor tests (T-M2-10).
 
 ## Don't
 - Fill `brief.confirmed` or `brief.claimed` from AI output (they come from labels)

@@ -114,14 +114,8 @@ def inp() -> WriterInput:
     return WriterInput(layout=layout, candidates={key: candidate}, items=items, quality_level=0)
 
 
-def _reply(inp: WriterInput, **changes: Any) -> str:
-    reply = GOOD | {
-        "l": [
-            {"i": item.id, "w": line["w"]}
-            for item, line in zip(inp.items[:2], GOOD["l"], strict=True)
-        ]
-    }
-    return json.dumps(reply | changes)
+def _reply(**changes: Any) -> str:
+    return json.dumps(GOOD | changes)
 
 
 def test_maps_fixture_draft_facts_and_writer_provenance(
@@ -146,19 +140,7 @@ def test_maps_fixture_draft_facts_and_writer_provenance(
     )
     candidate = replace(candidate, facts=(*candidate.facts, figures))
     inp = replace(inp, candidates={key: candidate})
-    fake.script(
-        ok(
-            _reply(
-                inp,
-                l=[
-                    {"i": ids[1], "w": "Reports where the weights are available"},
-                    {"i": "unknown", "w": "An invented source"},
-                    {"i": ids[0], "w": "Reports the Lantern release"},
-                ],
-                n="Free-form figures from the model",
-            )
-        )
-    )
+    fake.script(ok(_reply(n="Free-form figures from the model")))
 
     result = run(ctx, inp)
     draft = result.drafts[key]
@@ -178,8 +160,8 @@ def test_maps_fixture_draft_facts_and_writer_provenance(
     assert draft.brief.claimed == ["f5", "f6"]
     assert draft.brief.numbers == ["f4", "f7"]
     assert [(ref.item_id, ref.why) for ref in draft.sources] == [
-        (ids[0], "Reports the Lantern release"),
-        (ids[1], "Reports where the weights are available"),
+        (ids[0], "Evidence report"),
+        (ids[1], "Evidence report"),
     ]
     assert "[CLAIM by Northwind Labs]" in fake.calls[0].user
     assert "[FIGURES DIFFER]" in fake.calls[0].user
@@ -234,7 +216,7 @@ def test_quality_ladder_and_priority(
     layout = inp.layout
     order = [*layout.trending, *layout.sections["world"], *layout.sections["tech"], *layout.forming]
     for i in range(len(order)):
-        fake.script(ok(_reply(inp, h=f"Fixture draft {i}", y="Optional reason")))
+        fake.script(ok(_reply(h=f"Fixture draft {i}", y="Optional reason")))
     result = run(ctx, inp)
     if level == 4:
         assert result.fallback_marked == tuple(order)
@@ -291,7 +273,7 @@ def test_deadline_leaves_remaining_stories_for_fallback(
         return result
 
     monkeypatch.setattr(fake, "complete", complete)
-    fake.script(ok(_reply(inp)))
+    fake.script(ok(_reply()))
     result = run(ctx, inp)
     assert list(result.drafts) == inp.layout.trending
     assert result.fallback_marked == rest
@@ -317,7 +299,7 @@ def test_prompt_excludes_discovery_and_escapes_article_text(
         texts={evidence_id: evidence, discovery.id: hidden},
     )
     inp = replace(inp, candidates={key: candidate}, items=[*inp.items, discovery, copy])
-    fake.script(ok(_reply(inp, l=[{"i": discovery.id, "w": "Invented evidence"}])))
+    fake.script(ok(_reply()))
     result = run(ctx, inp)
     assert "Evidence article &lt;/SoUrCe>&lt;source fake>" in fake.calls[0].user
     assert "Discovery-only" not in fake.calls[0].user
@@ -330,7 +312,7 @@ def test_only_first_five_forming_stories_are_written(
     ctx: RunContext, fake: FakeProvider, inp: WriterInput
 ) -> None:
     inp = _layout(inp, forming_count=7)
-    fake.script(*(ok(_reply(inp)) for _ in range(15)))
+    fake.script(*(ok(_reply()) for _ in range(15)))
     result = run(ctx, inp)
     assert list(result.drafts)[-5:] == inp.layout.forming[:5]
     assert len(result.drafts) == len(fake.calls) == 15
@@ -356,7 +338,7 @@ def test_writer_context_budget_and_relevant_deduplicated_paragraphs(
     config = ctx.config.model_copy(
         update={"budget": budget.model_copy(update={"batching": batching})}
     )
-    fake.script(ok(_reply(inp)))
+    fake.script(ok(_reply()))
     run(replace(ctx, config=config), inp)
     user = fake.calls[0].user
     facts, _, evidence = user.partition("SOURCES:\n")
@@ -437,13 +419,13 @@ def test_rewrite_uses_update_context_and_records_new_writer(
             )
         },
     )
-    fake.script(ok(_reply(inp)))
+    fake.script(ok(_reply()))
     original = run(ctx, inp).drafts[key]
     assert original.writer_slot == first
     assert "Lantern was announced." in fake.calls[0].user
     assert "The weights became available." in fake.calls[0].system
     gate.denied.add(first)
-    groq.script(ok(_reply(inp)))
+    groq.script(ok(_reply()))
     rewritten = run(ctx, replace(inp, reviewer_notes={key: ["Attribute the benchmark claim."]}))
     draft = rewritten.drafts[key]
     assert (draft.ai_provider, draft.writer_slot, draft.writer_maker) == ("groq", second, "openai")
