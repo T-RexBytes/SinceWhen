@@ -482,7 +482,9 @@ All rules are pure functions in `pipeline/rules/`, with thresholds from `config/
 - **Match-back** (FR-BAR-07, `rules/matchback.py`, used by A4): a quote is found only if it is whole in the text of the source it names, after normalising whitespace and typographic quotes. A quote must not start or end in the middle of a word or a figure (`.`, `,`, `-`, `/`, `:` join digits), so "40 billion" does not match inside "140 billion" and "5 billion" not inside "0.5 billion". A quote must not start or end inside a figure the number rules read, so it cannot clip a currency prefix, a sign, a magnitude or a range: "5" does not match in "$5" or "5%", and "7 million" does not match in "5-7 million". Every capitalised name in the fact's own text (`capitalised_names`, aliases count) must be mentioned in each quote that states the fact (a quote missing one does not state it), whatever the AI's `entities` list says, or the fact is discarded. A name found only in a quote that does not state the fact does not count. Its figures, number words included, are held to the same quotes by §7.6's rule above.
 
 ### 7.7 Scoring (`scoring.py`)
-`score = w1·independent_count + w2·places_found + w3·recency + w4·update_of_important + w5·confirmed_facts`, with recency = `exp(−hours_since_first_seen / 24)`. Weights in `config/sections.yaml`. Ties broken by earlier `first_seen`.
+The score is `w1·independent_count + w2·places_found + w3·recency + w4·update_of_important + w5·confirmed_facts + w6·coverage − w7·soft_news`, floored at zero, with recency = `exp(−hours_since_first_seen / recency_hours)`. `soft_news` is 1 when a strict majority of the candidate's evidence items match a configured soft-news URL path segment or headline pattern. Coverage counts distinct evidence owner groups across the candidate's A3 doubtful group, or the candidate alone if ungrouped, up to `coverage_cap`. Discovery contributes to `places_found` among the score inputs. All weights and ranking rules live in `config/sections.yaml`. Ties go to earlier `first_seen`, then candidate ID.
+
+A6 uses A4's existing Print and Forming decisions. Within a doubtful group the highest-scored Print candidates are eligible up to `max_per_topic` (1). An actually displayed Print story blocks Forming cards from that group. Otherwise the same group cap applies to Forming. Trending and Forming fill available slots from non-soft stories first, then soft stories. Sections use score order. When no section keyword or tech topic matches and all evidence comes from general, wire, or business outlets, source hints can select only World News or Industry & Policy.
 
 ### 7.8 Headlines (`headlines.py`) — FR-CNT-02/03
 A headline passes only if **all** hold:
@@ -620,7 +622,7 @@ On build start, use a valid store or recover it from `.lkg` or the latest snapsh
 ### 11.3 Data loading and time gating (AR §11.2)
 1. `HEAD data/index.json` (relative) with `cache: no-store` → read the `Date` header as server time. If it's missing, use the device clock.
 2. `GET data/index.json` → pick the newest edition with `release_at ≤ server time`.
-3. `GET data/editions/<key>.json` (immutable, cacheable).
+3. `GET data/editions/<key>.json` (cacheable for 5 minutes: a takedown rewrites it).
 4. `GET data/status.json` → delayed message if `state = delayed`.
 5. While the page stays open, re-check at the next `release_at` and swap the edition in place (no reload, no animation).
 
@@ -652,9 +654,10 @@ Checked in CI with Playwright performance traces on the fixture edition.
 - `Strict-Transport-Security: max-age=31536000`
 - `X-Content-Type-Options: nosniff` · `Referrer-Policy: no-referrer` · `Permissions-Policy: interest-cohort=()`
 - `/data/index.json`, `/data/status.json`: `Cache-Control: max-age=30` (main host; the mirror uses GitHub Pages' default caching)
-- `/data/editions/*`, hashed assets, fonts: `Cache-Control: public, max-age=604800, immutable`
+- `/data/editions/*`: `Cache-Control: max-age=300`, so a story taken down leaves readers' browsers within minutes
+- Hashed assets, fonts: `Cache-Control: public, max-age=604800, immutable`
 
-The mirror host can't set headers, so `index.html` also carries the CSP as a `<meta>` tag.
+The mirror host can't set headers, so the built `index.html` also carries the CSP as a `<meta>` tag. Browsers enforce `frame-ancestors` only from an HTTP header, so that directive applies on the main host. Vite omits the meta policy in dev for stylesheet hot reload.
 
 ### 11.8 Offline (FR-SITE-06, deferred after launch)
 A hand-written service worker caches the app shell on install, and caches each edition and the index when they're fetched. Offline: serve the last cached index and edition, with the offline message (TH §11).
@@ -668,7 +671,7 @@ A hand-written service worker caches the app shell on install, and caches each e
 - Links kept only if `http(s)`; tracking parameters (`utm_*`, `fbclid`, `gclid`, …) removed.
 - robots.txt is fetched and cached per domain per run; disallowed article pages are never fetched (FR-LEG-06).
   A missing robots.txt (404 and other 4xx except 401/403/429) allows everything; an unreachable or forbidden one disallows everything for that host. Rules follow RFC 9309 (wildcards, `$`, longest match, our product token before `*`).
-- Literal private, loopback and link-local IPs and local host names (`localhost`, `*.local`, `*.internal`, single-label names) are refused, also on redirects (SSRF guard). Names are not resolved by the fetcher.
+- Local host names (`localhost`, `*.local`, `*.internal`, single-label names) and non-public IP literals are refused. Before each request, including redirects, the fetcher resolves the host and rejects the entire result if any address is non-public, multicast, reserved or IPv4-mapped IPv6. A lookup failure is a source fetch error. DNS rebinding between this check and HTTPX's connection remains possible.
 - Implemented in `pipeline/fetch.py` (`SafeFetcher`, `normalise_url`, `parse_feed`).
 - User agent: `SinceWhenBot/1.0 (+<site>/#/about)`.
 - All text is treated as plain text; the site inserts it with `textContent`, never `innerHTML`.
@@ -689,9 +692,9 @@ A hand-written service worker caches the app shell on install, and caches each e
 | SEC-01 | Workflow secrets exist only in the GitHub environment `production`, restricted to `main` (`GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `CF_API_TOKEN`, `CF_AI_TOKEN`, `CF_ACCOUNT_ID`), never at repository level. The trigger uses the Worker secret `GH_DISPATCH_TOKEN`. GitHub supplies `GITHUB_TOKEN` for workflow operations |
 | SEC-02 | `GH_DISPATCH_TOKEN` is fine-grained: this repo only, *Actions: write* only |
 | SEC-03 | `CF_API_TOKEN` allows Pages deploys only; `CF_AI_TOKEN` allows Workers AI only |
-| SEC-04 | Workflows use least-privilege `permissions:`; third-party actions pinned to a full commit SHA |
+| SEC-04 | Workflows use least-privilege `permissions:`; third-party actions pinned to a full commit SHA. The site and Wrangler installs in `build.yml` use `npm ci --ignore-scripts` without secrets. The Cloudflare deploy step runs the installed Wrangler binary |
 | SEC-05 | Pull-request runs from forks get no secrets and can't write to `data` |
-| SEC-06 | Logs and public checkpoint artifacts exclude secrets, prompts and full article text (§9.1) |
+| SEC-06 | Logs and public checkpoint artifacts exclude secrets, prompts and full article text (§9.1). Build and redeploy summaries and returned failure messages are scrubbed for credentials in every mode |
 | SEC-07 | Site CSP and headers as §11.7; no `innerHTML` with external text (lint rule) |
 | SEC-08 | Feed and page input handled per §12 |
 | SEC-09 | AI prompts wrap source text as data and ignore instructions inside it (§6.2) |

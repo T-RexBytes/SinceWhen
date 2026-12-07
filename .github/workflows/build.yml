@@ -182,7 +182,7 @@ jobs:
       - name: Build the site
         working-directory: site
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm run build
 
       # No provider keys and no deploy secrets here: nothing leaves the runner in this step.
@@ -247,6 +247,18 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+      - name: Keep the deploy dependencies
+        if: steps.build.outputs.staged == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deploy-dependencies
+          path: |
+            .github/deploy/package.json
+            .github/deploy/package-lock.json
+          retention-days: 1
+          if-no-files-found: error
+          include-hidden-files: true
+
       - name: Keep the stores to commit
         if: steps.build.outputs.staged == 'true' && steps.check.outputs.dry_run == 'false'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -274,6 +286,16 @@ jobs:
         with:
           node-version: lts/*
 
+      - name: Get the deploy dependencies
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: deploy-dependencies
+          path: .github/deploy
+
+      - name: Install Wrangler
+        working-directory: .github/deploy
+        run: npm ci --ignore-scripts
+
       # The only step with the Cloudflare secrets. A dry run goes to the `preview` branch of the
       # project, a real run to the production branch `main`.
       - name: Deploy
@@ -285,7 +307,7 @@ jobs:
         run: |
           # A failed wrangler must fail this step even though its output goes through tee.
           set -euo pipefail
-          npx --yes wrangler@4.171.0 pages deploy deploy \
+          ./.github/deploy/node_modules/.bin/wrangler pages deploy deploy \
             --project-name since-when --branch "$BRANCH" --commit-dirty=true | tee wrangler.log
           {
             echo ""

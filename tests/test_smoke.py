@@ -79,6 +79,8 @@ from pipeline.smoke.report import (
 )
 from pipeline.steward.steward import SetupResult, SourceOutcome
 
+pytestmark = pytest.mark.usefixtures("public_dns")
+
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "fixtures"
 CONFIG = load_config()

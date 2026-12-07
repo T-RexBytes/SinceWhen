@@ -42,6 +42,8 @@ from pipeline.steward.steward import (
 )
 from pipeline.stores import RegistryStore, Stores, recover_all
 
+pytestmark = pytest.mark.usefixtures("public_dns")
+
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "fixtures" / "steward"
 EMPTY_STORES = ROOT / "fixtures" / "stores" / "empty"

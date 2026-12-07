@@ -145,6 +145,34 @@ test("the built site loads its data and routes under /SinceWhen/", async ({ page
   expect(failed.filter((f) => !f.includes("favicon"))).toEqual([]);
 });
 
+test("the mirror CSP allows the theme, fonts and edition data", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.addInitScript(() => {
+    localStorage.setItem("sw.prefs", '{"v":1,"hidden":[],"theme":"dark"}');
+  });
+  const violations: string[] = [];
+  page.on("console", (message) => {
+    if (message.text().includes("Content Security Policy")) violations.push(message.text());
+  });
+  await page.goto(`${origin}${PREFIX}`);
+  await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveCount(1);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("header time").first()).toHaveAttribute(
+    "datetime",
+    "2020-01-01T08:00:00+05:30",
+  );
+  const fonts = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts]
+      .filter((font) => font.status === "loaded")
+      .map((font) => font.family);
+  });
+  expect(fonts).toEqual(expect.arrayContaining(["Newsreader", "Since When Sans"]));
+  expect(requested).toContain(`${PREFIX}theme.js`);
+  expect(requested).toContain(`${PREFIX}data/status.json`);
+  expect(violations).toEqual([]);
+});
+
 async function expectTechBelowStickyNav(page: Page): Promise<void> {
   const nav = page.getByRole("navigation");
   const heading = page.locator("#tech").getByRole("heading", { level: 2 });

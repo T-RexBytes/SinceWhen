@@ -4,6 +4,7 @@ normalisation (T-M1-04, FR-LEG-06, SEC-08, TRD §12). No network: `httpx.MockTra
 import gzip
 import io
 import json
+import socket
 import threading
 import time
 from collections.abc import Callable, Iterator
@@ -32,6 +33,8 @@ from pipeline.fetch import (
     robots_token,
 )
 from pipeline.log import Logger
+
+pytestmark = pytest.mark.usefixtures("public_dns")
 
 FIXTURES = Path(__file__).resolve().parent.parent / "fixtures" / "feeds"
 HOSTILE = FIXTURES / "hostile"
@@ -76,7 +79,8 @@ class Harness:
         handler: Handler,
         config: FetchConfig = CONFIG,
         *,
-        monotonic: Callable[[], float] | None = None,
+        monotonic: Callable[[], float] = time.monotonic,
+        resolver: Callable[[str], list[str]] | None = None,
     ) -> None:
         self.requests: list[httpx.Request] = []
         self.clock = FrozenClock(START)
@@ -95,7 +99,8 @@ class Harness:
             ),
             client=httpx.Client(transport=httpx.MockTransport(record)),
             sleep=self.sleeper,
-            **({} if monotonic is None else {"monotonic": monotonic}),
+            monotonic=monotonic,
+            resolver=resolver,
         )
 
     @property
@@ -585,6 +590,51 @@ def test_redirect_to_private_address_is_refused() -> None:
     with pytest.raises(SourceFetchError, match="private or local"):
         h.fetcher.fetch("https://a.example/f", respect_robots=False)
     assert h.urls == ["https://a.example/f"]
+
+
+@pytest.mark.parametrize(
+    "address",
+    [
+        "10.0.0.1",
+        "127.0.0.1",
+        "169.254.0.1",
+        "240.0.0.1",
+        "224.0.0.1",
+        "::",
+        "ff02::1",
+        "fec0::1",
+        "::ffff:1.1.1.1",
+    ],
+)
+def test_dns_rejects_any_non_public_address_before_the_first_request(address: str) -> None:
+    h = Harness(lambda _r: httpx.Response(200), resolver=lambda _host: ["1.1.1.1", address])
+    with pytest.raises(SourceFetchError, match="non-public"):
+        h.fetcher.fetch("https://a.example/f", respect_robots=False)
+    assert h.requests == []
+
+
+def test_dns_checks_each_redirect_even_for_the_same_hostname() -> None:
+    addresses = iter([["1.1.1.1", "2606:4700:4700::1111"], ["127.0.0.1"]])
+    h = Harness(
+        lambda _r: httpx.Response(302, headers={"location": "/next"}),
+        resolver=lambda _host: next(addresses),
+    )
+    with pytest.raises(SourceFetchError, match="non-public"):
+        h.fetcher.fetch("https://a.example/f", respect_robots=False)
+    assert h.urls == ["https://a.example/f"]
+
+
+@pytest.mark.parametrize("empty", [False, True])
+def test_dns_failure_is_a_source_fetch_error(empty: bool) -> None:
+    def resolve(_host: str) -> list[str]:
+        if empty:
+            return []
+        raise socket.gaierror("fixture DNS failure")
+
+    h = Harness(lambda _r: httpx.Response(200), resolver=resolve)
+    with pytest.raises(SourceFetchError, match="DNS resolution failed"):
+        h.fetcher.fetch("https://a.example/f", respect_robots=False)
+    assert h.requests == []
 
 
 @pytest.mark.parametrize(

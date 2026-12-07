@@ -1,6 +1,7 @@
 """`.github/workflows/build.yml` (T-M1-20): triggers, switch, least privilege, secrets and the dry
 run never reaching the live hosts. The file is read as data; nothing is run."""
 
+import json
 import re
 from pathlib import Path
 from typing import Any
@@ -185,11 +186,39 @@ def test_a_dry_run_deploys_only_to_the_preview_branch_and_nowhere_else() -> None
 
 
 def test_wrangler_is_pinned_and_the_edition_reaches_the_shell_through_env() -> None:
-    deploy = step_named("deploy-main", "Deploy")
-    assert re.search(r"wrangler@\d+\.\d+\.\d+ pages deploy", deploy["run"])
+    package = ROOT / ".github" / "deploy" / "package.json"
+    assert json.loads(package.read_text("utf-8"))["dependencies"] == {"wrangler": "4.171.0"}
     for job in JOBS.values():
         for step in job["steps"]:
             assert "${{" not in str(step.get("run", ""))
+
+
+def test_wrangler_is_installed_without_secrets_before_deploy() -> None:
+    upload = step_named("build", "Keep the deploy dependencies")
+    assert upload["with"]["path"].splitlines() == [
+        ".github/deploy/package.json",
+        ".github/deploy/package-lock.json",
+    ]
+    assert upload["with"]["if-no-files-found"] == "error"
+    download = step_named("deploy-main", "Get the deploy dependencies")
+    assert download["with"]["name"] == upload["with"]["name"]
+    install = step_named("deploy-main", "Install Wrangler")
+    deploy = step_named("deploy-main", "Deploy")
+    assert download["with"]["path"] == install["working-directory"] == ".github/deploy"
+    assert install["run"] == "npm ci --ignore-scripts"
+    assert "env" not in install
+    job_steps = steps("deploy-main")
+    assert job_steps.index(download) < job_steps.index(install) < job_steps.index(deploy)
+    assert "./.github/deploy/node_modules/.bin/wrangler pages deploy deploy" in deploy["run"]
+    assert "npx" not in deploy["run"]
+    assert "--commit-dirty=true | tee wrangler.log" in deploy["run"]
+
+
+def test_site_dependencies_are_installed_without_scripts() -> None:
+    assert step_named("build", "Build the site")["run"].splitlines() == [
+        "npm ci --ignore-scripts",
+        "npm run build",
+    ]
 
 
 def test_data_is_committed_after_the_main_deploy_with_the_noreply_address() -> None:
@@ -207,7 +236,7 @@ def test_data_is_committed_after_the_main_deploy_with_the_noreply_address() -> N
 def test_a_failed_wrangler_fails_the_deploy_step_even_through_tee() -> None:
     run = step_named("deploy-main", "Deploy")["run"]
     assert "set -euo pipefail" in run
-    assert run.index("set -euo pipefail") < run.index("wrangler@")
+    assert run.index("set -euo pipefail") < run.index("/.bin/wrangler")
     # The later lookup of the deployment address can come back empty without failing a good deploy.
     assert "tail -1 || true" in run
 

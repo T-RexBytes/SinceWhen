@@ -351,14 +351,15 @@ class _Build:
         with_facts = {v.candidate_id: v for v in verified}
         by_item = {item.id: item for item in gated.items}
         rules = a8_auditor.FallbackRules.from_config(config)
-        ranked = a6_editor.run(ctx, plain_candidates, gated.items, registry=registry).stories
+        doubtful_groups = grouped.grouping.doubtful
+        ranked = a6_editor.run(
+            ctx, plain_candidates, gated.items, registry=registry, doubtful_groups=doubtful_groups
+        ).stories
         order = sorted(ranked, key=lambda c: (-ranked[c].rank_score, ranked[c].first_seen, c))
         texts: dict[str, a8_auditor.PlainText] = {}
-        forming_written = 0
-        for cid in order:
+
+        def write(cid: str) -> bool:
             found = by_candidate[cid]
-            if found.bar == "forming" and forming_written >= config.sections.forming_cap:
-                continue  # Forming has its five; the rest are never written
             plain = a8_auditor.write_plain(
                 found, gated.items, registry, rules, card_only=found.bar == "forming"
             )
@@ -366,23 +367,29 @@ class _Build:
                 reason = plain.reasons[0].split(":")[0] if plain.reasons else "unwritten"
                 title = by_item[found.item_ids[0]].headline[:100]
                 state.dropped.append(_Dropped(reason, found.bar, title))
-                continue
+                return False
             texts[cid] = plain.text
-            forming_written += found.bar == "forming"
-        reasons = Counter(d.reason for d in state.dropped)
-        self.record("a8_auditor", started, {"written": len(texts)}, reasons)
+            return True
 
-        started = ctx.now()
+        for cid in order:
+            if by_candidate[cid].bar == "print":
+                write(cid)
+
+        layout_started = ctx.now()
         layout = a6_editor.run(
             ctx,
-            [v for v in plain_candidates if v.candidate_id in texts],
+            [v for v in plain_candidates if v.bar == "forming" or v.candidate_id in texts],
             gated.items,
             registry=registry,
+            doubtful_groups=doubtful_groups,
+            accept_forming=write,
         )
+        reasons = Counter(d.reason for d in state.dropped)
+        self.record("a8_auditor", started, {"written": len(texts)}, reasons)
         sectioned = [cid for ids in layout.sections.values() for cid in ids]
         self.record(
             "a6_editor",
-            started,
+            layout_started,
             {
                 "trending": len(layout.trending),
                 "printed": len(layout.trending) + len(sectioned),
@@ -582,6 +589,13 @@ def run_build(
             shutil.rmtree(scratch, ignore_errors=True)
 
 
+def _build_redactor(config: Config, env: Mapping[str, str]) -> Redactor:
+    names = {*SECRET_NAMES}
+    for provider in config.providers.providers.values():
+        names.update(provider.secrets)
+    return Redactor(secret_values(sorted(names), env))
+
+
 def run_redeploy(
     *,
     data_dir: Path,
@@ -599,19 +613,22 @@ def run_redeploy(
     """
     clock = clock if clock is not None else SystemClock()
     config = config if config is not None else load_config()
-    log = Logger(clock, stream=log_stream if log_stream is not None else sys.stderr)
+    redactor = _build_redactor(config, os.environ)
+    log = Logger(
+        clock, stream=log_stream if log_stream is not None else sys.stderr, redactor=redactor
+    )
     try:
         keys = build_deploy_folder(Stores.open(data_dir, config), site_dir, deploy_dir)
     except Exception as exc:
         log.exception("redeploy.failed", exc)
-        error = f"{type(exc).__name__}: {str(exc)[:300]}"
-        failure = f"Redeploy failed: {error}"
-        return BuildResult("failed", "", False, error=error, summary=failure + "\n")
+        error = redactor.scrub(f"{type(exc).__name__}: {exc}")[:300]
+        failure = redactor.scrub(f"Redeploy failed: {error}\n")
+        return BuildResult("failed", "", False, error=error, summary=failure)
     log.info("redeploy.end", editions=keys)
     listed = ", ".join(keys) if keys else "none"
     summary = f"## Since When redeploy\n\nEditions placed in the deploy folder: {listed}\n"
     key = keys[0] if keys else ""
-    return BuildResult("staged", key, False, deploy_dir=deploy_dir, summary=summary)
+    return BuildResult("staged", key, False, deploy_dir=deploy_dir, summary=redactor.scrub(summary))
 
 
 def _run(
@@ -631,25 +648,20 @@ def _run(
 ) -> BuildResult:
     state = _State(ai_requested=ai)
     stores = Stores.open(data_dir, config)
-    names = {*SECRET_NAMES}
-    for provider in config.providers.providers.values():
-        names.update(provider.secrets)
-    redactor = Redactor(secret_values(sorted(names), env))
+    redactor = _build_redactor(config, env)
     log = Logger(clock, edition=key, stream=stream, redactor=redactor)
+
+    def summary(outcome: str) -> str:
+        return redactor.scrub(_summary(key, dry_run, outcome, state))
+
     log.info("build.start", dry_run=dry_run, no_ai=not ai)
     if not dry_run and _already_staged(stores, key):
         log.info("build.already_staged")
-        return BuildResult(
-            "already_staged", key, dry_run, summary=_summary(key, dry_run, "already staged", state)
-        )
+        return BuildResult("already_staged", key, dry_run, summary=summary("already staged"))
     # A build that starts after the cutoff still publishes: late is better than missing.
     cutoff = edition_window(key, config.schedule).cutoff
     minutes = sum(config.budget.steps_min.model_dump().values()) + config.budget.margin_min
     deadline = max(cutoff, to_utc(started_at) + timedelta(minutes=minutes))
-
-    def summary(outcome: str) -> str:
-        report = _summary(key, dry_run, outcome, state)
-        return redactor.scrub(report) if ai else report
 
     try:
         with ExitStack() as resources:
@@ -706,8 +718,7 @@ def _run(
             build.stage(edition, started_at)
     except Exception as exc:
         log.exception("build.failed", exc)
-        detail = redactor.scrub(str(exc)) if ai else str(exc)
-        error = f"{type(exc).__name__}: {detail[:300]}"
+        error = redactor.scrub(f"{type(exc).__name__}: {exc}")[:300]
         return BuildResult(
             "failed",
             key,
