@@ -2,7 +2,9 @@
 
 # Fixed order (FR-SEC-01); Trending comes first and Forming last, outside this list.
 # `keywords` place a story by rule. Industry & Policy wins over Tech, and Tech actions
-# win over Tools & Agents (FR-SEC-05). World uses source hints and outlet categories.
+# win over Tools & Agents (FR-SEC-05). With no keyword or tech topic, general, wire
+# and business evidence alone allows only World News or Industry & Policy, and the Tech and
+# Tools keywords are ignored there ("arrest update", "windows unveiled", "FBI agent").
 sections:
   - id: world
     title: World News
@@ -21,9 +23,11 @@ sections:
     keywords:
       - funding
       - raises
+      - acquire
       - acquires
       - acquired
       - acquisition
+      - merger
       - earnings
       - revenue
       - lawsuit
@@ -51,6 +55,15 @@ tech_topics:
   - DeepMind
   - Nvidia
   - Microsoft
+  - iPhone
+  - Google
+  - Android
+  - Samsung
+  - TikTok
+  - YouTube
+  - WhatsApp
+  - SpaceX
+  - Blue Origin
   - software
   - app
   - apps
@@ -66,6 +79,11 @@ tech_topics:
   - cybersecurity
   - cyber security
   - cyber-security
+  - zero-day
+  - zero day
+  - vulnerability
+  - vulnerabilities
+  - ransomware
   - encryption
   - cryptography
   - data breach
@@ -83,21 +101,40 @@ tech_topics:
   - robotic
   - robotics
   - quantum
+  - spacecraft
+  - asteroid probe
 
 trending_size: 5      # top stories across all sections (FR-SEC-02)
 section_cap: 8        # at most per section, never padded (FR-SEC-03)
 forming_cap: 5        # at most in Forming (FR-SEC-04)
+max_per_topic: 1      # per A3 doubtful group, with displayed Print ahead of Forming
 important_top_n: 3    # Trending or top 3 of its section = important (FR-CON-01)
 
-# score = w1*independent_count + w2*places_found + w3*recency
-#       + w4*update_of_important + w5*confirmed_facts
+# A strict majority of a candidate's evidence items must match a path segment or a
+# headline pattern. Soft stories follow other stories for Trending and Forming.
+soft_news:
+  url_path_patterns: [
+    /sport/, /sports/, /football/, /soccer/, /cricket/, /tennis/, /rugby/, /basketball/,
+    /entertainment/, /celebrity/, /celebrities/, /lifestyle/,
+    /opinion/, /opinions/, /editorial/, /comment/, /commentisfree/,
+    /explainer/, /explainers/, /profile/, /profiles/,
+  ]
+  headline_patterns:
+    - '(?:^|:\s+)(?:how|why|what we know|what to know|who (?:is|are)|everything you need to know)\b'
+    - '^.{1,60}:\s+(?:a|an|the)\s+former\b'
+    - '^(?:opinion|editorial|explainer|profile)\s*:'
+
+# The weighted sum includes capped evidence-owner coverage and subtracts the soft-news
+# penalty, with a floor of zero. Places found includes discovery and overlaps with independent count.
 # recency = exp(-hours_since_first_seen / recency_hours). Ties go to the earlier first_seen.
-# The docs don't set the weights: they start equal and are tuned from Run Logs (RUNBOOK §6.3).
 scoring:
   weights:
     independent_count: 1.0
-    places_found: 1.0
+    places_found: 0.25
     recency: 1.0
     update_of_important: 1.0
     confirmed_facts: 1.0
+    coverage: 1.25
+    soft_news_penalty: 2.0
   recency_hours: 24
+  coverage_cap: 8       # distinct evidence owners in the doubtful group, or the candidate alone
