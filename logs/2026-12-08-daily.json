@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "edition": "2026-12-08-daily",
+  "started_at": "2026-12-08T01:01:30.498713+00:00",
+  "staged_at": "2026-12-08T01:04:42.878006+00:00",
+  "steps": [
+    {
+      "block": "a1_collector",
+      "started_at": "2026-12-08T01:01:39.705934+00:00",
+      "ended_at": "2026-12-08T01:03:38.040347+00:00",
+      "counts": {
+        "sources_ok": 74,
+        "sources_unreachable": 1,
+        "sources_skipped": 11,
+        "items": 796,
+        "undated": 16
+      },
+      "drops": {
+        "outside_window": 2373,
+        "duplicate_url": 6
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a2_gatekeeper",
+      "started_at": "2026-12-08T01:03:38.040464+00:00",
+      "ended_at": "2026-12-08T01:03:47.972050+00:00",
+      "counts": {
+        "items_in": 796,
+        "kept": 697,
+        "dropped": 99,
+        "unsure": 42,
+        "republished": 2,
+        "ai_calls": 0
+      },
+      "drops": {
+        "url_pattern:/videos/": 13,
+        "unsure_no_ai:headline_question": 35,
+        "url_pattern:/live/": 2,
+        "url_pattern:/video/": 14,
+        "label:entertainment": 5,
+        "label:sponsored": 1,
+        "unsure_no_ai:headline_clickbait:here's what": 4,
+        "unsure_no_ai:headline_clickbait:review:": 2,
+        "unsure_no_ai:headline_clickbait:what happened next": 1,
+        "url_pattern:/podcast/": 1,
+        "label:opinion": 3,
+        "headline_question+headline_clickbait:review:": 1,
+        "duplicate_url": 17
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a3_grouper",
+      "started_at": "2026-12-08T01:03:47.972187+00:00",
+      "ended_at": "2026-12-08T01:04:00.298839+00:00",
+      "counts": {
+        "candidates": 639
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a4_verifier",
+      "started_at": "2026-12-08T01:04:00.299031+00:00",
+      "ended_at": "2026-12-08T01:04:41.748079+00:00",
+      "counts": {
+        "forming": 618,
+        "print": 21
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a8_auditor",
+      "started_at": "2026-12-08T01:04:41.748900+00:00",
+      "ended_at": "2026-12-08T01:04:42.860839+00:00",
+      "counts": {
+        "written": 21
+      },
+      "drops": {
+        "headline": 17
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a6_editor",
+      "started_at": "2026-12-08T01:04:42.629809+00:00",
+      "ended_at": "2026-12-08T01:04:42.860908+00:00",
+      "counts": {
+        "trending": 5,
+        "printed": 16,
+        "forming": 5
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a9_assembler",
+      "started_at": "2026-12-08T01:04:42.861464+00:00",
+      "ended_at": "2026-12-08T01:04:42.865382+00:00",
+      "counts": {
+        "printed": 16
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "publisher",
+      "started_at": "2026-12-08T01:04:42.871486+00:00",
+      "ended_at": "2026-12-08T01:04:42.877886+00:00",
+      "counts": {
+        "editions": 3,
+        "pruned": 0
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    }
+  ],
+  "quality_level": 4,
+  "errors": [
+    {
+      "at": "2026-12-08T01:04:42.871486+00:00",
+      "block": "a1_collector",
+      "type": "HttpStatusError",
+      "msg": "source arxiv-ai: HTTP 429 from https://export.arxiv.org/api/query?search_query=cat%3Acs.AI&sortBy=submittedDate&sortOrder=descending&max_results=100"
+    }
+  ]
+}

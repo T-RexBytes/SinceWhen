@@ -1,0 +1,1283 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-08-daily",
+  "kind": "daily",
+  "date": "2026-12-08",
+  "release_at": "2026-12-08T08:00:00+05:30",
+  "built_at": "2026-12-08T01:04:42.860944+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "83d027ca1d",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-07T11:55:22+00:00",
+      "updated": "2026-12-07T21:49:24+00:00",
+      "item_ids": [
+        "7805f08e9a32",
+        "adb567f60ef2",
+        "f3ed2b6f37c9",
+        "aafaaab5bfb1",
+        "36eb103e08f0",
+        "2fc5431c2368",
+        "d450a1c8f92c",
+        "256a9fb52615",
+        "9f1040934f4c",
+        "4331e5747212",
+        "306be9b86c48"
+      ],
+      "independent_count": 11,
+      "places_found": 11,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-08T01:04:42.860944+00:00",
+          "text": "SpaceX and Tesla Call Off Talks Toward a Blockbuster Merger"
+        }
+      ],
+      "headline": "SpaceX and Tesla Call Off Talks Toward a Blockbuster Merger",
+      "bullets": [
+        "SpaceX Corp. and Tesla Inc. today ended their closely watched merger negotiations, at least for now.",
+        "In a regulatory filing posted on Monday morning, Tesla disclosed that plans to merge with SpaceX have been abandoned.",
+        "SpaceX and Tesla will not be officially joining forces, despite sharing a CEO in Elon Musk."
+      ],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-07/tesla-ends-talks-to-combine-with-spacex-unable-to-agree-terms",
+          "title": "SpaceX and Tesla Call Off Talks Toward a Blockbuster Merger",
+          "published_at": "2026-12-07T11:55:22+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "7805f08e9a32"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/spacex-tesla-terminated-discussions-on-merger/article71787106.ece",
+          "title": "SpaceX, Tesla ‘terminated discussions’ on merger",
+          "published_at": "2026-12-07T12:49:30+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "adb567f60ef2"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cmq5v9qpz638o?at_medium=RSS&at_campaign=rss",
+          "title": "Elon Musk's Tesla and SpaceX call off talks over mega-merger",
+          "published_at": "2026-12-07T14:50:45+00:00",
+          "why": "Report from BBC News",
+          "item_id": "36eb103e08f0"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/07/nx-s1-6067972/tesla-spacex-merger-called-off",
+          "title": "Tesla and SpaceX call off a merger — at least for now",
+          "published_at": "2026-12-07T15:38:23+00:00",
+          "why": "Report from NPR",
+          "item_id": "2fc5431c2368"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/07/elon-musk-tesla-spacex-end-merger-talks",
+          "title": "Elon Musk’s Tesla and SpaceX end merger talks",
+          "published_at": "2026-12-07T18:08:42+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "256a9fb52615"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html",
+          "title": "SpaceX and Tesla terminate merger talks after valuation clash",
+          "published_at": "2026-12-07T21:44:32+00:00",
+          "why": "Report from CNBC",
+          "item_id": "4331e5747212"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2?syn-25a6b1a6=1",
+          "title": "Tesla and SpaceX end talks over blockbuster merger",
+          "published_at": "2026-12-07T21:49:24+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "306be9b86c48"
+        },
+        {
+          "outlet": "Ars Technica",
+          "url": "https://arstechnica.com/space/2026/12/spacex-and-tesla-abandon-merger-cant-agree-on-how-much-tesla-is-worth/",
+          "title": "SpaceX and Tesla abandon merger, can't agree on how much Tesla is worth",
+          "published_at": "2026-12-07T13:20:40+00:00",
+          "why": "Report from Ars Technica",
+          "item_id": "f3ed2b6f37c9"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/spacex-and-tesla-end-merger-talks-over-valuation-dispute-as-tesla-stock-plunges-10-101796650261913.html",
+          "title": "SpaceX and Tesla end merger talks over valuation dispute as Tesla stock plunges 10%",
+          "published_at": "2026-12-07T14:02:10+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "aafaaab5bfb1"
+        },
+        {
+          "outlet": "Engadget",
+          "url": "https://www.engadget.com/2338102/spacex-and-tesla-have-ended-those-merger-talks/",
+          "title": "SpaceX and Tesla have ended those merger talks",
+          "published_at": "2026-12-07T17:13:57+00:00",
+          "why": "Report from Engadget",
+          "item_id": "d450a1c8f92c"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/07/spacex-tesla-end-merger-talks-after-price-disagreements/",
+          "title": "SpaceX, Tesla end merger talks after price disagreements, TSLA stock dives",
+          "published_at": "2026-12-07T21:15:29+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "9f1040934f4c"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 24.328015009849835,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "f79d269672",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-07T11:00:00+00:00",
+      "updated": "2026-12-08T00:26:24+00:00",
+      "item_ids": [
+        "e4c7b4e35b3a",
+        "e3c55419e1e6",
+        "394b17a114bf",
+        "18e0871e0b41",
+        "2e2cd65ab04f",
+        "b308cae2e7fc",
+        "1fb2aa1f2bd1",
+        "7adea33d7443",
+        "a671d15ad7c1",
+        "429860fc2e75",
+        "9b50715844f4",
+        "e939512eeb36"
+      ],
+      "independent_count": 11,
+      "places_found": 11,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-08T01:04:42.860944+00:00",
+          "text": "First pictures from NASA’s Roman Space Telescope reveal the vast beauty of the universe"
+        }
+      ],
+      "headline": "First pictures from NASA’s Roman Space Telescope reveal the vast beauty of the universe",
+      "bullets": [
+        "The images will showcase the unique scientific capabilities of NASA's groundbreaking new space-based observatory.",
+        "Some astronomers were brought to tears by the new images, which they say show how “extraordinarily beautiful the universe really is.”",
+        "\"Roman will help us better understand what we know to be out there and discover what we never knew to seek,\" he said."
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/science/2026/dec/07/nasa-first-images-nancy-grace-roman-telescope",
+          "title": "Nasa releases stunning first images from Nancy Grace Roman telescope",
+          "published_at": "2026-12-07T20:49:31+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "394b17a114bf"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cq782zn2p104o?at_medium=RSS&at_campaign=rss",
+          "title": "Nasa publishes first images of the Universe from new space telescope",
+          "published_at": "2026-12-07T21:42:06+00:00",
+          "why": "Report from BBC News",
+          "item_id": "2e2cd65ab04f"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/07/nx-s1-6062505/nasa-roman-space-telescope-first-seven-images-cosmos",
+          "title": "First images from NASA's Roman Space Telescope capture the universe like never before",
+          "published_at": "2026-12-07T21:57:52+00:00",
+          "why": "Report from NPR",
+          "item_id": "1fb2aa1f2bd1"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/science/first-pictures-from-nasas-roman-space-telescope-reveal-the-vast-beauty-of-the-universe/article71789048.ece",
+          "title": "First pictures from NASA’s Roman Space Telescope reveal the vast beauty of the universe",
+          "published_at": "2026-12-07T22:17:40+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "7adea33d7443"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/americas/20261207-nasa-roman-space-telescope-universe-images",
+          "title": "NASA’s Roman Space Telescope reveals the universe in first images",
+          "published_at": "2026-12-07T22:38:52+00:00",
+          "why": "Report from France 24",
+          "item_id": "a671d15ad7c1"
+        },
+        {
+          "outlet": "Space.com",
+          "url": "https://www.space.com/astronomy/nasa-will-release-the-1st-images-from-the-roman-space-telescope-today-watch-it-live",
+          "title": "NASA reveals 1st images from the Roman Space Telescope today: Watch it live",
+          "published_at": "2026-12-07T11:00:00+00:00",
+          "why": "Report from Space.com",
+          "item_id": "e4c7b4e35b3a"
+        },
+        {
+          "outlet": "Scientific American",
+          "url": "https://www.scientificamerican.com/article/first-images-from-nasas-roman-space-telescope-kick-off-new-astronomical-era/",
+          "title": "First images from NASA’s Roman Space Telescope kick off new astronomical era",
+          "published_at": "2026-12-07T20:45:00+00:00",
+          "why": "Report from Scientific American",
+          "item_id": "e3c55419e1e6"
+        },
+        {
+          "outlet": "Space.com",
+          "url": "https://www.space.com/astronomy/nasa-unveils-first-photos-nancy-grace-roman-space-telescope-stunning-images",
+          "title": "NASA unveils stunning 1st images from Nancy Grace Roman Space Telescope to reveal 'just how extraordinarily beautiful the universe really is'",
+          "published_at": "2026-12-07T21:17:11+00:00",
+          "why": "Report from Space.com",
+          "item_id": "18e0871e0b41"
+        },
+        {
+          "outlet": "Wired",
+          "url": "https://www.wired.com/story/nasas-first-roman-space-telescope-images-new-era-astronomy/",
+          "title": "NASA’s First Roman Space Telescope Images Usher in New Era of Astronomy",
+          "published_at": "2026-12-07T21:50:54+00:00",
+          "why": "Report from Wired",
+          "item_id": "b308cae2e7fc"
+        },
+        {
+          "outlet": "The Verge",
+          "url": "https://www.theverge.com/science/1051726/nasa-roman-space-telescope-photos",
+          "title": "Here are the first photos from NASA’s new Roman Space Telescope",
+          "published_at": "2026-12-07T23:46:01+00:00",
+          "why": "Report from The Verge",
+          "item_id": "429860fc2e75"
+        },
+        {
+          "outlet": "Engadget",
+          "url": "https://www.engadget.com/2338864/the-first-images-from-the-nancy-grace-roman-space-telescope-are-incredible/",
+          "title": "The first images from the Nancy Grace Roman Space Telescope are incredible",
+          "published_at": "2026-12-08T00:01:40+00:00",
+          "why": "Report from Engadget",
+          "item_id": "9b50715844f4"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope?traffic_source=rss",
+          "title": "NASA reveals breathtaking first images from Roman Space Telescope",
+          "published_at": "2026-12-08T00:26:24+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "e939512eeb36"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 24.30621269321818,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "6cd6c7401f",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-07T04:14:46+00:00",
+      "updated": "2026-12-07T23:46:04+00:00",
+      "item_ids": [
+        "2e9577543430",
+        "2c91cd0bb398",
+        "40d4f8523dbc",
+        "d08ba8e4cc6a"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-08T01:04:42.860944+00:00",
+          "text": "Trump plans to use money from TikTok settlement to fund giant arch"
+        }
+      ],
+      "headline": "Trump plans to use money from TikTok settlement to fund giant arch",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/07/tiktok-settlement-trump-dc-makeover.html",
+          "title": "TikTok's $300 million settlement reportedly used for Trump's DC makeover, NYT says",
+          "published_at": "2026-12-07T23:10:17+00:00",
+          "why": "Report from CNBC",
+          "item_id": "2c91cd0bb398"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/trump-plans-to-use-money-from-tiktok-settlement-to-fund-giant-arch/article71789057.ece",
+          "title": "Trump plans to use money from TikTok settlement to fund giant arch",
+          "published_at": "2026-12-07T23:36:01+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "40d4f8523dbc"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/07/trump-administration-tiktok-settlement-dc-arch",
+          "title": "Trump administration plans to use $300m TikTok settlement to fund DC arch",
+          "published_at": "2026-12-07T23:46:04+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "d08ba8e4cc6a"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/trump-administration-plans-to-use-300-million-tiktok-settlement-for-proposed-washington-arch-report-101796614360934.html",
+          "title": "Trump administration plans to use $300 million TikTok settlement for proposed Washington arch: Report",
+          "published_at": "2026-12-07T04:14:46+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "2e9577543430"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 11.669783342009893,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "0de6dbe972",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-07T17:08:23+00:00",
+      "updated": "2026-12-07T19:55:59+00:00",
+      "item_ids": [
+        "8a0b016218ab",
+        "ec948d0ec139",
+        "f9145e7da858"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-08T01:04:42.860944+00:00",
+          "text": "Belgian murderer swaps clothes with daughter to escape prison"
+        }
+      ],
+      "headline": "Belgian murderer swaps clothes with daughter to escape prison",
+      "bullets": [
+        "Belgian media reported on Monday that police had found the youngest daughter, but Lancini and her partner remained at large."
+      ],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cw23j99l87y8o?at_medium=RSS&at_campaign=rss",
+          "title": "Belgian murderer swaps clothes with daughter to escape prison",
+          "published_at": "2026-12-07T17:08:23+00:00",
+          "why": "Report from BBC News",
+          "item_id": "8a0b016218ab"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/07/belgian-woman-jessica-lancini-escapes-haren-prison-swapping-clothes-with-daughter",
+          "title": "Belgian woman who killed her husband escapes prison by swapping clothes with daughter",
+          "published_at": "2026-12-07T18:30:23+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "ec948d0ec139"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/7/murderer-swaps-places-with-daughter-to-escape-belgian-prison?traffic_source=rss",
+          "title": "Murderer swaps places with daughter to escape Belgian prison",
+          "published_at": "2026-12-07T19:55:59+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "f9145e7da858"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.46836121113312,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "694047a198",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-07T11:35:08+00:00",
+      "updated": "2026-12-07T18:31:56+00:00",
+      "item_ids": [
+        "a88dd3c827f0",
+        "9e17376204f6",
+        "dbf0ceac02c3"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-08T01:04:42.860944+00:00",
+          "text": "Accenture fires Americas chief over relationship with employee"
+        }
+      ],
+      "headline": "Accenture fires Americas chief over relationship with employee",
+      "bullets": [
+        "Walsh becomes the latest CEO to be caught having an undisclosed personal relationship with an employee."
+      ],
+      "sources": [
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/ae8ec4f9-d4e3-4fa5-a685-e66d63892490?syn-25a6b1a6=1",
+          "title": "Accenture fires Americas chief over relationship with employee",
+          "published_at": "2026-12-07T11:35:08+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "a88dd3c827f0"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/accenture-fires-americas-ceo-john-walsh-after-probe-manish-sharma-named-successor-101796647228297.html",
+          "title": "Accenture fires John Walsh as Americas CEO after undisclosed employee relationship probe, Manish Sharma takes over",
+          "published_at": "2026-12-07T12:47:36+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "9e17376204f6"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2026/12/7/accenture-fires-americas-ceo-over-undisclosed-employee-relationship?traffic_source=rss",
+          "title": "Accenture fires Americas CEO over undisclosed employee relationship",
+          "published_at": "2026-12-07T18:31:56+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "dbf0ceac02c3"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.319950155781498,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "8c12a89a64",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-07T10:35:58+00:00",
+        "updated": "2026-12-07T11:34:00+00:00",
+        "item_ids": [
+          "368ab813ce6b",
+          "ea2582b02472"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-08T01:04:42.860944+00:00",
+            "text": "Ukraine: Zelenskyy meets with UK's Andy Burnham in London"
+          }
+        ],
+        "headline": "Ukraine: Zelenskyy meets with UK's Andy Burnham in London",
+        "bullets": [
+          "Ukrainian President Volodymyr Zelenskyy also condemned Russia's use of misinformation.",
+          "Blaise Metreweli, the head of British foreign intelligence service MI6, recently said Russia is increasing its misinformation budget.",
+          "Burnham's comments come after Russia pushed a fake call between the UK prime minister and French President Emmanuel Macron."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/ukraine-zelenskyy-meets-with-uk-s-andy-burnham-in-london/live-80155178?maca=en-rss-en-all-1573-rdf",
+            "title": "Ukraine: Zelenskyy meets with UK's Andy Burnham in London",
+            "published_at": "2026-12-07T11:34:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "ea2582b02472"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/zelensky-warns-of-increase-in-hybrid-attacks-from-russia-during-uk-visit-russia-ukraine-war-101796639225221.html",
+            "title": "Zelensky warns of an increase in hybrid attacks from Russia during UK visit",
+            "published_at": "2026-12-07T10:35:58+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "368ab813ce6b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.297006643695939,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "2aa113e2ba",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-07T19:14:56+00:00",
+        "updated": "2026-12-07T23:29:43+00:00",
+        "item_ids": [
+          "49b5bd3699b4",
+          "5948bb1a28dc"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-08T01:04:42.860944+00:00",
+            "text": "Vance says Jensen Huang hearing shows Congress should strengthen export controls"
+          }
+        ],
+        "headline": "Vance says Jensen Huang hearing shows Congress should strengthen export controls",
+        "bullets": [
+          "\"I'd encourage Congress to get very serious about strengthening export controls,\" JD Vance said.",
+          "The vice president said Huang was merely told he is not under investigation by the Department of Justice, \"and he hasn't been.\"",
+          "Vance's answer Monday adds to previous responses that point to a quick review rather than a detailed investigation."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/07/vance-huang-nvidia-congress-export-controls.html",
+            "title": "Vance says Jensen Huang hearing shows Congress should strengthen export controls",
+            "published_at": "2026-12-07T23:29:43+00:00",
+            "why": "Report from CNBC",
+            "item_id": "5948bb1a28dc"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/jensen-huang-not-under-investigation-says-jd-vance-amid-senate-hearings-12431510",
+            "title": "\"Jensen Huang Not Under Investigation\", Says JD Vance Amid Senate Hearings",
+            "published_at": "2026-12-07T19:14:56+00:00",
+            "why": "Report from NDTV",
+            "item_id": "49b5bd3699b4"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.784349307623898,
+        "previous_edition": null,
+        "brief": {
+          "what": "Nvidia CEO Jensen Huang's testimony last week underscored the need for Congress to work harder on strengthening export controls, Vice President JD Vance said Monday. Vance issued that call after defending Huang, who is at the center of a churning scandal that has drawn intense bipartisan scrutiny about the diversion of Nvidia's advanced artificial intelligence chips to China.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "9ab06f1d0f",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-07T18:02:07+00:00",
+        "updated": "2026-12-07T19:46:59+00:00",
+        "item_ids": [
+          "b2ec03ba9143",
+          "11c3b515fa8b"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-08T01:04:42.860944+00:00",
+            "text": "Banksy tribute to Michael Caine appears in London"
+          }
+        ],
+        "headline": "Banksy tribute to Michael Caine appears in London",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/cqy7r1j3xxrro?at_medium=RSS&at_campaign=rss",
+            "title": "Banksy tribute to Michael Caine appears in London",
+            "published_at": "2026-12-07T18:02:07+00:00",
+            "why": "Report from BBC News",
+            "item_id": "b2ec03ba9143"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/banksy-sees-the-eyes-of-michael-caine-in-security-cameras-in-tribute-to-late-british-actor-101796672819622.html",
+            "title": "Banksy sees the eyes of Michael Caine in security cameras in tribute to late British actor",
+            "published_at": "2026-12-07T19:46:59+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "11c3b515fa8b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.7456731272338,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "35f40dcb9c",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-07T16:50:12+00:00",
+        "updated": "2026-12-07T23:43:32+00:00",
+        "item_ids": [
+          "604e766b6c29",
+          "e543218e71b8"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-08T01:04:42.860944+00:00",
+            "text": "Uncle Nearest whiskey founders charged in $250 million fraud"
+          }
+        ],
+        "headline": "Uncle Nearest whiskey founders charged in $250 million fraud",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/07/uncle-nearest-whiskey-fraud-fawn-weaver.html",
+            "title": "Uncle Nearest whiskey founders charged in $250 million fraud",
+            "published_at": "2026-12-07T23:43:32+00:00",
+            "why": "Report from CNBC",
+            "item_id": "e543218e71b8"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/fawn-weaver-and-keith-weaver-arrest-update-uncle-nearest-whiskey-founders-charged-in-250mn-fraud-101796661565546.html",
+            "title": "Fawn Weaver and Keith Weaver arrest update: Uncle Nearest whiskey founders charged in $250mn fraud",
+            "published_at": "2026-12-07T16:50:12+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "604e766b6c29"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.709347268685644,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "0f2da29987",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-07T16:10:35+00:00",
+        "updated": "2026-12-07T17:33:27+00:00",
+        "item_ids": [
+          "79862b8e9d5b",
+          "2440ce81155a"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-08T01:04:42.860944+00:00",
+            "text": "The stained-glass standoff: How Notre-Dame's windows became the restoration's longest feud"
+          }
+        ],
+        "headline": "The stained-glass standoff: How Notre-Dame's windows became the restoration's longest feud",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/france/20261207-how-notre-dame-s-stained-glass-windows-became-the-restoration-s-longest-feud",
+            "title": "The stained-glass standoff: How Notre-Dame's windows became the restoration's longest feud",
+            "published_at": "2026-12-07T16:10:35+00:00",
+            "why": "Report from France 24",
+            "item_id": "79862b8e9d5b"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/07/notre-dame-in-paris-unveils-controversial-new-stained-glass-windows",
+            "title": "Notre Dame in Paris unveils controversial new stained-glass windows",
+            "published_at": "2026-12-07T17:33:27+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "2440ce81155a"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.690098011550979,
+        "previous_edition": null,
+        "brief": {
+          "what": "New stained-glass windows that have angered some conservatives and heritage groups were unveiled at Notre Dame Cathedral in Paris on Monday, adding a modern flourish to the beloved 12th-century landmark.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "660a43a285",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-07T03:18:34+00:00",
+        "updated": "2026-12-07T22:06:31+00:00",
+        "item_ids": [
+          "232517142c93",
+          "8bace8a95429",
+          "60376254b7a2"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-08T01:04:42.860944+00:00",
+            "text": "Skyscraper in Saudi Arabia's capital hit by Yemen's Houthi rebels"
+          }
+        ],
+        "headline": "Skyscraper in Saudi Arabia's capital hit by Yemen's Houthi rebels",
+        "bullets": [
+          "The Houthis called Sunday’s strike retaliation for a Saudi attack on Yemen’s rebel-held capital, Sana’a, on Saturday.",
+          "The Saudi civil defence agency said the drone attack on Al Faisaliah Tower caused limited damage and no injuries.",
+          "The tower has offices, a hotel and a shopping mall, and its owner is the King Faisal Foundation, a philanthropic organisation."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/skyscraper-in-saudi-arabias-capital-hit-by-yemens-houthi-rebels/article71784649.ece",
+            "title": "Skyscraper in Saudi Arabia's capital hit by Yemen's Houthi rebels",
+            "published_at": "2026-12-07T03:18:34+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "232517142c93"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/yemens-houthis-say-saudi-strikes-kill-eight-after-riyadh-skyscraper-hit/article71788659.ece",
+            "title": "Yemen’s Houthis say Saudi strikes kill eight after Riyadh skyscraper hit",
+            "published_at": "2026-12-07T17:53:13+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "8bace8a95429"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/07/houthis-drone-strike-al-faisaliah-tower-riyadh-farasan-island-power-plant-saudi-arabia",
+            "title": "Houthis strike Riyadh’s Al Faisaliah Tower and power plant on Saudi resort island",
+            "published_at": "2026-12-07T22:06:31+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "60376254b7a2"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.403715712384747,
+        "previous_edition": null,
+        "brief": {
+          "what": "Yemen’s Houthis on Sunday struck a landmark skyscraper in Saudi Arabia’s capital and a power plant on the kingdom’s Farasan Island in the Red Sea, officials said, escalating tensions in the latest front in the Iran war.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [
+      {
+        "id": "352081ff66",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-07T11:30:00+00:00",
+        "updated": "2026-12-07T15:07:50+00:00",
+        "item_ids": [
+          "0b1d5e56a320",
+          "6ab11d09c2f4",
+          "996502c924f0"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-08T01:04:42.860944+00:00",
+            "text": "Eli Lilly’s New Obesity Drug Led to More Weight Loss Than Zepbound"
+          }
+        ],
+        "headline": "Eli Lilly’s New Obesity Drug Led to More Weight Loss Than Zepbound",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/07/eli-lilly-retatrutide-zepbound-trial.html",
+            "title": "Eli Lilly's next-generation obesity drug is first to beat Zepbound on weight loss in a direct late-stage trial",
+            "published_at": "2026-12-07T11:30:01+00:00",
+            "why": "Report from CNBC",
+            "item_id": "6ab11d09c2f4"
+          },
+          {
+            "outlet": "Wired",
+            "url": "https://www.wired.com/story/eli-lillys-new-obesity-drug-led-to-more-weight-loss-than-zepbound/",
+            "title": "Eli Lilly’s New Obesity Drug Led to More Weight Loss Than Zepbound",
+            "published_at": "2026-12-07T11:30:00+00:00",
+            "why": "Report from Wired",
+            "item_id": "0b1d5e56a320"
+          },
+          {
+            "outlet": "STAT",
+            "url": "https://www.statnews.com/2026/12/07/biotech-news-lilly-triple-g-drug-beats-zepbound-head-to-head/",
+            "title": "STAT+: Lilly’s triple-G drug beats Zepbound head-to-head",
+            "published_at": "2026-12-07T15:07:50+00:00",
+            "why": "Report from STAT",
+            "item_id": "996502c924f0"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.067922006159167,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "664546b313",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-07T13:00:00+00:00",
+        "updated": "2026-12-07T14:18:44+00:00",
+        "item_ids": [
+          "8467936eb776",
+          "2ccbebb93149"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-08T01:04:42.860944+00:00",
+            "text": "LG’s battery business resumes partial production after cyberattack"
+          }
+        ],
+        "headline": "LG’s battery business resumes partial production after cyberattack",
+        "bullets": [
+          "LG Energy Solution did not immediately respond to a request for comment outside regular business hours."
+        ],
+        "sources": [
+          {
+            "outlet": "The Record",
+            "url": "https://therecord.media/lg-energy-cyberattack-factories",
+            "title": "Battery giant LG Energy Solution restarts some factories after cyberattack halts production",
+            "published_at": "2026-12-07T13:00:00+00:00",
+            "why": "Report from The Record",
+            "item_id": "8467936eb776"
+          },
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/07/lgs-battery-business-resumes-partial-production-after-cyberattack/",
+            "title": "LG’s battery business resumes partial production after cyberattack",
+            "published_at": "2026-12-07T14:18:44+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "2ccbebb93149"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.854549828653947,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "e73253192e",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-07T02:30:09+00:00",
+        "updated": "2026-12-07T12:04:56+00:00",
+        "item_ids": [
+          "a453c3044e7b",
+          "98521ffcd07f"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-08T01:04:42.860944+00:00",
+            "text": "US NSA weighing restrictions on AI-powered cryptography work"
+          }
+        ],
+        "headline": "US NSA weighing restrictions on AI-powered cryptography work",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/us-nsa-weighing-restrictions-on-ai-powered-cryptography-work/articleshow/136512785.cms",
+            "title": "US NSA weighing restrictions on AI-powered cryptography work",
+            "published_at": "2026-12-07T02:30:09+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "a453c3044e7b"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/sci-tech/technology/us-nsa-weighing-restrictions-on-ai-powered-cryptography-work/article71785659.ece",
+            "title": "U.S. NSA weighing restrictions on AI-powered cryptography work",
+            "published_at": "2026-12-07T12:04:56+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "98521ffcd07f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.6403673671722645,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "fd83c21f44",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-07T08:34:54+00:00",
+        "updated": "2026-12-07T13:32:35+00:00",
+        "item_ids": [
+          "5098a8d669ea",
+          "fe6f2e493e4c"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-08T01:04:42.860944+00:00",
+            "text": "Musk says SpaceX shares could reach Trump Accounts within a week"
+          }
+        ],
+        "headline": "Musk says SpaceX shares could reach Trump Accounts within a week",
+        "bullets": [
+          "The billionaire also pledged another SpaceX share to every American child each year.",
+          "Elon Musk says SpaceX could distribute a newly issued share to each eligible active Trump Account within about a week.",
+          "SpaceX has said its donation will go to active accounts."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/07/spacex-shares-trump-accounts.html",
+            "title": "Musk says SpaceX shares could reach Trump Accounts within a week",
+            "published_at": "2026-12-07T13:32:35+00:00",
+            "why": "Report from CNBC",
+            "item_id": "fe6f2e493e4c"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/elon-musk-says-first-spacex-shares-for-us-children-could-be-distributed-within-a-week-or-so-101796629110169.html",
+            "title": "Elon Musk says first SpaceX shares for US children could be distributed ‘within a week or so’",
+            "published_at": "2026-12-07T08:34:54+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "5098a8d669ea"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.502897752440643,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": [
+      {
+        "id": "c2b26f5296",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-07T15:20:29+00:00",
+        "updated": "2026-12-07T20:34:10+00:00",
+        "item_ids": [
+          "e8bab3b16988",
+          "926bf55a748e"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-08T01:04:42.860944+00:00",
+            "text": "French billionaire Vincent Bolloré slapped inside courthouse"
+          }
+        ],
+        "headline": "French billionaire Vincent Bolloré slapped inside courthouse",
+        "bullets": [
+          "A man slapped French billionaire Vincent Bolloré on Monday."
+        ],
+        "sources": [
+          {
+            "outlet": "Financial Times",
+            "url": "https://www.ft.com/content/a36b33e1-2c3e-4418-82fd-b3a6388c0d45?syn-25a6b1a6=1",
+            "title": "French billionaire Vincent Bolloré slapped inside courthouse",
+            "published_at": "2026-12-07T15:20:29+00:00",
+            "why": "Report from Financial Times",
+            "item_id": "e8bab3b16988"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/french-billionaire-vincent-bollor-slapped-during-court-hearing-in-corruption-case-12431656",
+            "title": "French Billionaire Slapped During Court Hearing In Corruption Case",
+            "published_at": "2026-12-07T20:34:10+00:00",
+            "why": "Report from NDTV",
+            "item_id": "926bf55a748e"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.666501217659549,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "5288250c96",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-08T00:48:39+00:00",
+      "updated": "2026-12-08T00:48:39+00:00",
+      "item_ids": [
+        "84f62f023982"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-08T01:04:42.860944+00:00",
+          "text": "The Papers: 'Severe social media clampdown' and 'Fresh support for Ukraine'"
+        }
+      ],
+      "headline": "The Papers: 'Severe social media clampdown' and 'Fresh support for Ukraine'",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cv0l3e50e252o?at_medium=RSS&at_campaign=rss",
+          "title": "The Papers: 'Severe social media clampdown' and 'Fresh support for Ukraine'",
+          "published_at": "2026-12-08T00:48:39+00:00",
+          "why": "Report from BBC News",
+          "item_id": "84f62f023982"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.988908838305948,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "9850fcda49",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-08T00:15:08+00:00",
+      "updated": "2026-12-08T00:15:08+00:00",
+      "item_ids": [
+        "bb7c2e4cb290"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-08T01:04:42.860944+00:00",
+          "text": "Jensen Huang and Nvidia’s Top Lawyer Can’t Get Their Stories Straight"
+        }
+      ],
+      "headline": "Jensen Huang and Nvidia’s Top Lawyer Can’t Get Their Stories Straight",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Wired",
+          "url": "https://www.wired.com/story/jensen-huang-and-nvidias-top-lawyer-cant-get-their-stories-straight/",
+          "title": "Jensen Huang and Nvidia’s Top Lawyer Can’t Get Their Stories Straight",
+          "published_at": "2026-12-08T00:15:08+00:00",
+          "why": "Report from Wired",
+          "item_id": "bb7c2e4cb290"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.966157330328016,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "0c7fbf592f",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-07T22:05:57+00:00",
+      "updated": "2026-12-07T22:07:32+00:00",
+      "item_ids": [
+        "0a4fc0baabd5",
+        "c3a8c6e8819b"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-08T01:04:42.860944+00:00",
+          "text": "Military exemptions demand by ultra-Orthodox places Eisenkot in bind"
+        }
+      ],
+      "headline": "Military exemptions demand by ultra-Orthodox places Eisenkot in bind",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/military-exemptions-demand-by-ultra-orthodox-places-eisenkot-in-bind",
+          "title": "Military exemptions demand by ultra-Orthodox places Eisenkot in bind",
+          "published_at": "2026-12-07T22:05:57+00:00",
+          "why": "Report from France 24",
+          "item_id": "0a4fc0baabd5"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/tv-shows/a-propos/20261207-military-exemptions-demand-by-ultra-orthodox-places-eisenkot-in-bind",
+          "title": "Military exemptions demand by ultra-Orthodox places Eisenkot in bind",
+          "published_at": "2026-12-07T22:07:32+00:00",
+          "why": "Report from France 24",
+          "item_id": "c3a8c6e8819b"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.883256849098567,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "bcde929ffd",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-07T17:44:36+00:00",
+      "updated": "2026-12-07T17:44:36+00:00",
+      "item_ids": [
+        "08293b06f341"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-08T01:04:42.860944+00:00",
+          "text": "Subway killing of Chinese chef sparks anger in New York and Beijing"
+        }
+      ],
+      "headline": "Subway killing of Chinese chef sparks anger in New York and Beijing",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/subway-killing-of-chinese-chef-sparks-anger-in-new-york-and-beijing/article71788660.ece",
+          "title": "Subway killing of Chinese chef sparks anger in New York and Beijing",
+          "published_at": "2026-12-07T17:44:36+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "08293b06f341"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.236657443096393,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "e1f78deee1",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-08T00:08:32+00:00",
+      "updated": "2026-12-08T00:08:32+00:00",
+      "item_ids": [
+        "4162dc87dcd9"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-08T01:04:42.860944+00:00",
+          "text": "AI Quantum Computing Discoveries Presents Threats to World’s Secrets"
+        }
+      ],
+      "headline": "AI Quantum Computing Discoveries Presents Threats to World’s Secrets",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/features/2026-12-08/ai-quantum-computing-discoveries-presents-threats-to-world-s-secrets",
+          "title": "AI Quantum Computing Discoveries Presents Threats to World’s Secrets",
+          "published_at": "2026-12-08T00:08:32+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "4162dc87dcd9"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.961739241751211,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 796,
+    "items_kept": 697,
+    "stories_found": 639,
+    "printed": 16,
+    "forming": 5,
+    "sources_ok": 74,
+    "sources_unreachable": 1,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}
