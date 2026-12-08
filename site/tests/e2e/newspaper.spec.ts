@@ -249,6 +249,7 @@ test("reflows long words and keeps settings usable at 200% text on a phone", asy
   await expect(settings).toBeFocused();
   await page.locator(".front-lead h3 a").focus();
   await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`#/story/${lead.id}$`));
   await expect(page.locator(".story-text .opening")).toHaveText(long);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 });

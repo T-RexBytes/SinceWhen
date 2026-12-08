@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { preferenceKey } from "../../src/prefs";
-import { serveEdition } from "./edition-fixture";
+import { edition, serveEdition } from "./edition-fixture";
 
 function stored(page: Page) {
   return page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
@@ -50,6 +50,41 @@ for (const width of [375, 768, 1280]) {
     });
   }
 }
+
+test("keeps focus on a headline reached just after Settings closes", async ({ page }) => {
+  const [lead] = edition.trending;
+  if (lead === undefined) throw new Error("Missing lead story fixture");
+  await page.setViewportSize({ width: 375, height: 667 });
+  await serveEdition(page);
+  await page.goto("./");
+  const headline = page.getByRole("link", { name: lead.headline, exact: true });
+  await expect(headline).toBeVisible();
+  await page.getByRole("button", { name: "Settings" }).press("Enter");
+  const sheet = page.getByRole("dialog", { name: "Settings" });
+  await expect(sheet).toBeVisible();
+
+  await headline.evaluate((link) => {
+    const dialog = document.querySelector("dialog[open]");
+    if (!(dialog instanceof HTMLDialogElement)) throw new Error("Missing Settings dialog");
+    const closed = new Promise<void>((resolve) => {
+      dialog.addEventListener(
+        "close",
+        () => {
+          resolve();
+        },
+        { once: true },
+      );
+    });
+    // Move focus after the native close and before the queued close event.
+    dialog.close();
+    link.focus();
+    return closed;
+  });
+
+  await expect(headline).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`#/story/${lead.id}$`));
+});
 
 test("keeps preferences for the page only until consent, then revokes and clears them", async ({
   page,
