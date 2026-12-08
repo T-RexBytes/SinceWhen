@@ -17,10 +17,10 @@ Do not change these without the owner's written yes.
 1. A story prints only when **2 independent outlets** report it. No backup, AI or ranking may change that decision.
 2. AI never decides what is true. It may only write from labelled facts, and the Auditor checks it.
 3. AI text goes live only after the owner has read and approved a sample paper (T-M2-12). Until then `_require_ai_preview` in `pipeline/orchestrator.py` allows `--ai` only with `--dry-run`.
-4. Without AI, a story may print as a headline with its source links and 0 to 3 sentences.
+4. Without AI, a story may print as a headline with its source links and 0 to 3 sentences. A story that would have no text may show one sentence of up to 240 characters (2026-12-08; in branch `quality/plaintext`).
 5. Without AI, a number may stand in a headline only when 2 independent outlets state it.
 6. Without AI, a story that was already printed prints again only when 2 independent outlets report a new number or name.
-7. An "Official announcement" label for single-source company news is **not approved**.
+7. An "Official announcement" label for single-source company news is **not approved**. On 2026-12-08 the owner asked for a one-source rule for simple public events, reported by a trusted outlet: `NEXT.md` §3. It is not built, and goes live only after trial papers and a yes.
 8. Free services only. No secrets in the repo, the logs or the artifacts. No real article text in tests or docs.
 9. No AI attribution in commits or pull requests. Commit with the GitHub noreply address.
 10. Plain language and no emojis when writing to the owner, who is not a programmer.
@@ -58,7 +58,7 @@ Do not change these without the owner's written yes.
 
 ## 5. What to do next, in this order
 
-`TASKS.md` is the full list. Check open branches and pull requests first: `quality/matching2`, `quality/aifit`, `continuity/memory` and `reliability/watchdog` were in progress when this was written.
+**Start with [`NEXT.md`](NEXT.md): the news rules, the new look and the work in order, with prompts (2026-12-08). Where the order differs from the table below, `NEXT.md` wins.** `TASKS.md` is the full list. Check open branches and pull requests first: `quality/matching2`, `quality/aifit`, `continuity/memory` and `reliability/watchdog` were in progress when this was written.
 
 | # | Work | Difficulty | Why |
 |---|---|---|---|

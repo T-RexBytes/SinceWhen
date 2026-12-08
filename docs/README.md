@@ -15,7 +15,7 @@ This folder is `docs/` in the public repository **`github.com/T-RexBytes/SinceWh
 | If you are… | Read, in order |
 |---|---|
 | **The owner** | `IDEA.md` → `PRD.md` → `RUNBOOK.md` |
-| **A coding agent** | `AGENTS.md` → `HANDOVER.md` → `TASKS.md` → the block spec for your task in `blocks/` → the sections it references |
+| **A coding agent** | `AGENTS.md` → `HANDOVER.md` → `NEXT.md` → `TASKS.md` → the block spec for your task in `blocks/` → the sections it references |
 | **Reviewing a design change** | `Theme.md` → `CONTENT.md` |
 | **Reviewing AI behaviour** | `PROMPTS.md` → `blocks/ai-layer.md` |
 
@@ -44,6 +44,7 @@ This folder is `docs/` in the public repository **`github.com/T-RexBytes/SinceWh
 |---|---|
 | `AGENTS.md` | How coding agents work in this repo: rules, commands, where to look |
 | `HANDOVER.md` | What runs today, the owner's decisions, what was learned, what to do next, and prompts to paste into another AI |
+| `NEXT.md` | The plan from 2026-12-08: news rules, sections, look, and the work packages in order with prompts |
 | `TASKS.md` | The ordered task backlog for milestones M0–M6, each task tied to requirement IDs |
 | `blocks/` | One detailed spec per block (18 files) |
 | `RUNBOOK.md` | One-time setup, measuring free limits, and day-to-day operations (delays, replays, key rotation) |
