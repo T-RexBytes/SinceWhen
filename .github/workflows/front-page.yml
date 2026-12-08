@@ -1,0 +1,107 @@
+name: front-page
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [build]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: front-page
+  cancel-in-progress: true
+
+jobs:
+  shoot:
+    if: >-
+      github.repository == 'T-RexBytes/SinceWhen' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || (
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    defaults:
+      run:
+        working-directory: site
+    outputs:
+      made: ${{ steps.capture.outputs.made }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Capture today's front page
+        id: capture
+        run: node scripts/front-page.js
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.capture.outputs.made == 'true'
+        with:
+          name: front-page
+          path: site/front-page.png
+          retention-days: 1
+          if-no-files-found: error
+
+  store:
+    permissions:
+      contents: write
+    needs: shoot
+    if: needs.shoot.outputs.made == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: front-page
+          path: front-page-artifact
+
+      - name: Check the picture
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          png = Path("front-page-artifact/front-page.png")
+          if png.is_symlink() or not png.is_file() or not 20 * 1024 <= png.stat().st_size <= 2 * 1024**2:
+              raise SystemExit("Expected a front-page.png file between 20 KB and 2 MB.")
+          with png.open("rb") as file:
+              if file.read(8) != bytes.fromhex("89504e470d0a1a0a"):
+                  raise SystemExit("Invalid front-page.png signature.")
+          PY
+
+      - name: Replace the README picture
+        env:
+          # GitHub suppresses push-triggered workflow runs made with this job token.
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          set -euo pipefail
+          picture="$PWD/front-page-artifact/front-page.png"
+          git init --quiet "$RUNNER_TEMP/front-page-git"
+          cd "$RUNNER_TEMP/front-page-git"
+          blob=$(git hash-object -w --stdin < "$picture")
+          tree=$(printf '100644 blob %s\tfront-page.png\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" -m "Update README front page")
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push --force \
+            https://github.com/T-RexBytes/SinceWhen.git "$commit:refs/heads/readme-assets"
