@@ -9,28 +9,23 @@
 | **Tasks** | T-M0-06, T-M1-01, T-M1-03, T-M4-01, T-M4-05, T-M4-06 |
 
 ## Purpose
-The only way any block reads or writes persistent data. Guarantees every write is valid, keeps a last-known-good copy, enforces the 7-day rule, and recovers from corruption.
+The store layer validates reads and writes, keeps last-known-good copies and prunes retained records.
 
 ## Stores (`data` branch, checked out at `./data`)
 | Store | File(s) | Written by | Retention |
 |---|---|---|---|
 | Source Registry | `registry/sources.json` (+ `.lkg`) | Steward | permanent |
-| Story Memory | `memory/stories.json` (+ `.lkg`) | after A8 (approved stories) | 7 days |
-| Pending Forming evidence | `memory/forming.json` (+ `.lkg`) | Build after A4 | Up to 7 days from `first_seen` |
-| Edition Archive | `archive/index.json`, `archive/editions/<key>.json`, `archive/withheld/<key>.json` | Publisher | 7 days |
-| Status | `status.json` | Publisher, Watchdog | current only |
+| Story Memory | `memory/stories.json` (+ `.lkg`) | `MemoryStore.save_edition()` when called directly | 7 days |
+| Edition Archive | `archive/index.json`, `archive/editions/<key>.json` | Publisher | 7 days |
+| Status | `status.json` | Publisher | current only |
 | Run Log | `logs/<key>.json` | all blocks via Orchestrator | 7 days |
 | Quota Ledger | `quota/ledger.json` | AI layer | rolling windows |
 
-Checkpoints are **not** stores; they're workflow artifacts holding small state only, never article text (orchestrator.md).
+Pending Forming evidence, withheld snapshots and checkpoint artifacts are not built yet.
 
 ## API (per store)
-```python
-read() -> Model          # validates; on failure runs recover() once
-write(model) -> None     # validate-then-swap
-recover() -> Model       # current → .lkg → snapshot → rebuild (memory only)
-prune(now) -> int        # 7-day rule; returns removed count
-```
+
+`StoreFile.read()` validates and may recover. `read_strict()` validates only the current file. `write()` validates before replacing it. `Stores.prune(now)` prunes archive, logs and memory.
 
 ## Write protocol (TRD §10.2)
 1. Serialise → `<file>.new`
@@ -39,25 +34,27 @@ prune(now) -> int        # 7-day rule; returns removed count
 4. Fail → delete `.new`, keep current, raise `ValidationError`
 
 ## Recovery (TRD §10.4)
-At build start, `read()` each store: valid → use; invalid → `.lkg`; invalid → latest `snapshot-*` release asset (GitHub API, extract that file); Story Memory still missing → rebuild from original story entries in the edition archives (facts and timelines, including validated withheld editions; skip recap copies). Each recovery logs `warn` with the step used.
+
+A normal read tries the current file, `.lkg`, then any snapshot or rebuild callback passed to `Stores.open()`. The build does not supply callbacks or run `recover_all()`. The ledger can start empty under its conservative allowance. Automatic download of a release snapshot is not built yet. Whole-tree recovery uses the manual restore in RUNBOOK §5.6.
 
 ## Story Memory write
-After A8: for each approved **printed** story, upsert by ID: facts, timeline, `important`, `first_seen`, `updated`, `section`, headline. Approved Forming cards can be stored with `bar = forming`. The pending evidence store also covers candidates outside the display cap and supplies the items for A4's re-check. A memory story is the `Story` without its `brief` (`MemoryStory`, TRD §4.7).
 
-`remember()` is the pure function that does this; `MemoryStore.save_edition(stories, now)` loads, applies and writes it. Saving the same edition twice changes nothing. Only printed stories are stored. An Update also keeps the facts of its earlier versions (at most 7 x `max_facts_per_story` in all) and their item IDs. Memory never fails a build: `load()` returns an empty memory when no valid copy is found, and a failed write is logged.
+`remember()` keeps approved Print stories. `MemoryStore.save_edition(stories, now)` applies and saves them. Records are `Story` without `brief`. Updates keep earlier facts and their item IDs within the fact cap. The build does not call `save_edition()`.
 
 ## Commit
-Save Story Memory, the edition archive or withheld outcome, and pending Forming evidence every day. Only releasable papers go in the public index. One commit per run at the end: `edition <key>` (or `steward <date>`, `watchdog <key>`), after `prune()` on every store with retention.
+
+The build stages its edition and Run Log, then prunes. After a good real Cloudflare deploy, the workflow commits changed stores as `edition <key>`.
 
 ## Tests
 - Corrupt-write → old copy kept
 - Each recovery step in isolation
-- Memory rebuild from fixture archive equals the original memory (ignoring brief text)
+- Memory recovery with an injected rebuild callback
 - Prune boundaries (exactly 7 days)
 - Round-trip of every schema
 
 ## Done when
-All tests pass, and a build started with a deliberately corrupted store recovers and completes.
+
+Tests cover store validation, failed writes, recovery and retention.
 
 ## Don't
 - Read or write `./data` outside this module

@@ -1,5 +1,7 @@
 # Block: A4 Verifier
 
+> **Where things stand (2026-12-08):** this document is the full design, including parts that are not built yet. The live paper runs without AI. Not live yet: AI text, story memory and updates, re-checking of unconfirmed stories, the Sunday week view, checkpoints and resume. `TASKS.md` says what is built.
+
 | | |
 |---|---|
 | **Kind** | Agent (rules decide; AI only extracts facts) |

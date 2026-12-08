@@ -1,6 +1,16 @@
 # Since When — Starting Sources
 
-The starting list in `config/seed_sources.yaml` has 86 enabled sources. A build runs the Source Steward's setup when the registry is missing, its newest entry is more than seven days old, or an enabled seed ID is missing. Setup records failed feeds under their seed IDs, so their failures alone do not trigger setup the next day. A rejected setup leaves the existing registry in use. The Steward handles day-to-day maintenance (PRD FR-SRC-07).
+The starting list in `config/seed_sources.yaml` has 93 entries. Seven are disabled. The 86 enabled entries are:
+
+| Role | Feed entries | API entries | Page entries | Total |
+|---|---|---|---|---|
+| Evidence | 62 | 0 | 0 | 62 |
+| Discovery | 19 | 4 | 1 | 24 |
+| Total | 81 | 4 | 1 | 86 |
+
+The 62 evidence feed entries represent 46 outlet names. Sixteen are extra section feeds. There are 63 feed hints across both roles. In the local copy of the published data registry dated 2026-12-08, setup had recorded 70 feed URLs: 58 evidence and 12 discovery. Eleven feed entries had failed setup and had no URL. The other five entries use APIs or a page. These are snapshot counts. Reachability can change on each run.
+
+A build runs Source Steward setup when the registry is missing, its newest entry is more than seven days old, or an enabled seed ID is missing. Setup records failed feeds under their seed IDs. A rejected setup leaves the previous registry in use if one exists. Weekly maintenance, including automatic additions, demotions and removals, is not built yet (FR-SCH-05, FR-SRC-07).
 
 **Feed addresses are not listed here on purpose.** Feed URLs change. In setup mode the Steward finds each source's current RSS/Atom feed, tests it, and records it. A source whose feed can't be found or read is recorded as failed, not guessed. Where an address was checked by hand, `seed_sources.yaml` carries it as an optional `feed_hint`; the Steward tries the hint first and falls back to discovery from the homepage (feed `<link>` tags, `/feed`, `/rss`). A hint is a starting point, never a guarantee: it is tested like any other candidate. `cbc` and `moneycontrol` have no hint: the hand-checked address for CBC could not be fetched and Moneycontrol's returned HTTP 403, so both rely on discovery.
 
@@ -118,7 +128,7 @@ These feeds use the same reader-facing name, owner group, role, tier and paywall
 
 ## 2. Discovery sources
 
-Help notice stories and count toward "found in 2+ places". **Never** evidence, **never** shown to readers, **never** confirm facts (FR-SRC-02).
+Help notice stories. They count toward "found in 2+ places", but a story also needs at least one evidence outlet (FR-BAR-01). Discovery entries never appear as published sources or confirm facts (FR-SRC-02).
 
 | id | Name | Where | Sections | Category | Owner group |
 |---|---|---|---|---|---|
@@ -174,7 +184,7 @@ Opinion and analysis sections of any outlet, clickbait, entertainment, tabloids,
 
 ## 4. Coverage check
 
-Every section must have evidence sources from **at least 3 different owner groups**; the Steward rejects any registry that breaks this (FR-STW-03).
+Every section must have working evidence sources from **at least 3 different owner groups**. The Steward checks this when it vets a replacement registry (FR-STW-03). The table lists configured groups, so it can include feeds that were unreachable at setup.
 
 | Section | Evidence owner groups in the starting list |
 |---|---|

@@ -14,10 +14,10 @@ Written 2026-12-08. Read this after `AGENTS.md` and before picking a task. It sa
 
 Do not change these without the owner's written yes.
 
-1. A story prints only when **2 independent outlets** report it. No backup, AI or ranking may change that decision.
+1. A story prints only when it is found in **2 independent places**, at least one of them an evidence outlet (FR-BAR-01). No backup, AI or ranking may change that decision.
 2. AI never decides what is true. It may only write from labelled facts, and the Auditor checks it.
 3. AI text goes live only after the owner has read and approved a sample paper (T-M2-12). Until then `_require_ai_preview` in `pipeline/orchestrator.py` allows `--ai` only with `--dry-run`.
-4. Without AI, a story may print as a headline with its source links and 0 to 3 sentences.
+4. Without AI, a story may print as a headline with its source links and 0 to 3 sentences of up to 140 characters. A story that would have no text may show one sentence of up to 240 characters (owner, 2026-12-08; in branch `quality/plaintext`, not merged yet).
 5. Without AI, a number may stand in a headline only when 2 independent outlets state it.
 6. Without AI, a story that was already printed prints again only when 2 independent outlets report a new number or name.
 7. An "Official announcement" label for single-source company news is **not approved**.
@@ -33,6 +33,9 @@ Do not change these without the owner's written yes.
 - Plain headlines are copied from outlets and must pass 7 checks. Good stories are lost when one headline is too long and the other has a number only one outlet states. AI headlines should solve this, so a Print story without plain text should still be offered to the writer when AI is on (not built).
 - Doubtful A3 links are safe as a **ranking** signal (how widely is this covered?), never for counting outlets.
 - Everyday words such as "update", "unveiled" and "agent" put world news in Tech when they count on their own.
+
+**What the reader sees**
+- The story page draws only the brief, not the card's sentences (`site/src/render/story.ts`). Without AI most stories have no brief, so on 2026-12-08 all 16 story pages showed only a headline and sources, and 6 stories had no text on the front page either.
 
 **Counting outlets**
 - The same agency report under two headlines is one place. A4 looks for agency credits and copied text in the article pages. Counting may only ever merge places, never split them.
@@ -58,7 +61,7 @@ Do not change these without the owner's written yes.
 
 ## 5. What to do next, in this order
 
-`TASKS.md` is the full list. Check open branches and pull requests first: `quality/matching2`, `quality/aifit`, `continuity/memory` and `reliability/watchdog` were in progress when this was written.
+`TASKS.md` is the full list. Check open branches and pull requests first: on the evening of 2026-12-08 `quality/aifit` (PR 53), `quality/plaintext` and `continuity/history` were finished but not merged, in that order. `quality/matching2` (not reviewed), `quality/reviewer-test` and `continuity/memory` were unfinished. The watchdog and backup code is merged, but Cloudflare still runs the old timer without them.
 
 | # | Work | Difficulty | Why |
 |---|---|---|---|

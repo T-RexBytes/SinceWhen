@@ -1,15 +1,15 @@
 # AGENTS.md — How coding agents work on Since When
 
-> **Location:** this file lives at the **repository root**. A copy of the same content is kept in `docs/AGENTS.md`. Tools that look for a different file name (for example `CLAUDE.md` or `.cursorrules`) should get a one-line file pointing here: `Read AGENTS.md before doing anything.`
+This file lives at the repository root. Keep `docs/AGENTS.md` identical. For tools that look for another file name, use the line `Read AGENTS.md before doing anything.`
 
-You are building **Since When**: a free, fully automated newspaper that publishes one daily paper at 8:00 AM IST and a weekly paper on Sunday, and prints only stories that independent sources confirm. The owner configures and reviews; you write the code.
+Since When is a free automated newspaper, live since 2026-12-07. It prints only stories that independent sources confirm. Its scheduled paper is built without AI for an 8:00 AM IST release. Sunday's paper carries the weekly label. The seven-day week view is not built yet. The owner configures and reviews the paper.
 
 ---
 
 ## 1. Before every task
 
-0. New here? Read `docs/HANDOVER.md`: what runs live, the owner's decisions, what was learned and the order of work.
-1. Read `docs/TASKS.md` and take **the first task whose dependencies are done** and that isn't marked done. Work on **one task at a time**.
+0. Read `docs/HANDOVER.md` for what runs live, the owner's decisions and lessons from live runs.
+1. Read `docs/TASKS.md`. For backlog work, take **the first unfinished task whose dependencies are done**. Work on **one task at a time**.
 2. Open the block spec named in the task (`docs/blocks/<block>.md`) and every section it references.
 3. Note the requirement IDs on the task. Your work is done only when their acceptance checks pass.
 
@@ -17,6 +17,9 @@ You are building **Since When**: a free, fully automated newspaper that publishe
 
 | Need | File |
 |---|---|
+| A map of the documents | `docs/README.md` |
+| What runs, owner decisions and branch status | `docs/HANDOVER.md` |
+| Task status and acceptance checks | `docs/TASKS.md` |
 | What the product must do | `docs/PRD.md` |
 | Exact schemas, interfaces, rules, workflows, budgets | `docs/TRD.md` |
 | Order of work inside an edition | `docs/ProcessFlow.md` |
@@ -25,6 +28,8 @@ You are building **Since When**: a free, fully automated newspaper that publishe
 | Fixed site text | `docs/CONTENT.md` |
 | AI prompts | `docs/PROMPTS.md` |
 | Setup and operations | `docs/RUNBOOK.md` |
+| Seed outlets and ownership groups | `docs/SOURCES.md` |
+| Detailed block specs | `docs/blocks/` |
 
 When documents disagree: `PRD.md` decides *what*, `TRD.md` decides *how*, `Theme.md` decides *look*. Fix the other document in the same change and mention it in the commit.
 
@@ -57,24 +62,36 @@ Ask with: what you found, the options, and your recommendation.
 
 ## 5. Commands
 
+Use `.github/workflows/ci.yml` for the CI checks. Run the pipeline commands from the repository root.
+
 ```bash
-# Pipeline
 uv sync
-uv run ruff format . && uv run ruff check .
-uv run mypy pipeline
-uv run pytest
-uv run python -m pipeline build --edition 2026-12-04-daily --fixtures fixtures/ --dry-run --no-ai
-uv run python -m pipeline replay --edition <key>
+uv run ruff format --check .
+uv run ruff check .
+uv run mypy
+uv run pytest --cov --cov-report=term --cov-report=json
+uv run python tests/coverage_gates.py coverage.json
+```
 
-# Site
-cd site && npm ci
-npm run dev           # serves a fixture edition
-npm run lint && npm run typecheck
-npm run test          # Vitest
-npm run e2e           # Playwright: layout, accessibility, performance
+The offline build test uses fixtures in `tests/test_orchestrator.py`. The standalone `build --fixtures` and `replay` commands are not built yet. See `docs/RUNBOOK.md` §4.1 for a live preview.
 
-# Trigger Worker
-cd worker/trigger && npm ci && npm test
+Run the site commands from `site/`. The browser tests serve the built site locally.
+
+```bash
+npm ci
+npm run lint
+npm run typecheck
+npm run test:coverage
+npm run build
+npm run e2e
+```
+
+Run the Worker commands from `worker/trigger/`.
+
+```bash
+npm ci
+npm run typecheck
+npm test
 ```
 
 ## 6. Definition of done (every task)

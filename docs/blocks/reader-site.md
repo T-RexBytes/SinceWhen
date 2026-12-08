@@ -22,8 +22,9 @@ Show the live edition exactly as `Theme.md` describes, with the text from `CONTE
 | `render/*.ts` | One renderer per component (masthead, nav, card, section, story, editions, about, legal, settings, states) |
 | `render/dom.ts` | DOM construction with `textContent`, validated fragments and HTTPS source links |
 | `content.ts` | All strings from `CONTENT.md` (one place; no literals in renderers) |
-| `sw.ts` | Service worker (offline, deferred after launch) |
-| `styles/` | `tokens.css` (TH §14, `@font-face`), `base.css`, `layout.css`, `components.css`, imported from `main.ts` |
+| `refresh.ts` | Schedule rechecks and edition changes |
+| `sw.ts` | Stub. Offline support is not built yet. |
+| `styles/` | `tokens.css` (TH §14, `@font-face`), `base.css`, `layout.css`, `components.css`, `settings.css`, imported from `main.ts` |
 
 ## Rules
 - **Relative URLs only** (works at `/` and `/SinceWhen/`), Vite `base: './'`.
@@ -38,30 +39,27 @@ Show the live edition exactly as `Theme.md` describes, with the text from `CONTE
 1. `HEAD data/index.json` (no-store) → server time (fallback: device clock)
 2. `GET data/index.json` → newest edition with `release_at ≤ now`
 3. `GET data/editions/<key>.json`; `GET data/status.json`
-4. Render route; if a later `release_at` exists in the index, set a timer to swap at that second
+4. Render route; if a later `release_at` exists in the index, schedule a refresh for release, with at most an hour between checks
 
-The masthead shows the next active daily release from `config/schedule.yaml`, including Sunday's weekly paper, as today or tomorrow in IST. Refreshes of the same edition update times in place and preserve focus. Front-page section fragments such as `#tech` scroll below the sticky nav, including when the front page is mounted from another route.
+The masthead shows the next active daily release from `config/schedule.yaml`, including Sunday's weekly paper, as today or tomorrow in IST. Refreshes of the same edition update times in place and preserve focus. A failed load keeps the previous view and retries. Without a future entry, a successful load sets no release timer. Front-page section fragments such as `#tech` scroll below the sticky nav, including when the front page is mounted from another route.
 
 The loading line appears after one second. A missing or unreadable index, or an index with no released edition, shows the edition error and retry action. About and Legal are readable without edition data, and About adds the latest run numbers when available. The archive lists released entries within the configured retention window and loads the selected edition when opened.
 
 ## Preferences (TRD §11.4)
 - Nothing stored until **Yes** on the consent line or **Remember my choices on this device** is turned on in Settings (CONTENT §2).
 - `sw.prefs = {v:1, hidden, theme}`. The same-origin `public/theme.js` head script applies a valid saved theme before paint. Invalid or unreadable storage falls back to defaults.
-- T-M4-04 adds `read` and `lastVisit` for read marking and "Since your last visit" (capped at 7 days).
+- Read marking and "Since your last visit" are not built yet (T-M4-04).
 
 ## Pages and components
-Follow TH §7 (front page), §8 (card), §9 (story page), §10 (other pages), §11 (states) exactly. On Sunday the weekly paper renders Today, The week with its story timelines, then Still forming. The Legal page (`#/legal`) holds CONTENT §6 (Disclaimer, Privacy Policy, AI policy) and is linked from the footer.
+Follow TH §7 (front page), §8 (card), §9 (story page), §10 (other pages), §11 (states) exactly. Sunday uses the normal front page. The week view is not built yet. The Legal page (`#/legal`) holds CONTENT §6 (Disclaimer, Privacy Policy, AI policy) and is linked from the footer.
 
-Story routes read from the edition already loaded. Source titles remain plain text when the URL cannot be used as an HTTPS link. Copy link announces the result, including when clipboard access is unavailable.
+Story routes read from the edition already loaded. The story page shows the brief, timeline for an Update and source cards. Front-page bullets are not rendered on the story page. Source titles remain plain text when the URL cannot be used as an HTTPS link. Copy link announces the result, including when clipboard access is unavailable.
 
 ## Tests
 - Vitest: time gating, relative times, prefs (consent, validation, clear), settings, layout structure, router
-- Playwright at 375 / 768 / 1280 px, light and dark: every page and state; section layout (full-row lead, two columns, rank order L→R); Trending (lead + 4); Forming quieter styles; read marking; hidden sections removed from page and nav; Copy link
-- axe: zero violations on every page, both themes
-- Performance budgets (TRD §11.6) on the fixture edition
+- Playwright at 375 / 768 / 1280 px, light and dark: every page and state; section layout (full-row lead, two columns, rank order L→R); Trending (lead + 4); Forming quieter styles; hidden sections removed from page and nav; Copy link
+- Playwright runs axe on fixture pages. The full performance gates are not built yet (TRD §11.6).
 - Sub-path test: built site served under `/SinceWhen/` works
-- Weekly layout, archived timelines and unconfirmed labels
-- Offline test with the service worker (deferred after launch)
 - Network check: only same-origin requests
 
 ## Done when

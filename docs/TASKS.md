@@ -1,16 +1,48 @@
 # Since When — Task Backlog (V1)
 
-The ordered list of work from an empty repository to the V1 launch. Coding agents take **the first launch task that isn't done and whose dependencies are done** (`AGENTS.md` §1).
+The V1 task list. For backlog work, take **the first unfinished task whose dependencies are done** ([AGENTS.md](../AGENTS.md#1-before-every-task)).
 
 - **ID:** `T-M<milestone>-<nn>`
 - **Block:** the spec to open in `blocks/`
 - **Reqs:** the `PRD.md` requirements the task must satisfy
 - **Done when:** the check that closes the task (plus the general definition of done, `AGENTS.md` §6)
-- **Owner tasks** (marked **[Owner]**) need Sourish Panda: accounts, secrets, approvals. Agents don't do these.
+- **[Owner]** marks tasks for the owner, including accounts, secrets and approvals.
 
-**Partly done on 2026-12-08** (left unticked; see `HANDOVER.md`): T-M1-14a, T-M1-18 (no checkpoints), T-M1-21, T-M2-12, T-M2-20, T-M3-10, T-M3-11 (no `site.yml`), T-M4-01 to T-M4-03 (built, not connected), T-M5-02, T-M5-08, T-M6-01.
+## Status on 2026-12-08
 
-Mark a task done by changing `[ ]` to `[x]` and adding the commit reference. Tasks marked `(deferred after launch)` stay in the backlog.
+The paper has been live since 2026-12-07. The V1 launch gates are still open. Status here is based on the code through `e2d267f` and the recorded live runs. See [HANDOVER.md](HANDOVER.md) for branch status.
+
+| Open task | What exists and what is missing |
+|---|---|
+| T-M1-14a | Live previews report published counts per section and a single Forming total. A report with both counts per section and a list of persistently thin sections is unverified. |
+| T-M1-18 | Builds run in order with deadlines. Checkpoints, resume and saving a withheld Run Log after failure are not built yet. |
+| T-M1-20 | Manual plain previews work. The workflow uses `--no-ai` when `ai` is off. A persistent test store is not built yet. |
+| T-M1-21 | The offline build test covers staging and several rules. It does not assert every FR-BAR and FR-CNT rule. |
+| T-M2-06, T-M2-08 | Prompt and output plumbing exists. Live A2 and A3 AI decisions and the A6 AI tiebreak are not built yet. |
+| T-M2-12 | A live AI preview ran. The owner approval check remains open. |
+| T-M2-15 | The writer deduplicates its input paragraphs. The A4 and A6 savings and their equivalence checks are not built yet. |
+| T-M2-16 | The standalone Historian can skip `new_facts` when facts match. Skipping A4 extraction using stored article hashes is not built yet. |
+| T-M2-17, T-M2-18 | Rule-first review and compact outputs are built. The evaluation harness and its required quality confirmation are not built yet. The acceptance check for T-M2-17 refers to T-M2-18, which lists T-M2-17 as a dependency. |
+| T-M2-19 | The shorter writer context switch exists. The full set of savings and its evaluation are not built yet. |
+| T-M2-20 | The manual smoke workflow covers providers, chains and collection. The later stages are not built yet in that workflow. |
+| T-M3-10 | Headers, CSP and browser accessibility checks are present. CI performance gates are not built yet. |
+| T-M3-11 | The build deploys both hosts. A separate `site.yml` is not built yet. The two-host withheld-edition check is unverified. |
+| T-M3-12 | The masthead can label Sunday as weekly. The full Sunday layout is not built yet. |
+| T-M4-01 to T-M4-03 | Store and Historian code exist. Standalone fixtures cover three editions and re-emergence after seven days. The build integration is not built yet on this branch. |
+| T-M4-04 | Story pages can render update timelines. Read marking and “Since your last visit” are not built yet. |
+| T-M4-06 | Staged editions are archived. The week view and archiving withheld days are not built yet. |
+| T-M5-02 | GitHub backup timers, the already-staged exit and workflow concurrency are built. The combined-trigger and backup-only checks are unverified. |
+| T-M5-03 | The watchdog checks before and after release and requests a fresh build or a redeploy. The automatic delayed notice and checkpoint resume are not built yet. |
+| T-M5-04 | The Steward checks the registry in setup mode. Weekly mode is not built yet. |
+| T-M5-06 | Store recovery can accept a rebuild function. The archive rebuild is not built yet on this branch. |
+| T-M5-07, T-M5-08 | Individual failure and security checks exist. The full failure suite and security sign-off are open. |
+| T-M6-01 | Scheduled editions have started. Seven-day burn-in and Gate 5 are unverified. |
+
+Offline installation (T-M3-09), pending Forming evidence carry-over (T-M4-05) and a second daily build (T-M5-09) are not built yet.
+
+The merged T-M5-05 test creates and restores a snapshot in a disposable Git repository. It checks that the restored tree matches the original and that only four snapshots remain.
+
+Mark a task done when its acceptance checks pass. Change `[ ]` to `[x]` and add the commit reference. Tasks marked `(deferred after launch)` stay in the backlog.
 
 ---
 
@@ -55,7 +87,7 @@ Exit check: a dry-run edition built from live sources passes schema validation, 
 | [x] `da315eb` | T-M1-17 | A9 Assembler + edition validation | a9-assembler | T-M1-16, T-M1-23 | FR-SEC-01/02, FR-PUB-05 | Fixture edition validates |
 | [ ] | T-M1-18 | Orchestrator: step order, checkpoints (small state, hashes and excerpts only; article text re-fetched on resume, TRD §9.1), resume, deadlines (TRD §5, §3) | orchestrator | T-M1-17 | FR-PUB-03 | Kill-and-resume test passes; a failure after A1 commits stores and the withheld Run Log and publishes nothing |
 | [x] `075722b` | T-M1-19 | Publisher: archive, index, `release_at`, deploy to a **test** location (dry run) | publisher | T-M1-18 | FR-PUB-01 | Dry-run deploy works |
-| [x] `075722b` | T-M1-20 | `build.yml` (manual dispatch only for now): `environment: production`, inputs passed through `env:` and regex-validated, `contents: write` only where needed and listed in `ALLOWED_WRITE` (TRD §9.1); a `no_ai` input (regex-validated, through `env:`) and a separate persistent test-store branch or path | scheduler | T-M1-19 | — | A manual run builds a dry-run edition from live sources |
+| [ ] | T-M1-20 | `build.yml` (manual dispatch only for now): `environment: production`, inputs passed through `env:` and regex-validated, `contents: write` only where needed and listed in `ALLOWED_WRITE` (TRD §9.1); a `no_ai` input (regex-validated, through `env:`) and a separate persistent test-store branch or path | scheduler | T-M1-19 | — | A manual run builds a dry-run edition from live sources |
 | [ ] | T-M1-21 | Pipeline test: full offline build from fixtures, asserting every FR-BAR and FR-CNT rule | orchestrator | T-M1-20 | NFR-10 | Test passes in CI |
 | [x] `fa5ca24` | T-M1-22 | Steward: 429 retry once politely (honouring `Retry-After`); a discovered feed on a different registrable domain from the homepage goes to review, not auto-accept. (`feed_hint`, RDF feeds and `enabled: false` seeds are already done: `config/seed_sources.yaml`, `parse_feed`) | source-steward | T-M1-06 | FR-STW-01, FR-SRC-06 | Fixture tests: 429 then 200 is read after one wait; 429 twice fails the source; a cross-domain feed is held for review |
 | [x] `694e8ff` | T-M1-23 | Schedule config and edition keys: one build at 6:30 AM, staged by 7:45 AM, released at 8:00 AM IST; daily or Sunday weekly; A1's previous-edition lookup finds the latest staged Run Log of any kind | scheduler | T-M1-02 | FR-SCH-01/02/04, FR-WK-01 | Config and key fixtures cover the IST day boundary and Sunday; Monday after Sunday's weekly keeps the 2-hour overlap; schema, types and fixtures agree |
@@ -84,7 +116,7 @@ The AI foundation (T-M2-01 onward, `pipeline/ai/` only, tested with `FakeProvide
 | [x] `3256958` | T-M2-14 | OpenRouter provider client: OpenAI-compatible, free models only (config rejects ids without `:free`, already tested), about 20 RPM and 50/day pacing (TRD §6.1) | ai-layer | T-M2-01 | FR-AI-01, FR-AI-06, NFR-03 | Fake 429/5xx tests; a non-`:free` model never reaches the client |
 | [ ] | T-M2-15 | Savings in A4 and A6: paragraph dedupe with provenance and match-back to every source (evaluated, `paragraph_dedupe.enabled`, default on); select-then-enrich (exact) with score bounds for Print and Forming, `max_facts_per_story` truncation, stored facts counted for updates, and bounds across every candidate section for unresolved ties (TRD §6.7 items 3, 5) | a4-verifier, a6-editor | T-M2-07, T-M1-15 | FR-BAR-01..08 | Layout identical with the savings on and off on every fixture; select-then-enrich output identical; Forming outside the top 5 never extracted; dedupe text quality confirmed by T-M2-18 |
 | [ ] | T-M2-16 | Exact savings in A4 and A5 (deferred after launch): skip unchanged repeats (source set and article-text hashes; adds the hash to Story Memory with schema, types, fixtures) and skip `new_facts` when every candidate fact matches a stored fact (TRD §6.7 items 1, 2) | a4-verifier, a5-historian | T-M2-15, T-M4-02 | FR-CON-01..03 | 3-edition sequence gives the same result with no AI call for unchanged and fully matched stories (not needed for the M2 exit check) |
-| [x] `7106743` | T-M2-17 | Savings in A8 and prompts: rule checks before `review_story` (evaluated: a failing draft goes straight to rewrite with no review call, without reviewer notes); compact outputs and IDs for every job (exact) (TRD §6.7 items 4, 6) | a8-auditor, ai-layer | T-M2-10 | FR-CNT-06, FR-AI-02 | FakeProvider records no review call for a rule-failing draft; compact responses decode to the same output; text quality of rule-first review confirmed by T-M2-18 |
+| [ ] | T-M2-17 | Savings in A8 and prompts: rule checks before `review_story` (evaluated: a failing draft goes straight to rewrite with no review call, without reviewer notes); compact outputs and IDs for every job (exact) (TRD §6.7 items 4, 6) | a8-auditor, ai-layer | T-M2-10 | FR-CNT-06, FR-AI-02 | FakeProvider records no review call for a rule-failing draft; compact responses decode to the same output; text quality of rule-first review confirmed by T-M2-18 |
 | [ ] | T-M2-18 | Eval harness: about 30 fixed fixture stories, `FakeProvider` with recorded responses; metrics: Auditor pass rate, zero unsupported names or numbers, reviewer approval rate, headline checks (TRD §6.8) | ai-layer | T-M2-10, T-M2-15, T-M2-17 | FR-CNT-02/06 | Harness runs offline in CI and reports the baseline and validates `paragraph_dedupe` and rules-before-review (switch dedupe off if it scores below baseline) |
 | [ ] | T-M2-19 | Optional savings switches, default off (deferred after launch): `near_duplicate_paragraphs`, batched `review_story` (3–4 drafts per call, reviewer company differs from every writer), batched `section_tiebreak` and leftover `new_facts`, shorter writer context (TRD §6.8); each is turned on only when the eval harness scores it at or above the baseline | a8-auditor, a7-writer, a5-historian, a6-editor | T-M2-18 | FR-AI-03, FR-BAR-08 | Each switch tested on and off; bar decisions identical; caps 90 calls / 250k tokens apply only with all three batching switches on |
 | [ ] | T-M2-20 | Live smoke test, staged: (1) providers, fallback chains and live A1–A3; (2) live edition without AI; (3) live AI edition; (4) every backup path. Manual workflow, `production` secrets, outputs as 1-day Actions artifacts only (never committed) | ai-layer, orchestrator | T-M2-03 | FR-AI-01/02, FR-SCH-03, FR-BAK-01..04, FR-PUB-04 | Each stage green live; tester report reviewed |
@@ -132,7 +164,7 @@ Exit check: every backup path in PF §13 exercised by a test or forced-failure r
 | [ ] | T-M5-02 | Backup schedules in workflows + "already staged" exit + concurrency | scheduler | T-M5-01 | FR-SCH-03 | Both-triggers-fire test → one build |
 | [ ] | T-M5-03 | Watchdog: checks, resume dispatch, delayed status, post-release check | watchdog | T-M5-02 | FR-PUB-02 | Forced-failure runs |
 | [ ] | T-M5-04 | Steward weekly mode: candidates, vetting, health, safe replace | source-steward | T-M1-06 | FR-STW-02/03, FR-SRC-07 | Bad-registry test rejected |
-| [ ] | T-M5-05 | `backup.yml`: snapshot release, keep 4, squash data branch | backups | T-M1-03 | FR-BAK-02 | Snapshot created and restored in a test repo |
+| [x] `db8b64d` | T-M5-05 | `backup.yml`: snapshot release, keep 4, squash data branch | backups | T-M1-03 | FR-BAK-02 | Snapshot created and restored in a test repo |
 | [ ] | T-M5-06 | Story Memory rebuild from archive | backups | T-M4-01 | FR-BAK-03 | Delete-and-rebuild test |
 | [ ] | T-M5-07 | Failure suite: one test per PF §12 row | orchestrator | T-M5-03 | NFR-08, FR-AI-04, FR-SEC-06 | All pass |
 | [ ] | T-M5-08 | Security checklist pass (TRD §14) | — | T-M5-07 | NFR-07, SEC-01..10 | Every SEC item checked and recorded |

@@ -9,51 +9,46 @@
 | **Tasks** | T-M1-20, T-M1-23, T-M5-01, T-M5-02, T-M5-09, T-M6-01 |
 
 ## Purpose
-Start the build, watchdog checks and snapshot using the Worker as the primary timer. The build exits early once the day's edition is staged.
+
+Start edition builds through GitHub Actions. Cloudflare runs the primary timer.
 
 ## Times
-| Event | IST | UTC | Primary (Worker cron) | Backup (GitHub schedule) |
-|---|---|---|---|---|
-| Daily build | 6:30, 7:00, 7:30 AM | 01:00, 01:30, 02:00 | `0,30 1 * * *`, `0 2 * * *` | `47 0`, `17 1` and `17 2 * * *` |
-| Watchdog before release | 7:45 AM | 02:15 | `15,45 2 * * *` | — |
-| Watchdog after release | 8:15 AM | 02:45 | `15,45 2 * * *` | `0 3 * * *` |
-| Snapshot | Sun 9:45 AM | Sun 04:15 | `15 4 * * SUN` | `45 4 * * 0` |
 
-Stage by 7:45 AM and release at 8:00 AM IST, including Sunday. IST has no daylight saving. A second build is deferred and can return through configuration.
+| Event | IST | Trigger |
+|---|---|---|
+| Build | 6:30, 7:00, 7:30 AM | Deployed Worker |
+| Backup build | 6:17, 6:47, 7:47 AM | GitHub schedule |
+| Release | 8:00 AM | Reader site time gate |
+| Watchdog | 7:45, 8:15 AM | Worker code on this branch, undeployed |
+| Backup watchdog check | 8:30 AM | GitHub schedule |
+| Snapshot | Sunday 9:45 AM | Worker code on this branch, undeployed |
+| Backup snapshot timer | Sunday 10:15 AM | GitHub schedule |
+
+A successful backup run has yet to be observed. Sunday's build uses the `weekly` key. The scheduled Source Steward is not built yet.
 
 ## Worker behaviour
-1. `scheduled(event)` receives the cron string and time.
-2. The four expressions in the table map to `build.yml`, `watchdog.yml` or `backup.yml`. An unknown expression fails without sending a request. The Steward timer is separate work.
-3. **Edition key:** convert event time to IST; `kind` = `weekly` on Sunday and `daily` on other days. `morning` and `evening` are reserved; key = `YYYY-MM-DD-<kind>` (IST date).
-4. Dispatch from `main`. Build gets `edition`, `dry_run: false`, and `timer: true`. Watchdog gets `edition` and `post_release` (true for the 8:15 AM check). Backup gets `dry_run: false`.
-5. Retry twice on failure (2 s, 8 s). Log the outcome (status code only; never the token).
+
+Cloudflare still runs the older build-only Worker. On this branch, `worker/trigger/src/index.ts` maps the four cron expressions in `wrangler.jsonc` to three workflows. It posts to GitHub on `main`, retries after 2 and 8 seconds, and logs the result. Build dispatches carry the IST edition key, `dry_run: false` and `timer: true`. Watchdog dispatches carry the key and set `post_release` for the second check. Backup dispatches set `dry_run: false`.
 
 ## Backup trigger behaviour
-- On 2026-12-07 GitHub's build schedule started nine hours late. GitHub schedules are a fallback and can start hours later than the listed times.
-- GitHub can disable scheduled workflows after 60 days without repository activity. The Worker also needs the workflows enabled. See RUNBOOK §5.7.
-- For schedule events, the workflow computes the edition key itself (same rule as step 3).
-- The build and backup share `data-branch`, so they run in sequence. When a build starts, it exits successfully at once if the key is already staged. The watchdog uses a separate group.
+
+GitHub's own build schedule can start hours late. Scheduled builds and dispatches with `timer: true` require `PUBLISH_ENABLED=true`. A manual build without the timer flag bypasses this switch. A real build exits successfully when the date already has a valid staged edition. Builds and snapshots share the `data-branch` concurrency group.
 
 ## Config
-`config/schedule.yaml` defines one `editions.daily` slot for every IST date. Sunday's weekly uses the same times. The cron strings in the Worker and workflows must match the slot.
+
+`config/schedule.yaml` defines the edition window. Actual triggers come from the deployed Worker and the cron expressions in GitHub workflows.
 
 ## Failure handling
-| Failure | Result |
-|---|---|
-| Worker cron doesn't fire | GitHub's backup schedule may start the workflow later |
-| Dispatch API fails 3 times | Backup schedule; Watchdog |
-| Both fire | Concurrency + "already staged" check → one build |
-| `GH_DISPATCH_TOKEN` expired | Dispatches fail (401); backups keep editions running; RUNBOOK §5.7 |
+
+When a morning run fails, a later build can start from the beginning. Checkpoint resume is not built yet. A missing or expired `GH_DISPATCH_TOKEN` stops Worker dispatches. A disabled GitHub workflow also rejects dispatches. See RUNBOOK §5.7.
 
 ## Tests
-- Worker: cron → workflow + inputs mapping; edition key at IST day boundaries, including the change to and from Sunday
-- CI: Wrangler's cron strings match the Worker map and stay within the five-expression limit
-- Pipeline: "already staged" exits 0 without work
+
+Worker tests cover edition keys, cron routing, request inputs and retry behaviour. The build workflow tests cover the dispatch switches and permissions.
 
 ## Done when
-- A real Worker dispatch starts `build.yml` with the right key
-- GitHub's backup schedules provide a chance to recover if a Worker dispatch fails
-- Firing both produces exactly one build
+
+The build timers dispatch the right edition from the IST date. The new Watchdog and snapshot timer code is on this branch. Its deployment is unverified because the older Worker is still live.
 
 ## Don't
 - Use local time anywhere except the IST key computation

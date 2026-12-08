@@ -1,129 +1,49 @@
-# Since When — Documentation
+# Since When documentation
 
-Everything needed to build, run and maintain **Since When**: a free, fully automated newspaper that publishes once a day at 8:00 AM IST (weekly on Sunday) and prints only stories that independent sources confirm.
-
-This folder is `docs/` in the public repository **`github.com/T-RexBytes/SinceWhen`** (owner: Sourish Panda). `AGENTS.md` is kept at the repository root as well, with identical content. Site: <https://since-when.pages.dev>, mirror <https://t-rexbytes.github.io/SinceWhen/>.
-
-**Where the project is:** live since 2026-12-07. A paper is built without AI and published every morning. What runs, what was learned and what comes next: `HANDOVER.md`. The full task list: `TASKS.md`.
-
-**Security in brief:** public repo, no secrets in code; secrets only in the `production` environment (main only) and the Worker secret `GH_DISPATCH_TOKEN`; `main` takes pull requests only, with `ci` and `secret-scan` required. See `TRD.md` §14 and `RUNBOOK.md`.
-
----
+Since When is a free automated newspaper, live since 2026-12-07. Its scheduled paper is built without AI and goes live at 8:00 AM IST. Sunday uses the weekly label. The seven-day week view is not built yet.
 
 ## Start here
 
-| If you are… | Read, in order |
+| If you are | Start with |
 |---|---|
-| **The owner** | `IDEA.md` → `PRD.md` → `RUNBOOK.md` |
-| **A coding agent** | `AGENTS.md` → `HANDOVER.md` → `TASKS.md` → the block spec for your task in `blocks/` → the sections it references |
-| **Reviewing a design change** | `Theme.md` → `CONTENT.md` |
-| **Reviewing AI behaviour** | `PROMPTS.md` → `blocks/ai-layer.md` |
+| A reader | Open [the paper](https://since-when.pages.dev/) or its [mirror](https://t-rexbytes.github.io/SinceWhen/). Read [About](https://since-when.pages.dev/#/about) for how stories are checked. Use [Past editions](https://since-when.pages.dev/#/editions) to find a recent paper. |
+| The owner | Read [the handover](HANDOVER.md) for what runs and what you have approved. Use [the runbook](RUNBOOK.md) for previews, publishing and recovery. |
+| A developer | Read [the handover](HANDOVER.md), then [the architecture](Architecture.md) and [the process flow](ProcessFlow.md). See [local commands](../AGENTS.md#5-commands) and the block spec for the area you are working on. |
+| A coding agent | Start with [the rules at the repository root](../AGENTS.md). Then read [the handover](HANDOVER.md), [the task list](TASKS.md), the task's block spec and the sections it cites. |
 
----
+## Find a document
 
-## The documents
-
-### Product
-| File | What it answers |
+| Document | What it covers |
 |---|---|
-| `IDEA.md` | Why Since When exists and what it is: the rules of the paper in plain words |
-| `PRD.md` | What must be true for V1 to count as done: numbered requirements (`FR-…`, `NFR-…`), each with an acceptance check |
-| `CONTENT.md` | Every piece of fixed text on the site: About, Disclaimer, Privacy Policy, AI policy, state messages |
+| [IDEA.md](IDEA.md) | Why the paper exists and its editorial rules in plain language. |
+| [PRD.md](PRD.md) | Product requirements and their acceptance checks. |
+| [TRD.md](TRD.md) | Technical contracts, including schemas, workflows, budgets, security and tests. |
+| [ProcessFlow.md](ProcessFlow.md) | How the edition steps fit together. |
+| [Architecture.md](Architecture.md) | Where the system runs and how its parts connect. |
+| [Theme.md](Theme.md) | Layout, typography, colours and reading states. |
+| [CONTENT.md](CONTENT.md) | Fixed reader text, including About, Legal and state messages. |
+| [PROMPTS.md](PROMPTS.md) | Prompts and output rules for AI jobs. |
+| [SOURCES.md](SOURCES.md) | Seed outlets, source roles and ownership groups. |
+| [RUNBOOK.md](RUNBOOK.md) | Setup, daily operation, incident checks and recovery. |
+| [HANDOVER.md](HANDOVER.md) | Current behaviour, owner decisions and lessons from live runs. |
+| [TASKS.md](TASKS.md) | Requirements, dependencies, acceptance checks and completion status. |
+| [AGENTS.md](AGENTS.md) | The same working rules as the root copy. Keep both copies identical. |
 
-### Design of the system
-| File | What it answers |
-|---|---|
-| `ProcessFlow.md` | What happens, in what order, for every edition (diagrams of every block, backups) |
-| `Architecture.md` | Where each block runs and how they connect (GitHub, Cloudflare, free AI providers) |
-| `TRD.md` | The exact technical contracts: stack, schemas, interfaces, rules, workflows, budgets, security, tests |
-| `PROMPTS.md` | The AI prompts for all 8 AI jobs, with their rules and examples |
-| `Theme.md` | How the site looks and reads: fonts, colours, layout, components, both themes |
+Use the handover and task list to check what is built. The PRD defines what the paper must do. The TRD defines how it must work. The Theme defines how it must look.
 
-### Building and running
-| File | What it answers |
-|---|---|
-| `AGENTS.md` | How coding agents work in this repo: rules, commands, where to look |
-| `HANDOVER.md` | What runs today, the owner's decisions, what was learned, what to do next, and prompts to paste into another AI |
-| `TASKS.md` | The ordered task backlog for milestones M0–M6, each task tied to requirement IDs |
-| `blocks/` | One detailed spec per block (18 files) |
-| `RUNBOOK.md` | One-time setup, measuring free limits, and day-to-day operations (delays, replays, key rotation) |
-| `SOURCES.md` | The starting source list with roles, sections and owner groups |
+## Block specs
 
-### Block specs (`blocks/`)
-| Automation | Agents | Shared |
+| Automation | Pipeline and sources | Shared components |
 |---|---|---|
-| `scheduler.md` | `a1-collector.md` | `ai-layer.md` |
-| `orchestrator.md` | `a2-gatekeeper.md` | `stores.md` |
-| `publisher.md` | `a3-grouper.md` | `reader-site.md` |
-| `watchdog.md` | `a4-verifier.md` | `backups.md` |
-| | `a5-historian.md` | |
-| | `a6-editor.md` | |
-| | `a7-writer.md` | |
-| | `a8-auditor.md` | |
-| | `a9-assembler.md` | |
-| | `source-steward.md` | |
+| [Scheduler](blocks/scheduler.md) | [A1 Collector](blocks/a1-collector.md) | [AI layer](blocks/ai-layer.md) |
+| [Orchestrator](blocks/orchestrator.md) | [A2 Gatekeeper](blocks/a2-gatekeeper.md) | [Stores](blocks/stores.md) |
+| [Publisher](blocks/publisher.md) | [A3 Grouper](blocks/a3-grouper.md) | [Reader site](blocks/reader-site.md) |
+| [Watchdog](blocks/watchdog.md) | [A4 Verifier](blocks/a4-verifier.md) | [Backups](blocks/backups.md) |
+| | [A5 Historian](blocks/a5-historian.md) | |
+| | [A6 Editor](blocks/a6-editor.md) | |
+| | [A7 Writer](blocks/a7-writer.md) | |
+| | [A8 Auditor](blocks/a8-auditor.md) | |
+| | [A9 Assembler](blocks/a9-assembler.md) | |
+| | [Source Steward](blocks/source-steward.md) | |
 
----
-
-## How the documents relate
-
-```mermaid
-flowchart TD
-    IDEA["IDEA.md<br/>why and what"] --> PRD["PRD.md<br/>requirements"]
-    IDEA --> PF["ProcessFlow.md<br/>order of work"]
-    PF --> AR["Architecture.md<br/>where it runs"]
-    AR --> TRD["TRD.md<br/>exact contracts"]
-    PRD --> TRD
-    IDEA --> TH["Theme.md<br/>look and read"]
-    TH --> CT["CONTENT.md<br/>site text"]
-    TRD --> PR["PROMPTS.md<br/>AI prompts"]
-    TRD --> BL["blocks/<br/>one spec per block"]
-    PRD --> TK["TASKS.md<br/>build order"]
-    BL --> TK
-    TK --> AG["AGENTS.md<br/>how agents work"]
-    AR --> RB["RUNBOOK.md<br/>setup and operations"]
-    AR --> SR["SOURCES.md<br/>starting sources"]
-```
-
----
-
-## Reference conventions
-
-| Shorthand | Means |
-|---|---|
-| `PF §x` | `ProcessFlow.md`, section x |
-| `AR §x` | `Architecture.md`, section x |
-| `TH §x` | `Theme.md`, section x |
-| `TRD §x` | `TRD.md`, section x |
-| `FR-XXX-NN`, `NFR-NN` | Requirement IDs in `PRD.md` |
-| `T-Mn-NN` | Task IDs in `TASKS.md` |
-
-**Source of truth when documents disagree:** `PRD.md` for *what*, `TRD.md` for *how*, `Theme.md` for *look*. A disagreement is a bug: fix the other document in the same change.
-
----
-
-## Decisions log
-
-| Decision | Where |
-|---|---|
-| Name: Since When | `IDEA.md` |
-| One paper at 8:00 AM IST, built from 6:30 AM and staged by 7:45 AM. Sunday is weekly | `PRD.md` FR-SCH-01/02 |
-| The bar: found in 2+ independent places + reported by an evidence outlet | `PRD.md` FR-BAR-01 |
-| Headlines: sharp, never false | `PRD.md` FR-CNT-02 |
-| 7-day retention | `PRD.md` FR-CON-04 |
-| ₹0 forever, no custom domain, no analytics | `PRD.md` NFR-03/04 |
-| Hosting: GitHub Actions + Cloudflare Worker trigger + Cloudflare Pages, GitHub Pages mirror | `Architecture.md` §1 |
-| Pipeline in Python; site in TypeScript + Vite, no UI framework | `TRD.md` §1 |
-| Reader preferences in opt-in device storage, not cookies | `TRD.md` §11.4 |
-| Code under MIT; editions not openly licensed | `PRD.md` FR-LEG-05 |
-
-## Open items
-
-| ID | Item |
-|---|---|
-| OPEN-01 | Contact method for removal requests. **Closed 2026-12-06:** github.com/T-RexBytes/SinceWhen/issues |
-| OPEN-02 | ~~Free subdomain availability on both hosts~~ Resolved 2026-12-04: `since-when.pages.dev` and `t-rexbytes.github.io/SinceWhen` (`CONTENT.md` §7) |
-
-## Parked for later updates
-- Whether official primary sources count as verification for Tools & Agents and Research
-- An optional "new edition" reminder through another channel
+`PF`, `AR`, `TH` and `TRD` refer to the process flow, architecture, theme and technical requirements. A section number follows `§`. Requirement IDs such as `FR-BAR-01` are in the PRD. Task IDs such as `T-M1-14` are in the task list.

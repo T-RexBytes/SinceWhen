@@ -1,5 +1,7 @@
 # Since When — AI Prompts
 
+> **Where things stand (2026-12-08):** this document is the full design, including parts that are not built yet. The live paper runs without AI. Not live yet: AI text, story memory and updates, re-checking of unconfirmed stories, the Sunday week view, checkpoints and resume. `TASKS.md` says what is built.
+
 The prompts for all 8 AI jobs. Each becomes `pipeline/ai/prompts/<job>.md` in the format of TRD §6.2 (YAML front matter + `<system>` + `<user>` template). Output schemas and template variables are defined in `pipeline/ai/jobs.py`.
 
 **Principles for every prompt**

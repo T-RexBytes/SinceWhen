@@ -4,6 +4,8 @@ This document defines how Since When looks and reads: the design principles, fon
 
 Related: `IDEA.md`, `ProcessFlow.md`, `Architecture.md`.
 
+The current site uses the same layout for daily and Sunday editions. The Sunday masthead says *Weekly Edition*. The week recap, linked Updates in live data, read tracking, “Since your last visit”, installation and offline reading are **not built yet**.
+
 ---
 
 ## 1. Direction: a modern broadsheet
@@ -83,7 +85,7 @@ Desktop / phone sizes. Phone applies below 720px.
 | `section-lead` | Section lead headline | Newsreader | 32 / 25px | 600 | 1.15 | −0.01em |
 | `story-page` | Headline on story page | Newsreader | 40 / 29px | 600 | 1.12 | −0.015em |
 | `headline` | Standard story headline | Newsreader | 22 / 20px | 600 | 1.25 | −0.005em |
-| `body` | Briefs, bullets on story page | Newsreader | 19 / 18px | 400 | 1.6 | 0 |
+| `body` | Briefs, fact lists and sources | Newsreader | 19 / 18px | 400 | 1.6 | 0 |
 | `bullet` | Card bullets | Newsreader | 17 / 16.5px | 400 | 1.5 | 0 |
 | `section-title` | Section names | Since When Sans | 13px | 600 | 1.2 | 0.12em, uppercase |
 | `label` | Status and verification labels | Since When Sans | 11.5px | 600 | 1.2 | 0.1em, uppercase |
@@ -97,6 +99,7 @@ Desktop / phone sizes. Phone applies below 720px.
 - No hyphenation in headlines. Body hyphenation is automatic in English, on narrow screens only.
 - Reading width: **at most 66 characters** on the story page and in section leads.
 - Links in body text are accent-coloured with a 1px underline offset 3px below the text. No underline on headline links.
+- The site inserts story text as text through the DOM, using `textContent` and text nodes.
 
 ---
 
@@ -145,13 +148,13 @@ Labels are **words only**: small uppercase Since When Sans in colour, with **no 
 
 | Label | Light | Dark | Where it appears | Meaning |
 |---|---|---|---|---|
-| **New** | `--muted` | `--muted` | Card status | First appearance |
-| **Update** | `--accent` | `--accent` | Card status | Continues an important earlier story |
+| **New** | `--muted` | `--muted` | Card status | The live build assigns New to each story it places. It does not check earlier editions. |
+| **Update** | `--accent` | `--accent` | Card or story status when supplied | Continues an important earlier story. Live linked Updates are **not built yet**. |
 | **Confirmed** | `#2E6A3E` (5.9 : 1) | `#8CC79B` (9.4 : 1) | Story page, beside facts and numbers | 2 independent sources agree |
 | **Claim** | `#855A0C` (5.6 : 1) | `#E0B567` (9.6 : 1) | Story page | One side only |
 | **Figures differ** | `#9E3A2C` (6.2 : 1) | `#E8917F` (7.7 : 1) | Card (only when it applies) and story page | Sources disagree on a number |
 | **Forming** | `--muted` | `--muted` | Forming section | Not yet verified |
-| **Read** | `--muted` | `--muted` | Card, after opening | Reader has opened it |
+| **Read** | `--muted` | `--muted` | Required on cards after opening | Reader has opened it. **Not built yet.** |
 
 - The **front page stays quiet**: cards show only the status (*New* / *Update*) and, when it applies, *Figures differ*. *Confirmed* and *Claim* appear in the full story, beside each fact.
 - **Colour is never the only signal.** Every label is a word, so it works for colour-blind readers and in greyscale.
@@ -209,7 +212,7 @@ Nothing else has a border: no cards, no boxes, no outlined buttons, no outlined 
 | Page | Address | Purpose |
 |---|---|---|
 | **Front page** | `/` | The live edition |
-| **Story** | `/#/story/<id>` | The full brief, on its own page |
+| **Story** | `/#/story/<id>` | Headline, any available brief, evidence links and disclosure |
 | **Past editions** | `/#/editions` | The last 7 days |
 | **A past edition** | `/#/edition/<key>` | That edition's front page, marked as past |
 | **How this paper is made** | `/#/about` | The bar, sources, AI disclosure, latest run numbers |
@@ -233,6 +236,7 @@ flowchart TD
 - **Masthead** on the front page and past editions (full); a slim version (nameplate only, smaller) on the story, past editions list, About and Legal pages.
 - **Section nav** on the front page and past editions only.
 - **Footer** on every page.
+- About, Past editions and Legal links are in the footer. The masthead has the paper's name. There is no motto or About link in the masthead.
 
 ---
 
@@ -241,7 +245,7 @@ flowchart TD
 ### 7.1 Order, top to bottom
 1. Masthead
 2. Section nav (sticky)
-3. Since your last visit (only with device storage on, and only when there's something new)
+3. Since your last visit (required with device storage on and new stories to show, **not built yet**)
 4. Trending
 5. World News
 6. Tools & Agents
@@ -252,6 +256,7 @@ flowchart TD
 11. Footer
 
 Hidden sections (from settings) are removed from both the page and the nav.
+Empty sections remain in both places unless the reader hides them.
 
 ### 7.2 Desktop wireframe
 
@@ -263,11 +268,9 @@ Hidden sections (from settings) are removed from both the page and the nav.
 ══════════════════════════════════════════════════════════════════════
  Trending   World   Tools & Agents   Research   Tech   Industry & Policy   Forming
 ──────────────────────────────────────────────────────────────────────
- Since your last visit: 7 new and 2 updates since Tuesday, 8:00 AM    Show
-──────────────────────────────────────────────────────────────────────
  TRENDING
 ──────────────────────────────────────────────────────────────────────
- UPDATE · TECH NEWS                                  9 sources · 1h ago
+ NEW · TECH NEWS                                     9 sources · 1h ago
  Lead headline set large across the full width,
  balanced over two lines
  · Bullet one
@@ -303,8 +306,8 @@ Hidden sections (from settings) are removed from both the page and the nav.
 
 ### 7.4 Masthead
 - **Nameplate:** "Since When", centred, `nameplate` style.
-- **Edition line** under it, `meta` style, uppercase small text: *DAILY EDITION · FRIDAY, 4 DECEMBER 2026 · 8:00 AM IST*
-- **Sunday edition line:** *WEEKLY EDITION · SUNDAY, 6 DECEMBER 2026 · 8:00 AM IST*.
+- **Edition line** under it, `meta` style, displayed in uppercase: *DAILY EDITION · FRIDAY, 4 DECEMBER 2026 · 8:00 AM IST*.
+- **Sunday edition line** uses *WEEKLY EDITION · SUNDAY, 6 DECEMBER 2026 · 8:00 AM IST*.
 - **Second line:** *Next edition tomorrow at 8:00 AM IST*, or *Next edition today at 8:00 AM IST* before the day's release.
 - **Right side:** text buttons *Settings* and *Dark* / *Light*.
 - **Past edition:** the edition line reads *PAST EDITION · …* and a link *Go to today's edition* appears.
@@ -312,7 +315,7 @@ Hidden sections (from settings) are removed from both the page and the nav.
 
 ### Weekly paper
 
-Show **Today** (the usual Trending and sections), **The week** (archived stories with their since-when timelines), and **Still forming** (up to 5 cards with the unconfirmed label), in that order. Use the existing section and story styles.
+The required layout is **Today** (the usual Trending and sections), **The week** (archived stories with timelines), and **Still forming** (up to 5 unconfirmed cards), in that order. This layout is **not built yet**. Sunday renders Trending, the five sections and Forming as on other days.
 
 ### 7.5 Section nav
 - `ui` style, `--ink-2`; the current section is shown in `--ink` with a 2px accent underline.
@@ -320,6 +323,9 @@ Show **Today** (the usual Trending and sections), **The week** (archived stories
 - Clicking jumps to the section, with the target set so the sticky nav doesn't cover the title.
 
 ### 7.6 Since your last visit
+
+**Not built yet.** The following design is required by FR-PREF-04.
+
 - Only shown when device storage is on and there are new or updated stories since the last visit (looking back at most 7 days).
 - One `meta` line: *Since your last visit: 7 new and 2 updates since Tuesday, 8:00 AM* with a *Show* text button.
 - *Show* expands it into a plain list of those headlines (each with its *New* / *Update* label), linking to the stories. *Hide* collapses it.
@@ -334,7 +340,7 @@ Show **Today** (the usual Trending and sections), **The week** (archived stories
 - **Section title:** `section-title` style below a 1px `--ink` rule.
 - **Section lead:** the top-ranked story in the section, **across the full row**, `section-lead` headline; bullets at most 66 characters wide. A full-width `--rule` divider below it.
 - **The rest:** the remaining stories (up to 7) in **two newspaper columns** separated by a vertical `--rule`. They fill **in rank order, left to right then down**. An unpaired final story spans both columns with no vertical rule.
-- **Empty section** (nothing passed the bar): a section rule followed by the title and the `meta` text *No confirmed stories in this section this edition.* on the same row from tablet up. On phones, the message wraps below the title. This also applies to empty Trending.
+- **Empty section:** a section rule, the title and *No confirmed stories in this section this edition.* The message sits below the title on phones and beside it when space allows from tablet up. This also appears when all of a section's stories are in Trending. It applies to empty Trending too.
 
 ### 7.9 Forming
 - Same structure as other sections, but quieter:
@@ -359,8 +365,8 @@ Show **Today** (the usual Trending and sections), **The week** (archived stories
 ### 8.1 Anatomy
 
 ```
-UPDATE · FIGURES DIFFER                         6 sources · 2h ago
-Amazon releases open-weight model under an open licence
+NEW                                             6 sources · 2h ago
+Example headline
 · First bullet, one short line
 · Second bullet, one short line
 · Third bullet, one short line
@@ -374,10 +380,10 @@ Amazon releases open-weight model under an open licence
 | Bullets | `bullet` style, `--ink-2`, a thin en-dash or middle-dot marker in `--muted`, hanging outside the text. Omit the list when there are zero bullets. | `bullets` |
 
 ### 8.2 Behaviour
-- **The whole card is one link** to the story page. Its accessible name starts with the headline and includes the linked bullet text.
+- The headline and any bullets share one link to the story page. The label row sits outside the link. The time has its own control for the exact IST date and time.
 - **Hover (pointer devices only):** the headline gets a 1px underline in `--ink`. Nothing else changes: no colour shift, no movement.
 - **Focus:** a 2px `--accent` outline 4px outside the card, square.
-- **Read:** once opened (and with device storage on), the headline becomes `--muted` and *READ* is added to the label row.
+- **Read:** once opened with device storage on, the design calls for a `--muted` headline and a *READ* label. **Not built yet.**
 - **Relative time:** *Just now* · *25m ago* · *3h ago* · *Yesterday, 8:00 AM* · *Tue, 8:00 AM*. Hover the timestamp or open its disclosure by tapping, long-pressing or pressing Enter or Space to see the exact IST time.
 
 ---
@@ -387,10 +393,12 @@ Amazon releases open-weight model under an open licence
 ### 9.1 Layout
 One centred reading column, 66 characters wide, on the same `--bg` as every page. Slim masthead at the top.
 
+The layout below shows the optional sections. The live plain story may show only its headline, metadata, links and disclosure. The story page does not repeat card bullets. Numbers and fact lists render only when a brief points to those facts. The site renders a timeline for Update data, but the live build does not produce linked Updates.
+
 ```
                         Since When
 ──────────────────────────────────────────────
-TECH NEWS · UPDATE
+TECH NEWS · NEW
 Headline set large, balanced
 First seen 3 Dec, 8:00 AM · Updated 4 Dec, 8:00 AM · 6 independent sources
 ──────────────────────────────────────────────
@@ -408,16 +416,12 @@ CONFIRMED
 CLAIMED
 · Claim … (claimed by Amazon)
 
-TIMELINE
-4 Dec, 8:00 AM   What changed
-3 Dec, 8:00 AM   First reported
-
 SOURCES
-Reuters — Linked article title
-4 Dec, 6:40 AM · Wire service; first independent report
+Example outlet — Linked article title
+4 Dec, 6:40 AM · Report from Example outlet
 
 ──────────────────────────────────────────────
-Written by AI from the sources above and checked against them.
+Text taken directly from the sources.
 Next in Tech News: Headline →          ← Back to the front page
 ```
 
@@ -445,7 +449,7 @@ Next in Tech News: Headline →          ← Back to the front page
 
 ### 9.4 Sharing
 - A *Copy link* text button beside the meta line. It copies the story address and confirms with the button text changing to *Copied* for 2 seconds.
-- The page title is the story headline, so shared links show it.
+- The browser title includes the story headline. A separate link preview for each story is **not built yet**.
 
 ---
 
@@ -461,10 +465,10 @@ Next in Tech News: Headline →          ← Back to the front page
 ### 10.2 How this paper is made (`/#/about`)
 Slim masthead; one reading column; plain prose with `section-title` sub-heads:
 - When editions are published
-- The bar (found in 2+ places, verified by established outlets, facts confirmed by 2 independent sources)
+- The bar and fact labels (see the difference between the current verifier and the owner rule in `PRD.md`)
 - What is left out
 - How sources are chosen
-- How AI is used and checked
+- AI use and checks. The current site wording predates the plain live build. See `CONTENT.md` §5.
 - The latest run's numbers
 - Privacy: no accounts, ads or tracking; what optional device storage keeps
 
@@ -492,11 +496,11 @@ Slim masthead; one reading column; plain prose with `section-title` sub-heads:
 | State | What the reader sees |
 |---|---|
 | **Loading** | The masthead and nav appear immediately (they're in the HTML); the edition fills in. No spinner and no shimmer skeleton. If loading takes more than 1 second, one `meta` line: *Loading the edition…* |
-| **Delayed edition** | A line under the masthead in `--ink`: *The weekly edition is delayed. You're reading the daily edition of 4 December.* The previous edition shows normally. |
+| **Delayed edition** | The previous edition remains available. The renderer can show *The weekly edition is delayed. You're reading the daily edition of 4 December.* It needs a delayed status for that edition. Automatic delayed status is **not built yet**. |
 | **Past edition** | Masthead line *PAST EDITION · …* and a link to today's edition |
 | **Empty section** | *No confirmed stories in this section this edition.* |
 | **Story not found** (older than 7 days) | *This story is no longer in the archive. Stories are kept for 7 days.* with a link to the front page |
-| **Offline** (deferred after launch) | The last opened edition from the offline cache, with a line: *You're offline. Showing the edition from 8:00 AM.* |
+| **Offline** | Required offline view of the last opened edition, with a line such as *You're offline. Showing the edition from 8:00 AM.* **Not built yet.** |
 | **Error** | *The edition couldn't be loaded. Try again* (*Try again* is a text button) |
 
 All state messages are plain sentences in `meta` or `body` style. No icons, no coloured boxes.
@@ -567,12 +571,12 @@ All state messages are plain sentences in `meta` or `body` style. No icons, no c
 | `trending[1..4]` | Trending supporting row |
 | `sections{name}[0]` | Section lead |
 | `sections{name}[1..7]` | Two-column stories |
-| `forming[]` | Forming section (Still forming on Sunday) |
-| `week[]` | The week (weekly paper only) |
+| `forming[]` | Forming section every day |
+| `week[]` | Required for The week. **Not built yet.** |
 | `status` | *New* / *Update* label |
 | `facts[].label = figures_differ` (any) | *Figures differ* label on the card |
 | `independent_count`, `updated` | Card meta |
-| `headline`, `bullets[3]` | Card headline and bullets |
+| `headline`, `bullets[]` | Card headline and up to three bullets |
 | `brief.what`, `brief.why` | *What it is*, *Why it matters* |
 | `brief.numbers[]` | Key numbers table |
 | `brief.confirmed[]`, `brief.claimed[]` | Confirmed / Claimed lists |
