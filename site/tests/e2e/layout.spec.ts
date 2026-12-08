@@ -32,9 +32,11 @@ for (const width of [375, 768, 1280]) {
         sections: { ...edition.sections, tech: [tech, ...ranked] },
         forming: [
           forming,
-          ...ranked
-            .slice(0, 2)
-            .map((story) => ({ ...forming, id: story.id, headline: story.headline })),
+          ...ranked.slice(0, 2).map((story, index) => ({
+            ...forming,
+            id: `af0000000${String(index)}`,
+            headline: story.headline,
+          })),
         ],
       }));
       for (supportCount = 1; supportCount <= 4; supportCount += 1) {
@@ -53,16 +55,29 @@ for (const width of [375, 768, 1280]) {
       }
       for (const id of ["tech", "forming"]) {
         const grid = page.locator(`#${id} .columns`);
-        await expect(grid.locator("h3")).toHaveText(
+        const following = page.locator(
+          `#${id} .section-stories > article:nth-child(2) h3, #${id} .columns h3`,
+        );
+        await expect(following).toHaveText(
           id === "tech"
             ? ranked.map((story) => story.headline)
             : [forming.headline, ...ranked.slice(0, 2).map((story) => story.headline)],
         );
-        expect((await grid.locator("article").last().boundingBox())?.width).toBe(
-          (await grid.boundingBox())?.width,
+        const gridBox = await grid.boundingBox();
+        if (gridBox === null) throw new Error("Missing supporting grid");
+        expect((await grid.locator("article").last().boundingBox())?.width).toBeCloseTo(
+          id === "tech" && width >= 720 ? gridBox.width / 2 : gridBox.width,
         );
         await expect(grid.locator("article").last()).toHaveCSS("border-inline-end-width", "0px");
       }
+      const [first, second] = await page
+        .locator("#tech .section-stories > article")
+        .evaluateAll((articles) =>
+          articles.map((article) => article.getBoundingClientRect().width),
+        );
+      if (first === undefined || second === undefined) throw new Error("Missing section lead row");
+      if (width >= 720) expect(first).toBeGreaterThan(second);
+      else expect(first).toBe(second);
       const compact = await page.locator("#world").evaluate((section) => {
         const heading = section.querySelector("h2")?.getBoundingClientRect();
         const message = section.querySelector("p")?.getBoundingClientRect();
@@ -72,20 +87,15 @@ for (const width of [375, 768, 1280]) {
           headingTop: heading?.top ?? 0,
           headingBottom: heading?.bottom ?? 0,
           messageTop: message?.top ?? 0,
-          gap: (section.nextElementSibling?.getBoundingClientRect().top ?? 0) - row.bottom,
         };
       });
-      expect(compact.height).toBeLessThan(75);
-      expect(compact.gap).toBeLessThanOrEqual(16);
-      if (width < 720) expect(compact.messageTop).toBeGreaterThanOrEqual(compact.headingBottom);
-      else expect(Math.abs(compact.messageTop - compact.headingTop)).toBeLessThan(5);
-      await expect(page.locator("#tech")).toHaveCSS(
-        "margin-block-start",
-        width < 720 ? "48px" : "64px",
-      );
-      await page.getByRole("link", { name: "World", exact: true }).click();
-      await expect(page).toHaveURL(/#world$/);
-      await expect(page.getByRole("heading", { name: "World News" })).toBeInViewport();
+      expect(compact.height).toBeLessThan(90);
+      expect(compact.messageTop).toBeGreaterThanOrEqual(compact.headingBottom);
+      await expect(page.locator("#tools_agents, #research, #industry_policy")).toHaveCount(0);
+      await expect(page.locator("#tech")).toHaveCSS("margin-block-start", "32px");
+      await page.getByRole("link", { name: "Tech", exact: true }).click();
+      await expect(page).toHaveURL(/#tech$/);
+      await expect(page.locator("#tech").getByRole("heading", { level: 2 })).toBeInViewport();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     });
   }

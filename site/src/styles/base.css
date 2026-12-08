@@ -154,7 +154,7 @@ th {
   padding: var(--s-2) var(--s-3);
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: 0.875rem;
   font-weight: 500;
   transform: translateY(-200%);
@@ -189,57 +189,46 @@ th {
  * Phone sizes first; desktop sizes from 720px. One class per style token.
  */
 
-.t-nameplate,
 .t-lead,
 .t-section-lead,
 .t-story-page,
 .t-headline,
-.t-body,
-.t-bullet {
-  font-family: var(--font-serif);
-}
-
-.t-nameplate,
-.t-lead,
-.t-section-lead,
-.t-story-page,
-.t-headline {
-  font-weight: 600;
+.t-brief {
+  font-family: var(--font-headline);
+  font-weight: 700;
   text-wrap: balance;
   hyphens: manual;
 }
 
 .t-nameplate {
-  font-size: 2.25rem;
+  font-family: var(--font-nameplate);
+  font-size: 3.375rem;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 
 .t-lead {
-  font-size: 1.875rem;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-size: 2.375rem;
+  line-height: 1.04;
 }
 
 .t-section-lead {
   font-size: 1.5625rem;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
 }
 
 .t-story-page {
-  font-size: 1.8125rem;
-  line-height: 1.12;
-  letter-spacing: -0.015em;
+  font-size: 2.25rem;
+  line-height: 1.06;
 }
 
 .t-headline {
-  font-size: 1.25rem;
-  line-height: 1.25;
-  letter-spacing: -0.005em;
+  font-size: 1.5rem;
+  line-height: 1.08;
 }
 
-/* Body: automatic hyphenation on narrow screens only (§2.4). */
+/* Running text hyphenates where the browser has an English dictionary (§2.4). */
 .t-body {
   font-size: 1.125rem;
   font-weight: 400;
@@ -249,42 +238,34 @@ th {
   hyphens: auto;
 }
 
-.t-bullet {
-  font-size: 1.03125rem;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0;
-  text-wrap: pretty;
+.t-brief {
+  font-size: 1.1875rem;
+  line-height: 1.1;
 }
 
-.t-section-title,
-.t-label,
-.t-meta,
-.t-ui,
-.t-table {
+.settings-sheet {
   font-family: var(--font-sans);
 }
 
-/* Uppercase only for these short labels (§1.2). */
 .t-section-title {
-  font-size: 0.8125rem;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-variant-caps: all-small-caps;
 }
 
 .t-label {
-  font-size: 0.71875rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-variant-caps: all-small-caps;
 }
 
 /* Numbers in meta, counts and tables: tabular lining figures (§2.2). */
 .t-meta {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: 0.01em;
@@ -316,11 +297,11 @@ th {
   }
 
   .t-nameplate {
-    font-size: 3.5rem;
+    font-size: 5.5rem;
   }
 
   .t-lead {
-    font-size: 2.75rem;
+    font-size: 3.5rem;
   }
 
   .t-section-lead {
@@ -328,19 +309,37 @@ th {
   }
 
   .t-story-page {
-    font-size: 2.5rem;
+    font-size: 3.25rem;
   }
 
   .t-headline {
-    font-size: 1.375rem;
+    font-size: 1.75rem;
   }
 
   .t-body {
     font-size: 1.1875rem;
-    hyphens: manual;
+  }
+}
+
+@media (width >= 1080px) {
+  .t-nameplate {
+    font-size: 6.25rem;
   }
 
-  .t-bullet {
-    font-size: 1.0625rem;
+  .t-lead {
+    font-size: clamp(3.75rem, 6vw - 0.3rem, 4.5rem);
+  }
+}
+
+/* Give unusually long unbroken words space without clipping or changing the headline. */
+.t-headline.long-word {
+  font-size: 1.375rem;
+  text-wrap: pretty;
+}
+
+@media (width < 720px) {
+  .t-lead.long-word {
+    font-size: clamp(1.75rem, 9vw, 2.125rem);
+    text-wrap: pretty;
   }
 }

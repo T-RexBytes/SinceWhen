@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/masthead-dark.svg">
-  <img src=".github/assets/masthead-light.svg" alt="Since When. Checked news, once a day." width="1120" height="274">
+  <img src=".github/assets/masthead-light.svg" alt="Since When. Checked news, once a day." width="1120" height="266">
 </picture>
 
 [![ci](https://github.com/T-RexBytes/SinceWhen/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/T-RexBytes/SinceWhen/actions/workflows/ci.yml) [![secret-scan](https://github.com/T-RexBytes/SinceWhen/actions/workflows/secret-scan.yml/badge.svg?branch=main)](https://github.com/T-RexBytes/SinceWhen/actions/workflows/secret-scan.yml) [![MIT licence](https://img.shields.io/badge/licence-MIT-555555)](LICENSE) [![Code of conduct](https://img.shields.io/badge/code_of_conduct-read-555555)](CODE_OF_CONDUCT.md) [![Live paper](https://img.shields.io/badge/live_paper-read-255642)](https://t-rexbytes.github.io/SinceWhen/)

@@ -1,60 +1,53 @@
 # Fonts
 
-Self-hosted WOFF2 files for the reader site (Theme.md §2.1). No font CDN is ever contacted.
+Self-hosted WOFF2 files for the reader site (Theme.md §2.1).
 
-| File                        | Family (CSS)      | Style                                                              | Bytes       |
-| --------------------------- | ----------------- | ------------------------------------------------------------------ | ----------- |
-| `Newsreader-Regular.woff2`  | `Newsreader`      | 400, static, optical size fixed at 18 (body text)                  | 29,384      |
-| `Newsreader-Italic.woff2`   | `Newsreader`      | 400 italic, static, optical size fixed at 18                       | 31,796      |
-| `Newsreader-SemiBold.woff2` | `Newsreader`      | 600, variable optical size 20–56 (headlines)                       | 57,496      |
-| `SinceWhenSans.woff2`       | `Since When Sans` | variable weight 400–600 (400, 500, 600 used), width 100, hinted    | 49,952      |
-| **Total**                   |                   | Budget: all shipped font files ≤ 200,000 bytes (TRD §11.6, NFR-06) | **168,628** |
+| File                                       | Family (CSS)           | Style                                      |      Bytes |
+| ------------------------------------------ | ---------------------- | ------------------------------------------ | ---------: |
+| `SinceWhenNameplate.woff2`                 | Since When Nameplate   | 400, masthead glyphs only                  |      2,592 |
+| `LibreCaslonCondensed-Bold.woff2`          | Libre Caslon Condensed | 700, Latin                                 |     21,756 |
+| `LibreCaslonCondensed-Bold-LatinExt.woff2` | Libre Caslon Condensed | 700, Latin Extended                        |     12,056 |
+| `Newsreader-Regular.woff2`                 | Newsreader             | 400, optical size fixed at 18              |     29,384 |
+| `Newsreader-Italic.woff2`                  | Newsreader             | 400 italic, optical size fixed at 18       |     31,796 |
+| **Total**                                  |                        | Budget ≤ 200,000 bytes (TRD §11.6, NFR-06) | **97,584** |
 
-The split between fixed and variable optical sizes, and the renamed sans, are the owner's
-decision (Option A, T-M3-01, December 2026). It keeps every font under the size budget.
+The nameplate, headline Latin and regular body are preloaded (53,732 bytes).
+With Newsreader Italic, the December 8 paper loads 85,528 font bytes on a cold
+visit. The previous paper loaded 168,628 font bytes with 136,832 preloaded.
 
 ## Credits and licences
 
-- **Newsreader** by Production Type, © 2020 The Newsreader Project Authors
-  (<https://github.com/productiontype/Newsreader>). SIL Open Font License 1.1:
-  [`Newsreader-OFL.txt`](Newsreader-OFL.txt). Subset and instanced; it has no Reserved Font
-  Name, so it keeps its name.
-- **Since When Sans** is a **modified subset of IBM Plex Sans** by IBM Corp.
-  (<https://github.com/IBM/plex>), © 2017 IBM Corp., used under the SIL Open Font License
-  1.1: [`SinceWhenSans-OFL.txt`](SinceWhenSans-OFL.txt) (IBM's licence text, unchanged).
-  IBM Plex Sans has the Reserved Font Name "Plex". A subset is a Modified Version
-  (OFL-FAQ 2.6–2.8), so it must not use that name: the family is renamed in the font's name
-  table and in CSS. IBM's copyright notice is kept in the font.
+- **Since When Nameplate** is a title-only subset of UnifrakturMaguntia by
+  j. “mach” wust and Peter Wiegel. The family and PostScript names are changed
+  because UnifrakturMaguntia is a Reserved Font Name. The original copyright
+  and SIL Open Font License 1.1 ship in
+  [UnifrakturMaguntia-OFL.txt](UnifrakturMaguntia-OFL.txt).
+- **Libre Caslon Condensed** by the Libre Caslon Condensed Project Authors
+  ships as the supplied Fontsource 700 Latin and Latin Extended cuts.
+  [LibreCaslonCondensed-OFL.txt](LibreCaslonCondensed-OFL.txt).
+- **Newsreader** by Production Type and the Newsreader Project Authors uses
+  instanced, subsetted files with no reserved family name.
+  [Newsreader-OFL.txt](Newsreader-OFL.txt).
 
-## Coverage
+## Coverage and rebuilding
 
-Basic Latin, Latin-1, Latin Extended-A and the Latin Extended-B letters in common use, plus
-general punctuation (curly quotes, dashes, ellipsis, spaces), €, ₹, ℓ, №, ™, arrows, minus
-and the fi/fl ligatures. All OpenType features are kept (kerning, ligatures, figure styles).
+The nameplate includes the characters in “Since When”. The Libre Caslon
+Condensed cuts use the supplied Unicode ranges in `src/styles/tokens.css`.
+Latin covers characters such as é and common punctuation. Latin Extended
+covers additional letters, including ż and İ, and loads when needed.
+Newsreader covers Latin, Latin Extended and the common symbols in
+`UNICODES` in `site/scripts/build-fonts.py`.
 
-Exact Unicode ranges: `UNICODES` in `site/scripts/build-fonts.py`.
-
-Notes:
-
-- Newsreader has no old-style figures, so body text uses proportional lining figures
-  (Theme.md §2.2).
-- Newsreader has no arrows and no thin or narrow no-break spaces (U+2009, U+202F). Those
-  characters fall back to the next font in the stack. Arrows appear only in `ui` text, which
-  is set in Since When Sans.
-
-## Rebuilding
-
-The full upstream fonts are never committed. `site/scripts/build-fonts.py` downloads them
-from google/fonts at a pinned commit into a folder outside the repository, checks each file
-against a pinned SHA-256, then instances, subsets, renames and compresses them into this
-folder. The output is byte-for-byte reproducible. fontTools and brotli are used once through
-`uvx` and are not project dependencies (TRD §1). From the repository root:
+The original nameplate input is the Fontsource file
+`unifrakturmaguntia-latin-400-normal.woff2`. Place it in an external working
+directory for the one-off build helper. The helper also verifies the pinned
+Newsreader inputs, fetching missing files when needed. It uses fontTools and
+brotli as maintenance tools outside the site's build.
 
 ```sh
 uvx --with brotli==1.2.1 --from fonttools==4.69.1 \
   python -I site/scripts/build-fonts.py /path/outside/the/repo
 ```
 
-It also prints the metric overrides for the fallback `@font-face` rules in
-`src/styles/tokens.css` (Georgia for Newsreader, Segoe UI for Since When Sans). Update those
-rules if the values change.
+The helper prints fallback metrics for the regular and italic body, nameplate
+and headline faces.

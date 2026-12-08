@@ -4,10 +4,10 @@ import { renderAbout } from "../src/render/about";
 import { renderCard } from "../src/render/card";
 import { renderEditions } from "../src/render/editions";
 import { renderLegal } from "../src/render/legal";
-import { renderFooter, renderMasthead } from "../src/render/masthead";
+import { renderFooter, renderMasthead, renderReaderTools } from "../src/render/masthead";
 import { followScroll, renderNav, setNavLocation } from "../src/render/nav";
 import { renderEditionSections } from "../src/render/section";
-import { renderSettings, renderStorageConsent } from "../src/render/settings";
+import { renderSettings } from "../src/render/settings";
 import { renderDelayed, renderError, renderLoading, renderStoryGone } from "../src/render/states";
 import { findEditionStory, renderStory } from "../src/render/story";
 import type { ArchiveEntry, Edition, Story } from "../src/types";
@@ -27,6 +27,8 @@ class TestElement {
   dateTime = "";
   title = "";
   top = 0;
+  bottom = 0;
+  hidden = false;
   isConnected = true;
   click?: () => void;
   change?: () => void;
@@ -72,8 +74,8 @@ class TestElement {
     return this.href;
   }
 
-  getBoundingClientRect(): { top: number } {
-    return { top: this.top };
+  getBoundingClientRect(): { top: number; bottom: number } {
+    return { top: this.top, bottom: this.bottom };
   }
 
   focus(): void {
@@ -144,7 +146,7 @@ describe("story page", () => {
     expect(story.descendants("h1").map((node) => node.textContent)).toEqual([
       "<b>Literal headline</b>",
     ]);
-    expect(story.textContent).toContain("TECH NEWS · UPDATE");
+    expect(story.textContent).toContain("Tech News · UPDATE");
     expect(story.textContent).toContain("First seen 3 Dec, 6:40 PM");
     expect(story.textContent).toContain("Updated 4 Dec, 7:10 AM");
     expect(story.textContent).toContain("3 independent sources");
@@ -157,13 +159,11 @@ describe("story page", () => {
     expect(story.textContent).toContain(trending.brief?.what);
     expect(story.textContent).toContain(trending.brief?.why);
     expect(headings(story)).toEqual([
-      "WHAT IT IS",
-      "WHY IT MATTERS",
       "KEY NUMBERS",
       "CONFIRMED",
       "CLAIMED",
       "TIMELINE",
-      "SOURCES",
+      "Read the full reports",
     ]);
     expect(story.descendants("button").map((node) => node.textContent)).toEqual(["Copy link"]);
   });
@@ -223,7 +223,9 @@ describe("story page", () => {
     for (const source of stories) {
       expect(story.textContent).toContain(source.outlet);
       expect(story.textContent).toContain(source.title);
-      expect(story.textContent).toContain(source.why);
+      if (source.why === `Report from ${source.outlet}`) {
+        expect(story.textContent).not.toContain(source.why);
+      } else expect(story.textContent).toContain(source.why);
       expect(story.descendants("time").map((node) => node.dateTime)).toContain(source.published_at);
     }
   });
@@ -240,27 +242,35 @@ describe("story page", () => {
         .slice(-2)
         .map((node) => [node.textContent, node.href]),
     ).toEqual([
-      [`Next in Tech News: ${tech.headline}`, `#/story/${tech.id}`],
       ["Back to the front page", "#/"],
+      [`Next in Tech News: ${tech.headline}`, `#/story/${tech.id}`],
     ]);
     expect(page().textContent).not.toContain("Next in");
   });
 
-  it("omits brief sections when the story has no brief", () => {
-    expect(headings(page({ ...trending, brief: null }))).toEqual(["TIMELINE", "SOURCES"]);
+  it("reads the bullets and retains facts when the story has no brief", () => {
+    const story = page({ ...trending, brief: null });
+    expect(trending.bullets.every((sentence) => story.textContent.includes(sentence))).toBe(true);
+    expect(headings(story)).toEqual([
+      "KEY NUMBERS",
+      "CONFIRMED",
+      "CLAIMED",
+      "TIMELINE",
+      "Read the full reports",
+    ]);
   });
 
-  it("omits Why it matters when the brief has no why", () => {
-    expect(headings(page(tech))).toContain("WHAT IT IS");
-    expect(headings(page(tech))).not.toContain("WHY IT MATTERS");
+  it("reads a brief that has no why", () => {
+    const story = page({ ...tech, bullets: [] });
+    expect(story.descendants("p").find((node) => node.className === "opening")?.textContent).toBe(
+      tech.brief?.what,
+    );
   });
 
   it("omits numbers and fact headings when there are no printable rows", () => {
     expect(headings(page({ ...trending, facts: [] }))).toEqual([
-      "WHAT IT IS",
-      "WHY IT MATTERS",
       "TIMELINE",
-      "SOURCES",
+      "Read the full reports",
     ]);
   });
 
@@ -269,7 +279,7 @@ describe("story page", () => {
     if (brief === null) throw new Error("Expected a full brief fixture");
     expect(
       headings(page({ ...trending, brief: { ...brief, confirmed: [], numbers: [] } })),
-    ).toEqual(["WHAT IT IS", "WHY IT MATTERS", "CLAIMED", "TIMELINE", "SOURCES"]);
+    ).toEqual(["CLAIMED", "TIMELINE", "Read the full reports"]);
     expect(headings(page(tech))).not.toContain("CLAIMED");
   });
 
@@ -279,7 +289,7 @@ describe("story page", () => {
   });
 
   it("omits sources when no source references are present", () => {
-    expect(headings(page({ ...trending, sources: [] }))).not.toContain("SOURCES");
+    expect(headings(page({ ...trending, sources: [] }))).not.toContain("Read the full reports");
   });
 });
 
@@ -312,8 +322,8 @@ describe("reader pages and states", () => {
     );
     expect(page.descendants("h1").map((el) => el.textContent)).toEqual(["Past editions"]);
     expect(page.descendants("a").map((el) => [el.href, el.textContent])).toEqual([
-      ["#/edition/2026-12-04-daily", "Friday, 4 December — Daily · 8:00 AM · 34 stories"],
-      ["#/edition/2026-11-27-daily", "Friday, 27 November — Daily · 8:00 AM · 34 stories"],
+      ["#/edition/2026-12-04-daily", "4 Dec, 8:00 AM IST · Daily · 34 stories"],
+      ["#/edition/2026-11-27-daily", "27 Nov, 8:00 AM IST · Daily · 34 stories"],
     ]);
     expect(page.textContent).toContain("Editions are kept for 7 days.");
     expect(inspect(renderEditions(undefined, now)).descendants("a")).toEqual([]);
@@ -395,7 +405,7 @@ describe("reader pages and states", () => {
   });
 
   it("shows the documented empty-section text", () => {
-    const world = renderEditionSections(edition, now)
+    const world = renderEditionSections(edition)
       .map(inspect)
       .find((el) => el.id === "world");
     expect(world?.textContent).toContain("No confirmed stories in this section this edition.");
@@ -484,7 +494,8 @@ describe("reader pages and states", () => {
       });
 
       await import("../src/main");
-      expect(app.querySelector("nav")).not.toBeNull();
+      expect(app.querySelector("nav")).toBeNull();
+      expect(app.querySelector("button")?.textContent).toBe("Settings");
       expect(main()?.textContent).toBe("");
       await vi.advanceTimersByTimeAsync(1000);
       expect(main()?.textContent).toBe("Loading the edition…");
@@ -508,16 +519,19 @@ describe("reader pages and states", () => {
 
 describe("masthead and footer", () => {
   it("prints the edition, next release and archive link in IST", () => {
-    const header = inspect(renderMasthead(edition, now));
+    const header = inspect(renderMasthead(edition));
     expect(header.tag).toBe("header");
     expect(header.descendants("h1").map((el) => el.textContent)).toEqual(["Since When"]);
-    expect(header.textContent).toContain("DAILY EDITION · Friday, 4 December 2026 · 8:00 AM IST");
-    expect(header.textContent).toContain("Next edition tomorrow at 8:00 AM IST");
-    expect(header.descendants("time").map((el) => el.dateTime)).toEqual([
-      edition.release_at,
-      "2026-12-05T02:30:00.000Z",
-    ]);
-    expect(header.descendants("button").map((el) => el.textContent)).toEqual(["Settings", "Dark"]);
+    expect(header.textContent).toContain(
+      "Checked news, once a dayFriday, 4 December 2026Daily EditionFree",
+    );
+    expect(header.descendants("time").map((el) => el.dateTime)).toEqual([edition.release_at]);
+    const footer = inspect(renderFooter(undefined, now));
+    expect(footer.textContent).toContain("Next edition tomorrow, 5 Dec, 8:00 AM IST");
+    expect(footer.descendants("time")[0]?.dateTime).toBe("2026-12-05T02:30:00.000Z");
+    const tools = inspect(renderReaderTools(false, { settings: vi.fn(), toggleTheme: vi.fn() }));
+    expect(tools.descendants("button").map((el) => el.textContent)).toEqual(["Settings", "Dark"]);
+    expect(tools.descendants("a")[0]?.href).toBe("#/about");
     const sunday: Edition = {
       ...edition,
       key: "2026-12-06-weekly",
@@ -525,22 +539,22 @@ describe("masthead and footer", () => {
       date: "2026-12-06",
       release_at: "2026-12-06T08:00:00+05:30",
     };
-    expect(inspect(renderMasthead(sunday, null)).textContent).toContain(
-      "WEEKLY EDITION · Sunday, 6 December 2026 · 8:00 AM IST",
+    expect(inspect(renderMasthead(sunday)).textContent).toContain(
+      "Sunday, 6 December 2026Weekly EditionFree",
     );
-    const past = inspect(renderMasthead(edition, now, true, true));
-    expect(past.textContent).toContain("PAST EDITION");
+    const past = inspect(renderMasthead(edition, true));
+    expect(past.textContent).toContain("Past Edition");
     expect(past.textContent).not.toContain("Next edition");
     expect(past.descendants("a").map((el) => [el.textContent, el.href])).toEqual([
       ["Go to today's edition", "#/"],
     ]);
-    expect(inspect(renderMasthead(null, null)).descendants("time")).toEqual([]);
+    expect(inspect(renderMasthead(null)).descendants("time")).toEqual([]);
   });
 
   it("uses today when the next release is on the current IST day", () => {
     const beforeSundayRelease = Date.parse("2026-12-05T19:00:00Z");
-    expect(inspect(renderMasthead(edition, beforeSundayRelease)).textContent).toContain(
-      "Next edition today at 8:00 AM IST",
+    expect(inspect(renderFooter(undefined, beforeSundayRelease)).textContent).toContain(
+      "Next edition today, 6 Dec, 8:00 AM IST",
     );
   });
 
@@ -575,17 +589,17 @@ describe("masthead and footer", () => {
 });
 
 describe("section nav", () => {
-  it("links every section in edition order and marks the active location", () => {
-    const nav = inspect(renderNav("#tech"));
+  const tools = (): HTMLElement =>
+    renderReaderTools(false, { settings: vi.fn(), toggleTheme: vi.fn() });
+
+  it("links populated sections in edition order and marks the active location", () => {
+    const nav = inspect(renderNav(["trending", "tech", "forming"], tools(), "#tech"));
     expect(nav.tag).toBe("nav");
     expect(nav.descendants("a").map((el) => [el.textContent, el.href])).toEqual([
-      ["Trending", "#trending"],
-      ["World", "#world"],
-      ["Tools & Agents", "#tools_agents"],
-      ["Research", "#research"],
+      ["Top stories", "#trending"],
       ["Tech", "#tech"],
-      ["Industry & Policy", "#industry_policy"],
-      ["Forming", "#forming"],
+      ["Still forming", "#forming"],
+      ["About", "#/about"],
     ]);
     expect(
       nav
@@ -596,109 +610,125 @@ describe("section nav", () => {
   });
 
   it("moves the active underline on jumps and as section headings pass the sticky nav", () => {
-    const nav = renderNav();
+    const nav = renderNav(["trending", "tech", "forming"], tools());
     const links = inspect(nav).descendants("a");
     const active = (): string | undefined =>
       links.find((link) => link.attributes.has("aria-current"))?.href;
     setNavLocation(nav, "#forming");
     expect(active()).toBe("#forming");
 
-    const sections = renderEditionSections(edition, now);
-    sections.map(inspect).forEach((section, index) => {
-      section.top = index * 50;
-    });
-    vi.stubGlobal("getComputedStyle", () => ({ scrollMarginTop: "68px" }));
+    const sections = renderEditionSections(edition).filter(({ id }) => id !== "world");
+    inspect(nav).bottom = 48;
+    inspect(sections[0] ?? nav).top = -100;
+    inspect(sections[1] ?? nav).top = 60;
+    inspect(sections[2] ?? nav).top = 140;
     const viewport = { scrollY: 50, innerHeight: 800 };
     vi.stubGlobal("window", viewport);
     followScroll(nav, sections);
-    expect(active()).toBe("#world");
+    expect(active()).toBe("#tech");
     followScroll(nav, []);
-    expect(active()).toBe("#world");
+    expect(active()).toBe("#tech");
     viewport.scrollY = 200;
+    inspect(sections[2] ?? nav).top = 62;
     followScroll(nav, sections);
     expect(active()).toBe("#forming");
   });
 });
 
 describe("story cards", () => {
-  it.each([0, 1, 2, 3])("renders a plain card with %i bullets without an empty list", (count) => {
-    const story: Story = { ...tech, bullets: tech.bullets.slice(0, count), brief: null };
-    const card = inspect(renderCard(story, now, "section-lead"));
-    expect(card.descendants("h3")[0]?.textContent).toBe(story.headline);
-    expect(card.descendants("ul")).toHaveLength(count === 0 ? 0 : 1);
-    expect(card.descendants("li").map((el) => el.textContent)).toEqual(story.bullets);
-    expect(card.descendants("a")[0]?.href).toBe(`#/story/${story.id}`);
-  });
+  it.each([0, 1, 2, 3])(
+    "renders a plain card with %i sentences in separate paragraphs",
+    (count) => {
+      const story: Story = { ...tech, bullets: tech.bullets.slice(0, count), brief: null };
+      const card = inspect(renderCard(story));
+      expect(card.descendants("h3")[0]?.textContent).toBe(story.headline);
+      expect(card.descendants("ul")).toHaveLength(0);
+      const body = card.descendants("div").find((node) => node.className === "card-text");
+      expect(body?.descendants("p").map((el) => el.textContent) ?? []).toEqual(story.bullets);
+      expect(card.descendants("a")[0]?.href).toBe(`#/story/${story.id}`);
+    },
+  );
 
-  it("renders one link named by its headline and bullets, with verified labels and timestamp", () => {
+  it("renders one link named by its headline, with separate text, labels and timestamp", () => {
     const story: Story = { ...trending, headline: "<b>Literal headline</b>" };
-    const card = inspect(renderCard(story, now, "trending-lead"));
+    const card = inspect(renderCard(story, "front-lead"));
     expect(card.tag).toBe("article");
-    const [link] = card.descendants("a");
     const [headline] = card.descendants("h3");
-    expect(card.descendants("a")).toHaveLength(1);
+    const [link] = headline?.descendants("a") ?? [];
+    expect(headline?.descendants("a")).toHaveLength(1);
     expect(link?.href).toBe(`#/story/${story.id}`);
-    expect(link?.textContent).toBe([story.headline, ...story.bullets].join(""));
+    expect(link?.textContent).toBe(story.headline);
     expect(link?.attributes.has("aria-labelledby")).toBe(false);
     expect(headline?.textContent).toBe(story.headline);
     expect(headline?.className).toContain("t-lead");
-    expect(link?.descendants("li").map((el) => el.textContent)).toEqual(story.bullets);
-    expect(card.textContent).toContain("UPDATE · FIGURES DIFFER · TECH NEWS");
-    expect(card.textContent).toContain("3 sources · 50m ago");
+    expect(
+      card
+        .descendants("div")
+        .find((node) => node.className === "card-text")
+        ?.descendants("p")
+        .map((el) => el.textContent),
+    ).toEqual(story.bullets);
+    expect(card.textContent).toContain("Tech News · UPDATE · FIGURES DIFFER");
+    expect(card.textContent).toContain("From Reuters, The Verge and 1 more · 4 Dec, 7:10 AM IST");
     expect(card.descendants("time")[0]).toMatchObject({
       dateTime: story.updated,
-      title: "4 December 2026, 7:10 AM IST",
+      textContent: "4 Dec, 7:10 AM IST",
     });
     expect(link?.descendants("details")).toEqual([]);
-    expect(card.descendants("details")[0]?.textContent).toContain("4 December 2026, 7:10 AM IST");
+    expect(card.descendants("details")).toEqual([]);
     expect(card.textContent).not.toContain("CONFIRMED");
     expect(card.textContent).not.toContain("CLAIM");
   });
 
-  it("uses source plurals and IST calendar-day relative times", () => {
+  it("uses a single outlet name and fixed IST timestamps across calendar days", () => {
     const results = [
-      ["2026-12-04T02:29:45Z", "Just now"],
-      ["2026-12-04T00:20:00Z", "2h ago"],
-      ["2026-12-03T13:30:00Z", "Yesterday, 7:00 PM"],
-      ["2026-12-01T02:30:00Z", "Tue, 8:00 AM"],
+      ["2026-12-04T02:29:45Z", "4 Dec, 7:59 AM IST"],
+      ["2026-12-04T00:20:00Z", "4 Dec, 5:50 AM IST"],
+      ["2026-12-03T13:30:00Z", "3 Dec, 7:00 PM IST"],
+      ["2026-12-01T02:30:00Z", "1 Dec, 8:00 AM IST"],
     ] as const;
     for (const [updated, expected] of results) {
-      const card = inspect(renderCard({ ...tech, updated, independent_count: 1 }, now));
+      const card = inspect(renderCard({ ...tech, updated, sources: tech.sources.slice(0, 1) }));
       expect(card.descendants("time")[0]?.textContent).toBe(expected);
-      expect(card.textContent).toContain("1 source ·");
-      expect(card.textContent).toContain("NEW");
+      expect(card.textContent).toContain(`From ${tech.sources[0]?.outlet ?? ""} ·`);
+      expect(card.textContent).not.toContain("NEW");
     }
-    expect(inspect(renderCard(forming, now)).textContent).toMatch(/^FORMING/);
+    expect(inspect(renderCard(forming)).textContent).toMatch(/^FORMING/);
   });
 });
 
 describe("edition sections", () => {
-  it("keeps the rule and named heading in a compact, linked empty section", () => {
-    const world = renderEditionSections(edition, now)
-      .map(inspect)
-      .find((el) => el.id === "world");
+  it("keeps a named, compact unreachable notice and removes ordinary empty sections", () => {
+    const printed = renderEditionSections(edition).map(inspect);
+    const world = printed.find((el) => el.id === "world");
     expect(world?.className).toContain("empty-section");
     expect(world?.children.map((node) => (node instanceof TestElement ? node.tag : node))).toEqual([
-      "hr",
-      "div",
+      "h2",
+      "p",
     ]);
     expect(world?.attributes.get("aria-labelledby")).toBe("world-title");
     expect(world?.descendants("h2")[0]?.id).toBe("world-title");
     expect(world?.descendants("p")[0]?.textContent).toBe(
       "No confirmed stories in this section this edition.",
     );
-    expect(inspect(renderNav()).descendants("a")[1]?.href).toBe("#world");
+    expect(printed.map(({ id }) => id)).not.toContain("research");
   });
 
   it("omits hidden sections from the edition and nav in their original order", () => {
     const hidden = ["trending", "research", "forming"] as const;
-    const visible = ["world", "tools_agents", "tech", "industry_policy"];
-    expect(renderEditionSections(edition, now, hidden).map((el) => el.id)).toEqual(visible);
+    const visible = ["world", "tech"];
+    expect(renderEditionSections(edition, hidden).map((el) => el.id)).toEqual(visible);
     expect(
-      inspect(renderNav("#research", undefined, hidden))
+      inspect(
+        renderNav(
+          ["tech"],
+          renderReaderTools(false, { settings: vi.fn(), toggleTheme: vi.fn() }),
+          "#research",
+        ),
+      )
         .descendants("a")
         .map((el) => el.href),
-    ).toEqual(visible.map((id) => `#${id}`));
+    ).toEqual(["#tech", "#/about"]);
   });
 
   it("keeps ranked leads and supporting cards in reading order without repeating Trending", () => {
@@ -712,24 +742,13 @@ describe("edition sections", () => {
       id: `tech-${String(index)}`,
       headline: `Tech ${String(index)}`,
     }));
-    const sections = renderEditionSections(
-      {
-        ...edition,
-        trending: [trending, ...supporting],
-        sections: { ...edition.sections, tech: [trending, tech, ...ranked] },
-      },
-      now,
-    ).map(inspect);
-    expect(sections.map((el) => el.id)).toEqual([
-      "trending",
-      "world",
-      "tools_agents",
-      "research",
-      "tech",
-      "industry_policy",
-      "forming",
-    ]);
-    const [trends, world, , , technology, , formingSection] = sections;
+    const sections = renderEditionSections({
+      ...edition,
+      trending: [trending, ...supporting],
+      sections: { ...edition.sections, tech: [trending, tech, ...ranked] },
+    }).map(inspect);
+    expect(sections.map((el) => el.id)).toEqual(["trending", "world", "tech", "forming"]);
+    const [trends, world, technology, formingSection] = sections;
     expect(trends?.descendants("h3").map((el) => el.textContent)).toEqual([
       trending.headline,
       ...supporting.map((story) => story.headline),
@@ -739,42 +758,39 @@ describe("edition sections", () => {
       tech.headline,
       ...ranked.map((story) => story.headline),
     ]);
-    expect(technology?.descendants("h3")[0]?.className).toBe("t-section-lead");
+    expect(technology?.descendants("h3")[0]?.className).toBe("t-headline");
     expect(technology?.descendants("div").some((el) => el.className === "columns")).toBe(true);
     expect(world?.textContent).toContain("No confirmed stories in this section this edition.");
     expect(formingSection?.textContent).toContain("Reported, not yet verified");
-    expect(formingSection?.descendants("h3")[0]?.className).toBe("t-headline");
+    expect(formingSection?.descendants("h3")[0]?.className).toBe("t-brief");
     expect(formingSection?.descendants("article")).toHaveLength(1);
   });
 
   it("renders empty editions without adding placeholder cards", () => {
-    const sections = renderEditionSections({ ...edition, trending: [], forming: [] }, now).map(
-      inspect,
-    );
+    const sections = renderEditionSections({ ...edition, trending: [], forming: [] }).map(inspect);
     expect(sections[0]?.textContent).toContain(
       "No confirmed stories in this section this edition.",
     );
-    expect(sections.at(-1)?.textContent).toBe("FORMINGReported, not yet verified");
-    expect(sections.at(-1)?.descendants("article")).toEqual([]);
+    expect(sections.map(({ id }) => id)).toEqual(["world", "tech"]);
+    expect(sections.at(-1)?.descendants("article")).toHaveLength(1);
   });
 });
 
 describe("reader settings", () => {
   it("renders a named sheet with one checkbox per section and synchronizes its controls", () => {
-    const change = vi.fn();
     const actions = { visible: vi.fn(), theme: vi.fn(), remember: vi.fn(), clear: vi.fn() };
     const sheet = renderSettings(actions);
     const dialog = inspect(sheet.dialog);
     expect(dialog.tag).toBe("dialog");
     expect(dialog.attributes.get("aria-labelledby")).toBe(dialog.descendants("h2")[0]?.id);
     expect(dialog.descendants("label").map((label) => label.textContent)).toEqual([
-      "Trending",
+      "Top stories",
       "World News",
       "Tools & Agents",
       "Research",
       "Tech News",
       "Industry & Policy",
-      "Forming",
+      "Still forming",
       "Remember my choices on this device",
     ]);
     const boxes = dialog.descendants("input");
@@ -795,6 +811,8 @@ describe("reader settings", () => {
       "Device",
       "Light",
       "Dark",
+      "Yes",
+      "No",
       "Clear my data",
       "Done",
     ]);
@@ -806,17 +824,21 @@ describe("reader settings", () => {
     boxes[0]?.change?.();
     buttons[1]?.click?.();
     boxes.at(-1)?.change?.();
-    buttons[3]?.click?.();
+    buttons[5]?.click?.();
     expect(actions.visible).toHaveBeenCalledWith("trending", false);
     expect(actions.theme).toHaveBeenCalledWith("light");
     expect(actions.remember).toHaveBeenCalledWith(true);
     expect(actions.clear).toHaveBeenCalledOnce();
 
-    const consent = inspect(renderStorageConsent(change));
-    const answers = consent.descendants("button");
-    expect(answers.map((button) => button.textContent)).toEqual(["Yes", "No"]);
-    answers[1]?.click?.();
-    answers[0]?.click?.();
-    expect(change.mock.calls).toEqual([[false], [true]]);
+    const consent = dialog
+      .descendants("div")
+      .find((node) => node.className.includes("storage-consent"));
+    expect(consent?.hidden).toBe(true);
+    sheet.update({ consent: "unanswered", hidden: [], theme: "device" });
+    expect(consent?.hidden).toBe(false);
+    expect(consent?.textContent).toContain("Remember your sections and theme on this device?");
+    buttons[4]?.click?.();
+    buttons[3]?.click?.();
+    expect(actions.remember.mock.calls).toEqual([[true], [false], [true]]);
   });
 });

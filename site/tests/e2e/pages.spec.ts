@@ -72,7 +72,7 @@ for (const width of [375, 768, 1280]) {
       );
 
       await page.goto("./");
-      await expect(page.getByRole("navigation")).toBeVisible();
+      await expect(page.getByRole("button", { name: "Settings" })).toBeVisible();
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Since When");
       await expect(page.getByRole("status")).toHaveText("Loading the edition…");
       await checkPage(page, width);
@@ -109,21 +109,20 @@ for (const width of [375, 768, 1280]) {
       ).toBeVisible();
       const lead = sample.trending[0];
       if (lead === undefined) throw new Error("Expected a Trending story in the fixture");
-      await expect(page.locator("#trending").getByRole("link")).toHaveAccessibleName(
-        [lead.headline, ...lead.bullets].join(" "),
-      );
+      await expect(page.locator("#trending h3 a")).toHaveAccessibleName(lead.headline);
+      await expect(page.locator("#trending .card-text p")).toHaveText(lead.bullets);
       await checkPage(page, width);
 
       await page.getByRole("link", { name: "Past editions" }).click();
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Past editions");
       const rows = page.getByRole("main").getByRole("link");
       await expect(rows).toHaveText([
-        "Friday, 4 December — Daily · 8:00 AM · 2 stories",
-        "Thursday, 3 December — Daily · 8:00 AM · 2 stories",
+        "4 Dec, 8:00 AM IST · Daily · 2 stories",
+        "3 Dec, 8:00 AM IST · Daily · 2 stories",
       ]);
       await checkPage(page, width);
       await rows.last().click();
-      await expect(page.getByRole("banner")).toContainText("PAST EDITION");
+      await expect(page.getByRole("banner")).toContainText("Past Edition");
       await expect(page.getByRole("banner")).toContainText("Thursday, 3 December 2026");
       await expect(page.getByText("The weekly edition is delayed.", { exact: false })).toHaveCount(
         0,

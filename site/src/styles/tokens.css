@@ -24,28 +24,42 @@
   src: url("/fonts/Newsreader-Italic.woff2") format("woff2");
 }
 
-/* Newsreader 600: variable optical size 20–56, covering every headline size (§2.3). */
 @font-face {
-  font-family: "Newsreader";
+  font-family: "Since When Nameplate";
   font-style: normal;
-  font-weight: 600;
+  font-weight: 400;
   font-display: swap;
-  src: url("/fonts/Newsreader-SemiBold.woff2") format("woff2");
+  src: url("/fonts/SinceWhenNameplate.woff2") format("woff2");
 }
 
-/* Since When Sans: renamed subset of IBM Plex Sans (OFL Reserved Font Name), weights 400–600. */
+/* Latin and Latin Extended follow the ranges for the supplied Fontsource cuts. */
 @font-face {
-  font-family: "Since When Sans";
+  font-family: "Libre Caslon Condensed";
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 700;
   font-display: swap;
-  src: url("/fonts/SinceWhenSans.woff2") format("woff2");
+  src: url("/fonts/LibreCaslonCondensed-Bold-LatinExt.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Libre Caslon Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/LibreCaslonCondensed-Bold.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /*
  * Metric-matched fallbacks (§2.1): the local fallback font is scaled to the web font's
  * average width and line metrics, so text doesn't jump when the web font swaps in.
- * Values printed by site/scripts/build-fonts.py (Georgia and Segoe UI, regular weights).
+ * Values measured by site/scripts/build-fonts.py.
  */
 @font-face {
   font-family: "Newsreader fallback";
@@ -57,11 +71,31 @@
 }
 
 @font-face {
-  font-family: "Since When Sans fallback";
-  src: local("Segoe UI");
-  size-adjust: 101.64%;
-  ascent-override: 100.85%;
-  descent-override: 27.06%;
+  font-family: "Newsreader fallback";
+  font-style: italic;
+  src: local("Georgia Italic");
+  size-adjust: 84.54%;
+  ascent-override: 86.94%;
+  descent-override: 31.35%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Since When Nameplate fallback";
+  src: local("Times New Roman Bold"), local("Liberation Serif Bold");
+  size-adjust: 97%;
+  ascent-override: 80.89%;
+  descent-override: 25.82%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Libre Caslon Condensed fallback";
+  font-weight: 700;
+  src: local("Times New Roman Bold"), local("Liberation Serif Bold");
+  size-adjust: 95.24%;
+  ascent-override: 108.2%;
+  descent-override: 28.3%;
   line-gap-override: 0%;
 }
 
@@ -71,12 +105,12 @@
   color-scheme: light;
 
   /* colour: light (§3.1, §4) */
-  --bg: #f8f5ee;
-  --ink: #1b1a17;
+  --bg: #f6f1e4;
+  --ink: #1b1916;
   --ink-2: #47443d;
   --muted: #6b665c;
-  --rule: #ddd7ca;
-  --accent: #234b7a;
+  --rule: #c5b9a7;
+  --accent: #304761;
   --sheet: #fcfaf6;
   --selection: #e4ddcd;
   --label-confirmed: #2e6a3e;
@@ -85,8 +119,9 @@
 
   /* type (§2.1) */
   --font-serif: "Newsreader", "Newsreader fallback", Georgia, "Times New Roman", serif;
-  --font-sans:
-    "Since When Sans", "Since When Sans fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-nameplate: "Since When Nameplate", "Since When Nameplate fallback", Georgia, serif;
+  --font-headline: "Libre Caslon Condensed", "Libre Caslon Condensed fallback", Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* space (§5.1) */
   --s-1: 4px;
@@ -114,12 +149,12 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --bg: #151412;
-    --ink: #ece7dd;
+    --bg: #191613;
+    --ink: #ede4d3;
     --ink-2: #beb8ac;
     --muted: #948e82;
-    --rule: #2f2d28;
-    --accent: #93b4e0;
+    --rule: #585044;
+    --accent: #a5bad1;
     --sheet: #1c1b18;
     --selection: #3a372f;
     --label-confirmed: #8cc79b;
@@ -131,15 +166,31 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #151412;
-  --ink: #ece7dd;
+  --bg: #191613;
+  --ink: #ede4d3;
   --ink-2: #beb8ac;
   --muted: #948e82;
-  --rule: #2f2d28;
-  --accent: #93b4e0;
+  --rule: #585044;
+  --accent: #a5bad1;
   --sheet: #1c1b18;
   --selection: #3a372f;
   --label-confirmed: #8cc79b;
   --label-claim: #e0b567;
   --label-differ: #e8917f;
+}
+
+@media print {
+  :root:root {
+    color-scheme: light;
+
+    --bg: #fff;
+    --ink: #1b1916;
+    --ink-2: #47443d;
+    --muted: #6b665c;
+    --rule: #c5b9a7;
+    --accent: #304761;
+    --label-confirmed: #2e6a3e;
+    --label-claim: #855a0c;
+    --label-differ: #9e3a2c;
+  }
 }

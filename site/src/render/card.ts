@@ -1,61 +1,101 @@
 import { copy, sectionNames } from "../content";
 import { routeHash } from "../router";
-import { formatCardTime, formatIstDate, formatIstTime12 } from "../time";
 import type { Story } from "../types";
-import { element, fragmentLink } from "./dom";
+import { element, fragmentLink, sourceLink, storyTime } from "./dom";
+import { hasStoryText, outletNames, storyParagraphs } from "./story-text";
 
-const headlineStyles = {
-  "trending-lead": "t-lead",
-  trending: "t-headline",
-  "section-lead": "t-section-lead",
-  standard: "t-headline",
-};
+function renderOtherReports(story: Story): HTMLElement | null {
+  const primary = story.sources.find(({ title }) => title === story.headline) ?? story.sources[0];
+  if (primary === undefined) return null;
+  const seen = new Set([primary.outlet]);
+  const reports = story.sources.filter(({ outlet }) => {
+    if (seen.has(outlet)) return false;
+    seen.add(outlet);
+    return true;
+  });
+  if (reports.length < 2) return null;
+
+  const panel = element("section", "other-reports");
+  const heading = element("h4", "t-section-title", copy.otherReports);
+  heading.id = "other-reports-title";
+  panel.setAttribute("aria-labelledby", heading.id);
+  const list = element("ul", "other-reports-list");
+  list.setAttribute("role", "list");
+  for (const { outlet, title, url } of reports.slice(0, 4)) {
+    const item = element("li");
+    const citation = element("p", "report-headline");
+    citation.append(sourceLink(url, title));
+    item.append(element("p", "report-outlet t-meta", outlet), citation);
+    list.append(item);
+  }
+  panel.append(heading, list);
+  return panel;
+}
 
 export function renderCard(
   story: Story,
-  now: number,
-  variant: keyof typeof headlineStyles = "standard",
+  variant: "front-lead" | "top" | "standard" | "rail" = "standard",
 ): HTMLElement {
   const forming = story.bar === "forming";
-  const card = element("article", "story-card");
-  const link = fragmentLink(routeHash({ name: "story", id: story.id }));
-  const headline = element("h3", headlineStyles[variant], story.headline);
-
-  const row = element("div", "card-meta");
-  const labels = element("p", "t-label");
-  labels.append(
-    element("span", forming ? "" : story.status, forming ? copy.forming : copy[story.status]),
+  const frontLead = variant === "front-lead";
+  const rail = variant === "rail";
+  const compact = rail || forming || (!frontLead && !hasStoryText(story));
+  const card = element(
+    "article",
+    `story-card${frontLead ? " front-lead" : ""}${compact ? " compact-story" : ""}`,
   );
-  if (!forming && story.facts.some((fact) => fact.label === "figures_differ")) {
-    labels.append(copy.separator, element("span", "figures-differ", copy.figuresDiffer));
-  }
-  if (variant === "trending" || variant === "trending-lead") {
-    labels.append(copy.separator, sectionNames[story.section].title);
+  const labels = [
+    ...(frontLead || variant === "top"
+      ? [element("span", "", sectionNames[story.section].name)]
+      : []),
+    ...(forming ? [element("span", "", copy.forming)] : []),
+    ...(story.status === "update" ? [element("span", "update", copy.update)] : []),
+    ...(!forming && story.facts.some((fact) => fact.label === "figures_differ")
+      ? [element("span", "figures-differ", copy.figuresDiffer)]
+      : []),
+  ];
+  if (labels.length > 0) {
+    const line = element("p", "card-labels t-label");
+    labels.forEach((label, index) => {
+      if (index > 0) line.append(copy.separator);
+      line.append(label);
+    });
+    card.append(line);
   }
 
-  const updated = Date.parse(story.updated);
-  const time = element("time", "", formatCardTime(updated, now));
-  time.dateTime = story.updated;
-  time.title = `${formatIstDate(updated)}, ${formatIstTime12(updated)} IST`;
-  const disclosure = element("details", "card-time");
-  const summary = element("summary");
-  summary.append(time);
-  summary.addEventListener("contextmenu", (event) => {
-    event.preventDefault();
-    disclosure.open = true;
-  });
-  disclosure.append(summary, element("span", "", time.title));
-  const meta = element("div", "t-meta");
-  meta.append(copy.sources(story.independent_count), copy.separator, disclosure);
-  row.append(labels, meta);
+  const size = frontLead ? "t-lead" : compact ? "t-brief" : "t-headline";
+  const hasLongWord = /\S{30}/u.test(story.headline);
+  const headline = element("h3", hasLongWord ? `${size} long-word` : size);
+  headline.append(fragmentLink(routeHash({ name: "story", id: story.id }), "", story.headline));
+  card.append(headline);
 
-  link.append(headline);
-  if (story.bullets.length > 0) {
-    const lead = variant === "trending-lead" || variant === "section-lead";
-    const bullets = element("ul", lead ? "t-bullet measure" : "t-bullet");
-    for (const bullet of story.bullets) bullets.append(element("li", "", bullet));
-    link.append(bullets);
+  const [first, ...rest] = rail ? [] : storyParagraphs(story);
+  if (first !== undefined) {
+    const body = element("div", "card-text");
+    body.append(element("p", frontLead ? "opening" : "", first));
+    if (rest.length > 0) {
+      const continuation = element("div", frontLead ? "lead-continuation" : "card-continuation");
+      continuation.append(...rest.map((text) => element("p", "", text)));
+      body.append(continuation);
+    }
+    card.append(body);
   }
-  card.append(row, link);
+
+  const outlets = outletNames(story);
+  const meta = element("p", "card-meta t-meta");
+  if (rail) {
+    meta.append(sectionNames[story.section].name);
+    if (outlets !== "") meta.append(copy.separator);
+  }
+  if (outlets !== "") meta.append(element("span", "card-outlets", copy.from + outlets));
+  if (!rail) {
+    if (outlets !== "") meta.append(copy.separator);
+    meta.append(storyTime(story.updated));
+  }
+  card.append(meta);
+  if (frontLead) {
+    const reports = renderOtherReports(story);
+    if (reports !== null) card.append(reports);
+  }
   return card;
 }

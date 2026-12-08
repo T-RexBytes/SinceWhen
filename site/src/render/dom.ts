@@ -1,3 +1,5 @@
+import { formatStoryTime } from "../time";
+
 export function element<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   className = "",
@@ -37,4 +39,9 @@ export function sourceLink(href: string, text: string): HTMLElement {
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   return link;
+}
+export function storyTime(date: string, className = ""): HTMLTimeElement {
+  const time = element("time", className, formatStoryTime(Date.parse(date)));
+  time.dateTime = date;
+  return time;
 }

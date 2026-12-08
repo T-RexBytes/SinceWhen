@@ -55,7 +55,7 @@ const cssDarkDevice = customProperties(ruleBody(mediaDark, ':root:not([data-them
 
 describe("Theme.md §14 tokens", () => {
   it("are found in Theme.md (colour, type, space, layout; light and dark)", () => {
-    expect(themeLight.size).toBe(25);
+    expect(themeLight.size).toBe(27);
     expect([...themeDark.keys()]).toEqual([...themeLight.keys()].slice(0, 11));
   });
 

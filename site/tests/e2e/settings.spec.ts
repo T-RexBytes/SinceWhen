@@ -21,7 +21,7 @@ for (const width of [375, 768, 1280]) {
       const settings = page.getByRole("button", { name: "Settings" });
       const sheet = page.getByRole("dialog", { name: "Settings" });
       const done = sheet.getByRole("button", { name: "Done" });
-      const first = sheet.getByRole("checkbox", { name: "Trending" });
+      const first = sheet.getByRole("checkbox", { name: "Top stories" });
 
       await settings.click();
       await expect(sheet).toBeVisible();
@@ -63,9 +63,12 @@ test("keeps preferences for the page only until consent, then revokes and clears
   const remember = sheet.getByRole("checkbox", { name: "Remember my choices on this device" });
   const done = sheet.getByRole("button", { name: "Done" });
   const theme = page.locator("html");
-  const no = page.getByRole("button", { name: "No", exact: true });
+  await expect(page.getByText("Remember your sections and theme on this device?")).toHaveCount(0);
+  await settings.click();
+  const no = sheet.getByRole("button", { name: "No", exact: true });
   await no.click();
   await expect(no).toBeHidden();
+  await done.click();
   await page.getByRole("button", { name: "Dark", exact: true }).click();
   await expect(theme).toHaveAttribute("data-theme", "dark");
   await settings.click();
@@ -86,8 +89,8 @@ test("keeps preferences for the page only until consent, then revokes and clears
   await page.reload();
   await expect(page.locator("#tech h2")).toBeVisible();
   await expect(theme).not.toHaveAttribute("data-theme", /.+/);
-  await page.getByRole("button", { name: "Yes", exact: true }).click();
   await settings.click();
+  await sheet.getByRole("button", { name: "Yes", exact: true }).click();
   await expect(remember).toBeChecked();
   await tech.uncheck();
   await sheet.getByRole("button", { name: "Dark" }).click();
@@ -127,7 +130,7 @@ test("applies the saved theme before the app starts under the existing CSP", asy
   expect(policy).toBeDefined();
   await page.emulateMedia({ colorScheme: "light" });
   await page.addInitScript((key) => {
-    localStorage.setItem(key, '{"v":1,"hidden":[],"theme":"dark"}');
+    localStorage.setItem(key, '{"v":1,"hidden":["retired-section"],"theme":"dark"}');
   }, preferenceKey);
   await page.route(/\/assets\/[^/]+\.js$/, (route) => route.abort());
   await page.route(/\/$/, async (route) => {
@@ -141,7 +144,7 @@ test("applies the saved theme before the app starts under the existing CSP", asy
     });
   });
   await page.goto("./");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(21, 20, 18)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(25, 22, 19)");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("button", { name: "Settings" })).toHaveCount(0);
 });

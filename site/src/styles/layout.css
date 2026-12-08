@@ -1,9 +1,4 @@
-/*
- * layout.css: page width, margins, the newspaper grid and rules (Theme.md §5).
- * Breakpoints: phone < 720px, tablet 720–1079px, desktop ≥ 1080px (§5.2).
- */
-
-/* Content column: at most 1180px, centred, with the page side margin (§5.1, §5.2). */
+/* Page width, newspaper columns and rules (Theme.md §5). */
 .page {
   --page-margin: 20px;
 
@@ -13,42 +8,54 @@
   padding-inline: var(--page-margin);
 }
 
-/* Reading width: at most 66 characters (§2.4). */
-.measure {
-  max-width: var(--measure);
-}
-
-/* Story page and About: one centred reading column (§5.2, §9.1). */
 .reading-column {
   max-width: var(--measure);
   margin-inline: auto;
 }
 
-/*
- * Two newspaper columns (§5.2, §7.8): items fill in rank order, left to right then down,
- * with a vertical 1px --rule at the middle of the gutter (§5.3). One column on phones.
- */
-.columns {
-  --gutter: 32px;
+.section-gap {
+  margin-block-start: var(--s-6);
+}
 
+.rule {
+  border: 0;
+  border-block-start: var(--rule-w) solid var(--rule);
+}
+
+.rule-double {
+  block-size: var(--s-2);
+  border-block: 3px solid var(--ink);
+  border-block-end-width: var(--rule-w);
+}
+
+.columns,
+.lead-row,
+.section-stories {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* Between sections: 48px on phones, 64px from tablet up (§5.1). */
-.section-gap {
-  margin-block-start: var(--s-7);
+.columns {
+  --gutter: var(--s-6);
 }
 
-/* Rules (§5.3): 1px, --rule by default; --ink for the masthead and section rules. */
-.rule {
-  border: 0;
-  border-top: var(--rule-w) solid var(--rule);
+.columns > .story-card {
+  padding-block: var(--s-4);
+  border-block-start: var(--rule-w) solid var(--rule);
 }
 
-.rule-ink {
-  border: 0;
-  border-top: var(--rule-w) solid var(--ink);
+.lead-row + .columns {
+  margin-block-start: var(--s-5);
+}
+
+.section-stories + .columns {
+  margin-block-start: var(--s-4);
+}
+
+.section-stories > .story-card + .story-card {
+  margin-block-start: var(--s-4);
+  padding-block-start: var(--s-4);
+  border-block-start: var(--rule-w) solid var(--rule);
 }
 
 @media (width >= 720px) {
@@ -56,25 +63,54 @@
     --page-margin: 32px;
   }
 
-  .columns {
+  .columns:not(.top-columns) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .columns > :nth-child(odd):not(:last-child) {
-    padding-inline-end: calc(var(--gutter) / 2);
-    border-inline-end: var(--rule-w) solid var(--rule);
+  .section-stories.with-support {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
 
-  .columns > :nth-child(even) {
-    padding-inline-start: calc(var(--gutter) / 2);
+  .section-stories.with-support > :first-child {
+    padding-inline-end: var(--s-5);
   }
 
-  .columns > :last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+  .section-stories > .story-card + .story-card {
+    margin-block-start: 0;
+    padding-block-start: 0;
+    padding-inline-start: var(--s-5);
+    border-block-start: 0;
+    border-inline-start: var(--rule-w) solid var(--rule);
   }
 
-  .section-gap {
-    margin-block-start: var(--s-8);
+  .columns:not(.top-columns) {
+    > :nth-child(odd):not(:last-child) {
+      padding-inline-end: calc(var(--gutter) / 2);
+      border-inline-end: var(--rule-w) solid var(--rule);
+    }
+
+    > :nth-child(even) {
+      padding-inline-start: calc(var(--gutter) / 2);
+    }
+
+    > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@media (720px <= width < 1080px) {
+  .top-columns:has(> :nth-child(even):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > :nth-child(odd) {
+      padding-inline-end: calc(var(--gutter) / 2);
+      border-inline-end: var(--rule-w) solid var(--rule);
+    }
+
+    > :nth-child(even) {
+      padding-inline-start: calc(var(--gutter) / 2);
+    }
   }
 }
 
@@ -83,7 +119,129 @@
     --page-margin: 48px;
   }
 
+  .lead-row.with-briefs:has(> .front-lead > .card-text) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+
+    > .story-card {
+      padding-inline-end: var(--s-5);
+    }
+  }
+
+  .lead-row.with-briefs:not(:has(> .front-lead > .card-text)) > .brief-rail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--s-5);
+    margin-block-start: var(--s-5);
+    padding: var(--s-2) 0 0;
+    border-block-start: var(--rule-w) solid var(--ink);
+    border-inline-start: 0;
+
+    > h2,
+    > :last-child:nth-child(even) {
+      grid-column: 1 / -1;
+    }
+
+    > .story-card:nth-child(even):not(:last-child) {
+      padding-inline-end: var(--s-5);
+      border-inline-end: var(--rule-w) solid var(--rule);
+    }
+
+    > .story-card:nth-child(3)::before {
+      content: none;
+    }
+  }
+
+  .top-columns {
+    --count: 1;
+
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+
+    &:has(> :nth-child(2)) {
+      --count: 2;
+    }
+
+    &:has(> :nth-child(3)) {
+      --count: 3;
+    }
+
+    &:has(> :nth-child(4)) {
+      --count: 4;
+    }
+
+    > .story-card {
+      grid-column: auto;
+      padding-inline: calc(var(--gutter) / 2);
+      border-inline-end: var(--rule-w) solid var(--rule);
+    }
+
+    > :first-child {
+      padding-inline-start: 0;
+    }
+
+    > :last-child {
+      padding-inline-end: 0;
+      border-inline-end: 0;
+    }
+  }
+}
+
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  .page {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  #app > .section-nav,
+  .skip-link,
+  .settings-sheet,
+  .story-meta button,
+  .story-nav {
+    display: none;
+  }
+
+  .reading-column {
+    max-width: none;
+  }
+
+  .section-gap {
+    margin-block-start: var(--s-5);
+  }
+
+  .lead-row,
+  .section-stories,
   .columns {
-    --gutter: 48px;
+    display: block;
+  }
+
+  .columns > .story-card {
+    padding-inline: 0;
+    border-inline: 0;
+  }
+
+  .section-stories > .story-card + .story-card {
+    margin-block-start: var(--s-3);
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .story-card,
+  .story-sources li {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  p {
+    orphans: 2;
+    widows: 2;
   }
 }

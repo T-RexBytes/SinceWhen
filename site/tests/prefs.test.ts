@@ -43,11 +43,17 @@ describe("device preferences", () => {
     "null",
     '{"v":2,"hidden":[],"theme":"light"}',
     '{"v":1,"hidden":null,"theme":"dark"}',
-    '{"v":1,"hidden":["invalid"],"theme":"dark"}',
     '{"v":1,"hidden":["tech"],"theme":"invalid"}',
   ])("falls back without writing for malformed preferences %s", (raw) => {
     const { prefs, storage } = memoryStorage(raw);
     expect(prefs.current()).toEqual({ consent: "unanswered", hidden: [], theme: "device" });
+    expect(storage.setItem).not.toHaveBeenCalled();
+    expect(storage.removeItem).not.toHaveBeenCalled();
+  });
+
+  it("ignores retired section IDs and preserves the saved theme", () => {
+    const { prefs, storage } = memoryStorage('{"v":1,"hidden":["invalid","tech"],"theme":"dark"}');
+    expect(prefs.current()).toEqual({ consent: "allowed", hidden: ["tech"], theme: "dark" });
     expect(storage.setItem).not.toHaveBeenCalled();
     expect(storage.removeItem).not.toHaveBeenCalled();
   });

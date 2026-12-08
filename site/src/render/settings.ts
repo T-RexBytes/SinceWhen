@@ -27,8 +27,8 @@ function checkbox(text: string, change: (checked: boolean) => void) {
   return { label, input };
 }
 
-export function renderStorageConsent(answer: (remember: boolean) => void): HTMLElement {
-  const line = element("div", "page storage-consent t-meta");
+function renderStorageConsent(answer: (remember: boolean) => void): HTMLElement {
+  const line = element("div", "storage-consent t-meta");
   const buttons = element("span", "consent-options");
   buttons.append(
     textButton(settingsCopy.yes, () => {
@@ -77,10 +77,14 @@ export function renderSettings(actions: SettingsActions) {
 
   const storage = element("div");
   const remember = checkbox(settingsCopy.remember, actions.remember);
+  const consent = renderStorageConsent((allowed) => {
+    actions.remember(allowed);
+    remember.input.focus();
+  });
   const rememberHelp = element("p", "t-meta", settingsCopy.rememberHelp);
   rememberHelp.id = "settings-remember-help";
   remember.input.setAttribute("aria-describedby", rememberHelp.id);
-  storage.append(remember.label, rememberHelp);
+  storage.append(consent, remember.label, rememberHelp);
 
   const feedback = element("span", "t-meta");
   feedback.setAttribute("role", "status");
@@ -119,6 +123,7 @@ export function renderSettings(actions: SettingsActions) {
       for (const { theme, button } of themeOptions)
         button.setAttribute("aria-pressed", String(theme === prefs.theme));
       remember.input.checked = prefs.consent === "allowed";
+      consent.hidden = prefs.consent !== "unanswered";
       feedback.textContent = "";
     },
   };

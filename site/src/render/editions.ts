@@ -1,13 +1,7 @@
 import { archiveCopy, copy } from "../content";
 import { retainedEditions } from "../data";
 import { routeHash } from "../router";
-import {
-  editionFrequency,
-  formatIstDate,
-  formatIstDay,
-  formatIstTime12,
-  formatIstWeekday,
-} from "../time";
+import { editionFrequency, formatIstDate, formatStoryTime } from "../time";
 import type { ArchiveIndex } from "../types";
 import { element, fragmentLink } from "./dom";
 
@@ -28,13 +22,12 @@ export function renderEditions(index: ArchiveIndex | undefined, now: number): HT
     }
     const row = element("li");
     const link = fragmentLink(routeHash({ name: "edition", key: entry.key }));
-    const time = element("time", "", formatIstTime12(release));
+    const time = element("time", "", formatStoryTime(release));
     time.dateTime = entry.release_at;
     link.append(
-      archiveCopy.date(formatIstWeekday(release), formatIstDay(release)),
-      archiveCopy.kinds[editionFrequency(entry.key)],
-      copy.separator,
       time,
+      copy.separator,
+      archiveCopy.kinds[editionFrequency(entry.key)],
       copy.separator,
       archiveCopy.count(entry.printed),
     );

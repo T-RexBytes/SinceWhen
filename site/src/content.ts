@@ -3,31 +3,34 @@ import type { EditionStats, SectionId } from "./types";
 // Fixed reader copy (CONTENT.md §1).
 export const copy = {
   name: "Since When",
-  daily: "DAILY EDITION",
-  weekly: "WEEKLY EDITION",
-  past: "PAST EDITION",
-  nextEditionToday: "Next edition today at ",
-  nextEditionTomorrow: "Next edition tomorrow at ",
+  motto: "Checked news, once a day",
+  daily: "Daily Edition",
+  weekly: "Weekly Edition",
+  free: "Free",
+  past: "Past Edition",
+  nextEditionToday: "Next edition today, ",
+  nextEditionTomorrow: "Next edition tomorrow, ",
   todaysEdition: "Go to today's edition",
   settings: "Settings",
   dark: "Dark",
   light: "Light",
   skip: "Skip to the news",
   navLabel: "Sections",
+  scrollSections: "Scroll for more",
+  aboutShort: "About",
+  inBrief: "In brief",
+  otherReports: "How others reported it",
   formingSubtitle: "Reported, not yet verified",
   empty: "No confirmed stories in this section this edition.",
-  new: "NEW",
   update: "UPDATE",
   figuresDiffer: "FIGURES DIFFER",
   confirmed: "CONFIRMED",
   claim: "CLAIM",
   forming: "FORMING",
   separator: " · ",
-  justNow: "Just now",
-  minutesAgo: (n: number): string => `${String(n)}m ago`,
-  hoursAgo: (n: number): string => `${String(n)}h ago`,
-  yesterday: (time: string): string => `Yesterday, ${time}`,
-  sources: (n: number): string => (n === 1 ? "1 source" : `${String(n)} sources`),
+  from: "From ",
+  outlets: (first: string, second: string, more: number): string =>
+    more > 0 ? `${first}, ${second} and ${String(more)} more` : `${first} and ${second}`,
   about: "How this paper is made",
   archive: "Past editions",
   legal: "Disclaimer & Privacy",
@@ -63,7 +66,6 @@ export const stateCopy = {
 };
 
 export const archiveCopy = {
-  date: (weekday: string, day: string): string => `${weekday}, ${day} — `,
   kinds: { daily: "Daily", weekly: "Weekly" },
   count: (n: number): string => `${numbers.format(n)} stories`,
   note: "Editions are kept for 7 days.",
@@ -73,11 +75,11 @@ export const aboutCopy = {
   sections: [
     [
       "WHEN IT'S PUBLISHED",
-      "Since When is published once a day at 8:00 AM India time. Each build starts at 6:30 AM and is staged by 7:45 AM. On Sunday the weekly paper includes Today's news, The week and Still forming. News that breaks between editions goes into the next build.",
+      "Since When is published once a day at 8:00 AM India time. Each build starts at 6:30 AM and is staged by 7:45 AM. Sunday's paper is the Weekly Edition. News that breaks between editions goes into the next build.",
     ],
     [
       "WHAT IT COVERS",
-      "Trending, World News, Tools & Agents, Research, Tech News, and Industry & Policy. Stories that are being reported but aren't yet verified appear at the end, under Forming.",
+      "Top stories come first, followed by World News, Tools & Agents, Research, Tech News, and Industry & Policy when there are stories to print. Stories that are being reported but aren't yet verified appear at the end, under Still forming.",
     ],
     [
       "THE BAR",
@@ -90,7 +92,7 @@ export const aboutCopy = {
     ],
     [
       "HOW SOURCES ARE CHOSEN",
-      "Sources are chosen and checked automatically. A source is used only if it's a real publication with a known owner that mainly publishes reporting. Sources that stop working or prove unreliable are removed. Every source shown under a story comes with a short note on why it was used.",
+      "Sources are chosen and checked automatically. A source is used only if it's a real publication with a known owner that mainly publishes reporting. Sources that stop working or prove unreliable are removed. Where available, we publish a short note on why a report was used.",
     ],
     [
       "HOW AI IS USED",
@@ -155,7 +157,7 @@ export const legalCopy = {
       ],
       [
         "WHAT IS STORED, AND WHERE",
-        "Nothing is stored unless you agree. If you choose Yes on the consent line or turn on Remember my choices on this device in Settings, your browser stores these choices on your device:",
+        "Nothing is stored unless you agree. If you choose Yes or turn on Remember my choices on this device in Settings, your browser stores these choices on your device:",
         ["the sections you've hidden", "your theme (device, light or dark)"],
         "They are kept in your browser's local storage, not in cookies. They are never sent to Since When or to anyone else; the site reads them only inside your browser.",
       ],
@@ -220,12 +222,12 @@ export const storyCopy = {
   firstSeen: "First seen ",
   updated: "Updated ",
   independentSources: (n: number): string => `${String(n)} independent sources`,
-  what: "WHAT IT IS",
-  why: "WHY IT MATTERS",
+  noSummary: "We could not summarise this story. Read the full reports below.",
   numbers: "KEY NUMBERS",
   claimed: "CLAIMED",
   timeline: "TIMELINE",
-  sources: "SOURCES",
+  sources: "Read the full reports",
+  reportFrom: (outlet: string): string => `Report from ${outlet}`,
   claimedBy: (name: string): string => `(claimed by ${name})`,
   numberColumns: ["What", "Value", "Label", "Source"],
   disclosure: {
@@ -259,9 +261,9 @@ export const sectionOrder = [
   "industry_policy",
 ] as const;
 export const sectionLinks = [
-  { id: "trending", nav: "Trending", title: "TRENDING", name: "Trending" },
+  { id: "trending", nav: "Top stories", title: "Top stories", name: "Top stories" },
   ...sectionOrder.map((id) => ({ id, ...sectionNames[id] })),
-  { id: "forming", nav: "Forming", title: copy.forming, name: "Forming" },
+  { id: "forming", nav: "Still forming", title: "Still forming", name: "Still forming" },
 ] as const;
 
 const numbers = new Intl.NumberFormat("en-IN");
