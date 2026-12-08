@@ -6,10 +6,22 @@
 | **Version** | V1 (first public release) |
 | **Owner** | Sourish Panda |
 | **Repository** | `github.com/t-rexbytes/SinceWhen` |
-| **Builders** | AI coding agents, configured and reviewed by the owner |
 | **Related** | `IDEA.md` · `ProcessFlow.md` (PF) · `Architecture.md` (AR) · `Theme.md` (TH) · `TRD.md` |
 
 **How to read this document.** Every requirement has an ID, a statement, an **acceptance check** (how to prove it's met) and a **trace** to the document that explains it. "Must" means required for V1 unless marked deferred. A requirement is done only when its check passes.
+
+## Current branch status
+
+- The paper has been public since 7 December 2026. It has one 8:00 AM IST slot each day. The primary build timer fires at 6:30, 7:00 and 7:30 AM IST. GitHub Actions also has backup triggers. The staging target is 7:45 AM. Late builds can still publish.
+- Sunday gets a weekly key and masthead with the regular layout. The three-part weekly paper and archived recap are **not built yet** (FR-WK-01 to FR-WK-05).
+- Live editions use checked source text. AI extraction, writing and review run only in private dry runs until the owner approves a sample. The plain writer can use a passing headline, evidence links and 0 to 3 checked sentences. It adds a short brief when the checks allow one. Headline numbers require agreement from two independent evidence outlets.
+- A story prints when it is found in **two independent places**, at least one of them an evidence outlet (FR-BAR-01). The verifier can count an independent discovery source as one of the two places. It never uses discovery sources as evidence.
+- The editor uses rules and source hints. Trending has up to 5 stories and labels each with its section. Those stories do not repeat in their sections. Each section has up to 8 stories. Forming has up to 5 and comes last. Empty sections stay visible. The same layout applies on Sunday.
+- Live repeat suppression, linked Updates, and re-checking past Forming evidence are **not built yet** (FR-CON-01 to FR-CON-03, FR-CON-05). The owner requires a previously printed story to have a new number or name reported by two independent outlets before it can print again without AI.
+- The reader site can store hidden sections and theme with consent. Read tracking, “Since your last visit”, phone installation and offline reading are **not built yet** (FR-PREF-02, FR-PREF-04, FR-SITE-02, FR-SITE-06).
+- Source Steward setup checks configured seed entries. Scheduled source maintenance and automatic source additions, demotions and removals are **not built yet** (FR-SCH-05, FR-SRC-07, FR-STW-02).
+- The Watchdog checks staged data and both hosts. It can request a fresh build or a redeploy. The weekly backup workflow saves up to four snapshots. Checkpoint resume, saving all continuity stores on withheld builds, automatic recovery from snapshots during builds, and the automatic 7:58 AM delayed status are **not built yet** (FR-PUB-02, FR-PUB-03, FR-WK-05, FR-BAK-04).
+- The site renders About and Legal pages. Their wording about weekly content, source maintenance and AI use is out of date. `CONTENT.md` records the corrections.
 
 ---
 
@@ -21,7 +33,7 @@
 
 ## 2. Goal
 
-A free, fully automated website that publishes a **checked newspaper once a day** (a weekly paper on Sundays): only stories found in several independent places and verified by established outlets. Stories have a sharp headline, bullets, a brief when available and links to their sources (FR-CNT-01).
+A free, fully automated website that publishes a **checked newspaper once a day**, with a weekly paper on Sundays. Independent evidence backs the news. Stories have a sharp headline, evidence links, bullets when available and a brief when available (FR-CNT-01).
 
 ### 2.1 Goals
 | ID | Goal |
@@ -44,9 +56,9 @@ Accounts; reader-chosen topics or sources; email, bot or push delivery; scraping
 
 ---
 
-## 4. Release plan
+## 4. Release milestones
 
-**V1 is the first public release.** `TASKS.md` lists work deferred until after launch. The milestones below are internal build stages. The paper goes public when §12 is met.
+The milestones below record the V1 requirements. The paper is already public. Its public date does not establish that the exit checks or the formal V1 criteria in §12 passed.
 
 | Milestone | Delivers | Exit check |
 |---|---|---|
@@ -192,7 +204,7 @@ Cadence approved by the owner on 2026-12-06.
 | FR-LEG-01 | A **Disclaimer** page section must state, at minimum: the paper is automated; summaries are written with AI and checked by rules but may still contain errors; readers should read the linked originals before relying on anything; nothing is professional advice; original articles belong to their publishers and are linked and credited; the site isn't affiliated with any outlet it cites; it's provided as is. | Content review against this list. | — |
 | FR-LEG-02 | A **Privacy Policy** must state, at minimum: no accounts, ads, analytics or tracking; nothing is stored until the reader agrees; exactly what is stored and where (on the device only); how to clear it; nothing is sent to any server or AI provider; hosts may keep standard server logs under their own policies (naming the hosts); the date of the policy. | Content review against this list. | — |
 | FR-LEG-03 | An **AI policy** section states how AI is used and limited (TH §10.2, IDEA §12). | Content review. | IDEA §12 |
-| FR-LEG-04 | A **removal-request** route for publishers. | **Open item:** the contact method is decided before launch (§10). | — |
+| FR-LEG-04 | A **removal-request** route for publishers. | The Legal page links the approved issue route (§10). | — |
 | FR-LEG-05 | Code is published under the **MIT licence**; editions carry no open licence; the site says originals belong to their publishers. | LICENSE file; footer and Legal text. | — |
 | FR-LEG-06 | Article text is fetched only where the site's robots.txt allows it; only short summaries and links are published, never full article text. | Collector/Verifier tests; no published field contains more than the brief limits. | AR §8.4 |
 
@@ -252,11 +264,11 @@ Cadence approved by the owner on 2026-12-06.
 
 ---
 
-## 9. Out of scope and parked
+## 9. Out of scope and undecided
 
 **Out of V1:** see §2.2.
 
-**Parked for later updates:**
+**Undecided:**
 - Whether official primary sources count as verification for Tools & Agents and Research (IDEA §6.7)
 - An optional "new edition" reminder through another channel
 
@@ -283,7 +295,7 @@ Cadence approved by the owner on 2026-12-06.
 
 ## 12. V1 launch criteria
 
-V1 goes public only when **all** of these are true:
+Formal V1 sign-off requires **all** of these checks:
 1. Every launch requirement in §5 passes its acceptance check.
 2. Every pre-launch NFR in §6 passes. NFR-01 is measured over the first 30 days after launch.
 3. The 7-day burn-in (M6) had 7 of 7 editions on time, 0 accuracy violations, $0 spent and no manual fixes.
@@ -300,10 +312,10 @@ V1 goes public only when **all** of these are true:
 | Edition | One published paper (daily, or weekly on Sunday; `morning`/`evening` reserved) |
 | Discovery source | Where a story is noticed (HN, subreddits, company blogs, GitHub trending, arXiv); never evidence |
 | Evidence source | An established outlet in the registry; can verify stories and confirm facts |
-| The bar | Found in 2+ independent places and reported by at least one evidence outlet |
+| The bar | Found in two independent places, at least one of them an evidence outlet (FR-BAR-01). |
 | Confirmed / Claim / Figures differ | Fact labels (FR-BAR-04..06) |
-| Forming | Stories below the bar, shown last as unconfirmed; their evidence is kept up to 7 days and re-checked each build (FR-CON-05) |
-| Weekly paper | The Sunday 8:00 AM edition: Today, The week, Still forming (FR-WK-01..04) |
+| Forming | Stories below the bar, shown last as unconfirmed. Retaining and re-checking their evidence for up to 7 days is **not built yet** (FR-CON-05). |
+| Weekly paper | The Sunday 8:00 AM edition. The required Today, The week and Still forming layout is **not built yet** (FR-WK-01..04). |
 | Important | In Trending or top 3 of its section |
 | Quality ladder | Levels 0–4 of reduced AI writing when free capacity runs short (PF §5.2) |
 | Plain fallback | Headline and bullets taken directly from evidence text, without AI |

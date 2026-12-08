@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="274" viewBox="0 0 1120 274">
+  <title>Since When</title>
+  <desc>Checked news, once a day</desc>
+  <rect width="1120" height="274" fill="#211F1B"/>
+  <g fill="#F8F5EE" stroke="#F8F5EE">
+    <path d="M40 34.5H1080 M40 238.5H1080" fill="none"/>
+    <path d="M40 230.5H1080" fill="none" stroke-width="3"/>
+    <path d="M245 182.5H377 M743 182.5H875" fill="none"/>
+    <g stroke="none" text-anchor="middle" font-family="Georgia, 'Times New Roman', Times, serif">
+      <text x="560" y="143" font-size="106" font-weight="bold" letter-spacing="-3">Since When</text>
+      <text x="560" y="191" font-size="28" font-style="italic">Checked news, once a day</text>
+    </g>
+  </g>
+</svg>

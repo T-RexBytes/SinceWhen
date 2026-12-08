@@ -16,7 +16,7 @@ Keep only legitimate, news-type items, and tag them for independence counting.
 - Out: the same items with `kept`, `drop_reason`, `republished_of` set
 
 ## Steps
-1. **Registry check (decided first):** source still in the registry → else drop `not_in_registry`. This reason always wins over `duplicate_url`: a copy from such a source that is removed in step 2 is counted as `not_in_registry`. The registry also enforces the outlet types of FR-SRC-04 (tabloids, state-directed media, content farms): the Source Steward admits only vetted outlets (`judge_source` `publication_type`), so an item from any other outlet is dropped here as `not_in_registry`; A2 has no outlet-type rules of its own.
+1. **Registry check.** Drop items from missing sources. Removed duplicates from unregistered sources count as `not_in_registry`. The registry comes from curated seeds. Automatic outlet vetting is not built yet.
 2. **Duplicates:** same normalised URL (so the same Item ID, TRD §3.5; A1 keeps the same URL from different sources) → keep the **earliest** copy (ties: lowest `source_id`; a copy whose source is not in the registry never wins; the evidence copy is not preferred) and **remove** the others from the output. They are counted as `duplicate_url` in the Run Log drops and are not carried as `kept = false` items, because A3 and `independence.py` need unique IDs (TRD §7.1).
 3. **Exclusion rules** (`config/exclusions.yaml`):
    - URL path patterns (`/opinion/`, `/analysis/`, `/sponsored/`, `/video/`, `/videos/`, …) → drop with the matched reason
@@ -24,8 +24,7 @@ Keep only legitimate, news-type items, and tag them for independence counting.
    - Headline patterns: ends with `?`; listicle opener; clickbait phrase → drop
    - **Strong signal** (URL pattern or label) → drop immediately
    - **Weak signal** (headline pattern only) → unsure. Every configured label is a strong signal (TRD §7.1); there are no ambiguous labels.
-4. **Unsure items at launch:** use the rule-only path from T-M1-09. The rest of this step describes the AI job (deferred after launch).
-   **AI path** → `gate_unsure` AI job, batched 25 per call (`exclusions.yaml` `unsure_batch_size`, at most 25); keep only `type = news`. At most `max_unsure_per_run` (`exclusions.yaml`) unsure items are sent per run, in input order; the rest are **dropped** as `unsure_over_cap`. Time is checked before the registry is loaded, before embedding, before copy detection and before each batch: when it is up, `DeadlineReached` is raised and the Orchestrator moves on (TRD §5). A gate call is counted in `ai_calls` when it is made, even if it fails. If AI is unavailable (`QuotaExhausted`, a failed call, `--no-ai`, or no answer for an item), **drop** unsure items (strict by default). In M1 (T-M1-09) the job is the injectable stub `keep_unsure`, which answers `news` for every item; T-M2-06 passes the real job as `unsure_gate`.
+4. **Unsure items.** Live builds drop all unsure items as `unsure_no_ai:<signal>`. An AI preview with usable providers uses the default `keep_unsure` stub for up to 100 items in batches of 25. The rest are dropped as `unsure_over_cap`. Calling the real `gate_unsure` job in a build is not built yet. An A2 deadline error fails the build.
 5. **Independence tags** (`rules/independence.py`):
    - `owner_group` already on the item
    - `republished_of`: wire credit in headline/excerpt (`(Reuters)`, `— AP`, `AFP`), or headline + excerpt similarity ≥ 0.92 with an earlier item from a different owner → link to the earliest

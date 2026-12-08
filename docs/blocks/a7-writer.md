@@ -9,6 +9,8 @@
 | **Tasks** | T-M2-09, T-M2-19 |
 
 ## Purpose
+A7 runs in manual AI previews. The owner must approve a sample before AI text can go live.
+
 Write each story's headline, 3 bullets, brief and source lines. Labelled facts supply the statements, and evidence provides wording and context.
 
 ## Input → output
@@ -16,10 +18,10 @@ Write each story's headline, 3 bullets, brief and source lines. Labelled facts s
 - Out: drafts keyed by story ID (`headline`, `bullets`, `brief`, `sources[].why`, `ai_provider`, `writer_slot`, `writer_maker`, `written_by = ai`) and the IDs marked for plain fallback. A8 decides what can be published.
 
 ## Order
-Trending → each section in order by rank → Forming. The best quota goes to the most important stories. **This order is a requirement:** the top Gemini model (3.8 Flash) has only about 8 calls per edition (`docs/blocks/ai-layer.md`, "Routing at measured limits"), so A7 must write in importance order and never in arrival or ID order, so those calls reach the first stories.
+Trending first, then sections in order and by rank, then Forming. The first stories get first use of the available quota.
 
 ## Per story
-1. **What to write** (by quality level, PF §5.2). Only stories that will be shown are written, so Forming means the top 5 Forming stories. The Forming column is the same as the ladder in PF §5.2: **full write at level 0** (FR-CNT-01 and FR-CNT-05 give every story a full brief), **card only from level 1** (a degradation sanctioned by FR-AI-03):
+1. **What to write** (by quality level, PF §5.2). A7 receives only the stories already selected for the plain layout. Forming has at most five cards. The Forming column is the same as the ladder in PF §5.2: **full write at level 0** (FR-CNT-01 and FR-CNT-05 give every story a full brief), **card only from level 1** (a degradation sanctioned by FR-AI-03):
 
 | Level | Trending + sections ranks 1–5 | Section ranks 6–8 | Forming |
 |---|---|---|---|
@@ -32,10 +34,10 @@ Trending → each section in order by rank → Forming. The best quota goes to t
 2. Build vars for `write_story`: section, facts with labels (`CONFIRMED` / `CLAIM by X` / `FIGURES DIFFER`), timeline (updates), evidence sources with relevant paragraphs (from A4), `short_brief`, `is_update`, `summary_of_change`, `reviewer_notes` (rewrites only).
    - A story with no labelled facts, or whose fact citations cannot be resolved to eligible evidence, goes straight to plain fallback.
 3. Call `ctx.ai.run("write_story", vars)`; record `ai_provider` and the writer's model slot (A8 excludes the writer's provider and maker).
-   - Default context: the full paragraph budget. With `batching.short_writer_context` on (default off), send the verified facts plus the best `writer_context_tokens` (~900) of the de-duplicated paragraphs. Turn it on only if the eval harness scores it at or above the baseline.
+   - `evidence_rows()` clips source text against the configured context budget. With `batching.short_writer_context` on, it uses `writer_context_tokens` (900 by default). Writer context can omit duplicate paragraphs. When short mode is off, it follows `paragraph_dedupe.enabled`.
 4. Map output to the story: `headline`, `bullets`, `brief.what/why`, `sources[].why` by `item_id`. `brief.numbers/confirmed/claimed` are filled from the facts by label (not by the AI).
-5. Check the deadline before each story; at cutoff − 5 min stop and leave the rest for plain fallback.
-6. `QuotaExhausted` / `ProviderError` after the whole chain → mark for plain fallback (A8 builds it).
+5. Check the deadline before each story; stop at the earlier of the writer step deadline and the run deadline minus five minutes and leave the rest for plain fallback.
+6. `QuotaExhausted` / `ProviderError` after the whole chain → mark for plain fallback. The Orchestrator keeps its existing plain copy.
 
 ## Rewrites
 A8 may send a story back once with `reviewer_notes` (a rule failure sends it back without a review call). The rewrite uses the same job; the router may choose any provider in the chain, and the new writer's provider and maker are recorded again.

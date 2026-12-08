@@ -12,7 +12,7 @@
 Gather every recent item from every working source in the registry.
 
 ## Input → output
-- In: `Registry`. A1 reads every source except an `rss` source with no `feed_url` (it failed at setup) and a source whose `health.fail_streak` has reached `fetch.yaml` `collect.max_fail_streak` (6, the number at which the weekly Steward removes it). Skipped sources are reported as `skipped`, not as unreachable.
+- In: `Registry`. A1 reads every source except an `rss` source with no `feed_url` (it failed at setup) and a source whose `health.fail_streak` has reached `fetch.yaml` `collect.max_fail_streak` (6). Skipped sources are reported as `skipped`, not as unreachable.
 - Out: `list[Item]` (TRD §4.2), all with `kept = true` (A2 decides)
 - `run(ctx, registry)` returns the items. `collect(ctx, registry)` returns a `CollectResult`: the items plus a `SourceReport` per source (status `ok`, `unreachable`, `unsafe_feed`, `budget` or `skipped`, item count, ms, undated count, dropped entries by reason, the error), and builds the Run Log step entries (`counts()`, `drops()`, `run_errors(at)`) for the Orchestrator.
 
@@ -20,7 +20,7 @@ Gather every recent item from every working source in the registry.
 - From: previous edition's build start − `window.overlap_hours` (2) in `fetch.yaml`. A1 checks earlier IST dates newest first within the retention period and uses the first Run Log (`logs/<key>.json`) with `staged_at` set. A staged Sunday weekly supplies the same two-hour overlap for Monday as a staged daily supplies for the next build. The window never starts earlier than `retention_days` before now, and always covers at least the last `window.first_run_hours` (24), so the paper after a late or manual publish is still a full one.
 - First run ever (no such log): now − `window.first_run_hours` (24)
 - To: now (inclusive at both ends)
-- Items outside the window are ignored (counted in `drops` as `outside_window`). A4 reads pending Forming evidence from `memory/forming.json` and pairs it with new items after grouping. The feed window applies only to new collection (FR-CON-05).
+- Items outside the window are ignored (counted in `drops` as `outside_window`). Pending Forming evidence (FR-CON-05) is not built yet.
 
 ## Fetch by kind
 | `kind` | How | Fields |
@@ -53,7 +53,7 @@ A1 fetches up to 12 sources at once and still applies the per-domain limit. Its 
 ## Failure handling
 | Failure | Result |
 |---|---|
-| Timeout, HTTP error, parse error | `SourceFetchError` → skip source, `sources_unreachable += 1`, and one entry in the Run Log's `errors` (`CollectResult.run_errors`: `block` a1_collector, `type` the exception class, `msg` `source <id>: <reason>`), which the Steward reads for its fail streak |
+| Timeout, HTTP error, parse error | `SourceFetchError` → skip source, `sources_unreachable += 1`, and one entry in the Run Log's `errors` (`CollectResult.run_errors`: `block` a1_collector, `type` the exception class, `msg` `source <id>: <reason>`) |
 | Unsafe XML | Rejected, status `unsafe_feed` (error type `UnsafeXmlError`) |
 | Step budget used up | Source not read, status `budget` (error type `DeadlineReached`) |
 | Duplicate URL across sources | Kept (Item IDs are equal: the ID is derived from the URL alone); A2 keeps the earliest copy and removes the others (a2-gatekeeper.md step 2, TRD §7.1) |

@@ -1,5 +1,7 @@
 # Since When — Process Flow
 
+> **Where things stand (2026-12-08):** this document is the full design, including parts that are not built yet. The live paper runs without AI. Not live yet: AI text, story memory and updates, re-checking of unconfirmed stories, the Sunday week view, checkpoints and resume. `TASKS.md` says what is built.
+
 This document describes, step by step, how Since When turns the internet into one checked paper a day. It is written for the people and agents who will build the system. It defines **what each block does, in what order, with what inputs and outputs, and what happens when something fails.** Hosting and tools are covered in `Architecture.md`. Each block will also get its own detailed `.md` file.
 
 Related: `IDEA.md` (the product idea and rules).

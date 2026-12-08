@@ -9,37 +9,25 @@
 | **Tasks** | T-M5-03 |
 
 ## Purpose
-Check that the paper is staged and that both sites can serve it. Ask the build workflow to repair a missing paper or deployment.
+
+Check the saved edition and both public hosts. The GitHub workflow can run manually or at 8:30 AM IST. The branch's Worker adds 7:45 and 8:15 AM IST checks, but Cloudflare still runs the older build-only Worker.
 
 ## CLI
+
+```sh
+python -m pipeline watchdog [--edition KEY] [--post-release]
 ```
-python -m pipeline watchdog [--edition KEY]                 # 7:45 AM IST
-python -m pipeline watchdog [--edition KEY] --post-release  # 8:15 AM IST
-```
 
-## Pre-release check
-- Read `archive/index.json` and the edition file from one commit on `data`. Validate both, check the scheduled release time and require at least one printed story from this edition (Today on Sunday).
-- Check each site's public index and copy of the edition. The edition file must match the copy on `data`.
-- If a build is queued or running, recheck every minute until release. Otherwise a missing or invalid edition prompts a fresh build and a missing or different site copy prompts a redeploy. Both requests use the publishing switch.
-- The Actions run names record the watchdog's requests. Each edition gets at most one build request and one redeploy request across both checks.
+The CLI uses `GITHUB_TOKEN`. The workflow runs on `main` when `PUBLISH_ENABLED=true`. It uses `contents: read`, `actions: write` and the `watchdog` concurrency group.
 
-## Post-release check
-- Check again at 8:15 AM IST. A missing or different edition fails the run with a one-line explanation for GitHub's failure notification. If there is no build in progress and a repair attempt is still available, request it before failing. A late build can still publish the same day's paper.
-- GitHub has an 8:30 AM backup check. Its start time can slip by hours. The Worker provides both primary checks.
-- The previous paper stays visible on any site that lacks the new edition. The delayed site notice and Run Log timing are still pending. The existing redeploy only republishes status already on `data`. T-M5-03 stays open for the delayed notice.
+## Checks and repair
 
-## Permissions
-`contents: read` for the archive and `actions: write` to ask GitHub to run a repair. The watchdog uses the built-in `GITHUB_TOKEN`. It uses its own concurrency group so it can wait while `data-branch` is busy.
-
-## Logging
-The workflow log shows the edition, which checks failed and whether a repair was requested.
+- Read the index and edition at the saved `data` commit and on each host. Check the key, release time and a nonzero printed count. Compare the saved and served edition hashes.
+- Before release, recheck at most once a minute while a build is queued or running. When idle, dispatch a build for an invalid or missing saved edition or a redeploy for a missing or different host copy.
+- Send at most one repair of each kind per edition. The build run name records the attempt, including failed or cancelled repairs.
+- In post-release mode, an unhealthy result fails the workflow even when it requests a repair. A check explicitly requested before release in that mode fails. Failure email depends on GitHub notification settings.
+- A delayed status write and a saved on-time result are not built yet. The Watchdog reports to the workflow log.
 
 ## Tests
-- Offline tests cover a healthy edition, a queued build, each repair and its deduplication, mismatched copies and the failure alert.
 
-## Done when
-The checks identify a missing paper or site copy, request the appropriate repair once and report any edition still missing after release. The delayed site notice remains an outstanding acceptance check.
-
-## Don't
-- Build editions itself
-- Write an edition or status file
+Offline tests cover matching and missing copies, queued builds, repair dispatch and deduplication, and the post-release failure result.

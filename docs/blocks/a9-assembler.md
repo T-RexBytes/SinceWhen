@@ -12,21 +12,20 @@
 Build one finished, self-contained, validated edition.
 
 ## Input → output
-- In: `run(ctx, AssemblyInput)` takes approved stories, the A6 `Layout` (ordered story IDs), Run Log counters and unreachable sections, quality level, `evidence_urls` (`Mapping[ItemId, str]` of authoritative evidence URLs from upstream), `built_at` (a UTC `datetime` captured once by the caller and reused on retry or replay), and edition archives on Sunday.
+- In: `run(ctx, AssemblyInput)` takes approved stories, the A6 `Layout` (ordered story IDs), Run Log counters and unreachable sections, quality level, `evidence_urls` (`Mapping[ItemId, str]` of authoritative evidence URLs from upstream), `built_at` (a UTC `datetime` captured once by the caller).
 - Out: `Edition` (TRD §4.6) → `editions/<key>.json` (staged by the Publisher)
 
 ## Steps
 1. Re-apply the layout to approved stories only (dropped stories simply disappear; **no back-filling** from over-cap stories, which keeps the run deterministic).
 2. Fill `key`, `kind`, `date` (IST), `release_at` (8:00:00 `+05:30` on the IST date), `built_at`, `quality_level`.
 3. Fill `stats` from the Run Log counters and count the stories that actually appear in Print and Forming.
-4. Sections with zero stories stay in the map as empty lists; the site shows the empty-section line. If the Run Log shows every evidence source for that section unreachable, set `sections_unreachable: [SectionId]` (rendered the same way, FR-SEC-06).
+4. Sections with zero stories stay in the map as empty lists; the site shows the empty-section line. The Orchestrator marks an empty section unreachable if it tried evidence sources there and all of them failed (rendered the same way, FR-SEC-06).
 5. Measure the JSON with the archive writer's formatting and enforce `stores.yaml`'s `edition_max_bytes` on the raw bytes and the 120,000-byte gzip limit (TRD §11.6). Stories carry the TRD §4.4 fields, including `item_ids` and `rank_score` for rebuilding Story Memory (TRD §10.4).
-6. Validate the `Edition` schema (TRD §4.6) and the caps from `sections.yaml`. Every source reference must use a known evidence item ID and its exact URL, and every fact source ID must be a known evidence item ID (FR-SRC-02). On failure, raise `ValidationError` (the Orchestrator retries once).
+6. Validate the `Edition` schema (TRD §4.6) and the caps from `sections.yaml`. Every source reference must use a known evidence item ID and its exact URL, and every fact source ID must be a known evidence item ID (FR-SRC-02). On failure, raise `ValidationError`.
 
 ## Sunday
-The schema accepts Sunday's normal content with `week` absent or `null`. T-M4-06 assembles the week view.
 
-Use `weekly` for Sunday's only edition and `daily` on other days. Sunday's layout is **Today**, **The week**, **Still forming** (up to 5 unconfirmed cards). For `week`, read the 7 IST dates ending Sunday. Take the latest approved print version per story ID, rank the important stories by archived score, and copy each with its timeline. Skip any story already in Today and skip prior recap copies. Read only approved stories from validated snapshots, including withheld snapshots. Keep the edition within the existing size budget and each story ID in one part. The week step makes zero AI calls.
+Sunday uses the `weekly` key and the normal layout with Trending, sections and Forming. The schema supports an optional `week` list. The week recap is not built yet (FR-WK-01..05).
 
 ## Logging
 `assemble.end {printed, forming, size_bytes}` records the gzipped size in bytes.
@@ -36,7 +35,7 @@ Use `weekly` for Sunday's only edition and `daily` on other days. Sunday's layou
 - Duplicate ID → validation error
 - Empty section kept as empty list
 - Size budget on full daily and weekly fixtures
-- Sunday parts and order; latest approved versions with timelines; no duplicates or Forming stories in `week`; zero AI calls for `week`
+- Sunday edition kind, release time and schema validation
 
 ## Done when
 Every fixture edition validates and the site renders it (T-M3-04).
