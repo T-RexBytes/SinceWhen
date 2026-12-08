@@ -138,6 +138,12 @@ First live version (2026-12-06): the paper is built without AI by the workflow *
 - *The whole site:* switch publishing off (above), set `archive/index.json` on `data` to `{"schema_version": 1, "editions": []}`, then run **redeploy**. The site then shows that no edition is out yet. To bring it back, switch publishing on, or run **build** with *dry_run* unticked.
 - *Fastest, whole site:* Cloudflare → Workers & Pages → `since-when` → Deployments → open an older deployment → *Rollback*. This hides the newest paper for a moment but the next build puts it back, so also switch publishing off.
 
+### 4.2 README front-page picture
+
+After a successful build on `main`, **front-page** waits until 8:02 AM IST if needed, then checks the GitHub Pages mirror for today's edition for up to 15 minutes. A fresh picture replaces the contents of `readme-assets`. If today's edition is still missing, the previous picture stays up. [Picture](https://raw.githubusercontent.com/T-RexBytes/SinceWhen/readme-assets/front-page.png)
+
+To refresh by hand, open GitHub → Actions → **front-page** → *Run workflow* on `main` after the paper is live. To remove the picture, disable **front-page**, cancel any active run, delete `readme-assets`, and remove the picture link from the README if present.
+
 ---
 
 ## 5. When something goes wrong
