@@ -124,10 +124,16 @@ async function boot(): Promise<void> {
           changePreferences(prefs.clear);
         },
       });
-      sheet.dialog.addEventListener("close", focusSettings);
-      document.body.append(sheet.dialog);
+      const { dialog } = sheet;
+      dialog.addEventListener("close", () => {
+        // The browser restores focus before this event. Handle a replaced opener.
+        const active = document.activeElement;
+        if (active === document.body || dialog.contains(active)) focusSettings();
+      });
+      document.body.append(dialog);
     }
     sheet.update(prefs.current());
+    focusSettings();
     sheet.show();
   }
 

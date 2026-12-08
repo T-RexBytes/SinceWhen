@@ -48,6 +48,7 @@ The loading line appears after one second. A missing or unreadable index, or an 
 ## Preferences (TRD §11.4)
 - Nothing is stored until the reader chooses **Yes** or turns on **Remember my choices on this device** in Settings (CONTENT §2).
 - `sw.prefs = {v:1, hidden, theme}`. The same-origin `public/theme.js` head script applies a valid saved theme before paint. Unknown section IDs are ignored. Invalid or unreadable records fall back to defaults.
+- The Settings dialog uses browser focus restoration. If its opener was replaced while the dialog was open and focus remains in the closing dialog or falls back to the document, the close handler focuses the current Settings button or the news area.
 - Read marking and "Since your last visit" are not built yet (T-M4-04).
 
 ## Pages and components
