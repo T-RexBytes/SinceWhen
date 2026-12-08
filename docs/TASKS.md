@@ -25,7 +25,7 @@ The paper has been live since 2026-12-07. The V1 launch gates are still open. St
 | T-M2-17, T-M2-18 | Rule-first review and compact outputs are built. The evaluation harness and its required quality confirmation are not built yet. The acceptance check for T-M2-17 refers to T-M2-18, which lists T-M2-17 as a dependency. |
 | T-M2-19 | The shorter writer context switch exists. The full set of savings and its evaluation are not built yet. |
 | T-M2-20 | The manual smoke workflow covers providers, chains and collection. The later stages are not built yet in that workflow. |
-| T-M3-10 | Headers, CSP and browser accessibility checks are present. CI performance gates are not built yet. |
+| T-M3-10 | Headers, CSP and browser accessibility checks are present. The Settings keyboard focus regression is fixed in `42cdbf8`. CI performance gates are not built yet. |
 | T-M3-11 | The build deploys both hosts. A separate `site.yml` is not built yet. The two-host withheld-edition check is unverified. |
 | T-M3-12 | The masthead can label Sunday as weekly. The full Sunday layout is not built yet. |
 | T-M4-01 to T-M4-03 | Store and Historian code exist. Standalone fixtures cover three editions and re-emergence after seven days. The build integration is not built yet on this branch. |
