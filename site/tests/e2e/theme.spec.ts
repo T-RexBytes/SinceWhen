@@ -2,10 +2,10 @@
 // the device, a saved data-theme wins, and the self-hosted fonts load from this origin only.
 import { expect, test, type Page } from "@playwright/test";
 
-const LIGHT_BG = "rgb(248, 245, 238)"; // --bg #F8F5EE
-const DARK_BG = "rgb(21, 20, 18)"; // --bg #151412
-const LIGHT_INK = "rgb(27, 26, 23)"; // --ink #1B1A17
-const DARK_INK = "rgb(236, 231, 221)"; // --ink #ECE7DD
+const LIGHT_BG = "rgb(246, 241, 228)"; // --bg #F6F1E4
+const DARK_BG = "rgb(25, 22, 19)"; // --bg #191613
+const LIGHT_INK = "rgb(27, 25, 22)"; // --ink #1B1916
+const DARK_INK = "rgb(237, 228, 211)"; // --ink #EDE4D3
 
 async function pageColours(page: Page): Promise<{ bg: string; ink: string; scheme: string }> {
   return page.evaluate(() => {
@@ -61,14 +61,13 @@ test("self-hosted fonts load from this origin only", async ({ page, baseURL }) =
 
   const loaded = await page.evaluate(async () => {
     const specs = [
-      '400 19px "Newsreader"',
-      'italic 400 19px "Newsreader"',
-      '600 44px "Newsreader"',
-      '400 13px "Since When Sans"',
-      '500 14px "Since When Sans"',
-      '600 11.5px "Since When Sans"',
-    ];
-    const results = await Promise.all(specs.map((spec) => document.fonts.load(spec)));
+      ['400 19px "Newsreader"', "Body text"],
+      ['italic 400 19px "Newsreader"', "Opening sentence"],
+      ['400 100px "Since When Nameplate"', "Since When"],
+      ['700 44px "Libre Caslon Condensed"', "Café"],
+      ['700 44px "Libre Caslon Condensed"', "żİ"],
+    ] as const;
+    const results = await Promise.all(specs.map(([spec, text]) => document.fonts.load(spec, text)));
     return results.map((faces) => faces.map((f) => f.status));
   });
   for (const statuses of loaded) expect(statuses).toEqual(["loaded"]);

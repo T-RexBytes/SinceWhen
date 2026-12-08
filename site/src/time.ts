@@ -1,6 +1,6 @@
 // Server time and IST formatting (TRD §11.3).
 import schedule from "../../config/schedule.yaml?raw";
-import { copy, type EditionFrequency } from "./content";
+import type { EditionFrequency } from "./content";
 
 const MS_MINUTE = 60_000;
 const MS_HOUR = 60 * MS_MINUTE;
@@ -27,7 +27,6 @@ const longDay = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "long",
 });
-const shortWeekday = new Intl.DateTimeFormat("en-GB", { timeZone: IST, weekday: "short" });
 const shortDate = new Intl.DateTimeFormat("en-GB", {
   timeZone: IST,
   day: "numeric",
@@ -107,28 +106,12 @@ export function nextScheduledRelease(now: number): number {
   return Date.parse(`${date}T${dailyRelease}:00+05:30`);
 }
 
-export function formatIstTime12(ms: number): string {
-  return clockFormat.format(ms);
-}
-
 export function formatStoryTime(ms: number): string {
-  return `${shortDate.format(ms)}, ${formatIstTime12(ms)}`;
+  return `${shortDate.format(ms)}, ${clockFormat.format(ms)} IST`;
 }
 
 export function formatIstWeekday(ms: number): string {
   return weekday.format(ms);
-}
-
-/** Calendar-day cutoffs in IST for the reader-facing card timestamps (Theme.md §8.2). */
-export function formatCardTime(thenMs: number, nowMs: number): string {
-  const minutes = Math.floor(Math.max(0, nowMs - thenMs) / MS_MINUTE);
-  if (minutes === 0) return copy.justNow;
-  const days =
-    Math.floor((nowMs + IST_OFFSET_MS) / MS_DAY) - Math.floor((thenMs + IST_OFFSET_MS) / MS_DAY);
-  if (days === 1) return copy.yesterday(formatIstTime12(thenMs));
-  if (days > 1) return `${shortWeekday.format(thenMs)}, ${formatIstTime12(thenMs)}`;
-  if (minutes < 60) return copy.minutesAgo(minutes);
-  return copy.hoursAgo(Math.floor(minutes / 60));
 }
 
 /** Relative time such as `just now`, `5 min ago`, `3 h ago`, `2 d ago` (never in the future). */

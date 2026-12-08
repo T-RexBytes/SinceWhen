@@ -1,6 +1,6 @@
 import { copy, footerStats } from "../content";
 import { routeHash } from "../router";
-import { formatIstDate, formatIstTime12, formatIstWeekday, nextScheduledRelease } from "../time";
+import { formatIstDate, formatIstWeekday, formatStoryTime, nextScheduledRelease } from "../time";
 import type { Edition, EditionStats } from "../types";
 import { element, fragmentLink } from "./dom";
 
@@ -13,57 +13,51 @@ export function renderSlimMasthead(isPageHeading = false): HTMLElement {
   const header = element("header", "page");
   header.append(
     element(isPageHeading ? "h1" : "p", "masthead masthead-slim t-nameplate", copy.name),
-    element("hr", "rule-ink"),
+    element("hr", "rule-double"),
   );
   return header;
 }
 
-export function renderMasthead(
-  edition: Edition | null,
-  now: number | null,
-  past = false,
-  dark = false,
-  actions?: MastheadActions,
-): HTMLElement {
+export function renderMasthead(edition: Edition | null, past = false): HTMLElement {
   const header = element("header", "page");
   const masthead = element("div", "masthead");
-  const controls = element("div", "masthead-controls");
+  if (edition !== null) {
+    const released = Date.parse(edition.release_at);
+    const line = element("p", "edition-line t-meta");
+    const time = element("time", "", `${formatIstWeekday(released)}, ${formatIstDate(released)}`);
+    time.dateTime = edition.release_at;
+    const imprint = element("span", "edition-imprint");
+    imprint.append(element("span", "", copy[edition.kind]), element("span", "", copy.free));
+    line.append(element("span", "motto", copy.motto), time, imprint);
+    masthead.append(line);
+  } else {
+    masthead.append(element("p", "motto t-meta", copy.motto));
+  }
+  masthead.append(element("h1", "t-nameplate", copy.name));
+  if (edition !== null && past) {
+    const archive = element("p", "masthead-archive t-meta");
+    archive.append(
+      copy.past,
+      copy.separator,
+      fragmentLink(routeHash({ name: "front" }), "", copy.todaysEdition),
+    );
+    masthead.append(archive);
+  }
+  header.append(masthead, element("hr", "rule-double"));
+  return header;
+}
+
+export function renderReaderTools(dark: boolean, actions: MastheadActions): HTMLElement {
+  const controls = element("div", "reader-tools t-ui");
   const settings = element("button", "t-ui settings-toggle", copy.settings);
   settings.type = "button";
   settings.setAttribute("aria-haspopup", "dialog");
   const theme = element("button", "t-ui theme-toggle", themeSwitchLabel(dark));
   theme.type = "button";
-  if (actions !== undefined) {
-    settings.addEventListener("click", actions.settings);
-    theme.addEventListener("click", actions.toggleTheme);
-  }
-  controls.append(settings, theme);
-  masthead.append(controls, element("h1", "t-nameplate", copy.name));
-
-  if (edition !== null) {
-    const label = past ? copy.past : copy[edition.kind];
-    const released = Date.parse(edition.release_at);
-    const line = element("p", "edition-line t-meta");
-    const time = element(
-      "time",
-      "",
-      `${formatIstWeekday(released)}, ${formatIstDate(released)}${copy.separator}${formatIstTime12(released)} IST`,
-    );
-    time.dateTime = edition.release_at;
-    line.append(label, copy.separator, time);
-    masthead.append(line);
-
-    const next = element("p", "next-edition t-meta");
-    if (past) {
-      next.append(fragmentLink(routeHash({ name: "front" }), "", copy.todaysEdition));
-    } else if (now !== null) {
-      updateNextRelease(next, now);
-    }
-    masthead.append(next);
-  }
-
-  header.append(masthead, element("hr", "rule-ink"));
-  return header;
+  settings.addEventListener("click", actions.settings);
+  theme.addEventListener("click", actions.toggleTheme);
+  controls.append(settings, theme, fragmentLink(routeHash({ name: "about" }), "", copy.aboutShort));
+  return controls;
 }
 
 export function themeSwitchLabel(dark: boolean): string {
@@ -74,7 +68,7 @@ export function updateNextRelease(line: HTMLElement, now: number): void {
   const next = nextScheduledRelease(now);
   const prefix =
     formatIstDate(now) === formatIstDate(next) ? copy.nextEditionToday : copy.nextEditionTomorrow;
-  const text = `${formatIstTime12(next)} IST`;
+  const text = formatStoryTime(next);
   const dateTime = new Date(next).toISOString();
   if (line.querySelector("time")?.dateTime === dateTime && line.textContent === prefix + text)
     return;
@@ -85,10 +79,15 @@ export function updateNextRelease(line: HTMLElement, now: number): void {
   line.append(release);
 }
 
-export function renderFooter(stats?: EditionStats): HTMLElement {
+export function renderFooter(stats?: EditionStats, now?: number): HTMLElement {
   const footer = element("footer", "page t-meta");
   const body = element("div", "footer section-gap");
   body.append(element("hr", "rule"));
+  if (now !== undefined) {
+    const next = element("p", "next-edition");
+    updateNextRelease(next, now);
+    body.append(next);
+  }
   if (stats !== undefined) body.append(element("p", "", footerStats(stats)));
   const links = element("p");
   links.append(

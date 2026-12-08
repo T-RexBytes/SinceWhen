@@ -1,5 +1,5 @@
 // Self-hosted fonts (Theme.md §2.1, T-M3-01): the size budget (TRD §11.6, NFR-06), the
-// @font-face rules, the licences and the OFL renaming of the IBM Plex Sans subset.
+// @font-face rules, the licences and the OFL renaming of the nameplate subset.
 // Reads the files from disk; no network.
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -20,6 +20,7 @@ interface FontFace {
   style: string | undefined;
   weight: string | undefined;
   display: string | undefined;
+  range: string | undefined;
   urls: string[];
 }
 
@@ -32,18 +33,20 @@ const fontFaces: FontFace[] = [...tokensCss.matchAll(/@font-face\s*\{([^}]*)\}/g
     style: prop("font-style"),
     weight: prop("font-weight"),
     display: prop("font-display"),
+    range: prop("unicode-range"),
     urls: [...body.matchAll(/url\("([^"]+)"\)/g)].map((u) => u[1] ?? ""),
   };
 });
 const webFaces = fontFaces.filter((f) => f.urls.length > 0);
 
 describe("font files", () => {
-  it("ships exactly the four WOFF2 files Theme.md §2.1 needs", () => {
+  it("ships exactly the five WOFF2 files Theme.md §2.1 needs", () => {
     expect(woff2Files.sort()).toEqual([
+      "LibreCaslonCondensed-Bold-LatinExt.woff2",
+      "LibreCaslonCondensed-Bold.woff2",
       "Newsreader-Italic.woff2",
       "Newsreader-Regular.woff2",
-      "Newsreader-SemiBold.woff2",
-      "SinceWhenSans.woff2",
+      "SinceWhenNameplate.woff2",
     ]);
   });
 
@@ -59,31 +62,35 @@ describe("font files", () => {
   });
 
   it("ship with their SIL Open Font License texts", () => {
-    for (const licence of ["Newsreader-OFL.txt", "SinceWhenSans-OFL.txt"]) {
+    for (const licence of [
+      "Newsreader-OFL.txt",
+      "LibreCaslonCondensed-OFL.txt",
+      "UnifrakturMaguntia-OFL.txt",
+    ]) {
       expect(readFileSync(new URL(licence, FONTS), "utf8")).toContain(
         "SIL OPEN FONT LICENSE Version 1.1",
       );
     }
-    expect(readFileSync(new URL("SinceWhenSans-OFL.txt", FONTS), "utf8")).toContain(
-      "Copyright © 2017 IBM Corp.",
+    expect(readFileSync(new URL("UnifrakturMaguntia-OFL.txt", FONTS), "utf8")).toContain(
+      "Reserved Font Name UnifrakturMaguntia",
     );
   });
 });
 
-describe('Since When Sans (IBM Plex Sans subset, OFL Reserved Font Name "Plex")', () => {
-  const font = readWoff2(read("SinceWhenSans.woff2"));
+describe("Since When Nameplate (renamed UnifrakturMaguntia subset)", () => {
+  const font = readWoff2(read("SinceWhenNameplate.woff2"));
 
   it("is renamed in every name record except the copyright notice", () => {
-    expect(font.names.get(1)).toBe("Since When Sans");
-    expect(font.names.get(6)).toMatch(/^SinceWhenSans-/);
+    expect(font.names.get(1)).toBe("Since When Nameplate");
+    expect(font.names.get(6)).toBe("SinceWhenNameplate");
     for (const [id, text] of font.names) {
-      if (id !== 0) expect(text, `name ID ${String(id)}`).not.toMatch(/plex/i);
+      if (id !== 0) expect(text, `name ID ${String(id)}`).not.toMatch(/unifrakturmaguntia/i);
     }
-    expect(font.names.get(0)).toContain("IBM Corp.");
+    expect(font.names.get(0)).toContain("Peter Wiegel");
   });
 
-  it("is variable over weights 400–600 only", () => {
-    expect(font.axes).toEqual([{ tag: "wght", min: 400, default: 400, max: 600 }]);
+  it("uses a single static face for the nameplate", () => {
+    expect(font.axes).toEqual([]);
   });
 });
 
@@ -92,11 +99,23 @@ describe("Newsreader", () => {
     expect(readWoff2(read("Newsreader-Regular.woff2")).axes).toEqual([]);
     expect(readWoff2(read("Newsreader-Italic.woff2")).axes).toEqual([]);
   });
+});
 
-  it("is variable in optical size 20–56 at 600, for headlines", () => {
-    const font = readWoff2(read("Newsreader-SemiBold.woff2"));
-    expect(font.axes).toEqual([{ tag: "opsz", min: 20, default: 20, max: 56 }]);
-    expect(font.names.get(1)).toMatch(/^Newsreader/);
+describe("Libre Caslon Condensed", () => {
+  it("ships static bold headline cuts for Latin and Latin Extended", () => {
+    for (const file of [
+      "LibreCaslonCondensed-Bold.woff2",
+      "LibreCaslonCondensed-Bold-LatinExt.woff2",
+    ]) {
+      const font = readWoff2(read(file));
+      expect(font.axes).toEqual([]);
+      expect(font.names.get(6)).toMatch(/^LibreCaslonCondensed-Bold/);
+    }
+    const cuts = webFaces.filter(({ family }) => family === "Libre Caslon Condensed");
+    expect(cuts.map(({ range }) => range)).toEqual([
+      expect.stringMatching(/U\+0100-02BA/i),
+      expect.stringMatching(/U\+0000-00FF/i),
+    ]);
   });
 });
 
@@ -111,8 +130,9 @@ describe("@font-face rules in tokens.css", () => {
     expect(faces).toEqual([
       "Newsreader normal 400",
       "Newsreader italic 400",
-      "Newsreader normal 600",
-      "Since When Sans normal 400 600",
+      "Since When Nameplate normal 400",
+      "Libre Caslon Condensed normal 700",
+      "Libre Caslon Condensed normal 700",
     ]);
   });
 
@@ -120,14 +140,37 @@ describe("@font-face rules in tokens.css", () => {
     for (const face of webFaces) expect(face.display, face.family).toBe("swap");
   });
 
-  it("never use the reserved name Plex as a family name", () => {
-    for (const face of fontFaces) expect(face.family).not.toMatch(/plex/i);
-    expect(tokensCss).not.toMatch(/font-family:[^;]*plex/i);
-    expect(tokensCss).not.toMatch(/--font-[a-z]+:[^;]*plex/i);
+  it("never use the reserved name UnifrakturMaguntia as a family name", () => {
+    for (const face of fontFaces) expect(face.family).not.toMatch(/unifrakturmaguntia/i);
+    expect(tokensCss).not.toMatch(/font-family:[^;]*unifrakturmaguntia/i);
+    expect(tokensCss).not.toMatch(/--font-[a-z]+:[^;]*unifrakturmaguntia/i);
   });
 
   it("have metric-matched local fallbacks (Theme.md §2.1)", () => {
     const fallbacks = fontFaces.filter((f) => f.urls.length === 0).map((f) => f.family);
-    expect(fallbacks).toEqual(["Newsreader fallback", "Since When Sans fallback"]);
+    expect(fallbacks).toEqual([
+      "Newsreader fallback",
+      "Newsreader fallback",
+      "Since When Nameplate fallback",
+      "Libre Caslon Condensed fallback",
+    ]);
+  });
+});
+
+describe("first-load fonts", () => {
+  it("preloads only the nameplate, Latin headline and regular body within the Round 1 budget", () => {
+    const html = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+    const preloads = [...html.matchAll(/rel="preload"\s+href="\.\/fonts\/([^"]+)"/g)].map(
+      (match) => match[1],
+    );
+    expect(preloads).toEqual([
+      "Newsreader-Regular.woff2",
+      "SinceWhenNameplate.woff2",
+      "LibreCaslonCondensed-Bold.woff2",
+    ]);
+    const bytes = (files: string[]): number =>
+      files.reduce((total, file) => total + read(file).byteLength, 0);
+    expect(bytes(preloads.filter((file) => file !== undefined))).toBeLessThanOrEqual(136_832 * 1.2);
+    expect(bytes(woff2Files)).toBeLessThanOrEqual(168_628 * 1.2);
   });
 });

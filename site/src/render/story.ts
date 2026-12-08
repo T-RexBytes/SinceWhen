@@ -1,9 +1,9 @@
 // Story page (Theme.md §9).
 import { copy, sectionNames, sectionOrder, storyCopy } from "../content";
 import { routeHash } from "../router";
-import { formatStoryTime } from "../time";
 import type { Edition, Fact, FactLabel, SourceRef, Story } from "../types";
-import { element, fragmentLink, sourceLink } from "./dom";
+import { element, fragmentLink, sourceLink, storyTime } from "./dom";
+import { outletNames, storyParagraphs } from "./story-text";
 
 const factLabels = {
   confirmed: copy.confirmed,
@@ -26,20 +26,11 @@ export function findEditionStory(
   const index = stories.findIndex((story) => story.id === id);
   const story = stories[index];
   if (story === undefined) return;
-  const next = stories
+  const later = stories
     .slice(index + 1)
-    .find(
-      (candidate) =>
-        candidate.id !== id && candidate.section === story.section && candidate.bar === story.bar,
-    );
+    .filter((candidate) => candidate.id !== id && candidate.bar === story.bar);
+  const next = later.find((candidate) => candidate.section === story.section) ?? later[0];
   return { story, next };
-}
-
-function storyTime(date: string, className = ""): HTMLTimeElement {
-  const time = element("time", className, formatStoryTime(Date.parse(date)));
-  time.dateTime = date;
-  time.append(element("span", "visually-hidden", " IST"));
-  return time;
 }
 
 function subsection(heading: string, body: HTMLElement, headingId = ""): HTMLElement {
@@ -57,6 +48,9 @@ function verificationLabel(label: FactLabel): HTMLElement {
 function storyMeta(story: Story): HTMLElement {
   const row = element("div", "story-meta");
   const meta = element("p", "t-meta");
+  const outlets = outletNames(story);
+  if (outlets !== "")
+    meta.append(element("span", "story-outlets", copy.from + outlets), copy.separator);
   meta.append(
     storyCopy.firstSeen,
     storyTime(story.first_seen),
@@ -194,25 +188,24 @@ function factList(facts: Fact[], sources: Map<string, SourceRef>): HTMLUListElem
   return list;
 }
 
-function renderBrief(story: Story, sources: Map<string, SourceRef>): HTMLElement[] {
+function renderFacts(story: Story, sources: Map<string, SourceRef>): HTMLElement[] {
   const brief = story.brief;
-  if (brief === null) return [];
-  const sections = [subsection(storyCopy.what, element("p", "t-body", brief.what))];
-  if (brief.why !== null && brief.why.trim() !== "") {
-    sections.push(subsection(storyCopy.why, element("p", "t-body", brief.why)));
-  }
-
+  const sections: HTMLElement[] = [];
   const facts = new Map(story.facts.map((fact) => [fact.id, fact]));
   const resolve = (ids: string[]): Fact[] =>
     ids.flatMap((id) => {
       const fact = facts.get(id);
       return fact === undefined ? [] : [fact];
     });
-  const numbers = renderNumbers(resolve(brief.numbers), sources);
+  const numbers = renderNumbers(brief == null ? story.facts : resolve(brief.numbers), sources);
   if (numbers !== null) sections.push(numbers);
-  const confirmed = resolve(brief.confirmed);
+  const confirmed =
+    brief == null
+      ? story.facts.filter((fact) => fact.label === "confirmed")
+      : resolve(brief.confirmed);
   if (confirmed.length > 0) sections.push(subsection(copy.confirmed, factList(confirmed, sources)));
-  const claimed = resolve(brief.claimed);
+  const claimed =
+    brief == null ? story.facts.filter((fact) => fact.label === "claim") : resolve(brief.claimed);
   if (claimed.length > 0) sections.push(subsection(storyCopy.claimed, factList(claimed, sources)));
   return sections;
 }
@@ -233,15 +226,14 @@ function renderSources(sources: SourceRef[]): HTMLElement {
   list.setAttribute("role", "list");
   for (const source of sources) {
     const item = element("li");
-    const citation = element("p", "t-body");
-    citation.append(
-      element("strong", "story-outlet", source.outlet),
-      " — ",
-      sourceLink(source.url, source.title),
-    );
+    const citation = element("p", "report-headline");
+    citation.append(sourceLink(source.url, source.title));
     const details = element("p", "t-meta");
-    details.append(storyTime(source.published_at), copy.separator, source.why);
-    item.append(citation, details);
+    details.append(storyTime(source.published_at));
+    const reason = source.why.trim();
+    if (reason !== "" && reason !== storyCopy.reportFrom(source.outlet))
+      details.append(copy.separator, source.why);
+    item.append(element("p", "story-outlet t-meta", source.outlet), citation, details);
     list.append(item);
   }
   return subsection(storyCopy.sources, list);
@@ -251,29 +243,38 @@ export function renderStory(story: Story, next?: Story): HTMLElement {
   const article = element("article", "story-page reading-column");
   const section = sectionNames[story.section];
   const header = element("header", "story-header");
-  const labels = element("p", "t-label", section.title);
-  labels.append(copy.separator, element("span", story.status, copy[story.status]));
+  const labels = element("p", "t-label", section.name);
+  if (story.status === "update")
+    labels.append(copy.separator, element("span", "update", copy.update));
   header.append(labels, element("h1", "t-story-page", story.headline), storyMeta(story));
   article.append(header, element("hr", "rule"));
 
   const sources = new Map(story.sources.map((source) => [source.item_id, source]));
-  article.append(...renderBrief(story, sources));
+  const text = element("div", "story-text t-body");
+  const [opening, ...rest] = storyParagraphs(story, true);
+  if (opening === undefined) text.append(element("p", "", storyCopy.noSummary));
+  else
+    text.append(
+      element("p", "opening", opening),
+      ...rest.map((sentence) => element("p", "", sentence)),
+    );
+  article.append(text, ...renderFacts(story, sources));
   if (story.status === "update" && story.timeline.length > 0)
     article.append(renderTimeline(story.timeline));
   if (story.sources.length > 0) article.append(renderSources(story.sources));
 
   const ending = element("div", "story-ending");
   const nav = element("nav", "story-nav t-ui");
+  nav.append(fragmentLink(routeHash({ name: "front" }), "story-back", storyCopy.back));
   if (next !== undefined) {
     nav.append(
       fragmentLink(
         routeHash({ name: "story", id: next.id }),
         "",
-        storyCopy.next(section.name, next.headline),
+        storyCopy.next(sectionNames[next.section].name, next.headline),
       ),
     );
   }
-  nav.append(fragmentLink(routeHash({ name: "front" }), "story-back", storyCopy.back));
   ending.append(
     element("hr", "rule"),
     element("p", "t-meta", storyCopy.disclosure[story.written_by]),

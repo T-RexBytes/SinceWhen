@@ -7,7 +7,7 @@ import "./styles/layout.css";
 import "./styles/components.css";
 import "./styles/settings.css";
 
-import { copy, sectionLinks } from "./content";
+import { copy } from "./content";
 import { loadAll, loadEdition, retainedEditions, type Loaded } from "./data";
 import { createPreferences } from "./prefs";
 import { createRefresher } from "./refresh";
@@ -18,17 +18,17 @@ import { renderLegal } from "./render/legal";
 import {
   renderFooter,
   renderMasthead,
+  renderReaderTools,
   renderSlimMasthead,
   themeSwitchLabel,
   updateNextRelease,
 } from "./render/masthead";
-import { followScroll, renderNav, setNavLocation } from "./render/nav";
+import { followScroll, renderNav, setNavLocation, updateNavLayout } from "./render/nav";
 import { renderEditionSections } from "./render/section";
-import { renderSettings, renderStorageConsent } from "./render/settings";
+import { renderSettings } from "./render/settings";
 import { renderDelayed, renderError, renderLoading, renderStoryGone } from "./render/states";
 import { findEditionStory, renderStory } from "./render/story";
 import { isFrontAnchor, routeTitle, startRouter, type Route } from "./router";
-import { formatCardTime } from "./time";
 import type { ArchiveEntry, Edition } from "./types";
 
 function updateDelayLine(header: HTMLElement, loaded: Loaded): void {
@@ -65,6 +65,12 @@ async function boot(): Promise<void> {
   const prefs = createPreferences(() => window.localStorage);
   const deviceTheme = window.matchMedia("(prefers-color-scheme: dark)");
   let sheet: ReturnType<typeof renderSettings> | undefined;
+  const navResize =
+    typeof ResizeObserver === "undefined"
+      ? undefined
+      : new ResizeObserver(() => {
+          if (nav !== null) updateNavLayout(nav, app);
+        });
 
   function isDark(): boolean {
     const { theme } = prefs.current();
@@ -89,11 +95,7 @@ async function boot(): Promise<void> {
     applyTheme();
     sheet?.update(current);
     if (current.hidden !== hidden) paint();
-    else {
-      syncThemeSwitch();
-      const consent = app?.querySelector<HTMLElement>(".storage-consent");
-      if (consent != null) consent.hidden = current.consent !== "unanswered";
-    }
+    else syncThemeSwitch();
   }
 
   function focusSettings(): void {
@@ -149,10 +151,6 @@ async function boot(): Promise<void> {
         if (header !== null) updateDelayLine(header, loaded);
         const next = app.querySelector<HTMLElement>(".next-edition");
         if (next !== null) updateNextRelease(next, now);
-        for (const time of app.querySelectorAll<HTMLTimeElement>(".card-time time")) {
-          const text = formatCardTime(Date.parse(time.dateTime), now);
-          if (time.textContent !== text) time.textContent = text;
-        }
       } else {
         paint();
       }
@@ -198,8 +196,9 @@ async function boot(): Promise<void> {
     });
 
     let header: HTMLElement;
-    let consent: HTMLElement | undefined;
     let stats = live?.stats;
+    let nextEdition: number | undefined;
+    navResize?.disconnect();
     nav = null;
     sections = [];
 
@@ -224,7 +223,8 @@ async function boot(): Promise<void> {
       }
 
       const { hidden } = prefs.current();
-      header = renderMasthead(edition, now ?? null, past, isDark(), {
+      header = renderMasthead(edition, past);
+      const tools = renderReaderTools(isDark(), {
         settings: openSettings,
         toggleTheme: () => {
           changePreferences(() => {
@@ -232,31 +232,23 @@ async function boot(): Promise<void> {
           });
         },
       });
-      if (prefs.current().consent === "unanswered") {
-        consent = renderStorageConsent((remember) => {
-          changePreferences(() => {
-            prefs.setRemember(remember);
-          });
-          focusSettings();
-        });
-      }
       stats = edition?.stats;
-      sections =
-        edition !== null && now !== undefined ? renderEditionSections(edition, now, hidden) : [];
-      if (hidden.length < sectionLinks.length) {
-        nav = renderNav(
-          window.location.hash,
-          past
-            ? (hash) => {
-                document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
-                if (nav !== null) setNavLocation(nav, hash);
-              }
-            : undefined,
-          hidden,
-        );
-      }
+      if (!past && edition !== null) nextEdition = now;
+      const printed = edition === null ? [] : renderEditionSections(edition, hidden);
+      sections = printed.filter((section) => section.querySelector("article") !== null);
+      nav = renderNav(
+        sections.map(({ id }) => id),
+        tools,
+        window.location.hash,
+        past
+          ? (hash) => {
+              document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+              if (nav !== null) setNavLocation(nav, hash);
+            }
+          : undefined,
+      );
       if (edition === null) news.append(pending ? renderLoading() : renderError(retry));
-      else news.append(...sections);
+      else news.append(...printed);
       if (!past && loaded !== null) updateDelayLine(header, loaded);
     } else {
       header = renderSlimMasthead();
@@ -284,11 +276,16 @@ async function boot(): Promise<void> {
     app.replaceChildren(
       skip,
       header,
-      ...(consent === undefined ? [] : [consent]),
       ...(nav === null ? [] : [nav]),
       news,
-      renderFooter(stats),
+      renderFooter(stats, nextEdition),
     );
+    if (nav !== null && navResize !== undefined) {
+      updateNavLayout(nav, app);
+      navResize.observe(nav);
+      const links = nav.querySelector(".section-links");
+      if (links !== null) navResize.observe(links);
+    }
     if (hadFocus) news.focus({ preventScroll: true });
     if (restoreAnchor && sections.length > 0) {
       document

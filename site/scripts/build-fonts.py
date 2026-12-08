@@ -6,20 +6,18 @@ through `uvx` and are NOT project dependencies (TRD §1). Run from the repositor
     uvx --with brotli==1.2.1 --from fonttools==4.69.1 \
         python -I site/scripts/build-fonts.py <work-dir>
 
-<work-dir> must be OUTSIDE the repository. The full upstream fonts are downloaded there
-(pinned to one google/fonts commit and checked by SHA-256) and are never committed.
+<work-dir> must be OUTSIDE the repository. Put the original Fontsource file
+unifrakturmaguntia-latin-400-normal.woff2 there. The upstream Newsreader fonts are
+downloaded there (pinned to one google/fonts commit and checked by SHA-256).
 
-Output (owner decision, Option A, December 2026):
+Output:
   Newsreader-Regular.woff2   Newsreader 400, static, optical size fixed at 18 (body text)
   Newsreader-Italic.woff2    Newsreader 400 italic, static, optical size fixed at 18
-  Newsreader-SemiBold.woff2  Newsreader 600, variable optical size 20-56 (headlines)
-  SinceWhenSans.woff2        IBM Plex Sans, variable weight 400-600, width 100, RENAMED
-                             "Since When Sans": IBM Plex Sans has the Reserved Font Name
-                             "Plex", and a subset is a Modified Version (OFL-FAQ 2.6-2.8)
+  SinceWhenNameplate.woff2   UnifrakturMaguntia, subset and renamed under the OFL
 
 It also prints the metric overrides for the fallback @font-face rules in tokens.css,
-measured against Georgia and Segoe UI if their files are found (Windows paths by default;
-override with the SW_GEORGIA and SW_SEGOE_UI environment variables).
+measured against Georgia and Times New Roman Bold if found (Windows paths by default;
+override with the SW_GEORGIA, SW_GEORGIA_ITALIC and SW_TIMES_BOLD environment variables).
 """
 
 from __future__ import annotations
@@ -47,19 +45,13 @@ SOURCES = {
         f"{RAW}/newsreader/Newsreader-Italic%5Bopsz%2Cwght%5D.ttf",
         "796668611f80b64d5adf182fde3b6f29ed83b4e7cbec7b96937e84ac01364792",
     ),
-    "plex-sans.ttf": (
-        f"{RAW}/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf",
-        "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
-    ),
     "Newsreader-OFL.txt": (
         f"{RAW}/newsreader/OFL.txt",
         "fdfad38143ec470553cae82a1e45320bdd1b9ec70415d37bd0171051d8a4ded8",
     ),
-    "SinceWhenSans-OFL.txt": (
-        f"{RAW}/ibmplexsans/OFL.txt",
-        "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
-    ),
 }
+NAMEPLATE_SOURCE = "unifrakturmaguntia-latin-400-normal.woff2"
+NAMEPLATE_TEXT = "Since When"
 
 # Latin, Latin-1, Latin Extended-A, the Latin Extended-B letters in common use, spacing
 # and combining accents, general punctuation, € ₹ ℓ № ™, arrows, minus, division slash,
@@ -93,7 +85,7 @@ def fetch(work: Path) -> None:
             sys.exit(f"{name}: SHA-256 {digest} does not match the pinned {sha256}")
 
 
-def subset_to_woff2(font: TTFont, out: Path, *, rename_family: bool = False) -> None:
+def subset_to_woff2(font: TTFont, out: Path, *, text: str = "") -> None:
     # Round-trip the instanced font through bytes first: subsetting a freshly instanced,
     # lazily loaded font in memory fails on gvar. Timestamps are kept from upstream so that
     # the output is byte-for-byte reproducible.
@@ -107,33 +99,28 @@ def subset_to_woff2(font: TTFont, out: Path, *, rename_family: bool = False) -> 
     options.name_IDs = NAME_IDS
     options.flavor = "woff2"
     subsetter = subset.Subsetter(options)
-    subsetter.populate(unicodes=subset.parse_unicodes(UNICODES))
+    if text:
+        subsetter.populate(text=text)
+    else:
+        subsetter.populate(unicodes=subset.parse_unicodes(UNICODES))
     subsetter.subset(font)
-    if rename_family:
-        rename(font)  # after subsetting, which drops the unkept name IDs
     font.flavor = "woff2"
     font.save(out)
     print(f"{out.name}: {out.stat().st_size} bytes")
 
 
-def rename(font: TTFont) -> None:
-    """Replace the IBM Plex Sans family names with "Since When Sans" (OFL RFN "Plex")."""
+def build_nameplate(source: Path, out_dir: Path) -> None:
+    font = TTFont(source)
     for record in font["name"].names:
-        if record.nameID == 0:
-            continue  # copyright notice: must be kept as is (OFL condition 2)
-        text = record.toUnicode()
-        text = text.replace("IBM Plex Sans", "Since When Sans")
-        text = text.replace("IBMPlexSans", "SinceWhenSans")
-        record.string = text
-    for record in font["name"].names:
-        if record.nameID != 0 and "plex" in record.toUnicode().lower():
-            sys.exit(f"name ID {record.nameID} still names Plex: {record.toUnicode()!r}")
+        if record.nameID in {1, 3, 4, 6, 16, 21}:
+            name = "SinceWhenNameplate" if record.nameID == 6 else "Since When Nameplate"
+            record.string = name
+    subset_to_woff2(font, out_dir / "SinceWhenNameplate.woff2", text=NAMEPLATE_TEXT)
 
 
 def build(work: Path, out_dir: Path) -> None:
     roman = work / "newsreader-roman.ttf"
     italic = work / "newsreader-italic.ttf"
-    plex = work / "plex-sans.ttf"
 
     regular = instancer.instantiateVariableFont(TTFont(roman), {"wght": 400, "opsz": 18})
     subset_to_woff2(regular, out_dir / "Newsreader-Regular.woff2")
@@ -141,37 +128,30 @@ def build(work: Path, out_dir: Path) -> None:
     italic_400 = instancer.instantiateVariableFont(TTFont(italic), {"wght": 400, "opsz": 18})
     subset_to_woff2(italic_400, out_dir / "Newsreader-Italic.woff2")
 
-    semibold = instancer.instantiateVariableFont(
-        TTFont(roman), {"wght": 600, "opsz": instancer.AxisTriple(20, 20, 56)}
-    )
-    subset_to_woff2(semibold, out_dir / "Newsreader-SemiBold.woff2")
-
-    sans = instancer.instantiateVariableFont(
-        TTFont(plex), {"wdth": 100, "wght": instancer.AxisTriple(400, 400, 600)}
-    )
-    subset_to_woff2(sans, out_dir / "SinceWhenSans.woff2", rename_family=True)
-
-    for licence in ("Newsreader-OFL.txt", "SinceWhenSans-OFL.txt"):
-        (out_dir / licence).write_bytes((work / licence).read_bytes())
+    build_nameplate(work / NAMEPLATE_SOURCE, out_dir)
+    licence = "Newsreader-OFL.txt"
+    (out_dir / licence).write_bytes((work / licence).read_bytes())
 
     total = sum(p.stat().st_size for p in out_dir.glob("*.woff2"))
     print(f"total: {total} bytes (budget 200000, TRD §11.6)")
 
 
-def average_width(font: TTFont) -> float:
+def average_width(font: TTFont, text: str) -> float:
     cmap = font.getBestCmap()
     hmtx = font["hmtx"]
     upem = font["head"].unitsPerEm
-    widths = [hmtx[cmap[ord(ch)]][0] for ch in SAMPLE]
+    widths = [hmtx[cmap[ord(ch)]][0] for ch in text]
     return sum(widths) / len(widths) / upem
 
 
-def fallback_overrides(web: Path, local: Path, family: str, local_name: str) -> None:
+def fallback_overrides(
+    web: Path, local: Path, family: str, local_name: str, text: str = SAMPLE
+) -> None:
     if not local.exists():
         print(f"/* {local} not found: skipped {family} */")
         return
     web_font = TTFont(web)
-    size_adjust = average_width(web_font) / average_width(TTFont(local))
+    size_adjust = average_width(web_font, text) / average_width(TTFont(local), text)
     upem = web_font["head"].unitsPerEm
     hhea = web_font["hhea"]
 
@@ -192,7 +172,8 @@ def main() -> None:
     repo = Path(__file__).resolve().parents[2]
     if work.is_relative_to(repo):
         sys.exit("The work directory must be outside the repository.")
-    work.mkdir(parents=True, exist_ok=True)
+    if not (work / NAMEPLATE_SOURCE).is_file():
+        sys.exit(f"Put {NAMEPLATE_SOURCE} in the work directory first.")
     out_dir = repo / "site" / "public" / "fonts"
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -201,9 +182,27 @@ def main() -> None:
 
     windows_fonts = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
     georgia = Path(os.environ.get("SW_GEORGIA", windows_fonts / "georgia.ttf"))
-    segoe = Path(os.environ.get("SW_SEGOE_UI", windows_fonts / "segoeui.ttf"))
-    fallback_overrides(out_dir / "Newsreader-Regular.woff2", georgia, "Newsreader fallback", "Georgia")
-    fallback_overrides(out_dir / "SinceWhenSans.woff2", segoe, "Since When Sans fallback", "Segoe UI")
+    georgia_italic = Path(os.environ.get("SW_GEORGIA_ITALIC", windows_fonts / "georgiai.ttf"))
+    times_bold = Path(os.environ.get("SW_TIMES_BOLD", windows_fonts / "timesbd.ttf"))
+    fallback_overrides(
+        out_dir / "Newsreader-Regular.woff2", georgia, "Newsreader fallback", "Georgia"
+    )
+    fallback_overrides(
+        out_dir / "Newsreader-Italic.woff2", georgia_italic, "Newsreader fallback", "Georgia Italic"
+    )
+    fallback_overrides(
+        out_dir / "SinceWhenNameplate.woff2",
+        times_bold,
+        "Since When Nameplate fallback",
+        "Times New Roman Bold",
+        NAMEPLATE_TEXT,
+    )
+    fallback_overrides(
+        out_dir / "LibreCaslonCondensed-Bold.woff2",
+        times_bold,
+        "Libre Caslon Condensed fallback",
+        "Times New Roman Bold",
+    )
 
 
 if __name__ == "__main__":

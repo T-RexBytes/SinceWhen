@@ -167,7 +167,9 @@ test("the mirror CSP allows the theme, fonts and edition data", async ({ page })
       .filter((font) => font.status === "loaded")
       .map((font) => font.family);
   });
-  expect(fonts).toEqual(expect.arrayContaining(["Newsreader", "Since When Sans"]));
+  expect(fonts).toEqual(
+    expect.arrayContaining(["Newsreader", "Since When Nameplate", "Libre Caslon Condensed"]),
+  );
   expect(requested).toContain(`${PREFIX}theme.js`);
   expect(requested).toContain(`${PREFIX}data/status.json`);
   expect(violations).toEqual([]);
@@ -208,55 +210,41 @@ test("an hourly refresh keeps the focused link when the edition is unchanged", a
     }
   });
   await page.goto(`${origin}${PREFIX}`);
-  await expect(page.getByRole("banner")).toContainText("Next edition today at 8:00 AM IST");
+  await expect(page.getByRole("contentinfo")).toContainText(
+    "Next edition today, 5 Dec, 8:00 AM IST",
+  );
   const link = page.locator("#trending article a").first();
   await link.focus();
   const focused = await link.elementHandle();
 
   await page.clock.fastForward("01:00:00");
-  await expect(page.getByRole("banner")).toContainText("Next edition tomorrow at 8:00 AM IST");
+  await expect(page.getByRole("contentinfo")).toContainText(
+    "Next edition tomorrow, 6 Dec, 8:00 AM IST",
+  );
   expect(await focused.evaluate((node) => node === document.activeElement)).toBe(true);
 });
 
 test.describe("exact story time", () => {
   test.use({ hasTouch: true, viewport: { width: 375, height: 800 } });
 
-  test("opens the exact IST time by touch without following the story link", async ({ page }) => {
+  test("shows the exact IST time by default without a touch interaction", async ({ page }) => {
     await page.goto(`${origin}${PREFIX}`);
     const card = page.locator("#trending article").first();
-    const disclosure = card.locator("details");
-    const summary = disclosure.locator("summary");
-    const exact = disclosure.getByText("4 December 2026, 7:10 AM IST", { exact: true });
-    await expect(exact).toBeHidden();
-    await summary.tap();
-    await expect(exact).toBeVisible();
+    const exact = card.locator("time");
+    await expect(exact).toHaveText("4 Dec, 7:10 AM IST");
+    await expect(exact).toHaveAttribute("datetime", "2026-12-04T01:40:00+00:00");
+    await exact.tap();
     await expect(page).toHaveURL(`${origin}${PREFIX}`);
-    await summary.tap();
-    await expect(exact).toBeHidden();
-
-    await summary.dispatchEvent("contextmenu");
-    await expect(exact).toBeVisible();
-    await expect(page).toHaveURL(`${origin}${PREFIX}`);
-    await summary.tap();
-    await expect(exact).toBeHidden();
   });
 
-  // A page of its own: Chromium clears the pressed state shortly after a tap, which can cancel
-  // a Space key that is down at that moment.
-  test("opens the exact IST time by keyboard, then the story link", async ({ page }) => {
+  test("keeps story links keyboard accessible with the exact IST time visible", async ({
+    page,
+  }) => {
     await page.goto(`${origin}${PREFIX}`);
     const card = page.locator("#trending article").first();
-    const disclosure = card.locator("details");
-    const summary = disclosure.locator("summary");
-    const exact = disclosure.getByText("4 December 2026, 7:10 AM IST", { exact: true });
-    await expect(exact).toBeHidden();
-    await summary.focus();
-    await page.keyboard.press("Enter");
-    await expect(exact).toBeVisible();
-    await page.keyboard.press("Space");
-    await expect(exact).toBeHidden();
-    await page.keyboard.press("Tab");
+    await expect(card.getByText("4 Dec, 7:10 AM IST", { exact: true })).toBeVisible();
     const storyLink = card.getByRole("link");
+    await storyLink.focus();
     await expect(storyLink).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/#\/story\//);
@@ -276,10 +264,10 @@ for (const width of [375, 768, 1280]) {
 
       const tech = page.locator("#tech");
       const supports = page.locator("#trending .columns");
-      await expect(page.locator("#trending > article")).toHaveCount(1);
+      await expect(page.locator("#trending .lead-row > article")).toHaveCount(1);
       await expect(supports.locator("article")).toHaveCount(4);
-      await expect(tech.locator(":scope > article")).toHaveCount(1);
-      await expect(page.locator("#forming > article")).toHaveCount(0);
+      await expect(tech.locator(".section-stories > article:first-child")).toHaveCount(1);
+      await expect(page.locator("#forming .columns > article")).toHaveCount(1);
       const columns = (grid: Element): number =>
         getComputedStyle(grid).gridTemplateColumns.split(" ").length;
       expect(await supports.evaluate(columns)).toBe(width < 720 ? 1 : width < 1080 ? 2 : 4);
@@ -310,7 +298,7 @@ for (const width of [375, 768, 1280]) {
       );
       await expect(page).toHaveTitle(await headline.innerText());
       await expect(page.getByRole("banner")).toHaveText("Since When");
-      await expect(headline).toHaveCSS("font-size", width < 720 ? "29px" : "40px");
+      await expect(headline).toHaveCSS("font-size", width < 720 ? "36px" : "52px");
       await expect(page.getByRole("contentinfo")).toBeVisible();
       await expect(page.locator(".section-nav")).toHaveCount(0);
 

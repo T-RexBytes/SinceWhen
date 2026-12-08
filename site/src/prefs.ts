@@ -25,16 +25,11 @@ function readPreferences(storage: () => PreferenceStorage): Preferences {
     const record: unknown = JSON.parse(raw);
     if (typeof record !== "object" || record === null || !("v" in record) || record.v !== 1)
       return defaults;
-    if (
-      !("hidden" in record) ||
-      !Array.isArray(record.hidden) ||
-      !record.hidden.every(isReaderSection)
-    )
-      return defaults;
+    if (!("hidden" in record) || !Array.isArray(record.hidden)) return defaults;
     if (!("theme" in record)) return defaults;
     const { theme, hidden } = record;
     if (theme !== "device" && theme !== "light" && theme !== "dark") return defaults;
-    return { consent: "allowed", hidden: [...new Set(hidden)], theme };
+    return { consent: "allowed", hidden: [...new Set(hidden.filter(isReaderSection))], theme };
   } catch {
     return defaults;
   }

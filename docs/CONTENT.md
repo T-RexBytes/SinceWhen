@@ -14,58 +14,58 @@ Every piece of fixed text on the site, word for word. The site must use this tex
 | Key | Text |
 |---|---|
 | `site.name` | Since When |
-| `site.motto` | Only what independent sources confirm. |
+| `site.motto` | Checked news, once a day |
 | `site.description` (meta) | A daily newspaper of AI, tools, research, tech, industry and world news. Printed only when independent sources confirm it. |
-| `edition.daily` | DAILY EDITION |
-| `edition.weekly` | WEEKLY EDITION |
-| `edition.past` | PAST EDITION |
-| `edition.line` | {{EDITION}} · {{WEEKDAY}}, {{D MONTH YYYY}} · {{H:MM AM/PM}} IST |
-| `edition.next` | Next edition tomorrow at {{H:MM AM/PM}} IST |
-| `edition.next` (before the day's release) | Next edition today at {{H:MM AM/PM}} IST |
+| `edition.daily` | Daily Edition |
+| `edition.weekly` | Weekly Edition |
+| `edition.past` | Past Edition |
+| `edition.line` | Tagline on the left, {{WEEKDAY}}, {{D MONTH YYYY}} in the middle, {{EDITION}} and Free on the right |
+| `edition.price` | Free |
+| `edition.next` | Next edition tomorrow, {{TIMESTAMP}} |
+| `edition.next` (before the day's release) | Next edition today, {{TIMESTAMP}} |
 | `edition.today_link` | Go to today's edition |
-| `nav.trending` | Trending |
+| `nav.trending` | Top stories |
 | `nav.world` | World |
 | `nav.tools_agents` | Tools & Agents |
 | `nav.research` | Research |
 | `nav.tech` | Tech |
 | `nav.industry_policy` | Industry & Policy |
-| `nav.forming` | Forming |
+| `nav.forming` | Still forming |
+| `nav.about` | About |
+| `nav.scroll` | Scroll for more |
 | `button.settings` | Settings |
 | `button.dark` | Dark |
 | `button.light` | Light |
 | `skip` | Skip to the news |
 
 ### 1.1 Section titles (as shown above each section)
-TRENDING · WORLD NEWS · TOOLS & AGENTS · RESEARCH · TECH NEWS · INDUSTRY & POLICY · FORMING
+Top stories · World News · Tools & Agents · Research · Tech News · Industry & Policy · Still forming
 
 | Key | Text |
 |---|---|
 | `forming.subtitle` | Reported, not yet verified |
+| `top.in_brief` | In brief |
+| `top.other_reports` | How others reported it |
 | `weekly.today` | Today |
 | `weekly.week` | The week |
 | `weekly.forming` | Still forming |
 | `section.empty` | No confirmed stories in this section this edition. |
 
 ### 1.2 Labels
-NEW · UPDATE · CONFIRMED · CLAIM · FIGURES DIFFER · FORMING · READ
+UPDATE · CONFIRMED · CLAIM · FIGURES DIFFER · FORMING · READ
 
 ### 1.3 Card and story meta
 | Key | Text |
 |---|---|
-| `meta.sources` | {{N}} sources (1 → "1 source") |
-| `meta.time.now` | Just now |
-| `meta.time.min` | {{N}}m ago |
-| `meta.time.hours` | {{N}}h ago |
-| `meta.time.yesterday` | Yesterday, {{H:MM AM/PM}} |
-| `meta.time.older` | {{Weekday short}}, {{H:MM AM/PM}} |
-| `story.meta` | First seen {{D Mon, H:MM AM/PM}} · Updated {{D Mon, H:MM AM/PM}} · {{N}} independent sources |
-| `story.what` | WHAT IT IS |
-| `story.why` | WHY IT MATTERS |
+| `meta.outlets` | From {{first}}, From {{first}} and {{second}}, or From {{first}}, {{second}} and {{N}} more |
+| `meta.time` | {{D Mon, H:MM AM/PM}} IST, for example 7 Dec, 11:58 PM IST |
+| `story.meta` | {{OUTLETS}} · First seen {{TIMESTAMP}} · Updated {{TIMESTAMP}} · {{N}} independent sources |
+| `story.no_summary` | We could not summarise this story. Read the full reports below. |
 | `story.numbers` | KEY NUMBERS |
 | `story.confirmed` | CONFIRMED |
 | `story.claimed` | CLAIMED |
 | `story.timeline` | TIMELINE |
-| `story.sources` | SOURCES |
+| `story.sources` | Read the full reports |
 | `story.claimed_by` | (claimed by {{X}}) |
 | `story.numbers.cols` | What · Value · Label · Source |
 | `story.disclosure.ai` | Written by AI from the sources above and checked against them. |
@@ -97,6 +97,8 @@ In `story.next`, use the full section name in title case, such as Tech News.
 ---
 
 ## 2. Storage consent and Settings
+
+The consent question appears in Settings.
 
 | Key | Text |
 |---|---|
@@ -135,7 +137,7 @@ In `story.next`, use the full section name in title case, such as Tech News.
 | Key | Text |
 |---|---|
 | `editions.title` | Past editions |
-| `editions.row` | {{Weekday}}, {{D Month}} — {{Daily/Weekly}} · {{H:MM AM/PM}} · {{N}} stories |
+| `editions.row` | {{TIMESTAMP}} · {{Daily/Weekly}} · {{N}} stories |
 | `editions.note` | Editions are kept for 7 days. |
 
 ---
@@ -145,10 +147,10 @@ In `story.next`, use the full section name in title case, such as Tech News.
 **Title:** How this paper is made
 
 **WHEN IT'S PUBLISHED**
-Since When is published once a day at 8:00 AM India time. Each build starts at 6:30 AM and is staged by 7:45 AM. On Sunday the weekly paper includes Today's news, The week and Still forming. News that breaks between editions goes into the next build.
+Since When is published once a day at 8:00 AM India time. Each build starts at 6:30 AM and is staged by 7:45 AM. Sunday's paper is the Weekly Edition. News that breaks between editions goes into the next build.
 
 **WHAT IT COVERS**
-Trending, World News, Tools & Agents, Research, Tech News, and Industry & Policy. Stories that are being reported but aren't yet verified appear at the end, under Forming.
+Top stories come first, followed by World News, Tools & Agents, Research, Tech News, and Industry & Policy when there are stories to print. Stories that are being reported but aren't yet verified appear at the end, under Still forming.
 
 **THE BAR**
 A story is printed only when two things are true. First, it has been found in at least two independent places. Second, at least one established news outlet or authoritative publication has reported it. Outlets with the same owner count as one, and a report copied from a news agency counts once, for the agency.
@@ -159,7 +161,7 @@ Inside each story, a fact is marked **Confirmed** only when two independent sour
 Opinion, analysis, clickbait, entertainment, tabloids, state-directed media, content farms, and posts from forums or social media. Community sites such as Hacker News and Reddit help the paper notice stories, but they are never used as sources or as proof.
 
 **HOW SOURCES ARE CHOSEN**
-Sources are chosen and checked automatically. A source is used only if it's a real publication with a known owner that mainly publishes reporting. Sources that stop working or prove unreliable are removed. Every source shown under a story comes with a short note on why it was used.
+Sources are chosen and checked automatically. A source is used only if it's a real publication with a known owner that mainly publishes reporting. Sources that stop working or prove unreliable are removed. Where available, we publish a short note on why a report was used.
 
 **HOW AI IS USED**
 AI helps with three jobs: pulling facts out of articles, writing the summaries, and a final review. It never decides whether a story is true or gets printed; fixed rules do that. Every name and number in a summary must appear in the sources, or the line is removed. If the AI can't produce text that passes these checks, the story is shown with text taken directly from the sources instead. Each story says which applies.
@@ -212,7 +214,7 @@ If you are a publisher or rights holder and want a summary or link removed, open
 Since When has no accounts, no ads, no analytics and no tracking. It doesn't collect personal information.
 
 **WHAT IS STORED, AND WHERE**
-Nothing is stored unless you agree. If you choose **Yes** on the consent line or turn on **Remember my choices on this device** in Settings, your browser stores these choices on your device:
+Nothing is stored unless you agree. If you choose **Yes** or turn on **Remember my choices on this device** in Settings, your browser stores these choices on your device:
 - the sections you've hidden
 - your theme (device, light or dark)
 
