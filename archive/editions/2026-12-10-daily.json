@@ -1,0 +1,1363 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-10-daily",
+  "kind": "daily",
+  "date": "2026-12-10",
+  "release_at": "2026-12-10T08:00:00+05:30",
+  "built_at": "2026-12-10T01:04:53.838031+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "55cb1e8d19",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-09T21:48:56+00:00",
+      "updated": "2026-12-10T00:58:32+00:00",
+      "item_ids": [
+        "f077a696d164",
+        "b5585e67e838",
+        "c269a728fc9b",
+        "9a82fa44ee0e",
+        "bfa491190720",
+        "29b07a9029c8",
+        "7d0bedab9802"
+      ],
+      "independent_count": 7,
+      "places_found": 7,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-10T01:04:53.838031+00:00",
+          "text": "Nvidia’s delayed 10-Q: probes, potential fines, Jensen Huang’s pay cut"
+        }
+      ],
+      "headline": "Nvidia’s delayed 10-Q: probes, potential fines, Jensen Huang’s pay cut",
+      "bullets": [
+        "As the world waits for Nvidia’s delayed earnings report, the company has slipped in a surprising change to its executive salary.",
+        "Jensen Huang is expected to testify at a classified hearing on Thursday.",
+        "The delay in the filing had further unsettled investors, putting additional pressure on Nvidia’s stock this week."
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/09/jensen-huang-paid-1-a-year-nvidia-delayed-filing",
+          "title": "Jensen Huang to be paid $1 a year, Nvidia says in delayed filing",
+          "published_at": "2026-12-09T23:38:18+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "9a82fa44ee0e"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/09/nx-s1-6071012/nvidia-jensen-huang-salary",
+          "title": "Nvidia cuts Jensen Huang's pay to $1 after affair and return to AI chipmaker",
+          "published_at": "2026-12-09T23:47:39+00:00",
+          "why": "Report from NPR",
+          "item_id": "bfa491190720"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
+          "title": "Nvidia cuts Jensen Huang's salary to $1 and warns of potential fines after alleged China spy scandal",
+          "published_at": "2026-12-09T23:48:03+00:00",
+          "why": "Report from BBC News",
+          "item_id": "29b07a9029c8"
+        },
+        {
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/",
+          "title": "Nvidia has reduced CEO Jensen Huang’s salary to $1",
+          "published_at": "2026-12-09T21:48:56+00:00",
+          "why": "Report from TechCrunch",
+          "item_id": "f077a696d164"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/nvidia-cuts-jensen-huangs-annual-base-salary-to-1-ceo-forfeits-189-million-in-stock-awards-101796854852346.html",
+          "title": "Nvidia cuts Jensen Huang's annual base salary to $1; CEO forfeits $189 million in stock awards",
+          "published_at": "2026-12-09T22:35:27+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "b5585e67e838"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/nvidia-cuts-jensen-huangs-salary-to-1-ends-stock-awards-12442314",
+          "title": "Nvidia Cuts Jensen Huang's Salary To $1, Ends Bonuses And Stock Awards",
+          "published_at": "2026-12-09T23:27:47+00:00",
+          "why": "Report from NDTV",
+          "item_id": "c269a728fc9b"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/09/nvidias-delayed-10-q-probes-potential-fines-jensen-huangs-pay-cut/",
+          "title": "Nvidia’s delayed 10-Q: probes, potential fines, Jensen Huang’s pay cut",
+          "published_at": "2026-12-10T00:58:32+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "7d0bedab9802"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 19.62276993687759,
+      "previous_edition": null,
+      "brief": {
+        "what": "Nvidia Corp. today filed its delayed quarterly report, painting a picture of a company grappling with the legal, financial and reputational fallout from a scandal that has engulfed its chief executive, Jensen Huang.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "527bf3961a",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-09T04:21:00+00:00",
+      "updated": "2026-12-09T19:00:14+00:00",
+      "item_ids": [
+        "9ff85428af10",
+        "26e234ae80e3",
+        "8c901f2fda01",
+        "b70a2534cd48",
+        "14d29cfae1c3",
+        "a2887e87560c"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-10T01:04:53.838031+00:00",
+          "text": "Houthis hit Saudi Arabia's iconic Kingdom Tower, 13 injuries reported"
+        }
+      ],
+      "headline": "Houthis hit Saudi Arabia's iconic Kingdom Tower, 13 injuries reported",
+      "bullets": [
+        "Saudi Arabia's iconic Kingdom Tower in Riyadh was struck and damaged in a Houthi attack early on Wednesday, Saudi authorities said.",
+        "Kingdom Tower is owned by Prince al-Waleed bin Talal, once the most well-known Saudi businessman.",
+        "Hours before the strike, the Houthis issued an evacuation order for residents of the tower, calling it a “legitimate target”."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/houthis-hit-saudi-arabia-s-iconic-kingdom-tower-13-injuries-reported/a-80174459?maca=en-rss-en-all-1573-rdf",
+          "title": "Houthis hit Saudi Arabia's iconic Kingdom Tower, 13 injuries reported",
+          "published_at": "2026-12-09T04:21:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "9ff85428af10"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/298561c9-fad6-4261-b1d1-c019af1936fc?syn-25a6b1a6=1",
+          "title": "Houthi attack on Saudi Arabia’s Kingdom Tower injures 13",
+          "published_at": "2026-12-09T09:09:27+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "8c901f2fda01"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/yemens-houthis-say-they-targeted-riyadh-tower-and-jeddah-port/article71796105.ece",
+          "title": "Yemen’s Houthis say they targeted Riyadh tower and Jeddah port",
+          "published_at": "2026-12-09T14:27:27+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "b70a2534cd48"
+        },
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/international/world-news/iran-backed-houthis-strike-saudi-skyscraper-13-injured/articleshow/136597771.cms",
+          "title": "Houthis strike Saudi skyscraper; 13 injured",
+          "published_at": "2026-12-09T15:23:29+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "14d29cfae1c3"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/09/houthi-strike-kingdom-tower-latest-attack-riyadh-saudi-arabia",
+          "title": "Houthis hit Saudi Arabia’s Kingdom Tower in latest attack on Riyadh",
+          "published_at": "2026-12-09T19:00:14+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "a2887e87560c"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/houthis-strike-landmark-skyscraper-in-riyadh-wounding-13-101796799214146.html",
+          "title": "Houthis strike landmark skyscraper in Riyadh, wounding 13",
+          "published_at": "2026-12-09T06:54:42+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "26e234ae80e3"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 16.671550890996645,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "cff16257ab",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-09T21:48:14+00:00",
+      "updated": "2026-12-09T22:54:19+00:00",
+      "item_ids": [
+        "3604c431ab61",
+        "72c0003876ce"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-10T01:04:53.838031+00:00",
+          "text": "\"Stupidity\": Trump Says US Fed Trying To \"Kll\" Economy With Rate Hike"
+        }
+      ],
+      "headline": "\"Stupidity\": Trump Says US Fed Trying To \"Kll\" Economy With Rate Hike",
+      "bullets": [
+        "Donald Trump accused the Federal Reserve on Wednesday of trying to \"kill\" the economy."
+      ],
+      "sources": [
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/donald-trump-says-us-fed-trying-to-kll-economy-with-rate-hike-12442193",
+          "title": "\"Stupidity\": Trump Says US Fed Trying To \"Kll\" Economy With Rate Hike",
+          "published_at": "2026-12-09T21:48:14+00:00",
+          "why": "Report from NDTV",
+          "item_id": "3604c431ab61"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/trump-says-fed-is-trying-to-kill-us-economy-with-rate-hikes-101796855737695.html",
+          "title": "Trump says Fed is trying to 'kill' US economy with rate hikes",
+          "published_at": "2026-12-09T22:54:19+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "72c0003876ce"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 13.372345776816642,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "4eb0e37e43",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-09T17:45:48+00:00",
+      "updated": "2026-12-09T19:02:20+00:00",
+      "item_ids": [
+        "cb47a0395a2a",
+        "6d538aaca68c",
+        "6e55178664c7"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-10T01:04:53.838031+00:00",
+          "text": "Megaspeed denies links to man accused of diverting Nvidia chips to China"
+        }
+      ],
+      "headline": "Megaspeed denies links to man accused of diverting Nvidia chips to China",
+      "bullets": [
+        "Megaspeed denied that a Chinese executive named in a US criminal probe into smuggled Nvidia chips."
+      ],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/c6jd7pvllve8o?at_medium=RSS&at_campaign=rss",
+          "title": "Megaspeed denies links to man accused of diverting Nvidia chips to China",
+          "published_at": "2026-12-09T17:45:48+00:00",
+          "why": "Report from BBC News",
+          "item_id": "cb47a0395a2a"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/megaspeed-denies-link-to-intermediary-in-chinese-nvidia-chip-scam/article71797124.ece",
+          "title": "Megaspeed denies link to intermediary in Chinese Nvidia chip scam",
+          "published_at": "2026-12-09T18:17:57+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "6d538aaca68c"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/megaspeed-denies-link-to-intermediary-in-chinese-nvidia-chip-scam-12441933",
+          "title": "Megaspeed Denies Link To Intermediary In Chinese Nvidia Chip Scam",
+          "published_at": "2026-12-09T19:02:20+00:00",
+          "why": "Report from NDTV",
+          "item_id": "6e55178664c7"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 13.23717801044813,
+      "previous_edition": null,
+      "brief": {
+        "what": "James Tan Yong Pong, CEO of Megaspeed International said Shuwei “Sam” Shao, a Chinese executive named in U.S. Department of Justice criminal case over smuggled chips, “is not, and has never been, an employee of the company.”",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "965e8f1ba3",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-09T18:00:00+00:00",
+      "updated": "2026-12-09T23:19:04+00:00",
+      "item_ids": [
+        "9aaa3714ce73",
+        "0ac44b9b3efd",
+        "55fc62274a13"
+      ],
+      "independent_count": 2,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-10T01:04:53.838031+00:00",
+          "text": "OpenAI announces ChatGPT interventions to limit potentially harmful situations"
+        }
+      ],
+      "headline": "OpenAI announces ChatGPT interventions to limit potentially harmful situations",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/09/openai-chatgpt-violence-safeguards.html",
+          "title": "OpenAI announces ChatGPT interventions to limit potentially harmful situations",
+          "published_at": "2026-12-09T21:40:03+00:00",
+          "why": "Report from CNBC",
+          "item_id": "0ac44b9b3efd"
+        },
+        {
+          "outlet": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
+          "title": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
+          "published_at": "2026-12-09T23:19:04+00:00",
+          "why": "Report from The Verge",
+          "item_id": "55fc62274a13"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 12.24448336497563,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "cc28a945c9",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-09T00:00:00+00:00",
+        "updated": "2026-12-09T16:00:02+00:00",
+        "item_ids": [
+          "801444573fe1",
+          "1506f80ef715",
+          "b9b7f2668c4b"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "Oldest known case of elephant butchery 2.6m years ago discovered in Ethiopia"
+          }
+        ],
+        "headline": "Oldest known case of elephant butchery 2.6m years ago discovered in Ethiopia",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/science/2026/dec/09/oldest-known-case-elephant-butchery-26m-years-ago-ethiopia-afar",
+            "title": "Oldest known case of elephant butchery 2.6m years ago discovered in Ethiopia",
+            "published_at": "2026-12-09T16:00:02+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "b9b7f2668c4b"
+          },
+          {
+            "outlet": "Nature (news)",
+            "url": "https://www.nature.com/articles/s41586-026-11386-7",
+            "title": "The oldest known elephant butchery event",
+            "published_at": "2026-12-09T00:00:00+00:00",
+            "why": "Report from Nature (news)",
+            "item_id": "801444573fe1"
+          },
+          {
+            "outlet": "Scientific American",
+            "url": "https://www.scientificamerican.com/article/2-6-million-years-ago-ancient-humans-feasted-on-elephants/",
+            "title": "2.6 million years ago, ancient humans feasted on elephants",
+            "published_at": "2026-12-09T16:00:00+00:00",
+            "why": "Report from Scientific American",
+            "item_id": "1506f80ef715"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.60166904068657,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "20f05bb2f7",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-10T00:01:12+00:00",
+        "updated": "2026-12-10T00:31:09+00:00",
+        "item_ids": [
+          "7cae91ed82b3",
+          "b172f35579cb"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "Next year 'virtually certain' to be world's hottest on record, says Met Office"
+          }
+        ],
+        "headline": "Next year 'virtually certain' to be world's hottest on record, says Met Office",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/environment/2026/dec/10/truly-alarming-met-office-forecasts-2027-will-be-hottest-year-on-record",
+            "title": "‘Truly alarming’: Met Office forecasts 2027 will be hottest year on record",
+            "published_at": "2026-12-10T00:01:12+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "7cae91ed82b3"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/weather/articles/c95y1ez21rmjo?at_medium=RSS&at_campaign=rss",
+            "title": "Next year 'virtually certain' to be world's hottest on record, says Met Office",
+            "published_at": "2026-12-10T00:31:09+00:00",
+            "why": "Report from BBC News",
+            "item_id": "b172f35579cb"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.956732507913324,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "38aa2f7d0b",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-09T19:47:32+00:00",
+        "updated": "2026-12-09T20:44:30+00:00",
+        "item_ids": [
+          "91e385f40cd9",
+          "9fd345b0592b"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "🔴 French Holocaust survivor Ginette Kolinka dies at 101, Macron announces"
+          }
+        ],
+        "headline": "🔴 French Holocaust survivor Ginette Kolinka dies at 101, Macron announces",
+        "bullets": [
+          "Every page of Ginette Kolinka's weekly agenda is full."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/europe/20250125-liberation-auschwitz-80-years-on-ginette-kolinka-humour-survive-horror",
+            "title": "🔴 French Holocaust survivor Ginette Kolinka dies at 101, Macron announces",
+            "published_at": "2026-12-09T19:47:32+00:00",
+            "why": "Report from France 24",
+            "item_id": "91e385f40cd9"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/ginette-kolinka-french-survivor-of-nazi-auschwitz-camp-dies-at-101-12442097",
+            "title": "Ginette Kolinka, French Survivor Of Nazi Auschwitz Camp, Dies At 101",
+            "published_at": "2026-12-09T20:44:30+00:00",
+            "why": "Report from NDTV",
+            "item_id": "9fd345b0592b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.802206803147508,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "afa1b697e6",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-09T06:37:56+00:00",
+        "updated": "2026-12-09T09:42:33+00:00",
+        "item_ids": [
+          "38b28f824102",
+          "b3aa17f7559c"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "Chennai: Elephants brought in to track escaped tiger"
+          }
+        ],
+        "headline": "Chennai: Elephants brought in to track escaped tiger",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/09/elephants-deployed-as-part-of-massive-hunt-for-man-eating-tiger-that-escaped-zoo-in-india",
+            "title": "Elephants deployed as part of massive hunt for man-eating tiger that escaped zoo in India",
+            "published_at": "2026-12-09T06:37:56+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "38b28f824102"
+          },
+          {
+            "outlet": "Scroll",
+            "url": "https://scroll.in/latest/1097636/chennai-elephants-brought-in-to-track-escaped-tiger",
+            "title": "Chennai: Elephants brought in to track escaped tiger",
+            "published_at": "2026-12-09T09:42:33+00:00",
+            "why": "Report from Scroll",
+            "item_id": "b3aa17f7559c"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.4636050945811325,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "8f85664b37",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-09T05:26:58+00:00",
+        "updated": "2026-12-09T20:11:16+00:00",
+        "item_ids": [
+          "f97251487d72",
+          "7d110514a15e"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts"
+          }
+        ],
+        "headline": "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
+        "bullets": [
+          "Natalie Harp reportedly mailed the members of the Federal Reserve’s Board of Governors over the weekend."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html",
+            "title": "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
+            "published_at": "2026-12-09T20:11:16+00:00",
+            "why": "Report from CNBC",
+            "item_id": "7d110514a15e"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/donald-trump-aide-natalie-harp-mailed-fed-board-members-demanding-interest-rate-cuts-report-101796791788046.html",
+            "title": "Trump aide Natalie Harp mailed Fed board members demanding interest-rate cuts: Report",
+            "published_at": "2026-12-09T05:26:58+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "f97251487d72"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.441311375491015,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [
+      {
+        "id": "2ac6d5fb9b",
+        "section": "tools_agents",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-09T15:25:26+00:00",
+        "updated": "2026-12-09T16:00:55+00:00",
+        "item_ids": [
+          "1d6d97387a99",
+          "2e1120d29b2d"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "AgentPhone raises $4.5M to give AI agents their own phone numbers"
+          }
+        ],
+        "headline": "AgentPhone raises $4.5M to give AI agents their own phone numbers",
+        "bullets": [
+          "AI agents can now make phone calls on behalf of their users, but getting them set up with a phone number of their own has been a challenge.",
+          "Today’s telecommunications infrastructure was designed with humans in mind, so AI agents still need a human’s help to get started."
+        ],
+        "sources": [
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/",
+            "title": "AgentPhone raises $4.5M to give AI agents their own phone numbers",
+            "published_at": "2026-12-09T15:25:26+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "1d6d97387a99"
+          },
+          {
+            "outlet": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/09/startup-agentphone-raises-4-5m-to-fix-up-ai-agents-with-their-own-phone-numbers/",
+            "title": "Startup AgentPhone raises $4.5M to fix up AI agents with their own phone numbers",
+            "published_at": "2026-12-09T16:00:55+00:00",
+            "why": "Report from SiliconANGLE",
+            "item_id": "2e1120d29b2d"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.6687113786718495,
+        "previous_edition": null,
+        "brief": {
+          "what": "AI agents can now make phone calls on behalf of their users, but getting them set up with a phone number of their own has been a challenge. Today’s telecommunications infrastructure was designed with humans in mind, so AI agents still need a human’s help to get started.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ],
+    "research": [
+      {
+        "id": "cfbe3153b2",
+        "section": "research",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-09T00:00:00+00:00",
+        "updated": "2026-12-09T19:11:57+00:00",
+        "item_ids": [
+          "a3a6591ef72b",
+          "e08443640155",
+          "87893f5bf881"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "Ancient DNA traces the origins of European dog breeds"
+          }
+        ],
+        "headline": "Ancient DNA traces the origins of European dog breeds",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "Nature (news)",
+            "url": "https://www.nature.com/articles/d41586-026-03619-6",
+            "title": "Ancient DNA traces the origins of European dog breeds",
+            "published_at": "2026-12-09T00:00:00+00:00",
+            "why": "Report from Nature (news)",
+            "item_id": "a3a6591ef72b"
+          },
+          {
+            "outlet": "Nature (news)",
+            "url": "https://www.nature.com/articles/s41586-026-11383-w",
+            "title": "Lineages leading to European dog breeds diverged by the high Middle Ages",
+            "published_at": "2026-12-09T00:00:00+00:00",
+            "why": "Report from Nature (news)",
+            "item_id": "e08443640155"
+          },
+          {
+            "outlet": "Ars Technica",
+            "url": "https://arstechnica.com/science/2026/12/europes-dog-breeds-can-be-traced-back-to-the-middle-ages/",
+            "title": "Ancient DNA shows no sign of modern dog breeds until the Middle Ages",
+            "published_at": "2026-12-09T19:11:57+00:00",
+            "why": "Report from Ars Technica",
+            "item_id": "87893f5bf881"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.35166904068657,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tech": [
+      {
+        "id": "e241d18203",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-09T11:00:00+00:00",
+        "updated": "2026-12-09T11:00:00+00:00",
+        "item_ids": [
+          "a9f2298fc4df",
+          "e8f6b91cd577"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "Emerging ransomware gang uses custom tool to take out security software"
+          }
+        ],
+        "headline": "Emerging ransomware gang uses custom tool to take out security software",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "CyberScoop",
+            "url": "https://cyberscoop.com/systemkiller-byovd-tool-emperador-ransomware-symantec/",
+            "title": "Emerging ransomware gang uses custom tool to take out security software",
+            "published_at": "2026-12-09T11:00:00+00:00",
+            "why": "Report from CyberScoop",
+            "item_id": "a9f2298fc4df"
+          },
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/",
+            "title": "Emperador ransomware uses new SystemKiller tool to disable security",
+            "published_at": "2026-12-09T11:00:00+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "e8f6b91cd577"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.556142102326795,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "b82c2117c9",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-09T07:51:38+00:00",
+        "updated": "2026-12-09T07:59:38+00:00",
+        "item_ids": [
+          "e487f9b24b98",
+          "b7658d1840fa"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "Lava launches Bold N4 5G with Vayu AI and Bold N4 Pro in India"
+          }
+        ],
+        "headline": "Lava launches Bold N4 5G with Vayu AI and Bold N4 Pro in India",
+        "bullets": [
+          "Lava has launched the Bold N4 5G with its Vayu AI multi-agent assistant and the Bold N4 Pro featuring a 7,000mAh battery in India."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/sci-tech/technology/gadgets/lava-launches-bold-n4-5g-with-vayu-ai-and-bold-n4-pro-in-india/article71794617.ece",
+            "title": "Lava launches Bold N4 5G with Vayu AI and Bold N4 Pro in India",
+            "published_at": "2026-12-09T07:51:38+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "e487f9b24b98"
+          },
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/technology/gadgets/lava-launches-bold-n4-5g-with-vayu-ai-and-bold-n4-pro-with-7-000mah-battery-price-specs-11796802955451.html",
+            "title": "Lava launches Bold N4 5G with Vayu AI and Bold N4 Pro with 7,000mAh battery: Price, specs",
+            "published_at": "2026-12-09T07:59:38+00:00",
+            "why": "Report from Mint",
+            "item_id": "b7658d1840fa"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.48795034866355,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "2429434693",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-09T04:33:17+00:00",
+        "updated": "2026-12-09T19:54:07+00:00",
+        "item_ids": [
+          "c67825417cb1",
+          "706e9a23e1ba"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "China 'serious concern' at report CIA sharing AI intel with US firms"
+          }
+        ],
+        "headline": "China 'serious concern' at report CIA sharing AI intel with US firms",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/china-serious-concern-at-report-cia-sharing-ai-intel-with-us-firms",
+            "title": "China 'serious concern' at report CIA sharing AI intel with US firms",
+            "published_at": "2026-12-09T19:54:07+00:00",
+            "why": "Report from France 24",
+            "item_id": "706e9a23e1ba"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/cia-sharing-top-secret-intelligence-with-us-ai-companies-as-race-with-china-heats-up-report-101796788866620.html",
+            "title": "CIA sharing top secret intelligence with US AI companies as race with China heats up: Report",
+            "published_at": "2026-12-09T04:33:17+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "c67825417cb1"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.4251621393739295,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "79fade97ca",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-08T23:30:44+00:00",
+        "updated": "2026-12-09T06:36:03+00:00",
+        "item_ids": [
+          "99fca5edd3be",
+          "af4d3447a2a6"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "Google launches Nano Banana 3, touting “best and most precise” image model yet"
+          }
+        ],
+        "headline": "Google launches Nano Banana 3, touting “best and most precise” image model yet",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/sci-tech/technology/google-launches-nano-banana-3-touting-best-and-most-precise-image-model-yet/article71794406.ece",
+            "title": "Google launches Nano Banana 3, touting “best and most precise” image model yet",
+            "published_at": "2026-12-09T06:36:03+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "af4d3447a2a6"
+          },
+          {
+            "outlet": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/08/googles-nano-banana-3-launches-with-more-precise-editing-tools/",
+            "title": "Google’s Nano Banana 3 image model launches with more precise editing tools",
+            "published_at": "2026-12-08T23:30:44+00:00",
+            "why": "Report from SiliconANGLE",
+            "item_id": "99fca5edd3be"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.344593835098726,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": [
+      {
+        "id": "af4e2aa35b",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-09T19:25:51+00:00",
+        "updated": "2026-12-09T22:35:00+00:00",
+        "item_ids": [
+          "93d435af5717",
+          "63751f841e59",
+          "d284841a0dba"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "Rubio calls Ukraine's Zelensky 'ungrateful' for questioning Trump's support"
+          }
+        ],
+        "headline": "Rubio calls Ukraine's Zelensky 'ungrateful' for questioning Trump's support",
+        "bullets": [
+          "Speaking at the State Department, Rubio urged Zelensky to show \"appreciation\" and \"gratitude\" for years of US military support to Kyiv.",
+          "In an interview earlier this week, Zelensky was asked whether he believed the Trump administration wanted Ukraine to win the war."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c68943jnvq82o?at_medium=RSS&at_campaign=rss",
+            "title": "Rubio calls Ukraine's Zelensky 'ungrateful' for questioning Trump's support",
+            "published_at": "2026-12-09T19:25:51+00:00",
+            "why": "Report from BBC News",
+            "item_id": "93d435af5717"
+          },
+          {
+            "outlet": "Financial Times",
+            "url": "https://www.ft.com/content/a6b9b19d-57a2-457d-b068-905ec51b05cb?syn-25a6b1a6=1",
+            "title": "Rubio calls Zelenskyy ‘ungrateful’ as he downplays peace deal",
+            "published_at": "2026-12-09T22:35:00+00:00",
+            "why": "Report from Financial Times",
+            "item_id": "d284841a0dba"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/rubio-calls-zelensky-ungrateful-for-criticising-trumps-ukraine-war-policy-101796847060899.html",
+            "title": "Rubio calls Zelensky 'ungrateful' for criticising Trump's Ukraine war policy",
+            "published_at": "2026-12-09T21:49:14+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "63751f841e59"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.790217768293253,
+        "previous_edition": null,
+        "brief": {
+          "what": "US Secretary of State Marco Rubio has accused Ukrainian President Volodymyr Zelensky of being \"ungrateful\" after he suggested that the Trump administration did not want Ukraine to win the war against Russia. Speaking at the State Department, Rubio urged Zelensky to show \"appreciation\" and \"gratitude\" for years of US military support to Kyiv.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "a2de637607",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-09T23:31:02+00:00",
+        "updated": "2026-12-10T00:08:43+00:00",
+        "item_ids": [
+          "fbf94b6ce203",
+          "76d7249fced8"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "US government shutdown looms as Senate holds out for sweeping funding deal"
+          }
+        ],
+        "headline": "US government shutdown looms as Senate holds out for sweeping funding deal",
+        "bullets": [
+          "The Senate failed to clear a procedural hurdle on Wednesday to advance a bill to extend government funding as a government shutdown looms."
+        ],
+        "sources": [
+          {
+            "outlet": "Financial Times",
+            "url": "https://www.ft.com/content/f16b0234-29bb-4843-ba09-9f56c5de5822?syn-25a6b1a6=1",
+            "title": "US government shutdown looms as Senate holds out for sweeping funding deal",
+            "published_at": "2026-12-09T23:31:02+00:00",
+            "why": "Report from Financial Times",
+            "item_id": "fbf94b6ce203"
+          },
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/09/house-senate-government-shutdown.html",
+            "title": "Senate stumbles on funding proposal, as shutdown looms",
+            "published_at": "2026-12-10T00:08:43+00:00",
+            "why": "Report from CNBC",
+            "item_id": "76d7249fced8"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.686898326968748,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "b0e39a4b86",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-09T20:01:31+00:00",
+        "updated": "2026-12-09T20:53:13+00:00",
+        "item_ids": [
+          "1beab547967d",
+          "a4c5559d526e"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "Hawley introduces AI data center moratorium bill"
+          }
+        ],
+        "headline": "Hawley introduces AI data center moratorium bill",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "Politico (technology)",
+            "url": "https://www.politico.com/live-updates/2026/12/09/congress/hawley-ai-data-center-moratorium-bill-01202146",
+            "title": "Hawley introduces AI data center moratorium bill",
+            "published_at": "2026-12-09T20:01:31+00:00",
+            "why": "Report from Politico (technology)",
+            "item_id": "1beab547967d"
+          },
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/",
+            "title": "Senator Hawley introduces a data center moratorium bill, the first from a Republican",
+            "published_at": "2026-12-09T20:53:13+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "a4c5559d526e"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.810034696602527,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "64db64b399",
+        "section": "industry_policy",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-09T19:11:23+00:00",
+        "updated": "2026-12-09T21:21:12+00:00",
+        "item_ids": [
+          "8e7adc64f146",
+          "f4ad4538b9d6"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-10T01:04:53.838031+00:00",
+            "text": "Exa raises $500M more to help AI applications search the web"
+          }
+        ],
+        "headline": "Exa raises $500M more to help AI applications search the web",
+        "bullets": [
+          "“We believe tremendous value will accrue to the search engine built for agents.”"
+        ],
+        "sources": [
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/",
+            "title": "AI search startup Exa raises $500M at $7B valuation, a 3x bump in 7 months",
+            "published_at": "2026-12-09T19:11:23+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "8e7adc64f146"
+          },
+          {
+            "outlet": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/09/exa-raises-500m-more-to-help-ai-applications-search-the-web/",
+            "title": "Exa raises $500M more to help AI applications search the web",
+            "published_at": "2026-12-09T21:21:12+00:00",
+            "why": "Report from SiliconANGLE",
+            "item_id": "f4ad4538b9d6"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.782318750825284,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "5c497cd3f7",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-09T17:11:36+00:00",
+      "updated": "2026-12-09T17:11:36+00:00",
+      "item_ids": [
+        "4c9717fb4e94"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-10T01:04:53.838031+00:00",
+          "text": "Chinese open-weight AI found to be as good at cyber-attacks as restricted US models"
+        }
+      ],
+      "headline": "Chinese open-weight AI found to be as good at cyber-attacks as restricted US models",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/09/open-source-china-ai-cyber-attacks-ai-security-institute",
+          "title": "Chinese open-weight AI found to be as good at cyber-attacks as restricted US models",
+          "published_at": "2026-12-09T17:11:36+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "4c9717fb4e94"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.219876303729949,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "bebcf1b4ca",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-09T03:50:20+00:00",
+      "updated": "2026-12-09T03:50:20+00:00",
+      "item_ids": [
+        "e5901382e0d8"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-10T01:04:53.838031+00:00",
+          "text": "Australia latest victim in global surge of AI-fuelled hacks"
+        }
+      ],
+      "headline": "Australia latest victim in global surge of AI-fuelled hacks",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/australia-latest-victim-in-global-surge-of-ai-fuelled-hacks/articleshow/136579374.cms",
+          "title": "Australia latest victim in global surge of AI-fuelled hacks",
+          "published_at": "2026-12-09T03:50:20+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "e5901382e0d8"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.912668336779106,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "d382b8bb14",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-09T23:29:12+00:00",
+      "updated": "2026-12-09T23:29:12+00:00",
+      "item_ids": [
+        "54bebccfd4ac"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-10T01:04:53.838031+00:00",
+          "text": "Colombia president says his helicopter targeted in drone attack"
+        }
+      ],
+      "headline": "Colombia president says his helicopter targeted in drone attack",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/10/colombia-president-says-his-helicopter-targeted-in-drone-attack",
+          "title": "Colombia president says his helicopter targeted in drone attack",
+          "published_at": "2026-12-09T23:29:12+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "54bebccfd4ac"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.185706275588785,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "cb44ce60fb",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-09T19:51:56+00:00",
+      "updated": "2026-12-09T19:51:56+00:00",
+      "item_ids": [
+        "bc590a9d4d31"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-10T01:04:53.838031+00:00",
+          "text": "Defenders warn of ‘NemesIIS’ as Microsoft breaks another Patch Tuesday record"
+        }
+      ],
+      "headline": "Defenders warn of ‘NemesIIS’ as Microsoft breaks another Patch Tuesday record",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Record",
+          "url": "https://therecord.media/microsoft-nemesiis-bug-another-patch-tuesday-record",
+          "title": "Defenders warn of ‘NemesIIS’ as Microsoft breaks another Patch Tuesday record",
+          "published_at": "2026-12-09T19:51:56+00:00",
+          "why": "Report from The Record",
+          "item_id": "bc590a9d4d31"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.054661739288426,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "7969ac6b6c",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-10T00:23:05+00:00",
+      "updated": "2026-12-10T00:23:05+00:00",
+      "item_ids": [
+        "78f2d0737dfd"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-10T01:04:53.838031+00:00",
+          "text": "More Australian Kids on Instagram, Tiktok After Social Media Ban"
+        }
+      ],
+      "headline": "More Australian Kids on Instagram, Tiktok After Social Media Ban",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-10/more-australian-kids-on-instagram-tiktok-after-social-media-ban",
+          "title": "More Australian Kids on Instagram, Tiktok After Social Media Ban",
+          "published_at": "2026-12-10T00:23:05+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "78f2d0737dfd"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.9713827778792865,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 958,
+    "items_kept": 838,
+    "stories_found": 784,
+    "printed": 20,
+    "forming": 5,
+    "sources_ok": 75,
+    "sources_unreachable": 0,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}
