@@ -2,6 +2,13 @@
   "schema_version": 1,
   "editions": [
     {
+      "key": "2026-12-12-daily",
+      "kind": "daily",
+      "release_at": "2026-12-12T08:00:00+05:30",
+      "path": "editions/2026-12-12-daily.json",
+      "printed": 14
+    },
+    {
       "key": "2026-12-11-daily",
       "kind": "daily",
       "release_at": "2026-12-11T08:00:00+05:30",
