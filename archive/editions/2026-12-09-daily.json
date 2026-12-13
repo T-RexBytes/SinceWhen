@@ -1,0 +1,1465 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-09-daily",
+  "kind": "daily",
+  "date": "2026-12-09",
+  "release_at": "2026-12-09T08:00:00+05:30",
+  "built_at": "2026-12-09T01:05:22.029909+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "765bdec3d2",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-08T16:52:55+00:00",
+      "updated": "2026-12-09T00:23:14+00:00",
+      "item_ids": [
+        "4718e5458dfb",
+        "de410064c71f",
+        "c1892ef1eaab",
+        "f5bd89f375d0",
+        "8bc0530131f7"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-09T01:05:22.029909+00:00",
+          "text": "Chinese CEO Diverted AI Chips on Megaspeed’s Behalf, US Says"
+        }
+      ],
+      "headline": "Chinese CEO Diverted AI Chips on Megaspeed’s Behalf, US Says",
+      "bullets": [
+        "China’s government has also rejected the allegations against Huang."
+      ],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-08/us-says-chinese-ceo-worked-with-megaspeed-to-divert-nvidia-chips",
+          "title": "Chinese CEO Diverted AI Chips on Megaspeed’s Behalf, US Says",
+          "published_at": "2026-12-08T16:52:55+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "4718e5458dfb"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/e0ff2f9f-2977-4d36-90fd-362a5db70122?syn-25a6b1a6=1",
+          "title": "US charges link Megaspeed’s alleged Nvidia chip smuggling to Super Micro executive",
+          "published_at": "2026-12-08T18:42:58+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "de410064c71f"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/08/chinese-ceo-accused-of-diverting-ai-chips-to-china",
+          "title": "Chinese CEO accused of diverting AI chips to China on behalf of Megaspeed",
+          "published_at": "2026-12-08T20:05:39+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "f5bd89f375d0"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
+          "title": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
+          "published_at": "2026-12-09T00:23:14+00:00",
+          "why": "Report from CNBC",
+          "item_id": "8bc0530131f7"
+        },
+        {
+          "outlet": "The Verge",
+          "url": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
+          "title": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
+          "published_at": "2026-12-08T19:40:46+00:00",
+          "why": "Report from The Verge",
+          "item_id": "c1892ef1eaab"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 16.960364589918097,
+      "previous_edition": null,
+      "brief": {
+        "what": "The Justice Department accused a Chinese executive of working on behalf of Megaspeed International Pte. in efforts to divert computer servers with Nvidia Corp.’s high-powered chips to China — the latest step by US prosecutors to crack down on alleged smuggling of artificial intelligence technology.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "bafa4fbf85",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-08T12:29:28+00:00",
+      "updated": "2026-12-08T17:00:11+00:00",
+      "item_ids": [
+        "c2c51929d682",
+        "53abdf3918c3",
+        "f4fbd68c87a9",
+        "14550b61eee9"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-09T01:05:22.029909+00:00",
+          "text": "Far-right party will lead German State for first time since Nazi era"
+        }
+      ],
+      "headline": "Far-right party will lead German State for first time since Nazi era",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/08/g-s1-158050/germany-far-right-party",
+          "title": "A far-right party will lead a German state for the first time since the Nazi era",
+          "published_at": "2026-12-08T12:29:28+00:00",
+          "why": "Report from NPR",
+          "item_id": "c2c51929d682"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/far-right-party-will-lead-german-state-for-first-time-since-nazi-era/article71791879.ece",
+          "title": "Far-right party will lead German State for first time since Nazi era",
+          "published_at": "2026-12-08T15:15:43+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "53abdf3918c3"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt",
+          "title": "Far-right politician elected as German state premier for first time since 1945",
+          "published_at": "2026-12-08T15:45:55+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "f4fbd68c87a9"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/7a571789-7101-40f5-a5d0-06ca76b1e29f?syn-25a6b1a6=1",
+          "title": "Germany elects first far-right state premier since second world war",
+          "published_at": "2026-12-08T17:00:11+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "14550b61eee9"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 14.341597766972837,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "b6ba018751",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-08T15:11:45+00:00",
+      "updated": "2026-12-08T17:13:26+00:00",
+      "item_ids": [
+        "01d0a4506af1",
+        "8e4721b6eb35"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-09T01:05:22.029909+00:00",
+          "text": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation"
+        }
+      ],
+      "headline": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
+      "bullets": [
+        "\"AI is slipping beyond our control,\" Smith wrote, citing rogue AI agents and rising data breaches and outages."
+      ],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html",
+          "title": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation",
+          "published_at": "2026-12-08T17:13:26+00:00",
+          "why": "Report from CNBC",
+          "item_id": "8e4721b6eb35"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/microsoft-president-warns-ai-is-slipping-beyond-our-control-calls-for-urgent-us-regulation-101796741717045.html",
+          "title": "Microsoft president warns AI is ‘slipping beyond our control’, calls for urgent US regulation",
+          "published_at": "2026-12-08T15:11:45+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "01d0a4506af1"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 13.162170923714438,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "0797f4cd85",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-08T03:30:58+00:00",
+      "updated": "2026-12-08T21:30:00+00:00",
+      "item_ids": [
+        "76798545e19a",
+        "83b7fed1e8d3",
+        "86e59be236ca"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-09T01:05:22.029909+00:00",
+          "text": "UK youth social media ban set to start in May"
+        }
+      ],
+      "headline": "UK youth social media ban set to start in May",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/technology/uk-social-media-ban-for-under-16s-set-for-may-2027/article71789879.ece",
+          "title": "UK social media ban for under-16s set for May 2027",
+          "published_at": "2026-12-08T03:30:58+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "76798545e19a"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/uk-youth-social-media-ban-set-to-start-in-may/a-80164039?maca=en-rss-en-all-1573-rdf",
+          "title": "UK youth social media ban set to start in May",
+          "published_at": "2026-12-08T08:04:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "83b7fed1e8d3"
+        },
+        {
+          "outlet": "The Record",
+          "url": "https://therecord.media/uk-unveils-rules-to-ban-children-under-16-from-social-media",
+          "title": "UK unveils rules to ban children under 16 from social media starting in May",
+          "published_at": "2026-12-08T21:30:00+00:00",
+          "why": "Report from The Record",
+          "item_id": "86e59be236ca"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 12.907022563687066,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "1abe1459c1",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-08T20:21:51+00:00",
+      "updated": "2026-12-08T22:47:19+00:00",
+      "item_ids": [
+        "6a276604f835",
+        "94b68a1cfe68",
+        "a4b0cf3eb275",
+        "eaf124a8a387"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-09T01:05:22.029909+00:00",
+          "text": "Steven Cheung to step down as Trump’s White House communications director"
+        }
+      ],
+      "headline": "Steven Cheung to step down as Trump’s White House communications director",
+      "bullets": [
+        "Known for his pugnacious attitude towards the media, Cheung’s is the latest departure from the White House."
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/08/steven-cheung-resigns-trump-administration",
+          "title": "Steven Cheung to step down as Trump’s White House communications director",
+          "published_at": "2026-12-08T21:08:57+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "a4b0cf3eb275"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/c739a143-9906-4bbd-baaa-51e7e7b027a1?syn-25a6b1a6=1",
+          "title": "Trump’s communications director to step down in new year",
+          "published_at": "2026-12-08T22:47:19+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "eaf124a8a387"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/steven-cheung-trump-s-communications-director-announces-white-house-departure-101796760893205.html",
+          "title": "Steven Cheung, Trump’s communications director, announces White House departure",
+          "published_at": "2026-12-08T20:21:51+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "6a276604f835"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/white-house-communication-head-steven-cheung-to-step-down-12436844",
+          "title": "White House Communication Head Steven Cheung To Step Down",
+          "published_at": "2026-12-08T20:21:52+00:00",
+          "why": "Report from NDTV",
+          "item_id": "94b68a1cfe68"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 12.071285616706554,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "c5f704b995",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-08T20:42:47+00:00",
+        "updated": "2026-12-08T22:07:32+00:00",
+        "item_ids": [
+          "88716f16104b",
+          "eb45ad6b4b65"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "Afghanistan says it struck targets in Pakistan’s Balochistan in retaliation for airstrikes"
+          }
+        ],
+        "headline": "Afghanistan says it struck targets in Pakistan’s Balochistan in retaliation for airstrikes",
+        "bullets": [
+          "Afghanistan's defense ministry said on Wednesday its forces carried out airstrikes in Balochistan."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/afghanistan-strikes-pakistans-balochistan-in-retaliation-for-airstrikes/article71793274.ece",
+            "title": "Afghanistan says it struck targets in Pakistan’s Balochistan in retaliation for airstrikes",
+            "published_at": "2026-12-08T22:07:32+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "eb45ad6b4b65"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/afghanistan-says-it-targeted-paks-balochistan-in-retaliation-for-airstrikes-12436897",
+            "title": "Afghanistan Says It Targeted Pak's Balochistan In Retaliation For Airstrikes",
+            "published_at": "2026-12-08T20:42:47+00:00",
+            "why": "Report from NDTV",
+            "item_id": "88716f16104b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.583311877446334,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "63b9746d08",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-08T13:30:59+00:00",
+        "updated": "2026-12-08T13:58:43+00:00",
+        "item_ids": [
+          "833e11b01448",
+          "f46c0e5090ca",
+          "f9faa87f6d0f"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "Ocasio-Cortez says she will run for U.S. Senate in 2028"
+          }
+        ],
+        "headline": "Ocasio-Cortez says she will run for U.S. Senate in 2028",
+        "bullets": [
+          "Ocasio-Cortez made her candidacy official in an email to supporters and an accompanying video.",
+          "Some colleagues encouraged Ocasio-Cortez to run for Schumer’s seat."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/ocasio-cortez-says-she-will-run-for-us-senate-in-2028/article71791815.ece",
+            "title": "Ocasio-Cortez says she will run for U.S. Senate in 2028",
+            "published_at": "2026-12-08T13:40:31+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "f46c0e5090ca"
+          },
+          {
+            "outlet": "NPR",
+            "url": "https://www.npr.org/2026/12/08/nx-s1-6069286/alexandria-ocasio-cortez-to-run-for-senate",
+            "title": "Alexandria Ocasio-Cortez says she will run for U.S. Senate",
+            "published_at": "2026-12-08T13:58:43+00:00",
+            "why": "Report from NPR",
+            "item_id": "f9faa87f6d0f"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/nyc-rep-alexandria-ocasio-cortez-announces-2028-campaign-to-replace-sen-chuck-schumer-passing-on-presidential-run-101796736392106.html",
+            "title": "Rep. Alexandria Ocasio-Cortez announces 2028 campaign to replace Sen. Chuck Schumer, passing on presidential run",
+            "published_at": "2026-12-08T13:30:59+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "833e11b01448"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.11741836891921,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "4ba2f645e5",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-08T12:10:00+00:00",
+        "updated": "2026-12-08T21:31:14+00:00",
+        "item_ids": [
+          "e5f51447b65d",
+          "b6db92fa01bc"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "Athletics world mourns rising Ethiopian runner found dead her in home"
+          }
+        ],
+        "headline": "Athletics world mourns rising Ethiopian runner found dead her in home",
+        "bullets": [
+          "Rising Ethiopian steeplechase star Frehiwot Gesese was found dead in her home on the weekend."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/ethiopian-athlete-20-dies-with-husband-named-as-suspect/a-80166772?maca=en-rss-en-all-1573-rdf",
+            "title": "Ethiopian athlete, 20, dies with husband named as suspect",
+            "published_at": "2026-12-08T12:10:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "e5f51447b65d"
+          },
+          {
+            "outlet": "ABC Australia",
+            "url": "https://www.abc.net.au/news/2026-12-09/ethiopian-runner-frehiwot-gesese-dead-husband-main-suspect/107477954",
+            "title": "Athletics world mourns rising Ethiopian runner found dead her in home",
+            "published_at": "2026-12-08T21:31:14+00:00",
+            "why": "Report from ABC Australia",
+            "item_id": "b6db92fa01bc"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.083654056181176,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "f3191e8180",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-08T10:45:00+00:00",
+        "updated": "2026-12-08T12:06:25+00:00",
+        "item_ids": [
+          "8e56b72a12bc",
+          "a547a800e2c4"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "Australian police charge accountant with spying for China"
+          }
+        ],
+        "headline": "Australian police charge accountant with spying for China",
+        "bullets": [
+          "The suspected spy is an Australian citizen who works as an accountant in Sydney.",
+          "Police allege his activity supported intelligence gathering objectives of China’s ministry of state security."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/australian-police-charge-accountant-with-spying-for-china/a-80164690?maca=en-rss-en-all-1573-rdf",
+            "title": "Australian police charge accountant with spying for China",
+            "published_at": "2026-12-08T10:45:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "8e56b72a12bc"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/australia-news/2026/dec/08/australian-suspected-of-spying-for-china-arrested-in-sydney-ntwnfb",
+            "title": "Sydney accountant suspected of spying for China allegedly compiled dossier on Australian leaders",
+            "published_at": "2026-12-08T12:06:25+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "a547a800e2c4"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.8001993460805545,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "454bb3c374",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-08T09:24:31+00:00",
+        "updated": "2026-12-08T19:51:10+00:00",
+        "item_ids": [
+          "3f8ab08150d0",
+          "6d8b6d1cfdd3"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "NYC Mayor Zohran Mamdani unveils bold tax plan to fund public programmes"
+          }
+        ],
+        "headline": "NYC Mayor Zohran Mamdani unveils bold tax plan to fund public programmes",
+        "bullets": [
+          "Mamdani proposes tax hikes on millionaires and businesses to fund universal childcare and free buses in New York City.",
+          "New York City Mayor Zohran Mamdani has been at the forefront of a growing movement to “tax the rich.”"
+        ],
+        "sources": [
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/nyc-mayor-zohran-mamdani-wants-to-tax-the-rich-here-s-how-he-would-do-it-101796721358669.html",
+            "title": "NYC mayor Zohran Mamdani wants to ‘tax the rich’ - Here’s how he would do it",
+            "published_at": "2026-12-08T09:24:31+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "3f8ab08150d0"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/economy/2026/12/8/nyc-mayor-zohran-mamdani-unveils-bold-tax-plan-to-fund-public-programmes?traffic_source=rss",
+            "title": "NYC Mayor Zohran Mamdani unveils bold tax plan to fund public programmes",
+            "published_at": "2026-12-08T19:51:10+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "6d8b6d1cfdd3"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.7702916169822505,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "91d895aeb8",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-08T14:44:38+00:00",
+        "updated": "2026-12-08T18:41:01+00:00",
+        "item_ids": [
+          "0b5ac6c22132",
+          "acf56ddc55c2",
+          "35f075261932"
+        ],
+        "independent_count": 2,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "Amazon signs content creator Kai Cenat to multiyear deal spanning Twitch and Prime Video"
+          }
+        ],
+        "headline": "Amazon signs content creator Kai Cenat to multiyear deal spanning Twitch and Prime Video",
+        "bullets": [
+          "Prime Video will also license some of Cenat's library of original digital shows for its on-demand catalog."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/08/amazon-kai-cenat-creator-deal.html",
+            "title": "Amazon signs content creator Kai Cenat to multiyear deal spanning Twitch and Prime Video",
+            "published_at": "2026-12-08T15:48:48+00:00",
+            "why": "Report from CNBC",
+            "item_id": "acf56ddc55c2"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/amazon-signs-multiyear-deal-with-streamer-kai-cenat-to-expand-content-across-twitch-prime-video-101796749059922.html",
+            "title": "Amazon signs multiyear deal with streamer Kai Cenat to expand content across Twitch, Prime Video",
+            "published_at": "2026-12-08T18:41:01+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "35f075261932"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.899818242598016,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "2cad0aa9f9",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-08T19:35:20+00:00",
+        "updated": "2026-12-08T20:29:18+00:00",
+        "item_ids": [
+          "84d4e7d818e4",
+          "f00e0acfa503"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "Hezbollah calls for nationwide strike as President Aoun vows to pursue explosives case"
+          }
+        ],
+        "headline": "Hezbollah calls for nationwide strike as President Aoun vows to pursue explosives case",
+        "bullets": [
+          "The group calls for protests on Wednesday after President Joseph Aoun says there is ‘no going back’ on court decision.",
+          "The demonstrations flared in response to a criminal court case involving seized explosives belonging to Hezbollah.",
+          "Hezbollah has acknowledged ownership of the explosives and said they were intended for use in its fight against Israel."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/middle-east/20261208-hezbollah-calls-for-nationwide-strike-as-president-aoun-vows-to-pursue-explosives-case",
+            "title": "Hezbollah calls for nationwide strike as President Aoun vows to pursue explosives case",
+            "published_at": "2026-12-08T19:35:20+00:00",
+            "why": "Report from France 24",
+            "item_id": "84d4e7d818e4"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/8/hezbollah-urges-nationwide-strike-in-lebanon-over-explosives-case?traffic_source=rss",
+            "title": "Hezbollah urges nationwide strike in Lebanon over explosives case",
+            "published_at": "2026-12-08T20:29:18+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "f00e0acfa503"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.795179358205632,
+        "previous_edition": null,
+        "brief": {
+          "what": "Hezbollah called for a general strike across Lebanon on Wednesday following days of street protests by the militant group and its supporters who claim a government crackdown is threatening its existence. The demonstrations flared in response to a criminal court case involving seized explosives belonging to Hezbollah.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "302a0b8abf",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-08T18:54:39+00:00",
+        "updated": "2026-12-08T19:15:56+00:00",
+        "item_ids": [
+          "e28cd1c404e2",
+          "e613078a7665"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "Prolific comic book artist and filmmaker Frank Miller dies at 69"
+          }
+        ],
+        "headline": "Prolific comic book artist and filmmaker Frank Miller dies at 69",
+        "bullets": [
+          "Miller began working as a professional comic book artist as a teenager."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/culture/20261208-prolific-comic-book-artist-and-filmmaker-frank-miller-dies-age-69",
+            "title": "Prolific comic book artist and filmmaker Frank Miller dies at 69",
+            "published_at": "2026-12-08T18:54:39+00:00",
+            "why": "Report from France 24",
+            "item_id": "e28cd1c404e2"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/crgj3p5z121eo?at_medium=RSS&at_campaign=rss",
+            "title": "Batman and Daredevil comic book author Frank Miller dies at 69",
+            "published_at": "2026-12-08T19:15:56+00:00",
+            "why": "Report from BBC News",
+            "item_id": "e613078a7665"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.773028086392551,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [
+      {
+        "id": "02b9651e53",
+        "section": "tools_agents",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-08T01:49:28+00:00",
+        "updated": "2026-12-08T03:45:18+00:00",
+        "item_ids": [
+          "e08c48816c40",
+          "6dd3cc32cc22"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "Nvidia, OpenAI, Microsoft to form consortium to make AI agents interoperable"
+          }
+        ],
+        "headline": "Nvidia, OpenAI, Microsoft to form consortium to make AI agents interoperable",
+        "bullets": [
+          "Microsoft Corp., Nvidia Corp., OpenAI Group PBC and Notion Labs Inc. today formed a new artificial intelligence consortium."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/sci-tech/technology/nvidia-openai-microsoft-to-form-consortium-to-make-ai-agents-interoperable/article71789883.ece",
+            "title": "Nvidia, OpenAI, Microsoft to form consortium to make AI agents interoperable",
+            "published_at": "2026-12-08T03:45:18+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "6dd3cc32cc22"
+          },
+          {
+            "outlet": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/07/nvidia-microsoft-openai-and-notion-form-ai-data-interoperability-consortium/",
+            "title": "Nvidia, Microsoft, OpenAI and Notion form AI data interoperability consortium",
+            "published_at": "2026-12-08T01:49:28+00:00",
+            "why": "Report from SiliconANGLE",
+            "item_id": "e08c48816c40"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.379320886021938,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "research": [],
+    "tech": [
+      {
+        "id": "2486f8725d",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-08T19:45:07+00:00",
+        "updated": "2026-12-08T22:37:46+00:00",
+        "item_ids": [
+          "7538cc8cd7e3",
+          "d52ecee2b6c8",
+          "e82c8c3a486d"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "Anthropic bans using Claude chatbot to crack encryption systems"
+          }
+        ],
+        "headline": "Anthropic bans using Claude chatbot to crack encryption systems",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/technology/2026/dec/08/anthropic-claude-ai-encryption",
+            "title": "Anthropic bans using Claude chatbot to crack encryption systems",
+            "published_at": "2026-12-08T22:37:46+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "e82c8c3a486d"
+          },
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+            "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+            "published_at": "2026-12-08T19:45:07+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "7538cc8cd7e3"
+          },
+          {
+            "outlet": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+            "title": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+            "published_at": "2026-12-08T21:31:00+00:00",
+            "why": "Report from The Verge",
+            "item_id": "d52ecee2b6c8"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.800600185689227,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "941196c4e5",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-08T02:03:49+00:00",
+        "updated": "2026-12-08T11:57:52+00:00",
+        "item_ids": [
+          "40d4f8523dbc",
+          "55a94e00ab9f"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "Trump plans to use money from TikTok settlement to fund giant arch"
+          }
+        ],
+        "headline": "Trump plans to use money from TikTok settlement to fund giant arch",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/trump-plans-to-use-money-from-tiktok-settlement-to-fund-giant-arch/article71789057.ece",
+            "title": "Trump plans to use money from TikTok settlement to fund giant arch",
+            "published_at": "2026-12-08T02:03:49+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "40d4f8523dbc"
+          },
+          {
+            "outlet": "NPR",
+            "url": "https://www.npr.org/2026/12/08/g-s1-158048/up-first-newsltter-tiktok-trump-arch-scotus-nvra-kennedy-center-honors",
+            "title": "SCOTUS weighs voter registration case. And, Trump to use TikTok settlement for arch",
+            "published_at": "2026-12-08T11:57:52+00:00",
+            "why": "Report from NPR",
+            "item_id": "55a94e00ab9f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.633119821302446,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "8f6a99a3fe",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-08T15:45:00+00:00",
+        "updated": "2026-12-08T21:55:55+00:00",
+        "item_ids": [
+          "cf35b05754a2",
+          "f50e5b00b3a8"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "Farm equipment giant AGCO reports business and manufacturing disruption after cyberattack"
+          }
+        ],
+        "headline": "Farm equipment giant AGCO reports business and manufacturing disruption after cyberattack",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Record",
+            "url": "https://therecord.media/agco-agriculture-company-ptx-hacked",
+            "title": "Farm equipment giant AGCO reports business and manufacturing disruption after cyberattack",
+            "published_at": "2026-12-08T15:45:00+00:00",
+            "why": "Report from The Record",
+            "item_id": "cf35b05754a2"
+          },
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/",
+            "title": "AGCO cyberattack disrupts manufacturing, delays customer orders",
+            "published_at": "2026-12-08T21:55:55+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "f50e5b00b3a8"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.677638522636697,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "815a938503",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-08T13:29:32+00:00",
+        "updated": "2026-12-08T15:30:19+00:00",
+        "item_ids": [
+          "f26f9cf8d002",
+          "ed051c81b819"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "HashiCorp Restricts Software Releases Following Cyberattack"
+          }
+        ],
+        "headline": "HashiCorp Restricts Software Releases Following Cyberattack",
+        "bullets": [
+          "Aikido found no evidence of malicious code making its way into published software releases or the production developer website."
+        ],
+        "sources": [
+          {
+            "outlet": "SecurityWeek",
+            "url": "https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/",
+            "title": "HashiCorp Restricts Software Releases Following Cyberattack",
+            "published_at": "2026-12-08T13:29:32+00:00",
+            "why": "Report from SecurityWeek",
+            "item_id": "f26f9cf8d002"
+          },
+          {
+            "outlet": "CyberScoop",
+            "url": "https://cyberscoop.com/hashicorp-restricts-software-releases-ci-cd-credential-theft/",
+            "title": "HashiCorp restricts new software releases after credential theft in its build systems",
+            "published_at": "2026-12-08T15:30:19+00:00",
+            "why": "Report from CyberScoop",
+            "item_id": "ed051c81b819"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.616796975829395,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": [
+      {
+        "id": "0b9792d9c8",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-08T06:35:15+00:00",
+        "updated": "2026-12-08T17:53:00+00:00",
+        "item_ids": [
+          "ca48339cc9fd",
+          "89eae3f9f713",
+          "2fd3e4519903",
+          "846bd283e62f",
+          "8a5e9b30a010"
+        ],
+        "independent_count": 4,
+        "places_found": 4,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "New York Times sues SpaceX over alleged Grok copyright breaches"
+          }
+        ],
+        "headline": "New York Times sues SpaceX over alleged Grok copyright breaches",
+        "bullets": [
+          "SpaceXSI has been approached for comment on the complaint.",
+          "The New York Times has suedElon Musk's SpaceXSI in San Francisco federal court on Monday, as per Reuters."
+        ],
+        "sources": [
+          {
+            "outlet": "Financial Times",
+            "url": "https://www.ft.com/content/c31f2ba0-5393-438f-9da2-4ce188b22548?syn-25a6b1a6=1",
+            "title": "New York Times sues SpaceX over alleged Grok copyright breaches",
+            "published_at": "2026-12-08T09:55:55+00:00",
+            "why": "Report from Financial Times",
+            "item_id": "89eae3f9f713"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/science/2026/dec/08/new-york-times-sues-elon-musks-ai-company-for-copyright-infringement",
+            "title": "New York Times sues Elon Musk’s AI company for copyright infringement",
+            "published_at": "2026-12-08T14:52:05+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "2fd3e4519903"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/new-york-times-sues-musks-spacexsi-for-copyright-infringement-over-ai-training-101796710776895.html",
+            "title": "New York Times sues Musk's SpaceXSI for copyright infringement over AI training",
+            "published_at": "2026-12-08T06:35:15+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "ca48339cc9fd"
+          },
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",
+            "title": "The New York Times sues SpaceXAI for allegedly training Grok on its copyrighted work",
+            "published_at": "2026-12-08T15:01:22+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "846bd283e62f"
+          },
+          {
+            "outlet": "Engadget",
+            "url": "https://www.engadget.com/2339649/nyt-sues-spacex-over-copyright-infringement/",
+            "title": "NYT sues SpaceX over copyright infringement",
+            "published_at": "2026-12-08T17:53:00+00:00",
+            "why": "Report from Engadget",
+            "item_id": "8a5e9b30a010"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 11.712590937838108,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "7d598150c7",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-08T03:18:37+00:00",
+        "updated": "2026-12-08T04:50:38+00:00",
+        "item_ids": [
+          "d3f2884379f3",
+          "d0c4c3c6b888"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "US Supreme Court rejects Intel, Google challenge to US agency's patent-review policy"
+          }
+        ],
+        "headline": "US Supreme Court rejects Intel, Google challenge to US agency's patent-review policy",
+        "bullets": [
+          "The justices declined to hear an appeal by the companies after lower courts rejected their challenge."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/technology/us-supreme-court-rejects-intel-google-challenge-to-us-agencys-patent-review-policy/articleshow/136546696.cms",
+            "title": "US Supreme Court rejects Intel, Google challenge to US agency's patent-review policy",
+            "published_at": "2026-12-08T03:18:37+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "d3f2884379f3"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/us-supreme-court-declines-intel-google-challenge-to-patent-offices-cut-in-validity-reviews-101796694796609.html",
+            "title": "US Supreme Court declines Intel, Google challenge to patent office's cut in validity reviews",
+            "published_at": "2026-12-08T04:50:38+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "d0c4c3c6b888"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.403546706351819,
+        "previous_edition": null,
+        "brief": {
+          "what": "The US Supreme Court turned away a challenge on Monday by Intel and Google to a US Patent and Trademark Office policy that has reduced the number of patent-validity reviews conducted by the agency.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "edd81d34fa",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-08T02:23:52+00:00",
+        "updated": "2026-12-08T04:53:00+00:00",
+        "item_ids": [
+          "040b738cd1de",
+          "b1311d09fbfc"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "Trump threatens Ukraine aid cuts if US government shuts down"
+          }
+        ],
+        "headline": "Trump threatens Ukraine aid cuts if US government shuts down",
+        "bullets": [
+          "Trump warned he would be unhappy if the Federal Reserve raises interest rates, while calling for a major cut."
+        ],
+        "sources": [
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/news/us-news/trump-says-he-will-respond-unhappily-if-fed-raises-rates-warns-troop-ukraine-aid-cuts-if-us-government-shuts-down-11796696020258.html",
+            "title": "Trump says he will respond ‘unhappily’ if Fed raises rates, warns troop, Ukraine aid cuts if US government shuts down",
+            "published_at": "2026-12-08T02:23:52+00:00",
+            "why": "Report from Mint",
+            "item_id": "040b738cd1de"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/trump-threatens-ukraine-aid-cuts-if-us-government-shuts-down/a-80163841?maca=en-rss-en-all-1573-rdf",
+            "title": "Trump threatens Ukraine aid cuts if US government shuts down",
+            "published_at": "2026-12-08T04:53:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "b1311d09fbfc"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.3884915428008,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "4f7926e2a5",
+        "section": "industry_policy",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-08T01:50:52+00:00",
+        "updated": "2026-12-08T06:22:23+00:00",
+        "item_ids": [
+          "472181d783b9",
+          "fd05401dfa4b"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-09T01:05:22.029909+00:00",
+            "text": "UNHRC adopts call for Myanmar to comply with ICJ genocide ruling"
+          }
+        ],
+        "headline": "UNHRC adopts call for Myanmar to comply with ICJ genocide ruling",
+        "bullets": [
+          "\"The authorities need to restore the citizenship of the Rohingya immediately, and guarantee the enjoyment of the full range of rights.\"",
+          "Myanmar's government has denied genocide, saying its forces were tackling a violent insurgency."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/unhrc-adopts-call-for-myanmar-to-comply-with-icj-genocide-ruling/article71789829.ece",
+            "title": "UNHRC adopts call for Myanmar to comply with ICJ genocide ruling",
+            "published_at": "2026-12-08T01:50:52+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "472181d783b9"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/un-rights-council-urges-myanmar-to-act-on-icj-genocide-ruling-as-rohingya-violence-continues-101796694766925.html",
+            "title": "UN rights council urges Myanmar to act on ICJ genocide ruling as Rohingya violence continues",
+            "published_at": "2026-12-08T06:22:23+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "fd05401dfa4b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.379689849544887,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "1322f7f117",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-08T18:57:06+00:00",
+      "updated": "2026-12-08T18:57:06+00:00",
+      "item_ids": [
+        "99aacc4117ef"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-09T01:05:22.029909+00:00",
+          "text": "Netanyahu Calls For Anti-Eisenkot Protest Outside Israeli Parliament Today"
+        }
+      ],
+      "headline": "Netanyahu Calls For Anti-Eisenkot Protest Outside Israeli Parliament Today",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/benjamin-netanyahu-calls-for-anti-eisenkot-protest-outside-israeli-parliament-today-12436719",
+          "title": "Netanyahu Calls For Anti-Eisenkot Protest Outside Israeli Parliament Today",
+          "published_at": "2026-12-08T18:57:06+00:00",
+          "why": "Report from NDTV",
+          "item_id": "99aacc4117ef"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.024344427275878,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "62b88b1005",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-08T03:22:14+00:00",
+      "updated": "2026-12-08T03:22:14+00:00",
+      "item_ids": [
+        "52c2e5834603"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-09T01:05:22.029909+00:00",
+          "text": "U.S. State Department payment tool 'SHIFTS' breached in hack, reports say"
+        }
+      ],
+      "headline": "U.S. State Department payment tool 'SHIFTS' breached in hack, reports say",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/us-state-department-payment-tool-shifts-breached-in-hack-reports-say/article71789917.ece",
+          "title": "U.S. State Department payment tool 'SHIFTS' breached in hack, reports say",
+          "published_at": "2026-12-08T03:22:14+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "52c2e5834603"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.654561517650592,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "d4be36a4b4",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-08T19:53:50+00:00",
+      "updated": "2026-12-08T19:53:50+00:00",
+      "item_ids": [
+        "832e15857684"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-09T01:05:22.029909+00:00",
+          "text": "Amazon rolls out delivery robots again for deliveries to Texas customers"
+        }
+      ],
+      "headline": "Amazon rolls out delivery robots again for deliveries to Texas customers",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/amazon-rolls-out-delivery-robots-again-for-deliveries-to-texas-customers/",
+          "title": "Amazon rolls out delivery robots again for deliveries to Texas customers",
+          "published_at": "2026-12-08T19:53:50+00:00",
+          "why": "Report from Ars Technica",
+          "item_id": "832e15857684"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.805461108676108,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "ddc7dfc150",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-08T18:00:16+00:00",
+      "updated": "2026-12-08T18:00:16+00:00",
+      "item_ids": [
+        "feebd3262b11"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-09T01:05:22.029909+00:00",
+          "text": "Canva unveils Cora, rebuilding its agentic AI platform from the ground up"
+        }
+      ],
+      "headline": "Canva unveils Cora, rebuilding its agentic AI platform from the ground up",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/08/canva-unveils-cora-rebuilding-its-agentic-ai-platform-from-the-ground-up/",
+          "title": "Canva unveils Cora, rebuilding its agentic AI platform from the ground up",
+          "published_at": "2026-12-08T18:00:16+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "feebd3262b11"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.7443781549556086,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "b3fb3dfee3",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-08T11:35:44+00:00",
+      "updated": "2026-12-08T11:35:44+00:00",
+      "item_ids": [
+        "c23905bb232b"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-09T01:05:22.029909+00:00",
+          "text": "Retail giant Woolworths and Australia Post hit by suspected cyber-attacks"
+        }
+      ],
+      "headline": "Retail giant Woolworths and Australia Post hit by suspected cyber-attacks",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/ckn90q9y3geyo?at_medium=RSS&at_campaign=rss",
+          "title": "Retail giant Woolworths and Australia Post hit by suspected cyber-attacks",
+          "published_at": "2026-12-08T11:35:44+00:00",
+          "why": "Report from BBC News",
+          "item_id": "c23905bb232b"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.569929199356821,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 938,
+    "items_kept": 833,
+    "stories_found": 769,
+    "printed": 22,
+    "forming": 5,
+    "sources_ok": 75,
+    "sources_unreachable": 0,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}

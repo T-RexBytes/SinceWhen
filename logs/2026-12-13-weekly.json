@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "edition": "2026-12-13-weekly",
+  "started_at": "2026-12-13T01:01:29.921378+00:00",
+  "staged_at": "2026-12-13T01:04:51.589045+00:00",
+  "steps": [
+    {
+      "block": "a1_collector",
+      "started_at": "2026-12-13T01:01:39.792397+00:00",
+      "ended_at": "2026-12-13T01:03:36.053474+00:00",
+      "counts": {
+        "sources_ok": 73,
+        "sources_unreachable": 2,
+        "sources_skipped": 11,
+        "items": 613,
+        "undated": 12
+      },
+      "drops": {
+        "outside_window": 2435,
+        "duplicate_url": 1
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a2_gatekeeper",
+      "started_at": "2026-12-13T01:03:36.053559+00:00",
+      "ended_at": "2026-12-13T01:03:49.001013+00:00",
+      "counts": {
+        "items_in": 613,
+        "kept": 533,
+        "dropped": 80,
+        "unsure": 42,
+        "republished": 1,
+        "ai_calls": 0
+      },
+      "drops": {
+        "url_pattern:/videos/": 2,
+        "url_pattern:/live/": 1,
+        "unsure_no_ai:headline_question": 28,
+        "url_pattern:/video/": 14,
+        "unsure_no_ai:headline_clickbait:here's what": 3,
+        "unsure_no_ai:headline_listicle": 11,
+        "url_pattern:/reviews/": 1,
+        "label:analysis": 2,
+        "label:entertainment": 4,
+        "url_pattern:/podcast/": 1,
+        "duplicate_url": 13
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a3_grouper",
+      "started_at": "2026-12-13T01:03:49.001129+00:00",
+      "ended_at": "2026-12-13T01:04:04.578447+00:00",
+      "counts": {
+        "candidates": 483
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a4_verifier",
+      "started_at": "2026-12-13T01:04:04.578598+00:00",
+      "ended_at": "2026-12-13T01:04:50.430438+00:00",
+      "counts": {
+        "forming": 463,
+        "print": 20
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a8_auditor",
+      "started_at": "2026-12-13T01:04:50.431009+00:00",
+      "ended_at": "2026-12-13T01:04:51.565467+00:00",
+      "counts": {
+        "written": 22
+      },
+      "drops": {
+        "headline": 4
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a6_editor",
+      "started_at": "2026-12-13T01:04:51.387203+00:00",
+      "ended_at": "2026-12-13T01:04:51.565552+00:00",
+      "counts": {
+        "trending": 5,
+        "printed": 16,
+        "forming": 5
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a9_assembler",
+      "started_at": "2026-12-13T01:04:51.566025+00:00",
+      "ended_at": "2026-12-13T01:04:51.569811+00:00",
+      "counts": {
+        "printed": 16
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "publisher",
+      "started_at": "2026-12-13T01:04:51.575916+00:00",
+      "ended_at": "2026-12-13T01:04:51.588906+00:00",
+      "counts": {
+        "editions": 8,
+        "pruned": 0
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    }
+  ],
+  "quality_level": 4,
+  "errors": [
+    {
+      "at": "2026-12-13T01:04:51.575916+00:00",
+      "block": "a1_collector",
+      "type": "SourceFetchError",
+      "msg": "source arxiv-cl: ReadTimeout fetching https://export.arxiv.org/api/query?search_query=cat%3Acs.CL&sortBy=submittedDate&sortOrder=descending&max_results=100"
+    },
+    {
+      "at": "2026-12-13T01:04:51.575916+00:00",
+      "block": "a1_collector",
+      "type": "SourceFetchError",
+      "msg": "source arxiv-lg: ReadTimeout fetching https://export.arxiv.org/api/query?search_query=cat%3Acs.LG&sortBy=submittedDate&sortOrder=descending&max_results=100"
+    }
+  ]
+}

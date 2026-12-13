@@ -1,0 +1,1123 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-06-weekly",
+  "kind": "weekly",
+  "date": "2026-12-06",
+  "release_at": "2026-12-06T08:00:00+05:30",
+  "built_at": "2026-12-06T18:59:28.015051+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "be1ccc75b8",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-06T11:20:17+00:00",
+      "updated": "2026-12-06T18:36:15+00:00",
+      "item_ids": [
+        "76212016a8fe",
+        "151302bb131e",
+        "dbec65b0ee56",
+        "fed28f1365b3",
+        "8948fbf4d99d",
+        "246886ffb9b5",
+        "c06af998a93d",
+        "6cd6df1d3238"
+      ],
+      "independent_count": 7,
+      "places_found": 7,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-06T18:59:28.015051+00:00",
+          "text": "Chuck Schumer to retire from US Senate in 2029"
+        }
+      ],
+      "headline": "Chuck Schumer to retire from US Senate in 2029",
+      "bullets": [
+        "The Democrat from New York was elected majority leader last week, despite a challenge from the progressive wing.",
+        "Schumer has faced questions about whether he could win another term in New York, with some Democrats demanding a change at the top.",
+        "Schumer’s office also confirmed his retirement plans to the Associated Press."
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/06/chuck-schumer-to-step-aside-in-2028-after-bid-to-oust-him-senate-democratic-leader",
+          "title": "Chuck Schumer to retire in 2028 after bid to oust him as Senate Democratic leader",
+          "published_at": "2026-12-06T15:34:04+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "dbec65b0ee56"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/chuck-schumer-to-retire-from-us-senate-in-2029/a-80153184?maca=en-rss-en-all-1573-rdf",
+          "title": "Chuck Schumer to retire from US Senate in 2029",
+          "published_at": "2026-12-06T15:55:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "fed28f1365b3"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/4ec5a740-74aa-4836-88b4-941e39672ed7?syn-25a6b1a6=1",
+          "title": "Senate Democratic leader Schumer to step down in 2028",
+          "published_at": "2026-12-06T17:10:06+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "246886ffb9b5"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/06/schumer-2028-senate-ocasio-cortez-congress.html",
+          "title": "Senate Democratic leader Chuck Schumer won't seek reelection in 2028, ending long run on his own terms",
+          "published_at": "2026-12-06T17:21:36+00:00",
+          "why": "Report from CNBC",
+          "item_id": "c06af998a93d"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/06/chuck-schumer-senate-retirement",
+          "title": "Chuck Schumer aims to use the next two years to usher in ‘Rooseveltian’ era",
+          "published_at": "2026-12-06T18:36:15+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "6cd6df1d3238"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-senate-democratic-leader-chuck-schumer-to-retire-in-2028-report-101796555702210.html",
+          "title": "US Senate Democratic leader Chuck Schumer to retire in 2028: Report",
+          "published_at": "2026-12-06T11:20:17+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "76212016a8fe"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/chuck-schumer-wont-seek-reelection-as-senate-democratic-leader-in-2028-12425326",
+          "title": "Democrat Chuck Schumer To Retire In 2028, Ending 50 Years In Politics",
+          "published_at": "2026-12-06T12:15:04+00:00",
+          "why": "Report from NDTV",
+          "item_id": "151302bb131e"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/6/us-senator-chuck-schumer-announces-his-retirement-in-2029?traffic_source=rss",
+          "title": "US Senator Chuck Schumer announces his retirement after 2028 election",
+          "published_at": "2026-12-06T16:49:47+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "8948fbf4d99d"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 14.726964685714972,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "44d3d94d8c",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-06T12:17:02+00:00",
+      "updated": "2026-12-06T16:37:53+00:00",
+      "item_ids": [
+        "a3442e871461",
+        "b57dddb78f9b",
+        "30aeb572f6b8",
+        "99fab8fbbe5f",
+        "428154cc87dd"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-06T18:59:28.015051+00:00",
+          "text": "Hamas military chief killed in overnight Gaza strike"
+        }
+      ],
+      "headline": "Hamas military chief killed in overnight Gaza strike",
+      "bullets": [
+        "Israel killed the leader of Hamas's military wing in Gaza City in an overnight strike, the Israel Defense Forces (IDF) said on Sunday.",
+        "A senior Hamas official confirmed the death of the militant group’s military chief in an Israeli strike.",
+        "Bassem Naim, a senior Hamas official, said that Nafiz Sobaih was killed in the strike early Sunday along with other leaders."
+      ],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo?at_medium=RSS&at_campaign=rss",
+          "title": "Hamas military chief killed in overnight Gaza strike",
+          "published_at": "2026-12-06T12:17:02+00:00",
+          "why": "Report from BBC News",
+          "item_id": "a3442e871461"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/israel-says-it-killed-hamas-military-chief-in-gaza/article71783252.ece",
+          "title": "Israeli strike kills Hamas’ military chief Nafez Sabih in Gaza",
+          "published_at": "2026-12-06T13:06:05+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "b57dddb78f9b"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/06/nx-s1-6067055/israeli-strike-kills-hamas-military-chief-in-gaza",
+          "title": "Israeli strike kills Hamas military chief in Gaza",
+          "published_at": "2026-12-06T14:55:35+00:00",
+          "why": "Report from NPR",
+          "item_id": "99fab8fbbe5f"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/israeli-military-kills-chief-of-hamas-armed-wing-in-gaza-strike",
+          "title": "Israeli military kills chief of Hamas' armed wing in Gaza strike",
+          "published_at": "2026-12-06T16:37:53+00:00",
+          "why": "Report from France 24",
+          "item_id": "428154cc87dd"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/israel-kills-hamas-military-chief-nafiz-sobaih-in-gaza-strike-third-commander-slain-since-sinwar-101796558053270.html",
+          "title": "Israel kills Hamas military chief Nafiz Sobaih in Gaza strike, third commander slain since Sinwar",
+          "published_at": "2026-12-06T14:45:23+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "30aeb572f6b8"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.756186185684165,
+      "previous_edition": null,
+      "brief": {
+        "what": "Israel killed the leader of Hamas's military wing in Gaza City in an overnight strike, the Israel Defense Forces (IDF) said on Sunday. Prime Minister Benjamin Netanyahu and Defence Minister Israel Katz said Nafez Sabih was targeted in a joint operation by the IDF and Shin Bet, Israel's security agency.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "e76983a9ef",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-05T20:01:00+00:00",
+      "updated": "2026-12-06T09:52:02+00:00",
+      "item_ids": [
+        "2d172eb28a52",
+        "ded4e26241e3",
+        "3e3b6d2af3cc",
+        "2f92a0ac3e19"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-06T18:59:28.015051+00:00",
+          "text": "Pakistan says all attackers are dead following a mining camp attack"
+        }
+      ],
+      "headline": "Pakistan says all attackers are dead following a mining camp attack",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/pakistan-3-foreign-nationals-among-8-killed-in-mine-attack/a-80147501?maca=en-rss-en-all-1573-rdf",
+          "title": "Pakistan: 3 foreign nationals among 8 killed in mine attack",
+          "published_at": "2026-12-05T20:01:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "2d172eb28a52"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/foreigners-among-hostages-seized-in-militant-attack-on-pakistan-mine/article71779930.ece",
+          "title": "Pakistan says all attackers are dead in mining camp attack; eight hostages killed",
+          "published_at": "2026-12-06T01:49:17+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "ded4e26241e3"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/pakistan-says-all-attackers-are-dead-following-a-mining-camp-attack",
+          "title": "Pakistan says all attackers are dead following a mining camp attack",
+          "published_at": "2026-12-06T09:52:02+00:00",
+          "why": "Report from France 24",
+          "item_id": "2f92a0ac3e19"
+        },
+        {
+          "outlet": "Scroll",
+          "url": "https://scroll.in/latest/1097553/pakistan-eight-hostages-including-foreign-citizens-killed-in-militant-attack-on-mine",
+          "title": "Pakistan: Eight hostages, including foreign citizens, killed in militant attack on mine",
+          "published_at": "2026-12-06T05:53:20+00:00",
+          "why": "Report from Scroll",
+          "item_id": "3e3b6d2af3cc"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.38394015623017,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "e91aa51530",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-05T19:49:32+00:00",
+      "updated": "2026-12-06T10:24:14+00:00",
+      "item_ids": [
+        "5eba77a44ffc",
+        "30dcb36e482c",
+        "0dcec9b0f552",
+        "7584026c236a"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-06T18:59:28.015051+00:00",
+          "text": "OpenAI and Anthropic say they are speeding up efforts to prevent cryptography attacks"
+        }
+      ],
+      "headline": "OpenAI and Anthropic say they are speeding up efforts to prevent cryptography attacks",
+      "bullets": [
+        "Anthropic and OpenAI say they found weaknesses in some of the cryptography that protects the internet and are now speeding up safeguards.",
+        "Anthropic and OpenAI said on Saturday that they are speeding up safeguards on their commercial and internal AI models.",
+        "Anthropic announced Monday that its AI models found a way to solve math problems tied to advanced encryption systems."
+      ],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html",
+          "title": "OpenAI and Anthropic say they are speeding up efforts to prevent cryptography attacks",
+          "published_at": "2026-12-06T10:24:14+00:00",
+          "why": "Report from CNBC",
+          "item_id": "7584026c236a"
+        },
+        {
+          "outlet": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+          "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+          "published_at": "2026-12-05T19:49:32+00:00",
+          "why": "Report from The Verge",
+          "item_id": "5eba77a44ffc"
+        },
+        {
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+          "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+          "published_at": "2026-12-05T20:22:40+00:00",
+          "why": "Report from TechCrunch",
+          "item_id": "30dcb36e482c"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/openai-anthropic-rush-to-tighten-ai-safeguards-after-finding-cryptography-flaws-in-internet-security-101796500290004.html",
+          "title": "Unreleased OpenAI, Anthropic models find weaknesses in encryption systems",
+          "published_at": "2026-12-05T21:05:24+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "0dcec9b0f552"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.380894995328664,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "ee0e4b6b40",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-05T19:26:00+00:00",
+      "updated": "2026-12-06T15:37:26+00:00",
+      "item_ids": [
+        "0c07fff247e4",
+        "a70aa2e0fbe8",
+        "c0540c3350da",
+        "de88f12cfe0c",
+        "eb66590781b4",
+        "8fc4890a807f",
+        "db9e3a810397"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-06T18:59:28.015051+00:00",
+          "text": "US military executes Fort Hood shooter by firing squad"
+        }
+      ],
+      "headline": "US military executes Fort Hood shooter by firing squad",
+      "bullets": [
+        "Hasan said at his court-martial that he carried out the attack to stop U.S. troops from killing Muslims in Afghanistan.",
+        "The Army said that Hasan was seated in an \"execution chair\" and the charges against him were read out."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/us-military-executes-fort-hood-shooter-by-firing-squad/a-80151053?maca=en-rss-en-all-1573-rdf",
+          "title": "US military executes Fort Hood shooter by firing squad",
+          "published_at": "2026-12-05T19:26:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "0c07fff247e4"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/05/nidal-hasan-executed-firing-squad-fort-hood.html",
+          "title": "Former Army Maj. Nidal Hasan executed by firing squad at Fort Hood, where he killed 13 people",
+          "published_at": "2026-12-05T21:33:46+00:00",
+          "why": "Report from CNBC",
+          "item_id": "c0540c3350da"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/us-news/nidal-hasan-firing-squad-executes-former-army-major-who-killed-13-injured-30-at-fort-hood-in-2009-trump-reacts-11796520119222.html",
+          "title": "Nidal Hasan: Firing squad executes former Army Major who killed 13, injured 30 at Fort Hood in 2009; Trump reacts",
+          "published_at": "2026-12-06T01:33:20+00:00",
+          "why": "Report from Mint",
+          "item_id": "eb66590781b4"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/firing-squad-executes-former-us-army-major-nidal-hasan-at-fort-hood/article71782010.ece",
+          "title": "Firing squad executes former U.S. Army Major Nidal Hasan at Fort Hood",
+          "published_at": "2026-12-06T02:49:30+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "8fc4890a807f"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/us-army-executes-fort-hood-shooter-nidal-hasan-by-firing-squad",
+          "title": "US Army executes Fort Hood shooter Nidal Hasan by firing squad",
+          "published_at": "2026-12-06T15:37:26+00:00",
+          "why": "Report from France 24",
+          "item_id": "db9e3a810397"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/nidal-hasan-fort-hood-shooter-executed-by-us-army-firing-squad-details-had-14-members-101796499485026.html",
+          "title": "Nidal Hasan, Fort Hood shooter, executed by US Army; firing squad had 14 members",
+          "published_at": "2026-12-05T19:41:50+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "a70aa2e0fbe8"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/fort-hood-shooter-executed-by-military-firing-squad-101796501405505.html",
+          "title": "Fort Hood shooter executed by military firing squad",
+          "published_at": "2026-12-06T00:31:04+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "de88f12cfe0c"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.374720772421405,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "fc20e84682",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-06T16:16:40+00:00",
+        "updated": "2026-12-06T17:13:38+00:00",
+        "item_ids": [
+          "369635a804d0",
+          "232517142c93",
+          "774466a40b14"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-06T18:59:28.015051+00:00",
+            "text": "Saudi Arabia's landmark skyscraper hit by Houthis"
+          }
+        ],
+        "headline": "Saudi Arabia's landmark skyscraper hit by Houthis",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/international/world-news/saudi-arabia-skyscraper-al-faisaliah-tower-hit-by-yemens-houthi-rebels-riyadh-attack-iran-war-live/articleshow/136504320.cms",
+            "title": "Saudi Arabia's landmark skyscraper hit by Houthis",
+            "published_at": "2026-12-06T16:16:40+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "369635a804d0"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/skyscraper-in-saudi-arabias-capital-hit-by-yemens-houthi-rebels/article71784649.ece",
+            "title": "Skyscraper in Saudi Arabia's capital hit by Yemen's Houthi rebels",
+            "published_at": "2026-12-06T16:47:55+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "232517142c93"
+          },
+          {
+            "outlet": "NPR",
+            "url": "https://www.npr.org/2026/12/06/g-s1-157736/skyscraper-saudi-arabia-capital-iran-backed-houthis",
+            "title": "A skyscraper in Saudi Arabia's capital is hit in attack claimed by Iran-backed Houthis",
+            "published_at": "2026-12-06T17:13:38+00:00",
+            "why": "Report from NPR",
+            "item_id": "774466a40b14"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.893100985594843,
+        "previous_edition": null,
+        "brief": {
+          "what": "A skyscraper in Saudi Arabia's capital was hit Sunday by Iran-backed Houthis based in neighboring Yemen, in the latest high-profile attack by the rebels in the most recent front in the Iran war.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "c98aca179c",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-06T14:48:04+00:00",
+        "updated": "2026-12-06T18:17:00+00:00",
+        "item_ids": [
+          "7299bcaa4dcb",
+          "0b767bac414d",
+          "8506ae9e444a",
+          "c633458fd0e4",
+          "09e261a289e4"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-06T18:59:28.015051+00:00",
+            "text": "Iran says women can have motorbike licences, must wear hijabs"
+          }
+        ],
+        "headline": "Iran says women can have motorbike licences, must wear hijabs",
+        "bullets": [
+          "Iran has officially launched a programme allowing women to receive a motorcycle licence.",
+          "Iranian law had not explicitly prohibited women from riding motorbikes and scooters, but until now licences have only been available to men."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/iran-says-women-can-have-motorbike-licences-must-wear-hijabs/article71784199.ece",
+            "title": "Iran says women can have motorbike licences, must wear hijabs",
+            "published_at": "2026-12-06T14:48:04+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "7299bcaa4dcb"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/cm9d74128nzpo?at_medium=RSS&at_campaign=rss",
+            "title": "Iran says women can ride motorcycles - but only if they wear a hijab",
+            "published_at": "2026-12-06T16:45:42+00:00",
+            "why": "Report from BBC News",
+            "item_id": "8506ae9e444a"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/iran-allows-women-to-get-motorcycle-licenses-with-hijab-mandatory/a-80153641?maca=en-rss-en-all-1573-rdf",
+            "title": "Iran allows women to get motorcycle licenses, with hijab mandatory",
+            "published_at": "2026-12-06T18:17:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "09e261a289e4"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/iran-says-women-can-have-motorbike-licences-must-wear-hijabs-101796570894412.html",
+            "title": "Iran says women can have motorbike licences, must wear hijabs",
+            "published_at": "2026-12-06T15:31:49+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "0b767bac414d"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/6/iran-grants-women-motorcycle-licences-requires-hijab?traffic_source=rss",
+            "title": "Iran grants women motorcycle licences, requires hijab",
+            "published_at": "2026-12-06T18:00:11+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "c633458fd0e4"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.839806814355829,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "4560802156",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-06T08:32:22+00:00",
+        "updated": "2026-12-06T14:29:20+00:00",
+        "item_ids": [
+          "7d43b79f4f0c",
+          "78742e9e7f93",
+          "b6756d8987e1",
+          "c82c6d3133bf"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-06T18:59:28.015051+00:00",
+            "text": "Israel's Eisenkot races to form government as Sunday deadline looms"
+          }
+        ],
+        "headline": "Israel's Eisenkot races to form government as Sunday deadline looms",
+        "bullets": [
+          "Israeli opposition leader Gadi Eisenkot has until midnight to cobble together a coalition government.",
+          "If he succeeds, Eisenkot would wrest power from Benjamin Netanyahu, the longest-serving prime minister in Israel’s history."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/middle-east/20261206-israel-eisenkot-races-to-form-government-sunday-deadline-looms-netanyahu",
+            "title": "Israel's Eisenkot races to form government as Sunday deadline looms",
+            "published_at": "2026-12-06T08:32:22+00:00",
+            "why": "Report from France 24",
+            "item_id": "7d43b79f4f0c"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/eisenkot-has-until-midnight-to-form-new-israeli-government-unseat-netanyahu/article71783664.ece",
+            "title": "Eisenkot has until December 6 to form new Israeli government, unseat Netanyahu",
+            "published_at": "2026-12-06T13:05:30+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "b6756d8987e1"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/eisenkot-faces-deadline-to-form-a-new-israeli-government-and-unseat-netanyahu",
+            "title": "Eisenkot faces deadline to form a new Israeli government and unseat Netanyahu",
+            "published_at": "2026-12-06T14:29:20+00:00",
+            "why": "Report from France 24",
+            "item_id": "c82c6d3133bf"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/israels-gadi-eisenkot-has-until-midnight-to-form-new-government-unseat-benjamin-netanyahu-101796554372325.html",
+            "title": "Israel’s Gadi Eisenkot has until midnight to form new government, unseat Benjamin Netanyahu",
+            "published_at": "2026-12-06T10:59:25+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "78742e9e7f93"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.646950060126092,
+        "previous_edition": null,
+        "brief": {
+          "what": "Israeli opposition leader Gadi Eisenkot has until midnight to cobble together a coalition government if he wants to wrest power from Benjamin Netanyahu, the longest-serving prime minister in Israel’s history.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "41a4def55f",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-06T15:27:37+00:00",
+        "updated": "2026-12-06T16:45:16+00:00",
+        "item_ids": [
+          "f5620cdb4acf",
+          "8166eb28b472"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-06T18:59:28.015051+00:00",
+            "text": "India rejects Pak’s Balochistan mine attack claim"
+          }
+        ],
+        "headline": "India rejects Pak’s Balochistan mine attack claim",
+        "bullets": [
+          "The Centre said on Sunday that India categorically rejected Pakistan's allegations."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/india/india-rejects-pakistans-allegations-over-balochistan-attack-calls-them-baseless/articleshow/136503608.cms",
+            "title": "India rejects Pak’s Balochistan mine attack claim",
+            "published_at": "2026-12-06T15:27:37+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "f5620cdb4acf"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/india-news/india-rejects-pakistans-claims-of-r-aw-behind-deadly-balochistan-mine-attack-12426091",
+            "title": "India Rejects Pakistan's Claims Of R&AW Behind Deadly Balochistan Mine Attack",
+            "published_at": "2026-12-06T16:45:16+00:00",
+            "why": "Report from NDTV",
+            "item_id": "8166eb28b472"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 4.863192012252925,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "5d758fff80",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-06T14:16:23+00:00",
+        "updated": "2026-12-06T15:23:00+00:00",
+        "item_ids": [
+          "f5292b3cfe7d",
+          "1d3878d20fb8"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-06T18:59:28.015051+00:00",
+            "text": "Scores killed in north-central Nigeria during spate of violent attacks"
+          }
+        ],
+        "headline": "Scores killed in north-central Nigeria during spate of violent attacks",
+        "bullets": [
+          "Plateau state Governor Caleb Mutfwang visited the area on Saturday night and gave his condolences to the victims."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/africa/20261206-scores-killed-in-north-central-nigeria-during-spate-of-violent-attacks",
+            "title": "Scores killed in north-central Nigeria during spate of violent attacks",
+            "published_at": "2026-12-06T14:16:23+00:00",
+            "why": "Report from France 24",
+            "item_id": "f5292b3cfe7d"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/nigeria-at-least-80-killed-in-attacks-in-plateau-state/a-80153240?maca=en-rss-en-all-1573-rdf",
+            "title": "Nigeria: At least 80 killed in attacks in Plateau State",
+            "published_at": "2026-12-06T15:23:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "1d3878d20fb8"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 4.821530913778924,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "8aa8513554",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-06T13:50:49+00:00",
+        "updated": "2026-12-06T14:22:54+00:00",
+        "item_ids": [
+          "203ea26b3192",
+          "8c3d2926fe27"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-06T18:59:28.015051+00:00",
+            "text": "Pakistan gold mine was attacked using massive car bomb, official says"
+          }
+        ],
+        "headline": "Pakistan gold mine was attacked using massive car bomb, official says",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/pakistan-gold-mine-was-attacked-using-massive-car-bomb-official-says/article71784068.ece",
+            "title": "Pakistan gold mine was attacked using massive car bomb, official says",
+            "published_at": "2026-12-06T14:22:54+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "8c3d2926fe27"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/2-000-kg-car-bomb-was-used-in-pakistan-mine-attack-that-killed-8-12425698",
+            "title": "2,000-kg Car Bomb Was Used In Pakistan Mine Attack That Killed 8",
+            "published_at": "2026-12-06T13:50:49+00:00",
+            "why": "Report from NDTV",
+            "item_id": "203ea26b3192"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 4.807073658060159,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "c726aacf5c",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-06T10:16:44+00:00",
+        "updated": "2026-12-06T17:18:09+00:00",
+        "item_ids": [
+          "483a7c32df93",
+          "e62fb43ae96e"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-06T18:59:28.015051+00:00",
+            "text": "France's Le Pen meets Meloni with eye on new European alliances"
+          }
+        ],
+        "headline": "France's Le Pen meets Meloni with eye on new European alliances",
+        "bullets": [
+          "Le Pen called for a European Renaissance, recalling that the original cultural transformation had begun in Italy, its \"cradle\"."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/france-s-le-pen-meets-meloni-with-eye-on-new-european-alliances",
+            "title": "France's Le Pen meets Meloni with eye on new European alliances",
+            "published_at": "2026-12-06T10:16:44+00:00",
+            "why": "Report from France 24",
+            "item_id": "483a7c32df93"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c83vge4n64qyo?at_medium=RSS&at_campaign=rss",
+            "title": "French presidential hopeful Le Pen joins Italy's Meloni for right-wing festival",
+            "published_at": "2026-12-06T17:18:09+00:00",
+            "why": "Report from BBC News",
+            "item_id": "e62fb43ae96e"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 4.6955799489731,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "009e95ed4c",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-06T07:49:04+00:00",
+        "updated": "2026-12-06T09:47:49+00:00",
+        "item_ids": [
+          "2116738912c2",
+          "12aada2ccb37"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-06T18:59:28.015051+00:00",
+            "text": "Kirti Azad files defamation cases against Moitra"
+          }
+        ],
+        "headline": "Kirti Azad files defamation cases against Moitra",
+        "bullets": [
+          "Moitra had made the comment after Azad voted in favour of the delimitation bill in the Lok Sabha.",
+          "Azad and Moitra are Lok Sabha MPs from the TMC faction led by former Chief Minister Mamata Banerjee."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/politics-and-nation/delimitation-showdown-tmc-mp-kirti-azad-files-defamation-cases-against-mahua-moitra-over-traitor-remark/articleshow/136495586.cms",
+            "title": "Kirti Azad files defamation cases against Moitra",
+            "published_at": "2026-12-06T07:49:04+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "2116738912c2"
+          },
+          {
+            "outlet": "Scroll",
+            "url": "https://scroll.in/latest/1097555/kirti-azad-files-defamation-case-against-tmc-colleague-mahua-moitra-for-traitor-remark",
+            "title": "Kirti Azad files defamation case against TMC colleague Mahua Moitra for ‘traitor’ remark",
+            "published_at": "2026-12-06T09:47:49+00:00",
+            "why": "Report from Scroll",
+            "item_id": "12aada2ccb37"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 4.627786198500726,
+        "previous_edition": null,
+        "brief": {
+          "what": "Moitra had made the comment after Azad voted in favour of the delimitation bill in the Lok Sabha. Trinamool Congress leader Kirti Azad has initiated defamation proceedings against his party colleague Mahua Moitra for calling him a “traitor” after he voted in favour of the delimitation bill in the Lok Sabha, Bar and Bench reported.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [],
+    "industry_policy": []
+  },
+  "forming": [
+    {
+      "id": "52421c3cc0",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-06T18:45:30+00:00",
+      "updated": "2026-12-06T18:45:30+00:00",
+      "item_ids": [
+        "b8e1d701bb86"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-06T18:59:28.015051+00:00",
+          "text": "Emotional Verstappen passes Piastri for thrilling win"
+        }
+      ],
+      "headline": "Emotional Verstappen passes Piastri for thrilling win",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/sport/formula1/articles/cwzr5054zd7xo?at_medium=RSS&at_campaign=rss",
+          "title": "Emotional Verstappen passes Piastri for thrilling win",
+          "published_at": "2026-12-06T18:45:30+00:00",
+          "why": "Report from BBC News",
+          "item_id": "b8e1d701bb86"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 2.9903477476827267,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "873f1c5ac5",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-06T18:38:57+00:00",
+      "updated": "2026-12-06T18:38:57+00:00",
+      "item_ids": [
+        "ca6d346bddf7"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-06T18:59:28.015051+00:00",
+          "text": "Gabriel salvages point at Tottenham as Arsenal stumble again in title race"
+        }
+      ],
+      "headline": "Gabriel salvages point at Tottenham as Arsenal stumble again in title race",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/sports/2026/12/6/gabriel-salvages-point-at-tottenham-as-arsenal-stumble-again-in-title-race?traffic_source=rss",
+          "title": "Gabriel salvages point at Tottenham as Arsenal stumble again in title race",
+          "published_at": "2026-12-06T18:38:57+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "ca6d346bddf7"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 2.985853270477404,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "c8a8053c3d",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-06T18:29:57+00:00",
+      "updated": "2026-12-06T18:29:57+00:00",
+      "item_ids": [
+        "d798d05e4888"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-06T18:59:28.015051+00:00",
+          "text": "Tonali's all-action display but no Havertz threat - Tottenham v Arsenal ratings"
+        }
+      ],
+      "headline": "Tonali's all-action display but no Havertz threat - Tottenham v Arsenal ratings",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/sport/football/articles/c893reykwez5o?at_medium=RSS&at_campaign=rss",
+          "title": "Tonali's all-action display but no Havertz threat - Tottenham v Arsenal ratings",
+          "published_at": "2026-12-06T18:29:57+00:00",
+          "why": "Report from BBC News",
+          "item_id": "d798d05e4888"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 2.9797109024317376,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "598ce03090",
+      "section": "tools_agents",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-06T18:25:27+00:00",
+      "updated": "2026-12-06T18:25:27+00:00",
+      "item_ids": [
+        "ead0e3702477"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-06T18:59:28.015051+00:00",
+          "text": "The uncredited father of the CD has died"
+        }
+      ],
+      "headline": "The uncredited father of the CD has died",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Verge",
+          "url": "https://www.theverge.com/tech/1051076/the-uncredited-father-of-the-cd-has-died",
+          "title": "The uncredited father of the CD has died",
+          "published_at": "2026-12-06T18:25:27+00:00",
+          "why": "Report from The Verge",
+          "item_id": "ead0e3702477"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 2.9766540846271026,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "6a376161cc",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-06T18:10:24+00:00",
+      "updated": "2026-12-06T18:10:24+00:00",
+      "item_ids": [
+        "200393934d94"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-06T18:59:28.015051+00:00",
+          "text": "Burnham to make decision on BBC funding within days, sources say"
+        }
+      ],
+      "headline": "Burnham to make decision on BBC funding within days, sources say",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/media/2026/dec/06/bbc-licence-fee-streamers-not-comparable-poll-tax-minister",
+          "title": "Burnham to make decision on BBC funding within days, sources say",
+          "published_at": "2026-12-06T18:10:24+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "200393934d94"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 2.9664998483449323,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 459,
+    "items_kept": 418,
+    "stories_found": 369,
+    "printed": 13,
+    "forming": 5,
+    "sources_ok": 43,
+    "sources_unreachable": 0,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}

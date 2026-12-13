@@ -1,0 +1,1337 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-11-daily",
+  "kind": "daily",
+  "date": "2026-12-11",
+  "release_at": "2026-12-11T08:00:00+05:30",
+  "built_at": "2026-12-11T01:06:02.295645+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "ae249c67cb",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-09T23:47:39+00:00",
+      "updated": "2026-12-10T18:28:17+00:00",
+      "item_ids": [
+        "bfa491190720",
+        "c55bb797f1d1",
+        "7d0bedab9802",
+        "d0729137fd1b",
+        "101f19f46214",
+        "9969dec97c5a",
+        "29b07a9029c8",
+        "4da05875f4eb",
+        "353955d6894b",
+        "5e7599923071"
+      ],
+      "independent_count": 9,
+      "places_found": 9,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-11T01:06:02.295645+00:00",
+          "text": "Nvidia cuts Jensen Huang's pay to $1 after affair and return to AI chipmaker"
+        }
+      ],
+      "headline": "Nvidia cuts Jensen Huang's pay to $1 after affair and return to AI chipmaker",
+      "bullets": [
+        "A board committee decided on the new nominal pay, and Huang agreed to it, Nvidia said.",
+        "NVIDIA has announced via an SEC filing that it's bringing a teensy bit of accountability to notoriously horny CEO Jensen Huang.",
+        "Huang forfeited all unvested equity awards upon his resignation."
+      ],
+      "sources": [
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/09/nx-s1-6071012/nvidia-jensen-huang-salary",
+          "title": "Nvidia cuts Jensen Huang's pay to $1 after affair and return to AI chipmaker",
+          "published_at": "2026-12-09T23:47:39+00:00",
+          "why": "Report from NPR",
+          "item_id": "bfa491190720"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/business/20261210-nvidia-cuts-jensen-huang-pay-to-1-warns-of-potential-probes-and-export-penalties",
+          "title": "Nvidia cuts Jensen Huang pay to $1, warns of potential probes and export penalties",
+          "published_at": "2026-12-10T00:17:28+00:00",
+          "why": "Report from France 24",
+          "item_id": "c55bb797f1d1"
+        },
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/takeaways-from-nvidias-delayed-quarterly-filing-and-ceo-jensen-huangs-pay-cut/articleshow/136609269.cms",
+          "title": "Takeaways from Nvidia's delayed quarterly filing and CEO Jensen Huang's pay cut",
+          "published_at": "2026-12-10T02:35:31+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "d0729137fd1b"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/nvidia-chief-jensen-huang-s-salary-slashed-to-1/a-80186297?maca=en-rss-en-all-1573-rdf",
+          "title": "Nvidia chief Jensen Huang's salary slashed to $1",
+          "published_at": "2026-12-10T06:44:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "101f19f46214"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/nvidia-chief-jensen-huang-s-salary-slashed-to-1/a-80186297?maca=en-rss-en-science-4552-rdf",
+          "title": "Nvidia chief Jensen Huang's salary slashed to $1",
+          "published_at": "2026-12-10T06:44:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "9969dec97c5a"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
+          "title": "Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal",
+          "published_at": "2026-12-10T10:10:25+00:00",
+          "why": "Report from BBC News",
+          "item_id": "29b07a9029c8"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/nvidia-boss-jensen-huang-agrees-to-1-salary-forfeits-189-million-in-stock/article71798143.ece",
+          "title": "Nvidia boss Jensen Huang agrees to $1 salary, forfeits $189 million in stock",
+          "published_at": "2026-12-10T11:32:47+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "4da05875f4eb"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/10/nvidia-huang-pay-cut.html",
+          "title": "Nvidia’s Jensen Huang forfeited up to $189 million when he resigned, will take $1 salary",
+          "published_at": "2026-12-10T18:28:17+00:00",
+          "why": "Report from CNBC",
+          "item_id": "5e7599923071"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/09/nvidias-delayed-10-q-probes-potential-fines-jensen-huangs-pay-cut/",
+          "title": "Nvidia’s delayed 10-Q: probes, potential fines, Jensen Huang’s pay cut",
+          "published_at": "2026-12-10T00:58:32+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "7d0bedab9802"
+        },
+        {
+          "outlet": "Engadget",
+          "url": "https://www.engadget.com/2342311/nvidia-has-cut-jensen-huangs-annual-salary-to-1-until-2028/",
+          "title": "NVIDIA has cut Jensen Huang's annual salary to $1 until 2028",
+          "published_at": "2026-12-10T17:21:03+00:00",
+          "why": "Report from Engadget",
+          "item_id": "353955d6894b"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 21.59839013141511,
+      "previous_edition": null,
+      "brief": {
+        "what": "Nvidia Corp. today filed its delayed quarterly report, painting a picture of a company grappling with the legal, financial and reputational fallout from a scandal that has engulfed Chief Executive Jensen Huang.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "9c1f914b0f",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-10T20:21:38+00:00",
+      "updated": "2026-12-11T00:16:03+00:00",
+      "item_ids": [
+        "6c3464d47a74",
+        "fc7dea87514d",
+        "f436d6e8cfef",
+        "874295ec3e72",
+        "cff10f68e7a9",
+        "7c667d90f18e",
+        "329531c63cb1",
+        "1404fd252895",
+        "cdc6efe3a3db"
+      ],
+      "independent_count": 6,
+      "places_found": 7,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-11T01:06:02.295645+00:00",
+          "text": "Israel parliament approves Eisenkot as prime minister, ousting Netanyahu"
+        }
+      ],
+      "headline": "Israel parliament approves Eisenkot as prime minister, ousting Netanyahu",
+      "bullets": [
+        "On the world stage, Eisenkot says he will try to mend frayed ties with Israel's allies."
+      ],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/israel-parliament-approves-eisenkot-as-prime-minister-ousting-netanyahu",
+          "title": "Israel parliament approves Eisenkot as prime minister, ousting Netanyahu",
+          "published_at": "2026-12-10T20:54:44+00:00",
+          "why": "Report from France 24",
+          "item_id": "874295ec3e72"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/gadi-eisenkot-a-former-idf-general-and-israel-s-new-prime-minister/a-80119153?maca=en-rss-en-all-1573-rdf",
+          "title": "Gadi Eisenkot: A former IDF general and Israel's new prime minister",
+          "published_at": "2026-12-10T21:01:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "cff10f68e7a9"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/gadi-eisenkot-becomes-israel-s-new-prime-minister-ousting-netanyahu/a-80193422?maca=en-rss-en-all-1573-rdf",
+          "title": "Gadi Eisenkot becomes Israel's new prime minister, ousting Netanyahu",
+          "published_at": "2026-12-10T23:28:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "329531c63cb1"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o?at_medium=RSS&at_campaign=rss",
+          "title": "Netanyahu ousted as Israel's PM after Gadi Eisenkot wins confidence vote",
+          "published_at": "2026-12-11T00:11:25+00:00",
+          "why": "Report from BBC News",
+          "item_id": "1404fd252895"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/israel-parliament-approves-eisenkot-as-prime-minister-ousting-netanyahu/article71801511.ece",
+          "title": "Israel Parliament approves Eisenkot as Prime Minister, ousting Netanyahu",
+          "published_at": "2026-12-11T00:16:03+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "cdc6efe3a3db"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm?traffic_source=rss",
+          "title": "Gadi Eisenkot becomes Israel’s new prime minister, replacing Netanyahu",
+          "published_at": "2026-12-10T20:21:38+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "6c3464d47a74"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/eisenkot-wins-knesset-confidence-vote-58-50-set-to-replace-netanyahu-as-israels-pm-101796930519593.html",
+          "title": "Eisenkot becomes Israel PM ousting Netanyahu, wins Knesset confidence vote 58-50",
+          "published_at": "2026-12-10T20:26:16+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "fc7dea87514d"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/israel-prime-minister-gadi-eisenkot-approved-as-israels-new-prime-minister-ousting-netanyahu-12447463",
+          "title": "Netanyahu Out, Ex-Army Chief Gadi Eisenkot Is Israel's New PM",
+          "published_at": "2026-12-10T21:02:58+00:00",
+          "why": "Report from NDTV",
+          "item_id": "7c667d90f18e"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 18.570780559653194,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "9c319d1c48",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-10T11:44:14+00:00",
+      "updated": "2026-12-10T17:51:01+00:00",
+      "item_ids": [
+        "4e1349cb7f18",
+        "5c14907c04d8",
+        "21c441c820aa",
+        "329c0f9852a1",
+        "2e04a95628cc"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-11T01:06:02.295645+00:00",
+          "text": "U.K. bars Eritrean nationals, citing refusal to accept deportations"
+        }
+      ],
+      "headline": "U.K. bars Eritrean nationals, citing refusal to accept deportations",
+      "bullets": [
+        "Eritrean nationals will be blocked from visiting the UK, the Home Office has said, following a diplomatic row over migrant returns."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/uk-bars-eritrean-nationals-citing-refusal-to-accept-deportations/article71799501.ece",
+          "title": "U.K. bars Eritrean nationals, citing refusal to accept deportations",
+          "published_at": "2026-12-10T12:45:20+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "5c14907c04d8"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/uk-bans-visas-for-eritrean-nationals-over-refused-migrant-returns/a-80190653?maca=en-rss-en-all-1573-rdf",
+          "title": "UK bans visas for Eritrean nationals over refused migrant returns",
+          "published_at": "2026-12-10T15:46:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "21c441c820aa"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritreans-uk-visits",
+          "title": "Home Office bans all Eritreans from visiting UK in unprecedented move",
+          "published_at": "2026-12-10T17:42:51+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "329c0f9852a1"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cw772ynrdl03o?at_medium=RSS&at_campaign=rss",
+          "title": "Eritrean nationals blocked from visiting UK after row over migrant returns",
+          "published_at": "2026-12-10T17:51:01+00:00",
+          "why": "Report from BBC News",
+          "item_id": "2e04a95628cc"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/eritreans-face-uk-first-blanket-visa-ban-over-refusal-to-take-back-deportees-101796902502780.html",
+          "title": "Eritreans face UK's first blanket visa ban over refusal to take back deportees",
+          "published_at": "2026-12-10T11:44:14+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "4e1349cb7f18"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 13.073036969566896,
+      "previous_edition": null,
+      "brief": {
+        "what": "The United Kingdom announced on Thursday that it would stop issuing visitor visas to Eritrean nationals over the East African country’s refusal to accept the return of rejected asylum seekers and convicted offenders. The restrictions that are already in effect, mean that Eritreans will not get visit visas to the UK – for family visits, holidays, and business trips.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "bdf1916f76",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-10T14:11:11+00:00",
+      "updated": "2026-12-10T17:46:44+00:00",
+      "item_ids": [
+        "cf298870aa7a",
+        "5559ceb52909",
+        "2ff127f33968",
+        "441c1a763106"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-11T01:06:02.295645+00:00",
+          "text": "Dario Amodei is TIME's Person of the Year"
+        }
+      ],
+      "headline": "Dario Amodei is TIME's Person of the Year",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/world/us/time-person-of-the-year-2026-last-year-dario-amodei-shared-times-cover-with-seven-other-ai-leaders-this-year-the-anthropic-ceo-has-it-to-himself-what-changed-in-12-months/articleshow/136625818.cms",
+          "title": "Dario Amodei is TIME's Person of the Year",
+          "published_at": "2026-12-10T14:11:11+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "cf298870aa7a"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/10/dario-amodei-time-person-of-the-year-anthropic",
+          "title": "Time magazine names Anthropic CEO Dario Amodei ‘Person of the Year’",
+          "published_at": "2026-12-10T17:32:13+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "2ff127f33968"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/time-names-anthropic-ceo-dario-amodei-as-person-of-the-year/article71801291.ece",
+          "title": "Time names Anthropic CEO Dario Amodei as Person of the Year",
+          "published_at": "2026-12-10T17:46:44+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "441c1a763106"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/anthropic-ceo-dario-amodei-is-times-person-of-the-year-for-2026-101796912449024.html",
+          "title": "Anthropic CEO Dario Amodei is Time's Person of the Year for 2026",
+          "published_at": "2026-12-10T14:37:11+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "5559ceb52909"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 11.884602516771116,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "c80ce086f9",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-10T18:01:01+00:00",
+      "updated": "2026-12-10T20:12:34+00:00",
+      "item_ids": [
+        "e3cbb0a81d1a",
+        "24b580b6d43c",
+        "6a9c2aa7ba78",
+        "e173c0ae2661"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-11T01:06:02.295645+00:00",
+          "text": "Canada has been quietly building its own foreign spy service, Mark Carney says"
+        }
+      ],
+      "headline": "Canada has been quietly building its own foreign spy service, Mark Carney says",
+      "bullets": [
+        "“All our rivals and adversaries have foreign spy agencies and they use them against us,” he said.",
+        "A bill that formally establishes the service and its activities will be introduced in the new year, Carney said.",
+        "CSIS already works covertly in other countries, but it is constrained in its ability to collect foreign human intelligence."
+      ],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cmqj51yddq10o?at_medium=RSS&at_campaign=rss",
+          "title": "Canada has been quietly building its own foreign spy service, Mark Carney says",
+          "published_at": "2026-12-10T18:01:01+00:00",
+          "why": "Report from BBC News",
+          "item_id": "e3cbb0a81d1a"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/10/canada-launches-first-foreign-spy-agency",
+          "title": "Canada launches first foreign spy agency ‘to determine own destiny’",
+          "published_at": "2026-12-10T20:12:34+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "e173c0ae2661"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/canada-to-create-first-foreign-spy-agency-like-cia-mi6-pm-mark-carney-says-101796925243776.html",
+          "title": "Canada to create first foreign spy agency like CIA, MI6, PM Mark Carney says",
+          "published_at": "2026-12-10T18:25:29+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "24b580b6d43c"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/canada-to-create-foreign-spy-agency-to-gather-global-intelligence-12447409",
+          "title": "Canada To Create Foreign Spy Agency To Gather Global Intelligence",
+          "published_at": "2026-12-10T19:55:29+00:00",
+          "why": "Report from NDTV",
+          "item_id": "6a9c2aa7ba78"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.744419951506377,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "81c6df4dc7",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-10T21:43:47+00:00",
+        "updated": "2026-12-11T00:44:00+00:00",
+        "item_ids": [
+          "22b058baff40",
+          "1734ef648684",
+          "52116bfc3451"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-11T01:06:02.295645+00:00",
+            "text": "Don McLean, singer of American Pie, dies at 81"
+          }
+        ],
+        "headline": "Don McLean, singer of American Pie, dies at 81",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/cmregl3w379wo?at_medium=RSS&at_campaign=rss",
+            "title": "Don McLean, singer of American Pie, dies at 81",
+            "published_at": "2026-12-10T21:43:47+00:00",
+            "why": "Report from BBC News",
+            "item_id": "22b058baff40"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/music/2026/dec/10/don-mclean-dies-american-pie",
+            "title": "Don McLean, American Pie and Vincent singer-songwriter, dies aged 81",
+            "published_at": "2026-12-10T22:34:31+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "1734ef648684"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/american-pie-singer-songwriter-don-mclean-dies-at-81/a-80195650?maca=en-rss-en-all-1573-rdf",
+            "title": "'American Pie' singer-songwriter Don McLean dies at 81",
+            "published_at": "2026-12-11T00:44:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "52116bfc3451"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.368966348929579,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "64958652ae",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-10T15:26:24+00:00",
+        "updated": "2026-12-10T23:57:46+00:00",
+        "item_ids": [
+          "91b640fc3762",
+          "9a24766bcc36",
+          "e09469d7c373"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-11T01:06:02.295645+00:00",
+            "text": "Trump says US to extend trade truce with China"
+          }
+        ],
+        "headline": "Trump says US to extend trade truce with China",
+        "bullets": [
+          "Under the truce, the US paused the imposition of ultra-high tariffs on China, maintaining stability after a tit-for-tat escalation."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/international/world-news/trump-says-us-to-extend-trade-truce-with-china/articleshow/136629045.cms",
+            "title": "Trump says US to extend trade truce with China",
+            "published_at": "2026-12-10T15:26:24+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "91b640fc3762"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/trump-says-will-extend-china-trade-truce/article71801264.ece",
+            "title": "Trump says will extend China trade truce",
+            "published_at": "2026-12-10T17:42:50+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "9a24766bcc36"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/trump-says-us-will-extend-china-trade-truce-ahead-of-expected-xi-jinping-meeting-at-g20-101796946409588.html",
+            "title": "Trump says US will extend China trade truce ahead of expected Xi Jinping meeting at G20",
+            "published_at": "2026-12-10T23:57:46+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "e09469d7c373"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.168631202530861,
+        "previous_edition": null,
+        "brief": {
+          "what": "Under the truce, the US paused the imposition of ultra-high tariffs on China, maintaining stability after a tit-for-tat escalation. (Bloomberg) -- The US will extend its trade truce with China, according to President Donald Trump — a move that could postpone a bigger reckoning over rare earth export controls and ultra-high tariffs.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "a42d38d165",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-10T19:50:03+00:00",
+        "updated": "2026-12-10T21:23:28+00:00",
+        "item_ids": [
+          "e9c384e81abd",
+          "7e5f9e775ef3"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-11T01:06:02.295645+00:00",
+            "text": "US ends temporary protected status for eligible Lebanese people"
+          }
+        ],
+        "headline": "US ends temporary protected status for eligible Lebanese people",
+        "bullets": [
+          "Trump administration ends Temporary Protected Status that allowed Lebanese citizens to remain in US amid war."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/10/tps-lebanon-ended",
+            "title": "US ends temporary protected status for eligible Lebanese people",
+            "published_at": "2026-12-10T19:50:03+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "e9c384e81abd"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/10/us-ends-temporary-legal-status-for-lebanon-despite-ongoing-israeli-invasion?traffic_source=rss",
+            "title": "US ends temporary legal status for Lebanon despite ongoing Israeli invasion",
+            "published_at": "2026-12-10T21:23:28+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "7e5f9e775ef3"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.052974469170104,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "781121c7b4",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-10T03:00:15+00:00",
+        "updated": "2026-12-10T05:46:12+00:00",
+        "item_ids": [
+          "2a2194b01ba3",
+          "7ed54415825d"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-11T01:06:02.295645+00:00",
+            "text": "Bangladesh seeks new Ganga Water Treaty with guarantee clause from 1977 pact"
+          }
+        ],
+        "headline": "Bangladesh seeks new Ganga Water Treaty with guarantee clause from 1977 pact",
+        "bullets": [
+          "Dhaka alleged that it had been deprived of water under the current treaty, which will lapse on Saturday."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/bangladesh-proposes-new-ganges-water-pact-seeks-guarantee-clause-to-prevent-deprivation/article71795069.ece",
+            "title": "Bangladesh seeks new Ganga Water Treaty with guarantee clause from 1977 pact",
+            "published_at": "2026-12-10T05:46:12+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "7ed54415825d"
+          },
+          {
+            "outlet": "Scroll",
+            "url": "https://scroll.in/latest/1097654/bangladesh-proposes-new-ganga-water-agreement-with-guarantee-clause-from-1977-pact",
+            "title": "Bangladesh proposes new Ganga water agreement with guarantee clause from 1977 pact",
+            "published_at": "2026-12-10T03:00:15+00:00",
+            "why": "Report from Scroll",
+            "item_id": "2a2194b01ba3"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.648247200448718,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "919ef61355",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-10T23:04:50+00:00",
+        "updated": "2026-12-10T23:23:08+00:00",
+        "item_ids": [
+          "7c64366f5e01",
+          "6659a430da27"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-11T01:06:02.295645+00:00",
+            "text": "Thomas Markle, Meghan’s father, pleads not guilty to child sexual abuse material charges"
+          }
+        ],
+        "headline": "Thomas Markle, Meghan’s father, pleads not guilty to child sexual abuse material charges",
+        "bullets": [
+          "Among the alleged sexually explicit images were 35mm film negatives depicting Markle with prepubescent girls, prosecutors say.",
+          "Markle denied being in possession of child sexual abuse images during a November competency exam."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/10/thomas-markle-meghan-plea",
+            "title": "Thomas Markle, Meghan’s father, pleads not guilty to child sexual abuse material charges",
+            "published_at": "2026-12-10T23:04:50+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "7c64366f5e01"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c6lymen0034zo?at_medium=RSS&at_campaign=rss",
+            "title": "Thomas Markle pleads not guilty in Los Angeles on charges of possessing child sex abuse images",
+            "published_at": "2026-12-10T23:23:08+00:00",
+            "why": "Report from BBC News",
+            "item_id": "6659a430da27"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.919278499632317,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "c765ea9e36",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-10T06:05:43+00:00",
+        "updated": "2026-12-10T13:35:48+00:00",
+        "item_ids": [
+          "9482cb4f102a",
+          "d9f383c8b6d4"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-11T01:06:02.295645+00:00",
+            "text": "Punjab: AAP MLA dies allegedly by suicide in prison"
+          }
+        ],
+        "headline": "Punjab: AAP MLA dies allegedly by suicide in prison",
+        "bullets": [
+          "Aam Aadmi Party MLA Laljit Singh Bhullar died allegedly by suicide in a prison in Amritsar on Thursday, the Hindustan Times reported.",
+          "Randhawa had left behind a video message in which he accused Laljit Singh Bhullar of harassment.",
+          "Sukhdev Singh Bhullar is a co-accused in the case."
+        ],
+        "sources": [
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/news/india/who-was-laljit-singh-bhullar-aap-mla-former-punjab-minister-jailed-in-abetment-case-dies-by-suicide-11796882328716.html",
+            "title": "Who was Laljit Singh Bhullar? AAP MLA, former Punjab minister jailed in abetment case, dies by suicide",
+            "published_at": "2026-12-10T06:05:43+00:00",
+            "why": "Report from Mint",
+            "item_id": "9482cb4f102a"
+          },
+          {
+            "outlet": "Scroll",
+            "url": "https://scroll.in/latest/1097663/punjab-aap-mla-dies-allegedly-by-suicide-in-prison",
+            "title": "Punjab: AAP MLA dies allegedly by suicide in prison",
+            "published_at": "2026-12-10T13:35:48+00:00",
+            "why": "Report from Scroll",
+            "item_id": "d9f383c8b6d4"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.452989621864358,
+        "previous_edition": null,
+        "brief": {
+          "what": "Laljit Singh Bhullar was in judicial custody in connection with the alleged abetment of the suicide of the Amritsar district manager of the Punjab State Warehousing Corporation when he allegedly died by suicide.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [
+      {
+        "id": "cdf667cee5",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-10T14:04:41+00:00",
+        "updated": "2026-12-10T14:21:00+00:00",
+        "item_ids": [
+          "d0c85415aaa7",
+          "f2d3f2389a45"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-11T01:06:02.295645+00:00",
+            "text": "Nestlé confirms cyberattack impacting customer, partner data"
+          }
+        ],
+        "headline": "Nestlé confirms cyberattack impacting customer, partner data",
+        "bullets": [
+          "Nestlé has confirmed that attackers breached its systems and accessed information belonging to employees, consumers, and business partners.",
+          "“Our business operations and ability to serve our customers and consumers remain unaffected,” Nestlé said in a statement.",
+          "At the time, Nestlé had not confirmed any data theft and reported no disruption to its business operations."
+        ],
+        "sources": [
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/",
+            "title": "Nestlé confirms cyberattack impacting customer, partner data",
+            "published_at": "2026-12-10T14:04:41+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "d0c85415aaa7"
+          },
+          {
+            "outlet": "The Record",
+            "url": "https://therecord.media/nestle-data-breach-two-groups-claim-hack",
+            "title": "Nestlé confirms data breach after two hacking groups claim responsibility",
+            "published_at": "2026-12-10T14:21:00+00:00",
+            "why": "Report from The Record",
+            "item_id": "f2d3f2389a45"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.381744446879573,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "1e7b2fe4d0",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-10T20:18:19+00:00",
+        "updated": "2026-12-10T22:50:49+00:00",
+        "item_ids": [
+          "65410d09bff0",
+          "a0d4df64aa55"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-11T01:06:02.295645+00:00",
+            "text": "Microsoft issues an emergency IIS patch two days after Patch Tuesday"
+          }
+        ],
+        "headline": "Microsoft issues an emergency IIS patch two days after Patch Tuesday",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
+            "title": "Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
+            "published_at": "2026-12-10T20:18:19+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "65410d09bff0"
+          },
+          {
+            "outlet": "CyberScoop",
+            "url": "https://cyberscoop.com/microsoft-emergency-out-of-band-iis-patch-cve-2026-105519/",
+            "title": "Microsoft issues an emergency IIS patch two days after Patch Tuesday",
+            "published_at": "2026-12-10T22:50:49+00:00",
+            "why": "Report from CyberScoop",
+            "item_id": "a0d4df64aa55"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.318892279845247,
+        "previous_edition": null,
+        "brief": {
+          "what": "Microsoft released a security update outside its regular patch schedule Thursday for a critical flaw in Internet Information Services, the web server software included with Windows and Windows Server, saying the vulnerability was being actively exploited.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "0a1baf4d78",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-10T19:00:27+00:00",
+        "updated": "2026-12-10T23:37:08+00:00",
+        "item_ids": [
+          "d4efb4633c31",
+          "0c3571f85d12",
+          "5d300eb85441"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-11T01:06:02.295645+00:00",
+            "text": "US Air Force Restricts Software Platform After Chinese Code Discovery: Report"
+          }
+        ],
+        "headline": "US Air Force Restricts Software Platform After Chinese Code Discovery: Report",
+        "bullets": [
+          "According to report, an AI firm discovered Chinese-made code inside some of its programs."
+        ],
+        "sources": [
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/exclusiveus-air-force-restricts-software-delivery-platform-after-chinese-code-discovery-sources-say-101796929227608.html",
+            "title": "Exclusive-US Air Force restricts software delivery platform after Chinese code discovery, sources say",
+            "published_at": "2026-12-10T19:00:27+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "d4efb4633c31"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/us-air-force-restricts-software-platform-after-chinese-code-discovery-report-12447569",
+            "title": "US Air Force Restricts Software Platform After Chinese Code Discovery: Report",
+            "published_at": "2026-12-10T21:16:07+00:00",
+            "why": "Report from NDTV",
+            "item_id": "0c3571f85d12"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/us-air-force-restricts-its-software-delivery-platform-days-after-chinese-code-discovered-in-system-report-101796942350829.html",
+            "title": "US Air Force restricts its software delivery platform days after Chinese code discovered in system: Report",
+            "published_at": "2026-12-10T23:37:08+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "5d300eb85441"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.775787369832331,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "21a11a7a35",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-10T11:32:54+00:00",
+        "updated": "2026-12-10T17:14:11+00:00",
+        "item_ids": [
+          "c71bfc74be68",
+          "2ae754d780f2"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-11T01:06:02.295645+00:00",
+            "text": "Fortinet Warns of Exploited FortiManager Vulnerability"
+          }
+        ],
+        "headline": "Fortinet Warns of Exploited FortiManager Vulnerability",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "SecurityWeek",
+            "url": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/",
+            "title": "Fortinet Warns of Exploited FortiManager Vulnerability",
+            "published_at": "2026-12-10T11:32:54+00:00",
+            "why": "Report from SecurityWeek",
+            "item_id": "c71bfc74be68"
+          },
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/",
+            "title": "Fortinet warns of critical FortiManager flaw exploited in attacks",
+            "published_at": "2026-12-10T17:14:11+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "2ae754d780f2"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.568544657648614,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "2600759a76",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-10T02:47:05+00:00",
+        "updated": "2026-12-10T12:16:09+00:00",
+        "item_ids": [
+          "23e0cc4b167a",
+          "874cccebe0ff",
+          "b5c6e8c7ad4a"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-11T01:06:02.295645+00:00",
+            "text": "OpenAI reveals extent of ChatGPT's water, electricity consumption"
+          }
+        ],
+        "headline": "OpenAI reveals extent of ChatGPT's water, electricity consumption",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-reveals-extent-of-chatgpts-water-electricity-consumption/articleshow/136609397.cms",
+            "title": "OpenAI reveals extent of ChatGPT's water, electricity consumption",
+            "published_at": "2026-12-10T02:47:05+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "23e0cc4b167a"
+          },
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/technology/one-chatgpt-query-uses-as-much-electricity-as-running-a-tv-for-15-seconds-openai-says-11796891641863.html",
+            "title": "One ChatGPT query uses as much electricity as running a TV for 15 seconds, OpenAI says",
+            "published_at": "2026-12-10T08:34:01+00:00",
+            "why": "Report from Mint",
+            "item_id": "874cccebe0ff"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/one-chatgpt-query-uses-as-much-electricity-as-running-a-tv-for-15-seconds-openai-101796895203793.html",
+            "title": "One ChatGPT query uses as much electricity as running a TV for 15 seconds: OpenAI",
+            "published_at": "2026-12-10T12:16:09+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "b5c6e8c7ad4a"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.394622416688995,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "d839f8ac90",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-10T02:36:57+00:00",
+        "updated": "2026-12-10T16:19:17+00:00",
+        "item_ids": [
+          "78a5bcdbf9f0",
+          "10f0824ba70c"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-11T01:06:02.295645+00:00",
+            "text": "Nvidia warns it may face export control fines over shipments to Taiwan customer"
+          }
+        ],
+        "headline": "Nvidia warns it may face export control fines over shipments to Taiwan customer",
+        "bullets": [
+          "The Nvidia filing did not disclose the name of the Taiwanese customer under investigation or any other details."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/nvidia-says-it-may-owe-large-fines-related-to-taiwan-deliveries-as-it-reviews-export-compliance/articleshow/136609292.cms",
+            "title": "Nvidia says it may owe large fines related to Taiwan deliveries as it reviews export compliance",
+            "published_at": "2026-12-10T02:36:57+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "78a5bcdbf9f0"
+          },
+          {
+            "outlet": "Tom's Hardware",
+            "url": "https://www.tomshardware.com/tech-industry/policy/nvidia-warns-it-may-face-export-control-fines-over-shipments-to-taiwan-customer-company-vows-to-self-report-any-violations-says-penalties-reasonably-possible-and-could-be-material",
+            "title": "Nvidia warns it may face export control fines over shipments to Taiwan customer",
+            "published_at": "2026-12-10T16:19:17+00:00",
+            "why": "Report from Tom's Hardware",
+            "item_id": "10f0824ba70c"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.391855192077529,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": []
+  },
+  "forming": [
+    {
+      "id": "cd5ceee6de",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-10T19:41:23+00:00",
+      "updated": "2026-12-10T19:41:23+00:00",
+      "item_ids": [
+        "ec2a319b7f01"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-11T01:06:02.295645+00:00",
+          "text": "US Unemployment Insurance Sites Hit by ‘Cybersecurity Incidents’"
+        }
+      ],
+      "headline": "US Unemployment Insurance Sites Hit by ‘Cybersecurity Incidents’",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/us-news/us-unemployment-insurance-sites-hit-by-cybersecurity-incidents-11796931683617.html",
+          "title": "US Unemployment Insurance Sites Hit by ‘Cybersecurity Incidents’",
+          "published_at": "2026-12-10T19:41:23+00:00",
+          "why": "Report from Mint",
+          "item_id": "ec2a319b7f01"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 12.048156266223302,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "8b4d27720d",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-10T22:56:10+00:00",
+      "updated": "2026-12-10T22:56:10+00:00",
+      "item_ids": [
+        "09b11a8f5f08"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-11T01:06:02.295645+00:00",
+          "text": "Cyberassault on Australia Worsens as Woolworths Crisis Drags On"
+        }
+      ],
+      "headline": "Cyberassault on Australia Worsens as Woolworths Crisis Drags On",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-10/woolworths-hack-erases-2-3-billion-in-value-as-crisis-drags-on",
+          "title": "Cyberassault on Australia Worsens as Woolworths Crisis Drags On",
+          "published_at": "2026-12-10T22:56:10+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "09b11a8f5f08"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.413762420920078,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "d969873809",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-10T15:14:45+00:00",
+      "updated": "2026-12-10T15:14:45+00:00",
+      "item_ids": [
+        "62da6198e66e"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-11T01:06:02.295645+00:00",
+          "text": "UK firm Nscale halts work on Anthropic datacentre amid financing pressures"
+        }
+      ],
+      "headline": "UK firm Nscale halts work on Anthropic datacentre amid financing pressures",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/business/2026/dec/10/uk-nscale-halts-work-anthropic-datacentre-financing",
+          "title": "UK firm Nscale halts work on Anthropic datacentre amid financing pressures",
+          "published_at": "2026-12-10T15:14:45+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "62da6198e66e"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.913243613304137,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "7e025d106c",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-10T22:04:32+00:00",
+      "updated": "2026-12-10T22:04:32+00:00",
+      "item_ids": [
+        "027db8305fec"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-11T01:06:02.295645+00:00",
+          "text": "Navi Pillay defends Gaza genocide report as she accepts Nobel Peace Prize"
+        }
+      ],
+      "headline": "Navi Pillay defends Gaza genocide report as she accepts Nobel Peace Prize",
+      "bullets": [
+        "Pillay extolled UN genocide report criticised by US, Israel during Nobel Peace Prize ceremony in Oslo."
+      ],
+      "sources": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/10/navi-pillay-defends-gaza-genocide-report-as-she-accepts-nobel-peace-prize?traffic_source=rss",
+          "title": "Navi Pillay defends Gaza genocide report as she accepts Nobel Peace Prize",
+          "published_at": "2026-12-10T22:04:32+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "027db8305fec"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.881578563660855,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "3ce631fb30",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-10T19:37:48+00:00",
+      "updated": "2026-12-10T19:37:48+00:00",
+      "item_ids": [
+        "f49a82da397a"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-11T01:06:02.295645+00:00",
+          "text": "US-India trade deal unlikely at Miami G20: Rubio"
+        }
+      ],
+      "headline": "US-India trade deal unlikely at Miami G20: Rubio",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/india/us-india-trade-deal-unlikely-at-miami-g20-summit-marco-rubio/articleshow/136635595.cms",
+          "title": "US-India trade deal unlikely at Miami G20: Rubio",
+          "published_at": "2026-12-10T19:37:48+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "f49a82da397a"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.796172582625961,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 968,
+    "items_kept": 845,
+    "stories_found": 779,
+    "printed": 17,
+    "forming": 5,
+    "sources_ok": 75,
+    "sources_unreachable": 0,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}

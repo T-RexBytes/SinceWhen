@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "edition": "2026-12-11-daily",
+  "started_at": "2026-12-11T01:01:40.351936+00:00",
+  "staged_at": "2026-12-11T01:06:02.324630+00:00",
+  "steps": [
+    {
+      "block": "a1_collector",
+      "started_at": "2026-12-11T01:01:52.904782+00:00",
+      "ended_at": "2026-12-11T01:03:57.258710+00:00",
+      "counts": {
+        "sources_ok": 75,
+        "sources_unreachable": 0,
+        "sources_skipped": 11,
+        "items": 968,
+        "undated": 12
+      },
+      "drops": {
+        "outside_window": 2297,
+        "duplicate_url": 4
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a2_gatekeeper",
+      "started_at": "2026-12-11T01:03:57.258814+00:00",
+      "ended_at": "2026-12-11T01:04:25.182004+00:00",
+      "counts": {
+        "items_in": 968,
+        "kept": 845,
+        "dropped": 123,
+        "unsure": 57,
+        "republished": 3,
+        "ai_calls": 0
+      },
+      "drops": {
+        "unsure_no_ai:headline_question": 37,
+        "url_pattern:/videos/": 5,
+        "url_pattern:/live/": 3,
+        "url_pattern:/opinion/": 2,
+        "url_pattern:/video/": 18,
+        "label:analysis": 2,
+        "label:entertainment": 5,
+        "unsure_no_ai:headline_clickbait:review:": 5,
+        "label:lifestyle": 1,
+        "unsure_no_ai:headline_listicle": 10,
+        "label:sponsored": 10,
+        "unsure_no_ai:headline_clickbait:here's what": 3,
+        "unsure_no_ai:headline_clickbait:everything you need to know": 1,
+        "unsure_no_ai:headline_clickbait:here's why": 1,
+        "label:opinion": 2,
+        "duplicate_url": 18
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a3_grouper",
+      "started_at": "2026-12-11T01:04:25.182172+00:00",
+      "ended_at": "2026-12-11T01:04:58.776386+00:00",
+      "counts": {
+        "candidates": 779
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a4_verifier",
+      "started_at": "2026-12-11T01:04:58.776569+00:00",
+      "ended_at": "2026-12-11T01:06:00.616478+00:00",
+      "counts": {
+        "forming": 746,
+        "print": 33
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a8_auditor",
+      "started_at": "2026-12-11T01:06:00.617490+00:00",
+      "ended_at": "2026-12-11T01:06:02.295447+00:00",
+      "counts": {
+        "written": 27
+      },
+      "drops": {
+        "headline": 11
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a6_editor",
+      "started_at": "2026-12-11T01:06:01.955287+00:00",
+      "ended_at": "2026-12-11T01:06:02.295554+00:00",
+      "counts": {
+        "trending": 5,
+        "printed": 17,
+        "forming": 5
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a9_assembler",
+      "started_at": "2026-12-11T01:06:02.296544+00:00",
+      "ended_at": "2026-12-11T01:06:02.301818+00:00",
+      "counts": {
+        "printed": 17
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "publisher",
+      "started_at": "2026-12-11T01:06:02.310615+00:00",
+      "ended_at": "2026-12-11T01:06:02.324439+00:00",
+      "counts": {
+        "editions": 6,
+        "pruned": 0
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    }
+  ],
+  "quality_level": 4,
+  "errors": []
+}
