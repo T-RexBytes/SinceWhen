@@ -1,0 +1,1608 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-15-daily",
+  "kind": "daily",
+  "date": "2026-12-15",
+  "release_at": "2026-12-15T08:00:00+05:30",
+  "built_at": "2026-12-15T01:06:44.960270+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "1cef12fe19",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-14T04:09:24+00:00",
+      "updated": "2026-12-14T16:52:08+00:00",
+      "item_ids": [
+        "59c054fc42fd",
+        "ceeaa36235f3",
+        "9fff7ddc0df4",
+        "8ba6dfcc0035",
+        "d23bed001b24",
+        "be8174fc372e",
+        "f39c960280e6",
+        "ba88a4fbb53c",
+        "86a578931d67",
+        "6efc9d49738f",
+        "299878feb399",
+        "12ab48493075",
+        "9e926ef24075",
+        "c9b7fdb6cd80",
+        "d01fc48783a8"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T01:06:44.960270+00:00",
+          "text": "IndiGo flight services rescheduled or cancelled due to Microsoft Azure disruption"
+        }
+      ],
+      "headline": "IndiGo flight services rescheduled or cancelled due to Microsoft Azure disruption",
+      "bullets": [
+        "Microsoft has restored Azure after a global outage that led IndiGo to cancel flights.",
+        "Microsoft Azure is a cloud computing platform that businesses use to run software and manage digital services.",
+        "“We have alerted all the airports across the country, especially the metro airports, and created help desks,” the minister told reporters."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/technology/indigo-flights-microsoft-azure-disruptions-updates/article71812634.ece",
+          "title": "IndiGo flight services rescheduled or cancelled due to Microsoft Azure disruption",
+          "published_at": "2026-12-14T04:41:56+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "ceeaa36235f3"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/technology/tech-news/what-is-microsoft-azure-how-did-the-cloud-computing-platform-trigger-mass-flight-cancellations-at-indigo-explained-11797223530132.html",
+          "title": "What is Microsoft Azure? How did the cloud-computing platform trigger mass flight cancellations at IndiGo | Explained",
+          "published_at": "2026-12-14T04:57:31+00:00",
+          "why": "Report from Mint",
+          "item_id": "9fff7ddc0df4"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/telangana/indigo-flight-disruption-due-to-microsoft-outage-impacts-air-travellers-across-the-world/article71812632.ece",
+          "title": "IndiGo flight disruption due to Microsoft outage impacts air travellers across the world",
+          "published_at": "2026-12-14T07:25:32+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "d23bed001b24"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/technology/microsoft-restores-azure-services-after-global-outage-cancels-297-indigo-flights-rules-out-cyberattack-11797233151878.html",
+          "title": "Microsoft restores Azure services after global outage cancels 297 IndiGo flights, rules out cyberattack",
+          "published_at": "2026-12-14T07:32:12+00:00",
+          "why": "Report from Mint",
+          "item_id": "be8174fc372e"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/technology/microsoft-azure-outage-affects-hundreds-of-indigo-flights-in-india-explained/article71812890.ece",
+          "title": "Microsoft Azure outage affects hundreds of IndiGo flights in India | Explained",
+          "published_at": "2026-12-14T08:23:14+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "f39c960280e6"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/technology/microsoft-restores-services-after-azure-outage-that-grounded-over-250-indigo-flights/article71813079.ece",
+          "title": "Microsoft restores services after Azure outage that grounded over 250 IndiGo flights",
+          "published_at": "2026-12-14T08:25:21+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "ba88a4fbb53c"
+        },
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/indigo-flight-disruptions-civil-aviation-minister-reveals-how-microsoft-azure-outage-cancelled-282-flights-affected-51000-passengers/articleshow/136721082.cms",
+          "title": "Why Microsoft outage hit nearly 300 IndiGo flights",
+          "published_at": "2026-12-14T08:36:44+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "86a578931d67"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/india/indigo-flight-cancellations-10-000-passengers-still-await-assistance-says-aviation-minister-11797236988103.html",
+          "title": "IndiGo flight cancellations: 10,000 passengers still await assistance, says aviation minister",
+          "published_at": "2026-12-14T08:56:26+00:00",
+          "why": "Report from Mint",
+          "item_id": "6efc9d49738f"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/microsoft-azure-outage-indigo-flights-disrupted-live-updates-december-14-2026/article71812653.ece",
+          "title": "Microsoft Azure disruption updates: IndiGo flight cancellations due to Microsoft storage outage impacted 51,000 passengers, says Civil Aviation Ministry",
+          "published_at": "2026-12-14T10:54:10+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "12ab48493075"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/technology/azure-outage-disrupts-flights-payments-in-india-showing-cloud-perils-11797249461321.html",
+          "title": "Microsoft Azure outage disrupts flights, payments in India, showing cloud’s perils",
+          "published_at": "2026-12-14T15:54:45+00:00",
+          "why": "Report from Mint",
+          "item_id": "c9b7fdb6cd80"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/microsoft-azure-outage-disrupts-cloud-storage-prompts-flight-cancellations-101797221342885.html",
+          "title": "Microsoft Azure Outage Disrupts Cloud Storage, Prompts Flight Cancellations",
+          "published_at": "2026-12-14T04:09:24+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "59c054fc42fd"
+        },
+        {
+          "outlet": "GeekWire",
+          "url": "https://www.geekwire.com/2026/microsoft-restores-azure-storage-after-outage-disrupts-flights-school-software-and-business-apps/",
+          "title": "Microsoft restores Azure storage after outage disrupts flights, school software and business apps",
+          "published_at": "2026-12-14T05:24:50+00:00",
+          "why": "Report from GeekWire",
+          "item_id": "8ba6dfcc0035"
+        },
+        {
+          "outlet": "Scroll",
+          "url": "https://scroll.in/latest/1097726/over-160-indigo-flights-cancelled-as-microsoft-outage-disrupts-airline-systems",
+          "title": "IndiGo flight cancellations hit 51,000 passengers",
+          "published_at": "2026-12-14T09:52:04+00:00",
+          "why": "Report from Scroll",
+          "item_id": "299878feb399"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/what-caused-microsoft-outage-11-hour-azure-outage-company-reveals-key-fault-101797243279977.html",
+          "title": "What caused Microsoft’s 11-hour Azure outage? Company reveals key fault",
+          "published_at": "2026-12-14T10:58:17+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "9e926ef24075"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/microsoft-365-hit-by-network-outage-hours-after-azure-disruption-grounds-indigo-flights-101797266808721.html",
+          "title": "Microsoft 365 hit by outage hours after Azure disruption grounds nearly 300 IndiGo flights",
+          "published_at": "2026-12-14T16:52:08+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "d01fc48783a8"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 16.66763162985226,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "d137285387",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-14T19:59:16+00:00",
+      "updated": "2026-12-15T00:42:44+00:00",
+      "item_ids": [
+        "68f4fd9525f9",
+        "50e0abe7d8cb",
+        "0b79961bfdca",
+        "870406715f03",
+        "37e709ac35f2",
+        "a350332a0b8b"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T01:06:44.960270+00:00",
+          "text": "India, US sign interim trade deal at Miami G20 Summit"
+        }
+      ],
+      "headline": "India, US sign interim trade deal at Miami G20 Summit",
+      "bullets": [
+        "India and the United States signed an interim bilateral trade deal on Tuesday.",
+        "The India-US trade deal was announced in Miami in Florida in the presence of Prime Minister Narendra Modi and US President Donald Trump."
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/world/india-us-trade-deal-donald-trump-g20-summit-11797278175285.html",
+          "title": "India, US sign trade deal",
+          "published_at": "2026-12-14T19:59:16+00:00",
+          "why": "Report from Mint",
+          "item_id": "68f4fd9525f9"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/india/india-us-interim-trade-deal-details-11797284818941.html",
+          "title": "India, US sign interim trade deal at Miami G20 Summit",
+          "published_at": "2026-12-14T21:54:19+00:00",
+          "why": "Report from Mint",
+          "item_id": "0b79961bfdca"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/pm-modi-donald-trump-g20-leaders-summit-meet-miami/article71815376.ece",
+          "title": "G20 summit LIVE: India and U.S. sign landmark trade deal in presence of Modi and Trump",
+          "published_at": "2026-12-14T23:32:17+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "870406715f03"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/india/indiaus-sign-trade-deal-on-the-sidelines-of-g20-weeks-after-washington-offered-discounted-tariff-rate-what-we-know-11797294810790.html",
+          "title": "India-US sign trade deal on the sidelines of G20, weeks after Washington offered discounted tariff rate | What we know",
+          "published_at": "2026-12-15T00:42:44+00:00",
+          "why": "Report from Mint",
+          "item_id": "a350332a0b8b"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2026/12/14/us-and-india-announce-trade-deal-at-g20-summit?traffic_source=rss",
+          "title": "US and India announce trade deal at G20 summit",
+          "published_at": "2026-12-14T21:47:25+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "50e0abe7d8cb"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/pm-modi-us-visit-live-updates-narendra-modi-donald-trump-meeting-g20-summit-2026-miami-india-us-trade-deal-pm-modi-at-g20-may-seal-trade-with-us-12459722",
+          "title": "G20 Summit LIVE Updates: India-US Sign Landmark Trade Deal",
+          "published_at": "2026-12-14T23:46:39+00:00",
+          "why": "Report from NDTV",
+          "item_id": "37e709ac35f2"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 15.807731260908923,
+      "previous_edition": null,
+      "brief": {
+        "what": "Trump and PM Modi are scheduled to hold a bilateral meeting on the sidelines of the G20 Summit, where details of the India-US trade deal are likely to be announced.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "0588a3fa9a",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-14T19:04:49+00:00",
+      "updated": "2026-12-14T23:54:03+00:00",
+      "item_ids": [
+        "f9b452072c73",
+        "2953881e0e5c",
+        "4dc90dd1c7f8",
+        "345d8e8cc020",
+        "7daab7bb70cb"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T01:06:44.960270+00:00",
+          "text": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94"
+        }
+      ],
+      "headline": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94",
+      "bullets": [
+        "Chief Raoni Metuktire became a global symbol of the fight to protect the Amazon and Indigenous rights over decades of advocacy.",
+        "The chief spent his final days among his people in the region of Peixoto de Azevedo, in Brazil’s Mato Grosso state.",
+        "Raoni Metuktire was in his mid-20s when movements to preserve Brazil's Indigenous people began to grow."
+      ],
+      "sources": [
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/14/nx-s1-5884852/brazil-chief-raoni-dies",
+          "title": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94",
+          "published_at": "2026-12-14T19:04:49+00:00",
+          "why": "Report from NPR",
+          "item_id": "f9b452072c73"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/14/indigenous-leader-raoni-metuktire-dies-brazil",
+          "title": "Revered Indigenous leader Raoni Metuktire dies in Brazil",
+          "published_at": "2026-12-14T20:12:46+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "2953881e0e5c"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/brazil-indigenous-amazonian-leader-raoni-metuktire-dies/a-80224308?maca=en-rss-en-all-1573-rdf",
+          "title": "Brazil: Indigenous Amazonian leader Raoni Metuktire dies",
+          "published_at": "2026-12-14T21:34:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "345d8e8cc020"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/amazon-leader-raoni-metuktire-a-fierce-defender-of-indigenous-lands-dies-at-94-101797279276431.html",
+          "title": "Amazon leader Raoni Metuktire, a fierce defender of Indigenous lands, dies at 94",
+          "published_at": "2026-12-14T20:19:06+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "4dc90dd1c7f8"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/indigenous-amazon-leader-raoni-metuktire-dies-at-94-brazil-declares-national-mourning-12464736",
+          "title": "Indigenous Amazon Leader Raoni Metuktire Dies At 94, Brazil Declares National Mourning",
+          "published_at": "2026-12-14T23:54:03+00:00",
+          "why": "Report from NDTV",
+          "item_id": "7daab7bb70cb"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 14.527759153810033,
+      "previous_edition": null,
+      "brief": {
+        "what": "Brazil’s most revered Indigenous leader, Raoni Metuktire, who gained international recognition for his efforts to combat environmental destruction and protect Indigenous lands, has died. With his trademark lip plate and bright yellow feather headdress, Metuktire was a member of the Mebêngôkre Indigenous people, known to outsiders as the Kayapó.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "7676257917",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-14T14:50:39+00:00",
+      "updated": "2026-12-14T16:26:00+00:00",
+      "item_ids": [
+        "398783f44470",
+        "196fd595c4ee",
+        "57d757d5af94",
+        "df0fe2245e38"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T01:06:44.960270+00:00",
+          "text": "Russia confirms Christmas and New Year ceasefires in Ukraine"
+        }
+      ],
+      "headline": "Russia confirms Christmas and New Year ceasefires in Ukraine",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/europe/20261214-russia-pledges-three-holiday-ceasefires-in-ukraine",
+          "title": "Russia confirms three holiday ceasefires in Ukraine",
+          "published_at": "2026-12-14T15:12:51+00:00",
+          "why": "Report from France 24",
+          "item_id": "196fd595c4ee"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/ckq6e3jy6gv5o?at_medium=RSS&at_campaign=rss",
+          "title": "Russia confirms Christmas and New Year ceasefires in Ukraine",
+          "published_at": "2026-12-14T16:23:19+00:00",
+          "why": "Report from BBC News",
+          "item_id": "57d757d5af94"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/russia-confirms-three-christmas-and-new-year-ceasefires-in-ukraine/a-80222328?maca=en-rss-en-all-1573-rdf",
+          "title": "Russia confirms three Christmas and New Year ceasefires in Ukraine",
+          "published_at": "2026-12-14T16:26:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "df0fe2245e38"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/russia-says-it-will-observe-ukraine-ceasefire-for-western-christmas-on-december-2425-101797258163755.html",
+          "title": "Russia says it will observe Ukraine ceasefire for Western Christmas on December 24-25",
+          "published_at": "2026-12-14T14:50:39+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "398783f44470"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 14.401913755074116,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "fdf144159c",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-14T09:32:36+00:00",
+      "updated": "2026-12-14T13:08:19+00:00",
+      "item_ids": [
+        "695bff9d9d0c",
+        "e6d3c5a3a986",
+        "be66bfcf7726"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T01:06:44.960270+00:00",
+          "text": "WhatsApp, Facebook, Instagram, and Threads down amidst global Meta outage"
+        }
+      ],
+      "headline": "WhatsApp, Facebook, Instagram, and Threads down amidst global Meta outage",
+      "bullets": [
+        "An outage affecting Meta platforms that saw Instagram, Facebook and WhatsApp go down in the early hours of Monday morning has been resolved.",
+        "Meta's services suffered disruptions on Monday, with problems reported on its WhatsApp, Instagram and Facebook platforms.",
+        "The outage tracker also recorded reports of problems with WhatsApp and Meta's Muse AI agent."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/technology/whatsapp-facebook-instagram-and-threads-down-amidst-global-meta-outage/article71812868.ece",
+          "title": "WhatsApp, Facebook, Instagram, and Threads down amidst global Meta outage",
+          "published_at": "2026-12-14T09:32:36+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "695bff9d9d0c"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss",
+          "title": "Meta resolves outage after Instagram, Facebook and WhatsApp go down",
+          "published_at": "2026-12-14T12:53:07+00:00",
+          "why": "Report from BBC News",
+          "item_id": "e6d3c5a3a986"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/14/facebook-instagram-down-meta-outage.html",
+          "title": "Meta outage disrupts Instagram, Facebook and WhatsApp",
+          "published_at": "2026-12-14T13:08:19+00:00",
+          "why": "Report from CNBC",
+          "item_id": "be66bfcf7726"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 13.022719096884478,
+      "previous_edition": null,
+      "brief": {
+        "what": "Meta's services suffered disruptions on Monday, with problems reported on its WhatsApp, Instagram and Facebook platforms. CNBC found that images failed to send on WhatsApp, some Facebook feeds wouldn't load and some Instagram profiles displayed the screen shown to new users.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "e8a97ed844",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-14T20:14:38+00:00",
+        "updated": "2026-12-14T22:54:23+00:00",
+        "item_ids": [
+          "656fe6562974",
+          "2267c3af30ef",
+          "e1940ecfbd16"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "🔴 Morocco appoints Zineb Bentahila as first ever ambassador to Israel"
+          }
+        ],
+        "headline": "🔴 Morocco appoints Zineb Bentahila as first ever ambassador to Israel",
+        "bullets": [
+          "Israel Foreign Minister Yair Lapid hailed the appointment of the Moroccan ambassador saying it paved the way for a \"better future\".",
+          "Israel and Morocco agreed months ago to upgrade diplomatic ties including ‌opening embassies and appointing ambassadors."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/africa/20261214-morocco-king-appoints-zineb-bentahila-first-ever-envoy-israel",
+            "title": "🔴 Morocco appoints Zineb Bentahila as first ever ambassador to Israel",
+            "published_at": "2026-12-14T20:14:38+00:00",
+            "why": "Report from France 24",
+            "item_id": "656fe6562974"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/14/morocco-appoints-first-israel-ambassador",
+            "title": "Morocco appoints first ambassador to Israel to deepen ties",
+            "published_at": "2026-12-14T22:54:23+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "e1940ecfbd16"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/morocco-appoints-first-ever-ambassador-to-israel-12464467",
+            "title": "Morocco Appoints First Ever Ambassador To Israel",
+            "published_at": "2026-12-14T20:33:37+00:00",
+            "why": "Report from NDTV",
+            "item_id": "2267c3af30ef"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.316396955383738,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "dff1b418c8",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-14T12:31:22+00:00",
+        "updated": "2026-12-14T22:09:57+00:00",
+        "item_ids": [
+          "99128cf524f7",
+          "ed28bfa1c5cc",
+          "811864d03555"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "BP inks $3.6 billion deal to exit North Sea production"
+          }
+        ],
+        "headline": "BP inks $3.6 billion deal to exit North Sea production",
+        "bullets": [
+          "By the time the deal with Serica is completed, BP will no longer be producing oil in the North Sea."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o?at_medium=RSS&at_campaign=rss",
+            "title": "BP agrees $3.6bn deal to exit North Sea after 60 years",
+            "published_at": "2026-12-14T12:31:22+00:00",
+            "why": "Report from BBC News",
+            "item_id": "99128cf524f7"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/business/2026/dec/14/bp-deal--exit-north-sea-oil-serica-energy",
+            "title": "BP announces $3.6bn deal to exit North Sea after more than 60 years",
+            "published_at": "2026-12-14T20:52:48+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "ed28bfa1c5cc"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/tv-shows/business/20261214-bp-inks-3-6-billion-deal-to-exit-north-sea-production",
+            "title": "BP inks $3.6 billion deal to exit North Sea production",
+            "published_at": "2026-12-14T22:09:57+00:00",
+            "why": "Report from France 24",
+            "item_id": "811864d03555"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.091811243525854,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "78b318b569",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-14T03:26:24+00:00",
+        "updated": "2026-12-14T19:24:03+00:00",
+        "item_ids": [
+          "0f5ab86b5f36",
+          "b7357a46eb31",
+          "c18c4e232a1f",
+          "7f713e7cb038",
+          "e3d3ec4cc811"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "India-born Nithya Raman sworn in as Los Angeles Mayor"
+          }
+        ],
+        "headline": "India-born Nithya Raman sworn in as Los Angeles Mayor",
+        "bullets": [
+          "Nithya Raman took the oath, administered by her twin children.",
+          "Raman defeated incumbent Karen Bass in the Los Angeles mayoral race that was held in November.",
+          "Kerala-born Raman is an urban planner by training and received her bachelor's degree from Harvard and graduate degree from MIT."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/indian-born-nithya-raman-sworn-in-as-los-angeles-mayor/article71812730.ece",
+            "title": "India-born Nithya Raman sworn in as Los Angeles Mayor",
+            "published_at": "2026-12-14T08:47:33+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "7f713e7cb038"
+          },
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/nri/latest-updates/nithya-raman-sworn-in-as-los-angeles-mayor/articleshow/136739531.cms",
+            "title": "Nithya Raman sworn in as Los Angeles mayor",
+            "published_at": "2026-12-14T19:24:03+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "e3d3ec4cc811"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/indianborn-nithya-raman-sworn-in-as-los-angeles-mayor-101797218785202.html",
+            "title": "Indian-born Nithya Raman sworn in as Los Angeles mayor",
+            "published_at": "2026-12-14T03:26:24+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "0f5ab86b5f36"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/indianamerican-democrat-nithya-raman-sworn-in-as-los-angeles-mayor-becomes-first-south-asian-woman-to-lead-city-101797220289570.html",
+            "title": "Indian-American Democrat Nithya Raman sworn in as Los Angeles mayor, becomes first South Asian woman to lead city",
+            "published_at": "2026-12-14T03:56:31+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "b7357a46eb31"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/nithya-raman-sworn-in-as-los-angeles-mayor-marks-milestone-for-indianamericans-101797226989546.html",
+            "title": "Nithya Raman sworn in as Los Angeles mayor, marks milestone for Indian-Americans",
+            "published_at": "2026-12-14T05:43:09+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "c18c4e232a1f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.905345043872071,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "e188c069cd",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-14T22:42:01+00:00",
+        "updated": "2026-12-14T23:54:23+00:00",
+        "item_ids": [
+          "dfc551c16caa",
+          "d3e24373d6e2"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "Judge dismisses criminal leak case against James Comey"
+          }
+        ],
+        "headline": "Judge dismisses criminal leak case against James Comey",
+        "bullets": [
+          "US District Judge Trevor McFadden left open the possibility that prosecutors can still seek an indictment against Comey."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/14/james-comey-doj-leak-case-dismissed.html",
+            "title": "Judge dismisses criminal leak case against James Comey",
+            "published_at": "2026-12-14T22:42:01+00:00",
+            "why": "Report from CNBC",
+            "item_id": "dfc551c16caa"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/americas/20261214-us-judge-dismisses-latest-criminal-case-against-former-fbi-director-james-comey",
+            "title": "US judge dismisses latest criminal case against former FBI director James Comey",
+            "published_at": "2026-12-14T23:54:23+00:00",
+            "why": "Report from France 24",
+            "item_id": "d3e24373d6e2"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.1543805540197365,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "62b2722016",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-14T17:00:49+00:00",
+        "updated": "2026-12-14T19:20:01+00:00",
+        "item_ids": [
+          "14a19dd2f5ea",
+          "dee6d773a63d"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "Putin Says Russia Ready To Work With Ukraine For Peace, But Sets Conditions"
+          }
+        ],
+        "headline": "Putin Says Russia Ready To Work With Ukraine For Peace, But Sets Conditions",
+        "bullets": [
+          "Putin also said the legitimacy of Ukraine's Constitutional Court had to be upheld."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/americas/20261214-live-trump-hosts-g20-in-miami-putin-to-address-summit-remotely",
+            "title": "🔴 Live: 'Russia is ready to work with Ukraine, US and Europe,' Putin says at G20",
+            "published_at": "2026-12-14T17:00:49+00:00",
+            "why": "Report from France 24",
+            "item_id": "14a19dd2f5ea"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/russia-ready-to-work-with-ukraine-us-europe-on-peace-settlement-vladimir-putin-12464303",
+            "title": "Putin Says Russia Ready To Work With Ukraine For Peace, But Sets Conditions",
+            "published_at": "2026-12-14T19:20:01+00:00",
+            "why": "Report from NDTV",
+            "item_id": "dee6d773a63d"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.7135880208518515,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "e90cd0b957",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-14T03:02:19+00:00",
+        "updated": "2026-12-14T19:55:41+00:00",
+        "item_ids": [
+          "c10c5220423e",
+          "f2eea37441d7"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "David Lisnard’s surge is upending France’s presidential race"
+          }
+        ],
+        "headline": "David Lisnard’s surge is upending France’s presidential race",
+        "bullets": [
+          "Until recently, few French voters had heard of Mr Lisnard.",
+          "We’ll ask about the comparison with Milei - Lisnard radically Trumpy on immigration and chainsaw-wielding on public spending and taxes."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/tv-shows/the-debate/20261214-david-who-french-milei-lisnard-surges-in-presidential-race",
+            "title": "David who? 'French Milei' Lisnard surges in presidential race",
+            "published_at": "2026-12-14T19:55:41+00:00",
+            "why": "Report from France 24",
+            "item_id": "f2eea37441d7"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/david-lisnard-s-surge-is-upending-france-s-presidential-race-101797217286057.html",
+            "title": "David Lisnard’s surge is upending France’s presidential race",
+            "published_at": "2026-12-14T03:02:19+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "c10c5220423e"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.398622210513791,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [
+      {
+        "id": "0441924b09",
+        "section": "tools_agents",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-14T17:00:00+00:00",
+        "updated": "2026-12-14T19:41:38+00:00",
+        "item_ids": [
+          "a169ae359371",
+          "07246117de74",
+          "f2d177cb0565",
+          "5bf8d4198d88"
+        ],
+        "independent_count": 4,
+        "places_found": 4,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "Google overhauls its Gemini AI agent to better compete with Muse and Dots"
+          }
+        ],
+        "headline": "Google overhauls its Gemini AI agent to better compete with Muse and Dots",
+        "bullets": [
+          "Google is giving Gemini a big revamp that makes it look and work more similarly to buzzy AI agents like Meta's Muse.",
+          "The appropriately-named Gemini Agent can perform tasks on behalf of the user and works from a continuous conversation thread.",
+          "Gemini Agent is accessible via a new \"Agent\" tab and can connect and work with other Google apps like Calendar, Gmail and Drive."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/14/google-gemini-ai-agent-redesign.html",
+            "title": "Google overhauls its Gemini AI agent to better compete with Muse and Dots",
+            "published_at": "2026-12-14T19:41:38+00:00",
+            "why": "Report from CNBC",
+            "item_id": "5bf8d4198d88"
+          },
+          {
+            "outlet": "The Verge",
+            "url": "https://www.theverge.com/tech/1055733/google-gemini-ai-agent",
+            "title": "Gemini AI is getting a Muse-like agentic makeover",
+            "published_at": "2026-12-14T17:00:00+00:00",
+            "why": "Report from The Verge",
+            "item_id": "a169ae359371"
+          },
+          {
+            "outlet": "Wired",
+            "url": "https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/",
+            "title": "Google Takes on Meta’s Muse With Gemini Agent",
+            "published_at": "2026-12-14T17:01:57+00:00",
+            "why": "Report from Wired",
+            "item_id": "07246117de74"
+          },
+          {
+            "outlet": "Engadget",
+            "url": "https://www.engadget.com/2345654/google-gemini-agent-takes-a-page-from-the-muse-playbook/",
+            "title": "Google is taking a page from the Muse playbook with its new Gemini Agent",
+            "published_at": "2026-12-14T18:52:47+00:00",
+            "why": "Report from Engadget",
+            "item_id": "f2d177cb0565"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 11.96318343867799,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "research": [],
+    "tech": [
+      {
+        "id": "5f940d4270",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-14T18:16:12+00:00",
+        "updated": "2026-12-14T21:28:01+00:00",
+        "item_ids": [
+          "341d3d008424",
+          "9a04b14f98fd",
+          "b5a211dac454"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "Apple is delaying Siri Recap and Live Rewind"
+          }
+        ],
+        "headline": "Apple is delaying Siri Recap and Live Rewind",
+        "bullets": [
+          "States said they were looking into the issue, and now Apple says it will delay the features’ rollout."
+        ],
+        "sources": [
+          {
+            "outlet": "The Verge",
+            "url": "https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind",
+            "title": "Apple is delaying Siri Recap and Live Rewind",
+            "published_at": "2026-12-14T18:16:12+00:00",
+            "why": "Report from The Verge",
+            "item_id": "341d3d008424"
+          },
+          {
+            "outlet": "Engadget",
+            "url": "https://www.engadget.com/2345768/apple-is-delaing-siri-recap-and-live-rewind-audio-intelligence-apple-watch-features/",
+            "title": "Apple is delaying the Siri Recap and Live Rewind features for newer Apple Watch models",
+            "published_at": "2026-12-14T19:51:45+00:00",
+            "why": "Report from Engadget",
+            "item_id": "9a04b14f98fd"
+          },
+          {
+            "outlet": "404 Media",
+            "url": "https://www.404media.co/apple-watch-siri-recap-live-rewind-delayed-privacy/",
+            "title": "Apple Delaying AI Listening Features on Apple Watch After Backlash",
+            "published_at": "2026-12-14T21:28:01+00:00",
+            "why": "Report from 404 Media",
+            "item_id": "b5a211dac454"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.751939095947936,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "c62c843196",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-14T19:38:11+00:00",
+        "updated": "2026-12-14T20:12:47+00:00",
+        "item_ids": [
+          "025a559b3b58",
+          "1c32a3b4431e"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "OpenAI rolls out AI that lets users control a computer by talking to it"
+          }
+        ],
+        "headline": "OpenAI rolls out AI that lets users control a computer by talking to it",
+        "bullets": [
+          "OpenAI on Monday announced a new interface called Skydive that allows users to control a computer by speaking to it.",
+          "Skydive can see what's on a user's computer screen, and can click, type and navigate across different apps and software on their desktop.",
+          "OpenAI also touted Skydive as an accessible tool that can make it easier for people with disabilities to use computers."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html",
+            "title": "OpenAI rolls out AI that lets users control a computer by talking to it",
+            "published_at": "2026-12-14T20:12:47+00:00",
+            "why": "Report from CNBC",
+            "item_id": "1c32a3b4431e"
+          },
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+            "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
+            "published_at": "2026-12-14T19:38:11+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "025a559b3b58"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.295991256597015,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "3de5add0b7",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-14T14:27:10+00:00",
+        "updated": "2026-12-14T20:00:00+00:00",
+        "item_ids": [
+          "8f7260e6b7ea",
+          "7fc521142999"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "Suspected Kazu Ransomware Operator Arrested in Morocco"
+          }
+        ],
+        "headline": "Suspected Kazu Ransomware Operator Arrested in Morocco",
+        "bullets": [
+          "Authorities have announced the arrest of a Moroccan national suspected of operating the Kazu ransomware group.",
+          "The arrested suspect was not named and will be tried in Moroccan courts.",
+          "Kazu is the latest among several ransomware gangs to be taken down by law enforcement agencies recently."
+        ],
+        "sources": [
+          {
+            "outlet": "SecurityWeek",
+            "url": "https://www.securityweek.com/suspected-kazu-ransomware-operator-arrested-in-morocco/",
+            "title": "Suspected Kazu Ransomware Operator Arrested in Morocco",
+            "published_at": "2026-12-14T14:27:10+00:00",
+            "why": "Report from SecurityWeek",
+            "item_id": "8f7260e6b7ea"
+          },
+          {
+            "outlet": "The Record",
+            "url": "https://therecord.media/ransomware-kazu-morocco-arrest",
+            "title": "Kazu ransomware suspect arrested in Morocco after US, New Zealand take down infrastructure",
+            "published_at": "2026-12-14T20:00:00+00:00",
+            "why": "Report from The Record",
+            "item_id": "7fc521142999"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.141368647886182,
+        "previous_edition": null,
+        "brief": {
+          "what": "Authorities have announced the arrest of a Moroccan national suspected of operating the Kazu ransomware group. Active since mid-2025, Kazu typically exploits compromised credentials, exposed remote services, and vulnerable web applications for initial access, and relies on SmokeLoader to deploy ransomware, public reports show (PDF).",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "3afda4543e",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-14T02:57:35+00:00",
+        "updated": "2026-12-14T04:45:19+00:00",
+        "item_ids": [
+          "0a47107820b7",
+          "81cdaf8cc7a1"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "Anthropic CEO Dario Amodei warns 'we don't know how' AI models work"
+          }
+        ],
+        "headline": "Anthropic CEO Dario Amodei warns 'we don't know how' AI models work",
+        "bullets": [
+          "Anthropic boss Dario Amodei has said the artificial intelligence giant and other technology firms do not know what happens inside AI models.",
+          "When asked if the company considers any of its AI models to be too dangerous or unpredictable to release, Amodei said \"no\"."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/anthropic-ceo-dario-amodei-warns-we-dont-know-how-ai-models-work/articleshow/136714236.cms",
+            "title": "Anthropic CEO Dario Amodei warns 'we don't know how' AI models work",
+            "published_at": "2026-12-14T02:57:35+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "0a47107820b7"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo?at_medium=RSS&at_campaign=rss",
+            "title": "Anthropic boss says 'we don't know how' AI models work",
+            "published_at": "2026-12-14T04:45:19+00:00",
+            "why": "Report from BBC News",
+            "item_id": "81cdaf8cc7a1"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.647314075665718,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "4506f58392",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-14T16:06:04+00:00",
+        "updated": "2026-12-14T17:52:09+00:00",
+        "item_ids": [
+          "3b3a482949f1",
+          "2bb322f8e9f6"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "AJ Bell hit by cyber attack"
+          }
+        ],
+        "headline": "AJ Bell hit by cyber attack",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "Financial Times",
+            "url": "https://www.ft.com/content/36fb060d-0837-4387-87a8-8ddd108de413?syn-25a6b1a6=1",
+            "title": "AJ Bell hit by cyber attack",
+            "published_at": "2026-12-14T16:06:04+00:00",
+            "why": "Report from Financial Times",
+            "item_id": "3b3a482949f1"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c63rgez27zp9o?at_medium=RSS&at_campaign=rss",
+            "title": "Investment firm AJ Bell latest to be hit by suspected cyber-attack",
+            "published_at": "2026-12-14T17:52:09+00:00",
+            "why": "Report from BBC News",
+            "item_id": "2bb322f8e9f6"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.686966110195972,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "3b427cdac8",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-14T10:40:07+00:00",
+        "updated": "2026-12-14T12:06:52+00:00",
+        "item_ids": [
+          "1c675b23fd6d",
+          "3af557119cf5"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "Deloitte discloses data breach affecting employee payroll info"
+          }
+        ],
+        "headline": "Deloitte discloses data breach affecting employee payroll info",
+        "bullets": [
+          "No client data or client systems were affected by the attack.",
+          "Deloitte says it has no evidence that the affected data was published publicly or misused.",
+          "Deloitte has yet to share how many employees were affected or how the attackers gained access to the payroll records."
+        ],
+        "sources": [
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/",
+            "title": "Deloitte discloses data breach affecting employee payroll info",
+            "published_at": "2026-12-14T10:40:07+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "1c675b23fd6d"
+          },
+          {
+            "outlet": "SecurityWeek",
+            "url": "https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/",
+            "title": "Deloitte Notifies US Employees of Payroll Data Breach",
+            "published_at": "2026-12-14T12:06:52+00:00",
+            "why": "Report from SecurityWeek",
+            "item_id": "3af557119cf5"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.547811250488493,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "b5c33f705f",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-14T08:55:32+00:00",
+        "updated": "2026-12-14T12:07:29+00:00",
+        "item_ids": [
+          "7262c57c6a8d",
+          "6c271b27739b"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "Alice Huang ran a Megaspeed-linked Chinese firm for months after her official departure"
+          }
+        ],
+        "headline": "Alice Huang ran a Megaspeed-linked Chinese firm for months after her official departure",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/sci-tech/technology/alice-huang-ran-amegaspeed-linked-chinese-firm-for-months-after-her-official-departure/article71812677.ece",
+            "title": "Alice Huang ran a Megaspeed-linked Chinese firm for months after her official departure",
+            "published_at": "2026-12-14T08:55:32+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "7262c57c6a8d"
+          },
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/news/world/alice-huang-secretly-steered-megaspeed-from-shanghai-months-after-resigning-during-us-nvidia-chip-probe-report-11797246411652.html",
+            "title": "Alice Huang secretly steered Megaspeed from Shanghai months after resigning during US Nvidia chip probe: Report",
+            "published_at": "2026-12-14T12:07:29+00:00",
+            "why": "Report from Mint",
+            "item_id": "6c271b27739b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.509435616884346,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": [
+      {
+        "id": "d0cdb9cee9",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-14T12:44:37+00:00",
+        "updated": "2026-12-14T14:30:00+00:00",
+        "item_ids": [
+          "ff6952b3e5e8",
+          "c1e6316b7d7d",
+          "7d5f097a3ed9"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "French supermarket cyber attack: EU adopts sanctions against Iran"
+          }
+        ],
+        "headline": "French supermarket cyber attack: EU adopts sanctions against Iran",
+        "bullets": [
+          "French authorities said the attacks on small hydroelectric plants had a limited impact."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/french-supermarket-cyber-attack-eu-adopts-sanctions-against-iran/article71813958.ece",
+            "title": "French supermarket cyber attack: EU adopts sanctions against Iran",
+            "published_at": "2026-12-14T12:44:37+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "ff6952b3e5e8"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/eu-targets-iranian-unit-over-french-supermarket-hacks/a-80220810?maca=en-rss-en-all-1573-rdf",
+            "title": "EU targets Iranian unit over French supermarket hacks",
+            "published_at": "2026-12-14T14:24:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "c1e6316b7d7d"
+          },
+          {
+            "outlet": "The Record",
+            "url": "https://therecord.media/iran-cyberattacks-france-eu",
+            "title": "EU sanctions Iranian cyber unit over fridge sabotage attacks in France",
+            "published_at": "2026-12-14T14:30:00+00:00",
+            "why": "Report from The Record",
+            "item_id": "7d5f097a3ed9"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.347281858958711,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "68e0e22f27",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-14T17:52:19+00:00",
+        "updated": "2026-12-14T23:29:10+00:00",
+        "item_ids": [
+          "8d3b1fa569fb",
+          "46ab0c076560"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T01:06:44.960270+00:00",
+            "text": "Trump Media group’s merger with nuclear fusion company approved"
+          }
+        ],
+        "headline": "Trump Media group’s merger with nuclear fusion company approved",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "Financial Times",
+            "url": "https://www.ft.com/content/a8e673c4-2763-442a-8576-5835e762ce70?syn-25a6b1a6=1",
+            "title": "Trump Media group’s merger with nuclear fusion company approved",
+            "published_at": "2026-12-14T17:52:19+00:00",
+            "why": "Report from Financial Times",
+            "item_id": "8d3b1fa569fb"
+          },
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/14/trump-media-tae-technologies-nuclear-fusion-merger.html",
+            "title": "Trump Media shareholders approve merger with cash-strapped nuclear fusion company",
+            "published_at": "2026-12-14T23:29:10+00:00",
+            "why": "Report from CNBC",
+            "item_id": "46ab0c076560"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.989570552360515,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "e230752566",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-14T10:32:51+00:00",
+      "updated": "2026-12-14T10:32:51+00:00",
+      "item_ids": [
+        "0232b986478a"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T01:06:44.960270+00:00",
+          "text": "Russian spies attacked UK energy sector this summer, says Burnham"
+        }
+      ],
+      "headline": "Russian spies attacked UK energy sector this summer, says Burnham",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/f9807439-ae99-4d63-9994-a32091a36a31?syn-25a6b1a6=1",
+          "title": "Russian spies attacked UK energy sector this summer, says Burnham",
+          "published_at": "2026-12-14T10:32:51+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "0232b986478a"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.295053795922037,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "8ebf53a4c2",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-14T23:05:51+00:00",
+      "updated": "2026-12-14T23:05:51+00:00",
+      "item_ids": [
+        "855c8627c414"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T01:06:44.960270+00:00",
+          "text": "UK PM warns world ‘possibly weeks away’ from dangerous AI incident"
+        }
+      ],
+      "headline": "UK PM warns world ‘possibly weeks away’ from dangerous AI incident",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/7d55e808-1d68-4d2e-85e1-c3288b8e4f08?syn-25a6b1a6=1",
+          "title": "UK PM warns world ‘possibly weeks away’ from dangerous AI incident",
+          "published_at": "2026-12-14T23:05:51+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "855c8627c414"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.41947344570897,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "4f61cee405",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-14T11:03:06+00:00",
+      "updated": "2026-12-14T11:03:06+00:00",
+      "item_ids": [
+        "d029fc5cf6d2"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T01:06:44.960270+00:00",
+          "text": "US Government Servers Hacked via NemesIIS Flaw in AI-Driven Attacks"
+        }
+      ],
+      "headline": "US Government Servers Hacked via NemesIIS Flaw in AI-Driven Attacks",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "SecurityWeek",
+          "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/",
+          "title": "US Government Servers Hacked via NemesIIS Flaw in AI-Driven Attacks",
+          "published_at": "2026-12-14T11:03:06+00:00",
+          "why": "Report from SecurityWeek",
+          "item_id": "d029fc5cf6d2"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.806624821161051,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "749b4ce59a",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-14T18:36:12+00:00",
+      "updated": "2026-12-14T18:36:12+00:00",
+      "item_ids": [
+        "d966e4526379"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T01:06:44.960270+00:00",
+          "text": "New euro banknotes to feature birds and rivers in major revamp"
+        }
+      ],
+      "headline": "New euro banknotes to feature birds and rivers in major revamp",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/new-euro-banknotes-to-feature-birds-and-rivers-in-major-revamp-101797273373224.html",
+          "title": "New euro banknotes to feature birds and rivers in major revamp",
+          "published_at": "2026-12-14T18:36:12+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "d966e4526379"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.7624555564256665,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "4b70441775",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-14T23:13:28+00:00",
+      "updated": "2026-12-14T23:13:28+00:00",
+      "item_ids": [
+        "0e247d096782"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T01:06:44.960270+00:00",
+          "text": "Kodiak AI makes the leap to commercial driverless trucking on public highways"
+        }
+      ],
+      "headline": "Kodiak AI makes the leap to commercial driverless trucking on public highways",
+      "bullets": [
+        "A driverless big rig is carrying goods daily for Ikea on a stretch of highway in Texas without a human safety operator behind the wheel."
+      ],
+      "sources": [
+        {
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/",
+          "title": "Kodiak AI makes the leap to commercial driverless trucking on public highways",
+          "published_at": "2026-12-14T23:13:28+00:00",
+          "why": "Report from TechCrunch",
+          "item_id": "0e247d096782"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.674349749155303,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 884,
+    "items_kept": 779,
+    "stories_found": 693,
+    "printed": 21,
+    "forming": 5,
+    "sources_ok": 74,
+    "sources_unreachable": 1,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}
