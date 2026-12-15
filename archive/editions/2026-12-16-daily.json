@@ -1,0 +1,1254 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-16-daily",
+  "kind": "daily",
+  "date": "2026-12-16",
+  "release_at": "2026-12-16T08:00:00+05:30",
+  "built_at": "2026-12-15T19:55:18.594643+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "2b7ac2a803",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-15T13:34:57+00:00",
+      "updated": "2026-12-15T18:11:49+00:00",
+      "item_ids": [
+        "3cf9676a06bd",
+        "2d9bda0683b8"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T19:55:18.594643+00:00",
+          "text": "Tesla shares rise as Musk's EV maker gets EU approval for assisted driving system"
+        }
+      ],
+      "headline": "Tesla shares rise as Musk's EV maker gets EU approval for assisted driving system",
+      "bullets": [
+        "Tesla shares rose on Tuesday after Elon Musk's company said the European Union voted to approve assisted driving across the bloc.",
+        "\"Rollout will begin once the European Commission publishes approval – the software is ready to go,\" Tesla said in a post on X on Tuesday.",
+        "The European Commission confirmed Tuesday that a majority of member states voted to authorize the assisted driving software."
+      ],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/15/tesla-eu-assisted-driving.html",
+          "title": "Tesla shares rise as Musk's EV maker gets EU approval for assisted driving system",
+          "published_at": "2026-12-15T18:11:49+00:00",
+          "why": "Report from CNBC",
+          "item_id": "2d9bda0683b8"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/tesla-shares-rise-as-eu-approves-assisted-driving-software-rollout-across-europe-101797340269259.html",
+          "title": "Tesla shares rise as EU approves assisted driving software rollout across Europe",
+          "published_at": "2026-12-15T13:34:57+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "3cf9676a06bd"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 13.267869621220047,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "1298aa2bc4",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-15T03:15:03+00:00",
+      "updated": "2026-12-15T04:20:29+00:00",
+      "item_ids": [
+        "c580463616e6",
+        "3d3cb0261045"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T19:55:18.594643+00:00",
+          "text": "Apple delays some AI smartwatch features over privacy concerns"
+        }
+      ],
+      "headline": "Apple delays some AI smartwatch features over privacy concerns",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/tech/technology/apple-delays-some-ai-smartwatch-features-over-privacy-concerns/articleshow/136745299.cms",
+          "title": "Apple delays some AI smartwatch features over privacy concerns",
+          "published_at": "2026-12-15T03:15:03+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "c580463616e6"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/technology/apple-indefinitely-delays-launch-of-some-ai-powered-smartwatch-features-report/article71816436.ece",
+          "title": "Apple indefinitely delays launch of some AI-powered smartwatch features: Report",
+          "published_at": "2026-12-15T04:20:29+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "3d3cb0261045"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.499263415673125,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "e47e66654a",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-15T00:55:58+00:00",
+      "updated": "2026-12-15T14:25:53+00:00",
+      "item_ids": [
+        "e4180fab943a",
+        "f48943c1b321"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T19:55:18.594643+00:00",
+          "text": "European leaders confront Putin over Ukraine war at G20 summit"
+        }
+      ],
+      "headline": "European leaders confront Putin over Ukraine war at G20 summit",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/americas/20261215-european-leaders-confront-putin-over-ukraine-war-at-g20-summit",
+          "title": "European leaders confront Putin over Ukraine war at G20 summit",
+          "published_at": "2026-12-15T00:55:58+00:00",
+          "why": "Report from France 24",
+          "item_id": "e4180fab943a"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/15/g20-summit-putin-trump-russia-ukraine-war.html",
+          "title": "Western leaders confront Putin over Ukraine war at Trump’s G20 summit",
+          "published_at": "2026-12-15T14:25:53+00:00",
+          "why": "Report from CNBC",
+          "item_id": "f48943c1b321"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.453297297203937,
+      "previous_edition": null,
+      "brief": {
+        "what": "European leaders confronted Russian President Vladimir Putin on Monday at the G20 summit in Miami, urging him to end the war in Ukraine after he defended Moscow’s invasion during a rare video address.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "157982c2ee",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-15T12:56:00+00:00",
+      "updated": "2026-12-15T17:05:45+00:00",
+      "item_ids": [
+        "5c097d9e5522",
+        "a1f45e8410c0"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T19:55:18.594643+00:00",
+          "text": "Israel looks to reset EU relations, vows crackdown on settler violence"
+        }
+      ],
+      "headline": "Israel looks to reset EU relations, vows crackdown on settler violence",
+      "bullets": [
+        "Israeli settlements in the West Bank are considered illegal under international law, as well as by the European Union.",
+        "In October, a group of EU diplomats was attacked by Israeli settlers, prompting widespread condemnation from the bloc."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/israel-looks-to-reset-eu-relations-vows-crackdown-on-settler-violence/a-80228493?maca=en-rss-en-all-1573-rdf",
+          "title": "Israel looks to reset EU relations, vows crackdown on settler violence",
+          "published_at": "2026-12-15T12:56:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "5c097d9e5522"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/israel-seeks-reset-with-eu-top-diplomat-vows-action-on-settlers/article71819585.ece",
+          "title": "Israel seeks reset with EU top diplomat, vows action on settlers",
+          "published_at": "2026-12-15T17:05:45+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "a1f45e8410c0"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.49737819607198,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "8c7a5f367d",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-14T23:43:02+00:00",
+      "updated": "2026-12-15T12:59:10+00:00",
+      "item_ids": [
+        "f872e7840727",
+        "d3a968e320e7",
+        "a18d3e84bf53",
+        "1926ef62ba9b"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T19:55:18.594643+00:00",
+          "text": "Google launches Gemini AI assistant to handle emails and errands"
+        }
+      ],
+      "headline": "Google launches Gemini AI assistant to handle emails and errands",
+      "bullets": [
+        "Google LLC today started rolling out a major update to its Gemini artificial intelligence app for consumers.",
+        "The release introduces an AI agent that users can access through a new “Agent” tab.",
+        "Additionally, Google has upgraded the app’s Gemini Live mode."
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/google-launches-gemini-ai-assistant-to-handle-emails-and-errands/articleshow/136745682.cms",
+          "title": "Google launches Gemini AI assistant to handle emails and errands",
+          "published_at": "2026-12-15T03:44:18+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "d3a968e320e7"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/technology/google-launches-gemini-ai-assistant-to-handle-emails-and-errands/article71816431.ece",
+          "title": "Google launches Gemini AI assistant to handle emails and errands",
+          "published_at": "2026-12-15T03:46:50+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "a18d3e84bf53"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/technology/google-launches-new-gemini-agent-to-manage-emails-plan-trips-and-handle-daily-tasks-how-the-new-ai-assistant-works-11797336555004.html",
+          "title": "Google launches new Gemini Agent to manage emails, plan trips and handle daily tasks: How the new AI assistant works",
+          "published_at": "2026-12-15T12:59:10+00:00",
+          "why": "Report from Mint",
+          "item_id": "1926ef62ba9b"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/14/google-releases-new-gemini-agent-major-gemini-live-upgrade/",
+          "title": "Google releases new Gemini agent, major Gemini Live upgrade",
+          "published_at": "2026-12-14T23:43:02+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "f872e7840727"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.18091034287486,
+      "previous_edition": null,
+      "brief": {
+        "what": "Google LLC today started rolling out a major update to its Gemini artificial intelligence app for consumers. The release introduces an AI agent that users can access through a new “Agent” tab. Additionally, Google has upgraded the app’s Gemini Live mode.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "235d6b3ba2",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-15T14:38:06+00:00",
+        "updated": "2026-12-15T16:18:17+00:00",
+        "item_ids": [
+          "ac20cb922c68",
+          "32b96a167757"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T19:55:18.594643+00:00",
+            "text": "Russia and Ukraine conduct largest prisoner swap of war"
+          }
+        ],
+        "headline": "Russia and Ukraine conduct largest prisoner swap of war",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/europe/20261215-russia-and-ukraine-begin-largest-prisoner-swap-of-war-russian-state-media-says",
+            "title": "Russia, Ukraine exchange 500 prisoners of war each in first leg of major swap",
+            "published_at": "2026-12-15T14:38:06+00:00",
+            "why": "Report from France 24",
+            "item_id": "ac20cb922c68"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/15/russia-and-ukraine-conduct-largest-prisoner-swap-of-war?traffic_source=rss",
+            "title": "Russia and Ukraine conduct largest prisoner swap of war",
+            "published_at": "2026-12-15T16:18:17+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "32b96a167757"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.05229319540708,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "21c3d0b8dc",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-15T02:44:05+00:00",
+        "updated": "2026-12-15T04:10:23+00:00",
+        "item_ids": [
+          "2a6d1392ed1c",
+          "c7b0a4206720"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T19:55:18.594643+00:00",
+            "text": "Colombia severs diplomatic ties with Cuba and Nicaragua: President"
+          }
+        ],
+        "headline": "Colombia severs diplomatic ties with Cuba and Nicaragua: President",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/colombia-severs-diplomatic-ties-with-cuba-and-nicaragua-president/article71816367.ece",
+            "title": "Colombia severs diplomatic ties with Cuba and Nicaragua: President",
+            "published_at": "2026-12-15T02:44:05+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "2a6d1392ed1c"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/colombia-cuts-ties-with-cuba-nicaragua-over-authoritarian-regimes-diplomats-expelled-101797303073252.html",
+            "title": "Colombia cuts ties with Cuba, Nicaragua over ‘authoritarian regimes’; diplomats expelled",
+            "published_at": "2026-12-15T04:10:23+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "c7b0a4206720"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.73864155970654,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "3a1ed31e0c",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-15T17:00:53+00:00",
+        "updated": "2026-12-15T17:42:51+00:00",
+        "item_ids": [
+          "ec230b0c7865",
+          "70c85e5ab09c"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T19:55:18.594643+00:00",
+            "text": "Burnham insists UK stance on Russia over Ukraine unchanged after 'strategic defeat' row"
+          }
+        ],
+        "headline": "Burnham insists UK stance on Russia over Ukraine unchanged after 'strategic defeat' row",
+        "bullets": [
+          "\"We have always sought the strategic defeat of Russia in Ukraine,\" she told the BBC.",
+          "Moscow has recently accused the UK of wanting the \"strategic defeat\" of Russia.",
+          "Burnham’s spokesman insisted during a briefing in Miami that there had not been a recent shift in language."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c6wy4rxn0141o?at_medium=RSS&at_campaign=rss",
+            "title": "Burnham insists UK stance on Russia over Ukraine unchanged after 'strategic defeat' row",
+            "published_at": "2026-12-15T17:00:53+00:00",
+            "why": "Report from BBC News",
+            "item_id": "ec230b0c7865"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/15/burnham-russia-g20-strategic-defeat",
+            "title": "Andy Burnham insists he took firm line on Russia at G20 despite ‘strategic defeat’ row",
+            "published_at": "2026-12-15T17:42:51+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "70c85e5ab09c"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.885922268741552,
+        "previous_edition": null,
+        "brief": {
+          "what": "Downing Street has launched a furious defence of Andy Burnham’s decision to say the UK was not seeking “strategic defeat” of Russia, criticising Boris Johnson for suggesting it was a weakening of the UK’s position.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ],
+    "tools_agents": [
+      {
+        "id": "5c28373aa4",
+        "section": "tools_agents",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-15T02:44:35+00:00",
+        "updated": "2026-12-15T15:28:11+00:00",
+        "item_ids": [
+          "f6ba168013be",
+          "e719e468787f",
+          "b10d56de9ba5"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T19:55:18.594643+00:00",
+            "text": "UK orders Meta to let rival AI agents on WhatsApp"
+          }
+        ],
+        "headline": "UK orders Meta to let rival AI agents on WhatsApp",
+        "bullets": [
+          "CMA said that Meta has to allow rival agents on WhatsApp while its investigation continues.",
+          "Similarly, Meta had to stop blocking rival AI chatbots on WhatsApp in the European Union back in June."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/uk-orders-meta-to-let-rival-ai-agents-on-whatsapp/articleshow/136764161.cms",
+            "title": "UK orders Meta to let rival AI agents on WhatsApp",
+            "published_at": "2026-12-15T15:28:11+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "b10d56de9ba5"
+          },
+          {
+            "outlet": "Engadget",
+            "url": "https://www.engadget.com/2346187/uk-orders-meta-open-whatsapp-third-party-ai-agents/",
+            "title": "UK orders Meta to open WhatsApp to third-party AI agents",
+            "published_at": "2026-12-15T02:44:35+00:00",
+            "why": "Report from Engadget",
+            "item_id": "f6ba168013be"
+          },
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+            "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
+            "published_at": "2026-12-15T12:41:58+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "e719e468787f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.488811256374293,
+        "previous_edition": null,
+        "brief": {
+          "what": "Meta must allow rival AI agents to use its messaging platform WhatsApp, Britain's competition regulator has said, as it investigates whether the US tech giant is abusing its dominant position.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ],
+    "research": [],
+    "tech": [
+      {
+        "id": "841a6eed82",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-15T05:57:39+00:00",
+        "updated": "2026-12-15T15:11:14+00:00",
+        "item_ids": [
+          "60d39a5eb36f",
+          "2cea6ab9ebde",
+          "6043eb3673f2"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T19:55:18.594643+00:00",
+            "text": "Nvidia halts China shipments of AI chips that comply with US export rules: Sources"
+          }
+        ],
+        "headline": "Nvidia halts China shipments of AI chips that comply with US export rules: Sources",
+        "bullets": [
+          "The suspension of Chinese shipments has not been previously reported."
+        ],
+        "sources": [
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-101797313670227.html",
+            "title": "Nvidia halts China shipments of AI chips that comply with US export rules: Sources",
+            "published_at": "2026-12-15T05:57:39+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "60d39a5eb36f"
+          },
+          {
+            "outlet": "Tom's Hardware",
+            "url": "https://www.tomshardware.com/tech-industry/policy/nvidia-suspends-china-shipments-of-ai-chips-permitted-under-us-export-rules-cancels-planned-rtx-pro-5500-servers-move-comes-amid-heightened-scrutiny-on-firms-china-business",
+            "title": "Nvidia suspends China shipments of AI chips permitted under US export rules, cancels planned RTX Pro 5500 servers",
+            "published_at": "2026-12-15T11:55:26+00:00",
+            "why": "Report from Tom's Hardware",
+            "item_id": "2cea6ab9ebde"
+          },
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+            "title": "Nvidia reportedly pauses AI chip shipments to China",
+            "published_at": "2026-12-15T15:11:14+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "6043eb3673f2"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.058944682476241,
+        "previous_edition": null,
+        "brief": {
+          "what": "Nvidia is pausing shipments of some of its AI chips to China, even though it is technically permitted to sell these chips under current U.S. export-control laws, Reuters reported, citing anonymous sources.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "9cb5ae28b6",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-15T09:10:31+00:00",
+        "updated": "2026-12-15T13:03:11+00:00",
+        "item_ids": [
+          "35caf63a71f5",
+          "fd93c23a8171"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T19:55:18.594643+00:00",
+            "text": "Nvidia shares erase all gains since Jensen Huang returned as CEO"
+          }
+        ],
+        "headline": "Nvidia shares erase all gains since Jensen Huang returned as CEO",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/15/nvidia-stock-jensen-huang-return.html",
+            "title": "Nvidia shares erase all gains since Jensen Huang returned as CEO",
+            "published_at": "2026-12-15T09:10:31+00:00",
+            "why": "Report from CNBC",
+            "item_id": "35caf63a71f5"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/nvidia-stock-hits-lowest-close-since-may-2025-wipes-out-gains-after-jensen-huangs-return-as-ceo-101797338868942.html",
+            "title": "Nvidia stock hits lowest close since May 2025, wipes out gains after Jensen Huang's return as CEO",
+            "published_at": "2026-12-15T13:03:11+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "fd93c23a8171"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.889051915148008,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "a953c24d7f",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-15T15:24:12+00:00",
+        "updated": "2026-12-15T19:30:36+00:00",
+        "item_ids": [
+          "8e26b28c2631",
+          "be21e2ebcddf"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T19:55:18.594643+00:00",
+            "text": "New York Times signs expanded AI content deal with Google"
+          }
+        ],
+        "headline": "New York Times signs expanded AI content deal with Google",
+        "bullets": [
+          "The New York Times has struck an AI content licensing deal with Google, according to a report by The Wrap."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/new-york-times-signs-expanded-ai-content-deal-with-google/articleshow/136764069.cms",
+            "title": "New York Times signs expanded AI content deal with Google",
+            "published_at": "2026-12-15T15:24:12+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "8e26b28c2631"
+          },
+          {
+            "outlet": "Engadget",
+            "url": "https://www.engadget.com/2347115/new-york-times-enters-ai-content-partnership-with-google/",
+            "title": "New York Times enters AI content partnership with Google",
+            "published_at": "2026-12-15T19:30:36+00:00",
+            "why": "Report from Engadget",
+            "item_id": "be21e2ebcddf"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.828393274027231,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "b210e182aa",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-15T13:07:23+00:00",
+        "updated": "2026-12-15T16:08:57+00:00",
+        "item_ids": [
+          "f73a09f09b47",
+          "d216e4fc753f"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T19:55:18.594643+00:00",
+            "text": "Sainsbury's hit by data breach as spate of cyber incidents continues"
+          }
+        ],
+        "headline": "Sainsbury's hit by data breach as spate of cyber incidents continues",
+        "bullets": [
+          "Sainsbury's told the BBC orders made by customers in the run-up to Christmas had not been affected and its website remained operational.",
+          "The incident also does not impact Argos, which is situated in many Sainsbury's supermarkets."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c6wy94d84533o?at_medium=RSS&at_campaign=rss",
+            "title": "Sainsbury's hit by data breach as spate of cyber incidents continues",
+            "published_at": "2026-12-15T13:07:23+00:00",
+            "why": "Report from BBC News",
+            "item_id": "f73a09f09b47"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/business/2026/dec/15/hackers-access-sainsburys-customers-personal-data-after-cyber-attack",
+            "title": "Hackers access Sainsbury’s customers’ personal data after cyber-attack",
+            "published_at": "2026-12-15T16:08:57+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "d216e4fc753f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.753309703583122,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "fc175a2db5",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-15T08:17:48+00:00",
+        "updated": "2026-12-15T11:05:00+00:00",
+        "item_ids": [
+          "b96efb7a29bb",
+          "5fcf4468336b"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T19:55:18.594643+00:00",
+            "text": "China’s DeepSeek Releases AI Model Upgrade Trained on Nvidia, Huawei Chips"
+          }
+        ],
+        "headline": "China’s DeepSeek Releases AI Model Upgrade Trained on Nvidia, Huawei Chips",
+        "bullets": [
+          "Chinese artificial-intelligence startup DeepSeek has upgraded its workhorse model using Nvidia and Huawei Technologies chips.",
+          "The Ascend 950DT is Huawei’s accelerator for decode — generating an answer — and for training.",
+          "Huawei’s Ascend 950DT GPUs—graphics processing units—were part of the training, according to the Hangzhou-based company."
+        ],
+        "sources": [
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/chinas-deepseek-releases-ai-model-upgrade-trained-on-nvidia-huawei-chips-101797322619950.html",
+            "title": "China’s DeepSeek Releases AI Model Upgrade Trained on Nvidia, Huawei Chips",
+            "published_at": "2026-12-15T08:17:48+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "b96efb7a29bb"
+          },
+          {
+            "outlet": "Tom's Hardware",
+            "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-trained-its-newest-v4-1-flash-on-huaweis-ascend-950dt-alongside-nvidia-gpus-in-its-own-tests-the-model-now-writes-ascend-kernels-that-run-about-3-57x-faster-than-its-predecessor",
+            "title": "China's DeepSeek trained its newest AI on Huawei’s Ascend 950DT alongside Nvidia GPUs",
+            "published_at": "2026-12-15T11:05:00+00:00",
+            "why": "Report from Tom's Hardware",
+            "item_id": "5fcf4468336b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.6160800455364335,
+        "previous_edition": null,
+        "brief": {
+          "what": "Chinese artificial-intelligence startup DeepSeek has upgraded its workhorse model using Nvidia and Huawei Technologies chips. Chinese artificial-intelligence startup DeepSeek has upgraded its workhorse model using Nvidia and Huawei Technologies chips, leveraging both American and domestic semiconductors amid Beijing’s push for greater technological self-reliance as the U.S. tightens export controls.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "249fec12b5",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-15T12:00:05+00:00",
+        "updated": "2026-12-15T19:27:27+00:00",
+        "item_ids": [
+          "6c5f3460d271",
+          "c81a5419f96c",
+          "d7067696ee4f"
+        ],
+        "independent_count": 1,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T19:55:18.594643+00:00",
+            "text": "Apple starts shipping Mac minis assembled at its Houston campus"
+          }
+        ],
+        "headline": "Apple starts shipping Mac minis assembled at its Houston campus",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/15/apple-starts-shipping-first-us-made-mac-minis-from-houston.html",
+            "title": "Apple starts shipping first U.S.-made Mac minis from Houston",
+            "published_at": "2026-12-15T19:27:27+00:00",
+            "why": "Report from CNBC",
+            "item_id": "d7067696ee4f"
+          },
+          {
+            "outlet": "Engadget",
+            "url": "https://www.engadget.com/2346689/apple-starts-shipping-mac-minis-assembled-at-its-houston-campus/",
+            "title": "Apple starts shipping Mac minis assembled at its Houston campus",
+            "published_at": "2026-12-15T15:59:39+00:00",
+            "why": "Report from Engadget",
+            "item_id": "c81a5419f96c"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 4.718912982790037,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": [
+      {
+        "id": "556ec34ae6",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-15T17:54:04+00:00",
+        "updated": "2026-12-15T19:05:34+00:00",
+        "item_ids": [
+          "f6948357e4c5",
+          "d0fc08ea1cef"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T19:55:18.594643+00:00",
+            "text": "OpenAI's Altman, Brockman try to shape DC's AI regulation push"
+          }
+        ],
+        "headline": "OpenAI's Altman, Brockman try to shape DC's AI regulation push",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/15/open-ai-altman-brockman-ai-regulation.html",
+            "title": "OpenAI's Altman, Brockman try to shape DC's AI regulation push",
+            "published_at": "2026-12-15T19:05:34+00:00",
+            "why": "Report from CNBC",
+            "item_id": "d0fc08ea1cef"
+          },
+          {
+            "outlet": "Politico (technology)",
+            "url": "https://www.politico.com/news/2026/12/15/sam-altman-says-federal-ai-safety-plan-should-target-model-development-01211674",
+            "title": "Sam Altman says federal AI safety plan should target model development",
+            "published_at": "2026-12-15T17:54:04+00:00",
+            "why": "Report from Politico (technology)",
+            "item_id": "f6948357e4c5"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.169253644050252,
+        "previous_edition": null,
+        "brief": {
+          "what": "OpenAI CEO Sam Altman and President Greg Brockman will pitch their vision for artificial intelligence regulation during meetings with members of Congress and the Trump administration in Washington on Tuesday, CNBC has confirmed.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "68de034bb4",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-15T15:32:16+00:00",
+        "updated": "2026-12-15T15:48:02+00:00",
+        "item_ids": [
+          "b8aeed1786d2",
+          "bbb5aafd36c4"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T19:55:18.594643+00:00",
+            "text": "Shots fired outside Ekta Kapoor’s Mumbai office"
+          }
+        ],
+        "headline": "Shots fired outside Ekta Kapoor’s Mumbai office",
+        "bullets": [
+          "A Bishnoi gang-linked account has claimed responsibility and shared an audio clip attributed to gangster Ritik Boxer."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/india/gunfire-reported-outside-ekta-kapoors-balaji-telefilms-office-in-mumbai/articleshow/136764270.cms",
+            "title": "Shots fired outside Ekta Kapoor’s Mumbai office",
+            "published_at": "2026-12-15T15:32:16+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "b8aeed1786d2"
+          },
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/news/india/shots-fired-outside-ekta-kapoors-mumbai-office-lawrence-bishnoi-gang-linked-account-claims-attack-11797349270261.html",
+            "title": "Shots fired outside Ekta Kapoor's Mumbai office; Lawrence Bishnoi gang-linked account claims attack",
+            "published_at": "2026-12-15T15:48:02+00:00",
+            "why": "Report from Mint",
+            "item_id": "bbb5aafd36c4"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.083046832526714,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "fa250a3f82",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-15T05:00:17+00:00",
+        "updated": "2026-12-15T07:21:31+00:00",
+        "item_ids": [
+          "00fc2b92ad8e",
+          "779d0f2499e0"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T19:55:18.594643+00:00",
+            "text": "Nvidia gives Amazon ‘buy now, pay later’ deal on chips"
+          }
+        ],
+        "headline": "Nvidia gives Amazon ‘buy now, pay later’ deal on chips",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "Financial Times",
+            "url": "https://www.ft.com/content/a825f06a-ebb9-42d8-9cae-433dc71b181d?syn-25a6b1a6=1",
+            "title": "Nvidia gives Amazon ‘buy now, pay later’ deal on chips",
+            "published_at": "2026-12-15T05:00:17+00:00",
+            "why": "Report from Financial Times",
+            "item_id": "00fc2b92ad8e"
+          },
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/technology/nvidia-offers-amazon-up-to-a-year-to-pay-for-ai-chips-ft/articleshow/136749984.cms",
+            "title": "Nvidia offers Amazon up to a year to pay for AI chips: FT",
+            "published_at": "2026-12-15T07:21:31+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "779d0f2499e0"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.5371151734939135,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "ae39e136c6",
+        "section": "industry_policy",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-15T01:39:52+00:00",
+        "updated": "2026-12-15T03:10:43+00:00",
+        "item_ids": [
+          "2ef33664f522",
+          "6b9b89964bbe"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-15T19:55:18.594643+00:00",
+            "text": "Musk’s SpaceX faces mass litigation over AI-generated child sexual abuse images"
+          }
+        ],
+        "headline": "Musk’s SpaceX faces mass litigation over AI-generated child sexual abuse images",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/musks-spacex-faces-mass-litigation-over-ai-generated-child-sexual-abuse-images/article71816346.ece",
+            "title": "Musk’s SpaceX faces mass litigation over AI-generated child sexual abuse images",
+            "published_at": "2026-12-15T01:39:52+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "2ef33664f522"
+          },
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/elon-musks-spacex-faces-mass-litigation-over-ai-generated-child-sexual-abuse-images/articleshow/136745248.cms",
+            "title": "Elon Musk's SpaceX faces mass litigation over AI-generated child sexual abuse images",
+            "published_at": "2026-12-15T03:10:43+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "6b9b89964bbe"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.467329373926929,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "d810bd4a4b",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-15T17:01:00+00:00",
+      "updated": "2026-12-15T17:01:00+00:00",
+      "item_ids": [
+        "a4e201268fa1"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T19:55:18.594643+00:00",
+          "text": "Trump puts himself at the center of G20 in Miami"
+        }
+      ],
+      "headline": "Trump puts himself at the center of G20 in Miami",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/15/nx-s1-6078237/trump-g20-miami-takeaways",
+          "title": "Trump puts himself at the center of G20 in Miami",
+          "published_at": "2026-12-15T17:01:00+00:00",
+          "why": "Report from NPR",
+          "item_id": "a4e201268fa1"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.635994047758963,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "67584e948d",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-15T19:02:29+00:00",
+      "updated": "2026-12-15T19:02:29+00:00",
+      "item_ids": [
+        "3dc673a1a627"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T19:55:18.594643+00:00",
+          "text": "India, EU set to sign ‘the mother’ of all trade pacts"
+        }
+      ],
+      "headline": "India, EU set to sign ‘the mother’ of all trade pacts",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/india-eu-set-to-sign-the-mother-of-all-trade-pacts-101797361293897.html",
+          "title": "India, EU set to sign ‘the mother’ of all trade pacts",
+          "published_at": "2026-12-15T19:02:29+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "3dc673a1a627"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.463982998846262,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "7b0d37e8d6",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-15T17:02:38+00:00",
+      "updated": "2026-12-15T17:02:38+00:00",
+      "item_ids": [
+        "87fe5fc055bb"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T19:55:18.594643+00:00",
+          "text": "AfD premier plans office to organise 'remigration' from eastern German state"
+        }
+      ],
+      "headline": "AfD premier plans office to organise 'remigration' from eastern German state",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/c64gn10x8v3go?at_medium=RSS&at_campaign=rss",
+          "title": "AfD premier plans office to organise 'remigration' from eastern German state",
+          "published_at": "2026-12-15T17:02:38+00:00",
+          "why": "Report from BBC News",
+          "item_id": "87fe5fc055bb"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.1369995648620215,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "eab670da09",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-15T16:09:16+00:00",
+      "updated": "2026-12-15T16:09:16+00:00",
+      "item_ids": [
+        "86c5cbc6c42f"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T19:55:18.594643+00:00",
+          "text": "Fusion energy startups could have a new competitor: Donald J. Trump"
+        }
+      ],
+      "headline": "Fusion energy startups could have a new competitor: Donald J. Trump",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "GeekWire",
+          "url": "https://www.geekwire.com/2026/washingtons-fusion-energy-startups-could-have-a-new-competitor-donald-j-trump/",
+          "title": "Fusion energy startups could have a new competitor: Donald J. Trump",
+          "published_at": "2026-12-15T16:09:16+00:00",
+          "why": "Report from GeekWire",
+          "item_id": "86c5cbc6c42f"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.104728869159198,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "6ea0d35145",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-15T18:22:58+00:00",
+      "updated": "2026-12-15T18:22:58+00:00",
+      "item_ids": [
+        "0fc3a1fa2cbc"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-15T19:55:18.594643+00:00",
+          "text": "Trump agrees to answer questions under oath in BBC defamation lawsuit"
+        }
+      ],
+      "headline": "Trump agrees to answer questions under oath in BBC defamation lawsuit",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cqze74l94p3ko?at_medium=RSS&at_campaign=rss",
+          "title": "Trump agrees to answer questions under oath in BBC defamation lawsuit",
+          "published_at": "2026-12-15T18:22:58+00:00",
+          "why": "Report from BBC News",
+          "item_id": "0fc3a1fa2cbc"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.9378889283986815,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 902,
+    "items_kept": 772,
+    "stories_found": 719,
+    "printed": 19,
+    "forming": 5,
+    "sources_ok": 75,
+    "sources_unreachable": 0,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}
