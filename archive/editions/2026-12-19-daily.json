@@ -1,0 +1,1155 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-19-daily",
+  "kind": "daily",
+  "date": "2026-12-19",
+  "release_at": "2026-12-19T08:00:00+05:30",
+  "built_at": "2026-12-19T01:05:03.604018+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "9a48c70764",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-18T07:18:22+00:00",
+      "updated": "2026-12-19T00:05:56+00:00",
+      "item_ids": [
+        "58a5ed602533",
+        "70657582f570",
+        "638d4a82ef52",
+        "4de290798b47",
+        "32311af83f91",
+        "d1395ee1e71c",
+        "6ff6bbb4e32b",
+        "5909aa30c49a",
+        "70f8c83dd016",
+        "6631a6906b5c",
+        "aec9b3356666",
+        "f836812d5166"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-19T01:05:03.604018+00:00",
+          "text": "Luigi Mangione set to be sentenced on federal charges in killing of UnitedHealthcare CEO"
+        }
+      ],
+      "headline": "Luigi Mangione set to be sentenced on federal charges in killing of UnitedHealthcare CEO",
+      "bullets": [
+        "Before the sentence, Brian Thompson's family offered tearful testimony and Mangione gave a detailed apology in the targeted killing.",
+        "The case has fuelled a broader debate over public anger towards the US healthcare industry.",
+        "Federal prosecutors had sought a life sentence for what they called a \"heinous act of violence\" and a crime they likened to terrorism."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/luigi-mangione-set-to-be-sentenced-on-federal-charges-in-killing-of-unitedhealthcare-ceo/article71830078.ece",
+          "title": "Luigi Mangione set to be sentenced on federal charges in killing of UnitedHealthcare CEO",
+          "published_at": "2026-12-18T07:18:22+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "58a5ed602533"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/luigi-mangione-sentenced-to-35-years-over-healthcare-ceo-killing/a-80263160?maca=en-rss-en-all-1573-rdf",
+          "title": "Luigi Mangione sentenced to 35 years over healthcare CEO killing",
+          "published_at": "2026-12-18T21:30:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "4de290798b47"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/americas/20261218-luigi-mangione-sentenced-35-years-in-prison-over-healthcare-ceo-killing",
+          "title": "Luigi Mangione sentenced to 35 years in prison over healthcare CEO killing",
+          "published_at": "2026-12-18T21:37:37+00:00",
+          "why": "Report from France 24",
+          "item_id": "d1395ee1e71c"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/d0759818-9e46-4a9e-9f31-a156aa89bf61?syn-25a6b1a6=1",
+          "title": "Luigi Mangione sentenced to 35 years over killing of UnitedHealthcare chief",
+          "published_at": "2026-12-18T22:58:07+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "6631a6906b5c"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/ck1l00re22gyo?at_medium=RSS&at_campaign=rss",
+          "title": "Luigi Mangione sentenced to more than 35 years in prison for killing healthcare CEO",
+          "published_at": "2026-12-18T23:54:54+00:00",
+          "why": "Report from BBC News",
+          "item_id": "aec9b3356666"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/18/luigi-mangione-sentencing-brian-thompson",
+          "title": "Luigi Mangione’s sentencing marks end of two-year saga that shocked America",
+          "published_at": "2026-12-19T00:05:56+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "f836812d5166"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/luigi-mangione-to-be-sentenced-tonight-for-killing-of-unitedhealthcare-ceo-the-case-so-far-101797580007700.html",
+          "title": "Luigi Mangione to be sentenced tonight for killing of UnitedHealthcare CEO: The case so far",
+          "published_at": "2026-12-18T08:28:20+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "70657582f570"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/luigi-mangione-sentencing-unitedhealthcare-ceo-brian-thompson-s-mother-breaks-down-recalling-son-s-final-gift-in-emotional-testimony-101797619922243.html",
+          "title": "Luigi Mangione sentencing: Brian Thompson’s mother breaks down recalling son’s final gift in emotional testimony",
+          "published_at": "2026-12-18T19:42:42+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "638d4a82ef52"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/luigi-mangione-sentenced-to-over-35-years-in-prison-for-fatally-shooting-unitedhealthcare-ceo-101797614204136.html",
+          "title": "Luigi Mangione sentenced to over 35 years in prison for fatally shooting UnitedHealthcare CEO",
+          "published_at": "2026-12-18T21:37:33+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "32311af83f91"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/18/luigi-mangione-sentenced-to-over-35-years-after-health-exec-killing?traffic_source=rss",
+          "title": "Luigi Mangione sentenced to more than 35 years after health exec killing",
+          "published_at": "2026-12-18T21:38:49+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "6ff6bbb4e32b"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/luigi-mangione-sentenced-to-35-years-in-jail-for-killing-health-insurance-ceo-12485340",
+          "title": "Luigi Mangione Sentenced To 35 Years In Jail For Killing Health Insurance CEO",
+          "published_at": "2026-12-18T22:16:40+00:00",
+          "why": "Report from NDTV",
+          "item_id": "5909aa30c49a"
+        },
+        {
+          "outlet": "STAT",
+          "url": "https://www.statnews.com/2026/12/18/luigi-mangione-sentenced-killing-unitedhealthcare-ceo-brian-thompson/",
+          "title": "STAT+: Luigi Mangione gets more than 35 years in prison in the killing of UnitedHealthcare’s Brian Thompson",
+          "published_at": "2026-12-18T22:16:48+00:00",
+          "why": "Report from STAT",
+          "item_id": "70f8c83dd016"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 17.97675285526617,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "6f72bba783",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-18T15:09:08+00:00",
+      "updated": "2026-12-18T21:45:15+00:00",
+      "item_ids": [
+        "3eb98d26e7e9",
+        "3040a44c85de"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-19T01:05:03.604018+00:00",
+          "text": "Ukraine hits Crimea bridge to Russia with fresh strike"
+        }
+      ],
+      "headline": "Ukraine hits Crimea bridge to Russia with fresh strike",
+      "bullets": [
+        "Ukraine has attacked a key bridge connecting Russia to occupied Crimea, the Russian-installed head of the region has said.",
+        "\"We conducted an inspection; yes, there are risks, but we think that the bridge will function,\" Khusnullin told Russia's state-run media."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/ukraine-hits-crimea-bridge-to-russia-with-fresh-strike/article71831963.ece",
+          "title": "Ukraine hits Crimea bridge to Russia with fresh strike",
+          "published_at": "2026-12-18T15:09:08+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "3eb98d26e7e9"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
+          "title": "Ukraine strikes Russian bridge to Crimea, Russia says",
+          "published_at": "2026-12-18T21:45:15+00:00",
+          "why": "Report from BBC News",
+          "item_id": "3040a44c85de"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.411109530116878,
+      "previous_edition": null,
+      "brief": {
+        "what": "Ukraine has attacked a key bridge connecting Russia to occupied Crimea, the Russian-installed head of the region has said. Sergei Aksyonov said train services had been halted after the overnight strikes on the Crimean Bridge, though Russia's transport ministry said these had now resumed.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "cbcc6c6c17",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-18T17:03:08+00:00",
+      "updated": "2026-12-18T19:25:48+00:00",
+      "item_ids": [
+        "15cade760f76",
+        "9808e8d59e88",
+        "afd24ececfca",
+        "7108c3241460"
+      ],
+      "independent_count": 3,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-19T01:05:03.604018+00:00",
+          "text": "Amazon signs deal with rival Zipline to boost drone deliveries"
+        }
+      ],
+      "headline": "Amazon signs deal with rival Zipline to boost drone deliveries",
+      "bullets": [
+        "The deal brings in outside help as Amazon expands its own Prime Air drone program."
+      ],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-18/amazon-taps-rival-zipline-for-drone-deliveries-starting-in-2027",
+          "title": "Amazon Taps Rival Zipline for Drone Deliveries in 2027",
+          "published_at": "2026-12-18T18:59:01+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "afd24ececfca"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/18/amazon-signs-deal-with-rival-zipline-to-boost-drone-deliveries.html",
+          "title": "Amazon signs deal with rival Zipline to boost drone deliveries",
+          "published_at": "2026-12-18T19:25:48+00:00",
+          "why": "Report from CNBC",
+          "item_id": "7108c3241460"
+        },
+        {
+          "outlet": "GeekWire",
+          "url": "https://www.geekwire.com/2026/amazon-taps-zipline-to-deliver-some-ultrafast-orders-by-drone/",
+          "title": "Amazon taps Zipline to deliver some ultrafast orders by drone",
+          "published_at": "2026-12-18T18:15:08+00:00",
+          "why": "Report from GeekWire",
+          "item_id": "9808e8d59e88"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.465574843390272,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "75369c2057",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-18T04:22:59+00:00",
+      "updated": "2026-12-18T12:24:39+00:00",
+      "item_ids": [
+        "bd21c70ac6fd",
+        "f3b28a96b0ba"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-19T01:05:03.604018+00:00",
+          "text": "Epstein records Bill becomes law as united U.S. Congress swiftly overrides Trump's veto"
+        }
+      ],
+      "headline": "Epstein records Bill becomes law as united U.S. Congress swiftly overrides Trump's veto",
+      "bullets": [
+        "Congress voted to override a veto and pass a bill to compel the release of more Epstein documents.",
+        "The Bill that Trump vetoed had passed the Senate without opposition this month and the House nearly unanimously."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/epstein-records-bill-becomes-law-as-united-us-congress-swiftly-overrides-trumps-veto/article71828616.ece",
+          "title": "Epstein records Bill becomes law as united U.S. Congress swiftly overrides Trump's veto",
+          "published_at": "2026-12-18T04:22:59+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "bd21c70ac6fd"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/18/g-s1-160229/up-first-newsletter-epstein-bill-veto-luigi-mangione-jacky-liang-lutnick-testimony",
+          "title": "Congress overrides Trump's Epstein bill veto. And, Luigi Mangione faces sentencing",
+          "published_at": "2026-12-18T12:24:39+00:00",
+          "why": "Report from NPR",
+          "item_id": "f3b28a96b0ba"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.922083960173213,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "a96c356216",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-18T18:08:17+00:00",
+      "updated": "2026-12-18T20:53:31+00:00",
+      "item_ids": [
+        "e184ad5180a0",
+        "383511202b8d"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-19T01:05:03.604018+00:00",
+          "text": "US adds 47 entities to trade blacklist, including Megaspeed subsidiary"
+        }
+      ],
+      "headline": "US adds 47 entities to trade blacklist, including Megaspeed subsidiary",
+      "bullets": [
+        "Megaspeed Indonesia flagged for aiding 'users of concern', triggering restrictions on access to advanced US technology."
+      ],
+      "sources": [
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-adds-47-entities-including-megaspeed-indonesia-to-trade-blacklist-101797617042416.html",
+          "title": "US adds 47 entities, including Megaspeed Indonesia, to trade blacklist amid Nvidia chip scandal",
+          "published_at": "2026-12-18T18:08:17+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "e184ad5180a0"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2026/12/18/us-adds-47-entities-to-trade-blacklist-including-megaspeed-subsidiary?traffic_source=rss",
+          "title": "US adds 47 entities to trade blacklist, including Megaspeed subsidiary",
+          "published_at": "2026-12-18T20:53:31+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "383511202b8d"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.998693173958269,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "ce39468324",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-18T09:51:48+00:00",
+        "updated": "2026-12-18T14:38:51+00:00",
+        "item_ids": [
+          "706ed2b4fbdd",
+          "8f8b126bac38"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-19T01:05:03.604018+00:00",
+            "text": "U.K. PM Burnham details plan to reduce House of Lords by 'at least half'"
+          }
+        ],
+        "headline": "U.K. PM Burnham details plan to reduce House of Lords by 'at least half'",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/uk-pm-burnham-details-plan-to-reduce-house-of-lords-by-at-least-half/article71831893.ece",
+            "title": "U.K. PM Burnham details plan to reduce House of Lords by 'at least half'",
+            "published_at": "2026-12-18T14:38:51+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "8f8b126bac38"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/uk-pm-andy-burnham-outlines-plan-to-reduce-house-of-lords-by-at-least-half-101797586719418.html",
+            "title": "UK PM Andy Burnham outlines plan to reduce House of Lords by ‘at least half’",
+            "published_at": "2026-12-18T09:51:48+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "706ed2b4fbdd"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.780356360769071,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "e18d49cafa",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-18T23:35:23+00:00",
+        "updated": "2026-12-19T00:35:41+00:00",
+        "item_ids": [
+          "14a28ccb8bc8",
+          "59d3df99f453"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-19T01:05:03.604018+00:00",
+            "text": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid"
+          }
+        ],
+        "headline": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html",
+            "title": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid",
+            "published_at": "2026-12-18T23:35:23+00:00",
+            "why": "Report from CNBC",
+            "item_id": "14a28ccb8bc8"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/us-soldier-gannon-ken-van-dyke-convicted-of-polymarket-bets-on-maduros-capture-12485447",
+            "title": "US Soldier Convicted Of Polymarket Bets On Maduro's Capture",
+            "published_at": "2026-12-19T00:35:41+00:00",
+            "why": "Report from NDTV",
+            "item_id": "59d3df99f453"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.939626099627915,
+        "previous_edition": null,
+        "brief": {
+          "what": "An Army Special Forces soldier who was accused of placing trades on prediction market platform Polymarket related to the U.S. raid that captured Venezuelan leader Nicolás Maduro was convicted of wire fraud on Friday.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "0b0d708710",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-18T22:51:27+00:00",
+        "updated": "2026-12-19T00:12:45+00:00",
+        "item_ids": [
+          "2c8572842b05",
+          "17138420088f"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-19T01:05:03.604018+00:00",
+            "text": "Trump anticipates meeting with Kim Jong Un next year, touts their ‘very good relationship’"
+          }
+        ],
+        "headline": "Trump anticipates meeting with Kim Jong Un next year, touts their ‘very good relationship’",
+        "bullets": [
+          "US President Donald Trump said Friday that he expects to hold a meeting with North Korean leader Kim Jong Un sometime next year."
+        ],
+        "sources": [
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/trump-anticipates-meeting-with-kim-jong-un-next-year-touts-their-very-good-relationship-101797631670675.html",
+            "title": "Trump anticipates meeting with Kim Jong Un next year, touts their ‘very good relationship’",
+            "published_at": "2026-12-18T22:51:27+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "2c8572842b05"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/donald-trump-says-hell-meet-next-year-with-kim-jong-un-12485431",
+            "title": "Trump Says He'll Meet Next Year With Kim Jong Un",
+            "published_at": "2026-12-19T00:12:45+00:00",
+            "why": "Report from NDTV",
+            "item_id": "17138420088f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.911391698725627,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "4e21bb73a3",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-18T21:35:39+00:00",
+        "updated": "2026-12-19T00:42:54+00:00",
+        "item_ids": [
+          "e4583fdf69f0",
+          "807bdede0e52"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-19T01:05:03.604018+00:00",
+            "text": "‘Bibles, babies, borders and bullets’: Hegseth’s campaign-style speech at AmericaFest"
+          }
+        ],
+        "headline": "‘Bibles, babies, borders and bullets’: Hegseth’s campaign-style speech at AmericaFest",
+        "bullets": [
+          "Bibles, said Hegseth, represented a faith opposed to “big government” principles allegedly favored by Democrats.",
+          "Completing the quartet, Hegseth – who has self-adopted the title “secretary of war” – said: “We happen to be in the bullets business.”"
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/bibles-babies-borders-and-bullets-hegseths-campaign-style-speech-at-americafest/article71832823.ece",
+            "title": "‘Bibles, babies, borders and bullets’: Hegseth’s campaign-style speech at AmericaFest",
+            "published_at": "2026-12-18T21:35:39+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "e4583fdf69f0"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/18/pete-hegseth-turning-point-speech",
+            "title": "‘Bibles, babies, borders and bullets’: Pete Hegseth sums up worldview in bizarre Turning Point speech",
+            "published_at": "2026-12-19T00:42:54+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "807bdede0e52"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.8646578518018275,
+        "previous_edition": null,
+        "brief": {
+          "what": "Pete Hegseth has made a fresh addition to his already expansive repertoire of bizarre statements with an eccentric speech in which he boiled his worldview down to “bibles, babies, borders and bullets”.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "e839c2e6d9",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-18T20:55:57+00:00",
+        "updated": "2026-12-18T21:12:38+00:00",
+        "item_ids": [
+          "ecbf520ce86f",
+          "9112116eb39b"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-19T01:05:03.604018+00:00",
+            "text": "Woman very seriously injured on ride at Glasgow indoor carnival"
+          }
+        ],
+        "headline": "Woman very seriously injured on ride at Glasgow indoor carnival",
+        "bullets": [
+          "Emergency services were called to the Scottish Event Campus (SEC) in Glasgow, where the carnival was being held, on Friday afternoon."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/uk-news/2026/dec/18/glasgow-indoor-carnival-evacuated-after-people-injured-on-ride",
+            "title": "Woman very seriously injured on ride at Glasgow indoor carnival",
+            "published_at": "2026-12-18T20:55:57+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "ecbf520ce86f"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/cw3dgde9kxrxo?at_medium=RSS&at_campaign=rss",
+            "title": "Woman suffers life-threatening injuries as three hurt on Glasgow Carnival ride",
+            "published_at": "2026-12-18T21:12:38+00:00",
+            "why": "Report from BBC News",
+            "item_id": "9112116eb39b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.841145318191464,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "3ac50db38e",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-18T16:58:07+00:00",
+        "updated": "2026-12-18T20:19:17+00:00",
+        "item_ids": [
+          "0083f3196b05",
+          "c10404beaf18"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-19T01:05:03.604018+00:00",
+            "text": "Ranulph Fiennes’s wife has lasting power of attorney suspended"
+          }
+        ],
+        "headline": "Ranulph Fiennes’s wife has lasting power of attorney suspended",
+        "bullets": [
+          "Sir Ranulph and his wife did not attend the hearing and were not legally represented."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/uk-news/2026/dec/18/ranulph-fiennes-wife-power-of-attorney-suspended",
+            "title": "Ranulph Fiennes’s wife has lasting power of attorney suspended",
+            "published_at": "2026-12-18T16:58:07+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "0083f3196b05"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/cr4gngq496nyo?at_medium=RSS&at_campaign=rss",
+            "title": "Sir Ranulph Fiennes' wife has power of attorney suspended over 'welfare concerns'",
+            "published_at": "2026-12-18T20:19:17+00:00",
+            "why": "Report from BBC News",
+            "item_id": "c10404beaf18"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.713086263770333,
+        "previous_edition": null,
+        "brief": {
+          "what": "The wife of Sir Ranulph Fiennes has had her lasting power of attorney over him suspended by a judge, amid concerns that family and friends have been blocked from seeing the explorer.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "f9ca78ef5d",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-18T13:58:32+00:00",
+        "updated": "2026-12-18T16:56:45+00:00",
+        "item_ids": [
+          "430735930b09",
+          "29c34932df1a"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-19T01:05:03.604018+00:00",
+            "text": "'Shared success': Ukraine, Moldova reach milestone in EU accession bids"
+          }
+        ],
+        "headline": "'Shared success': Ukraine, Moldova reach milestone in EU accession bids",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/europe/20261218-shared-success-ukraine-moldova-reach-milestone-in-eu-accession-bids",
+            "title": "'Shared success': Ukraine, Moldova reach milestone in EU accession bids",
+            "published_at": "2026-12-18T13:58:32+00:00",
+            "why": "Report from France 24",
+            "item_id": "430735930b09"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/ukraine-moldova-take-new-step-in-eu-accession-bids/article71832515.ece",
+            "title": "Ukraine, Moldova take new step in EU accession bids",
+            "published_at": "2026-12-18T16:56:45+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "29c34932df1a"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.629478533483461,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [
+      {
+        "id": "408aec47d3",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-18T15:21:00+00:00",
+        "updated": "2026-12-18T20:12:09+00:00",
+        "item_ids": [
+          "3445e4b24e1f",
+          "a0648b0097d0"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-19T01:05:03.604018+00:00",
+            "text": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft"
+          }
+        ],
+        "headline": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
+        "bullets": [
+          "Polish media also reported that employees at the firm were told not to turn on their computers and to wait for further instructions."
+        ],
+        "sources": [
+          {
+            "outlet": "The Record",
+            "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
+            "title": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
+            "published_at": "2026-12-18T15:21:00+00:00",
+            "why": "Report from The Record",
+            "item_id": "3445e4b24e1f"
+          },
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+            "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+            "published_at": "2026-12-18T20:12:09+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "a0648b0097d0"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.666580072056135,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "3f53437fe0",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-18T13:49:13+00:00",
+        "updated": "2026-12-18T13:57:41+00:00",
+        "item_ids": [
+          "e76eedbb9725",
+          "1499818abe5e"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-19T01:05:03.604018+00:00",
+            "text": "Nvidia is making AI cloud providers police their customers’ customers, documents show"
+          }
+        ],
+        "headline": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+        "bullets": [
+          "Before the scandal broke, Huang had deflected the suggestion that Nvidia chips were being diverted to China."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html",
+            "title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+            "published_at": "2026-12-18T13:49:13+00:00",
+            "why": "Report from CNBC",
+            "item_id": "e76eedbb9725"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/nvidia-asks-ai-cloud-providers-to-report-suspected-export-control-breaches-amid-china-chip-scandal-101797601858403.html",
+            "title": "Nvidia asks AI cloud providers to report suspected export control breaches amid China chip scandal",
+            "published_at": "2026-12-18T13:57:41+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "1499818abe5e"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.625419012181197,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": [
+      {
+        "id": "e61bd7c610",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-18T05:43:59+00:00",
+        "updated": "2026-12-18T08:31:00+00:00",
+        "item_ids": [
+          "a1e1dfe9ea0d",
+          "9e780b4ef4be"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-19T01:05:03.604018+00:00",
+            "text": "US Congress votes overwhelmingly to ban Chinese cars"
+          }
+        ],
+        "headline": "US Congress votes overwhelmingly to ban Chinese cars",
+        "bullets": [
+          "The Connected Vehicle Security Act would ban the import, sale and manufacture of Chinese vehicles and some Chinese automotive software."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/sci-tech/technology/congress-votes-to-ban-chinese-vehicles-for-at-least-15-years-in-a-boon-for-us-automakers/article71829688.ece",
+            "title": "Congress votes to ban Chinese vehicles for at least 15 years, in a boon for U.S. automakers",
+            "published_at": "2026-12-18T05:43:59+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "a1e1dfe9ea0d"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/us-congress-votes-overwhelmingly-to-ban-chinese-cars/a-80260621?maca=en-rss-en-all-1573-rdf",
+            "title": "US Congress votes overwhelmingly to ban Chinese cars",
+            "published_at": "2026-12-18T08:31:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "9e780b4ef4be"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.446506631327228,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "98863fb06a",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-17T23:33:36+00:00",
+        "updated": "2026-12-18T00:14:06+00:00",
+        "item_ids": [
+          "ebb4a07504f9",
+          "9f37a17a2671"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-19T01:05:03.604018+00:00",
+            "text": "Elon Musk, SpaceXSI sued over Maryland man’s gambling addiction, suicide"
+          }
+        ],
+        "headline": "Elon Musk, SpaceXSI sued over Maryland man’s gambling addiction, suicide",
+        "bullets": [
+          "Elon Musk and SpaceX have been sued by a family who says the Grok chatbot pushed their son into gambling debt and gave him suicide advice.",
+          "Musk and xAI co-founder Jimmy Ba are personally named as parties in the new suit along with SpaceX."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/17/musk-spacexsi-gambling-suicide-lawsuit.html",
+            "title": "Elon Musk, SpaceXSI sued over Maryland man’s gambling addiction, suicide",
+            "published_at": "2026-12-17T23:33:36+00:00",
+            "why": "Report from CNBC",
+            "item_id": "ebb4a07504f9"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/elon-musk-spacex-sued-after-grok-allegedly-pushed-man-into-gambling-debt-and-advised-him-on-suicide-101797546940273.html",
+            "title": "Elon Musk, SpaceX sued after Grok allegedly pushed man into gambling debt and advised him on suicide",
+            "published_at": "2026-12-18T00:14:06+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "9f37a17a2671"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.345241303802483,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "9f31e7453f",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-18T05:30:01+00:00",
+      "updated": "2026-12-18T05:30:01+00:00",
+      "item_ids": [
+        "ef103b091b62"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-19T01:05:03.604018+00:00",
+          "text": "Defiant U.S. Commerce chief denies being soft on national security"
+        }
+      ],
+      "headline": "Defiant U.S. Commerce chief denies being soft on national security",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/defiant-us-commerce-chief-denies-being-soft-on-national-security/article71829842.ece",
+          "title": "Defiant U.S. Commerce chief denies being soft on national security",
+          "published_at": "2026-12-18T05:30:01+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "ef103b091b62"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.94219686459447,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "7cc7224dda",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-19T00:28:07+00:00",
+      "updated": "2026-12-19T00:28:07+00:00",
+      "item_ids": [
+        "a270e93924eb"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-19T01:05:03.604018+00:00",
+          "text": "Nvidia Board Consulted US Security Officials Before Jensen Huang's Return"
+        }
+      ],
+      "headline": "Nvidia Board Consulted US Security Officials Before Jensen Huang's Return",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/nvidia-board-consulted-us-security-officials-before-jensen-huangs-return-12485439",
+          "title": "Nvidia Board Consulted US Security Officials Before Jensen Huang's Return",
+          "published_at": "2026-12-19T00:28:07+00:00",
+          "why": "Report from NDTV",
+          "item_id": "a270e93924eb"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.224673360651157,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "0b362e9a04",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-18T08:47:00+00:00",
+      "updated": "2026-12-18T08:47:00+00:00",
+      "item_ids": [
+        "0eb0cca683e0"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-19T01:05:03.604018+00:00",
+          "text": "Mudslide in Peruvian Andes causes death and destruction"
+        }
+      ],
+      "headline": "Mudslide in Peruvian Andes causes death and destruction",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/mudslide-in-peruvian-andes-causes-death-and-destruction/a-80260655?maca=en-rss-en-all-1573-rdf",
+          "title": "Mudslide in Peruvian Andes causes death and destruction",
+          "published_at": "2026-12-18T08:47:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "0eb0cca683e0"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.7570193453693985,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "4a3e5baee1",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-18T23:00:36+00:00",
+      "updated": "2026-12-18T23:00:36+00:00",
+      "item_ids": [
+        "958604dccbec"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-19T01:05:03.604018+00:00",
+          "text": "UK PM wants to replace the unelected chamber with an elected Senate"
+        }
+      ],
+      "headline": "UK PM wants to replace the unelected chamber with an elected Senate",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/tv-shows/spotlight/20261218-uk-pm-wants-to-replace-the-unelected-chamber-with-an-elected-senate",
+          "title": "UK PM wants to replace the unelected chamber with an elected Senate",
+          "published_at": "2026-12-18T23:00:36+00:00",
+          "why": "Report from France 24",
+          "item_id": "958604dccbec"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.917201271427563,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "da53da041c",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-18T21:27:34+00:00",
+      "updated": "2026-12-18T21:27:34+00:00",
+      "item_ids": [
+        "b194411b1bc2"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-19T01:05:03.604018+00:00",
+          "text": "Micron offers year-end reassurance on AI buildout. But skepticism remains"
+        }
+      ],
+      "headline": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
+          "title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+          "published_at": "2026-12-18T21:27:34+00:00",
+          "why": "Report from CNBC",
+          "item_id": "b194411b1bc2"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.859817756467285,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 849,
+    "items_kept": 744,
+    "stories_found": 703,
+    "printed": 16,
+    "forming": 5,
+    "sources_ok": 74,
+    "sources_unreachable": 1,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}
