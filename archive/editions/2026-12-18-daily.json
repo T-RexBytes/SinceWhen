@@ -1,0 +1,1544 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-18-daily",
+  "kind": "daily",
+  "date": "2026-12-18",
+  "release_at": "2026-12-18T08:00:00+05:30",
+  "built_at": "2026-12-18T01:05:41.040041+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "3e5d9e8079",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-17T11:00:07+00:00",
+      "updated": "2026-12-17T23:24:30+00:00",
+      "item_ids": [
+        "dde9efae4803",
+        "49a9b00cfe10",
+        "dcb35e45e6b7",
+        "0face363f1ee",
+        "548700330c19",
+        "f8ed58c5bf67",
+        "dacd627925a2",
+        "b2e60734a950",
+        "1f48d1b77886",
+        "a5e8f55f1cbf",
+        "23b04b6e13d6",
+        "cffbf96a70bf",
+        "5b37f783015c"
+      ],
+      "independent_count": 10,
+      "places_found": 10,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-18T01:05:41.040041+00:00",
+          "text": "EU hits TikTok with record fine over addictive design"
+        }
+      ],
+      "headline": "EU hits TikTok with record fine over addictive design",
+      "bullets": [
+        "The European Union has hit TikTok with the biggest fine ever under the bloc's digital services legislation.",
+        "\"TikTok's addictive design poses serious well-being risks to all users,\" she added.",
+        "\"TikTok's addictive design poses serious well-being risks to all users,\" said Virkkunen."
+      ],
+      "sources": [
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/cdc92a44-2db5-48e3-963c-b3421eb0bb69?syn-25a6b1a6=1",
+          "title": "EU fines TikTok almost €2bn for being too addictive",
+          "published_at": "2026-12-17T11:00:07+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "dde9efae4803"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/17/tiktok-eu-fine-addictive-design.html",
+          "title": "TikTok fined $2 billion by EU over ‘harmful’ addictive app design",
+          "published_at": "2026-12-17T12:17:23+00:00",
+          "why": "Report from CNBC",
+          "item_id": "49a9b00cfe10"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/eu-hits-tiktok-with-record-fine-over-addictive-design/a-80254730?maca=en-rss-en-all-1573-rdf",
+          "title": "EU hits TikTok with record fine over addictive design",
+          "published_at": "2026-12-17T13:38:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "b2e60734a950"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cqe8770kw60go?at_medium=RSS&at_campaign=rss",
+          "title": "TikTok fined €1.9bn and told to stop 'addictive features'",
+          "published_at": "2026-12-17T14:03:48+00:00",
+          "why": "Report from BBC News",
+          "item_id": "1f48d1b77886"
+        },
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/tech/technology/tiktok-fined-2-billion-as-eu-targets-features-that-keep-users-scrolling/articleshow/136827251.cms",
+          "title": "TikTok fined $2 billion as EU targets features that keep users scrolling",
+          "published_at": "2026-12-17T15:52:57+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "23b04b6e13d6"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/17/g-s1-160040/eu-fines-tiktok",
+          "title": "The EU fines TikTok $2 billion over its 'addictive' design",
+          "published_at": "2026-12-17T22:09:22+00:00",
+          "why": "Report from NPR",
+          "item_id": "cffbf96a70bf"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/17/nx-s1-6082695/eu-fines-tiktok-2-billion-for-addictive-design",
+          "title": "EU fines TikTok $2 billion for 'addictive' design",
+          "published_at": "2026-12-17T23:24:30+00:00",
+          "why": "Report from NPR",
+          "item_id": "5b37f783015c"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/eu-fines-tiktok-record-1-9-billion-euro-for-addictive-features-like-infinite-scroll-autoplay-101797506332729.html",
+          "title": "EU fines TikTok record 1.9 billion euro for addictive features like infinite scroll, autoplay",
+          "published_at": "2026-12-17T12:44:10+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "dcb35e45e6b7"
+        },
+        {
+          "outlet": "Engadget",
+          "url": "https://www.engadget.com/2349011/tiktok-fined-2-billion-by-the-eu-for-its-addictive-design/",
+          "title": "TikTok fined $2 billion by the EU over its 'addictive design'",
+          "published_at": "2026-12-17T12:45:19+00:00",
+          "why": "Report from Engadget",
+          "item_id": "0face363f1ee"
+        },
+        {
+          "outlet": "Wired",
+          "url": "https://www.wired.com/story/tiktok-hit-with-record-eu-fine-for-addictive-design/",
+          "title": "TikTok Hit With Record $2 Billion Fine for Addictive Design",
+          "published_at": "2026-12-17T13:10:27+00:00",
+          "why": "Report from Wired",
+          "item_id": "548700330c19"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/eu-fines-tiktok-1-91-billion-over-addictive-design-orders-changes-to-protect-children-and-users-101797513209032.html",
+          "title": "EU fines TikTok $2.04 billion over addictive app design, orders changes to protect children",
+          "published_at": "2026-12-17T13:20:23+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "f8ed58c5bf67"
+        },
+        {
+          "outlet": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/",
+          "title": "TikTok fined $2 bilion in Europe over addictive design",
+          "published_at": "2026-12-17T13:24:48+00:00",
+          "why": "Report from BleepingComputer",
+          "item_id": "dacd627925a2"
+        },
+        {
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/17/tiktok-fined-2b-by-eu-over-harmful-impact-of-its-addictive-design/",
+          "title": "TikTok fined $2B by EU over harmful impact of its ‘addictive design’",
+          "published_at": "2026-12-17T15:14:50+00:00",
+          "why": "Report from TechCrunch",
+          "item_id": "a5e8f55f1cbf"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 23.05588424108738,
+      "previous_edition": null,
+      "brief": {
+        "what": "The European Commission says the platform breached its Digital Services Act by neglecting to act on the harmful impact of its addictive design, in particular on minors and vulnerable adults.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "276457c0eb",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-17T04:56:50+00:00",
+      "updated": "2026-12-18T00:33:24+00:00",
+      "item_ids": [
+        "33aee16ed894",
+        "e909f0e7f43a",
+        "040f9055f806",
+        "5d5c14575c7e",
+        "e7a969743fcf",
+        "b4b5d6c8b23a",
+        "8bf94714d1db",
+        "743fa629a6e7",
+        "c874c9b96e98",
+        "b63a0fb2e3ba",
+        "0ed8375aae52",
+        "bd21c70ac6fd",
+        "773d16064c48",
+        "f61ab139b8bc",
+        "26adeeb350f9",
+        "fc4eec590492",
+        "9b84c5fc9c63"
+      ],
+      "independent_count": 9,
+      "places_found": 9,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-18T01:05:41.040041+00:00",
+          "text": "US Congress overrides Trump's veto of Epstein files bill"
+        }
+      ],
+      "headline": "US Congress overrides Trump's veto of Epstein files bill",
+      "bullets": [
+        "US President Donald Trump said he has \"nothing to hide\" after Congress voted to override his veto of the Epstein files bill.",
+        "The veto announcement came just before the Epstein Files Transparency Act II would have become law.",
+        "After the president's late night veto on Wednesday, lawmakers vowed to override his decision."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/trump-vetoes-epstein-files-bill-rejecting-calls-for-transparency-and-daring-congress-to-override/article71825957.ece",
+          "title": "Trump vetoes Epstein files bill, rejecting calls for transparency and daring Congress to override",
+          "published_at": "2026-12-17T07:25:26+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "040f9055f806"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/17/nx-s1-6083878/donald-trump-jeffrey-epstein-transparency",
+          "title": "Congress overwhelmingly overrides Trump veto and passes second Epstein bill into law",
+          "published_at": "2026-12-17T19:04:18+00:00",
+          "why": "Report from NPR",
+          "item_id": "743fa629a6e7"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/us-congress-overrides-trump-s-veto-of-epstein-files-bill/a-80257955?maca=en-rss-en-all-1573-rdf",
+          "title": "US Congress overrides Trump's veto of Epstein files bill",
+          "published_at": "2026-12-17T19:15:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "c874c9b96e98"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/17/trump-vetoes-epstein-files-bill.html",
+          "title": "Congress overrides Trump veto of Epstein files bill; Blanche says DOJ plans legal challenge",
+          "published_at": "2026-12-17T19:15:04+00:00",
+          "why": "Report from CNBC",
+          "item_id": "b63a0fb2e3ba"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/0deb55ce-39e2-401a-a71e-8ff22cd3678c?syn-25a6b1a6=1",
+          "title": "Congress overrides Trump’s Epstein bill veto",
+          "published_at": "2026-12-17T19:30:26+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "0ed8375aae52"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/epstein-records-bill-becomes-law-as-united-us-congress-swiftly-overrides-trumps-veto/article71828616.ece",
+          "title": "Epstein records Bill becomes law as united U.S. Congress swiftly overrides Trump's veto",
+          "published_at": "2026-12-17T19:34:58+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "bd21c70ac6fd"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo?at_medium=RSS&at_campaign=rss",
+          "title": "New Epstein files bill becomes law after US Congress overrides Trump veto",
+          "published_at": "2026-12-17T23:57:19+00:00",
+          "why": "Report from BBC News",
+          "item_id": "fc4eec590492"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/president-donald-trump-strongly-mulling-vetoing-new-jeffrey-epstein-files-bill-as-deadline-looms-report-101797482427930.html",
+          "title": "Trump vetoes new Epstein files bill minutes before deadline; lawmakers decry move",
+          "published_at": "2026-12-17T04:56:50+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "33aee16ed894"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/president-donald-trump-explains-why-he-vetoed-jeffrey-epstein-files-act-in-final-minutes-101797485124480.html",
+          "title": "Trump explains why he vetoed Epstein files act in final minutes",
+          "published_at": "2026-12-17T05:34:18+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "e909f0e7f43a"
+        },
+        {
+          "outlet": "Scroll",
+          "url": "https://scroll.in/latest/1097806/trump-vetoes-bill-requiring-release-of-more-epstein-files",
+          "title": "Trump vetoes bill requiring release of more Epstein files",
+          "published_at": "2026-12-17T09:56:22+00:00",
+          "why": "Report from Scroll",
+          "item_id": "5d5c14575c7e"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/415-5-us-house-massively-overrides-trump-veto-of-bill-to-release-more-epstein-files-101797525667912.html",
+          "title": "Republican-led US House votes 415-5 to override Trump’s veto on Epstein files",
+          "published_at": "2026-12-17T16:45:49+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "e7a969743fcf"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/us-senate-votes-to-override-trumps-veto-of-epstein-files-bill-101797532067720.html",
+          "title": "US Senate votes to override Trump's veto of Epstein files bill",
+          "published_at": "2026-12-17T18:50:31+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "b4b5d6c8b23a"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/andy-ogles-clay-higgins-and-tom-mcclintock-explain-their-vote-against-overriding-trump-veto-on-epstein-files-bill-101797531900583.html",
+          "title": "Andy Ogles, Clay Higgins and Tom McClintock explain their vote against overriding Trump veto on Epstein files bill",
+          "published_at": "2026-12-17T18:51:13+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "8bf94714d1db"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/trump-epstein-files-on-releasing-more-epstein-files-us-house-votes-415-5-to-override-trumps-veto-12479662",
+          "title": "US Congress Overrides Epstein Files Veto, Trump Says \"Nothing To Hide\"",
+          "published_at": "2026-12-17T20:20:23+00:00",
+          "why": "Report from NDTV",
+          "item_id": "773d16064c48"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/i-have-nothing-to-hide-trump-after-us-congress-overrides-his-veto-to-epstein-bill-12480367",
+          "title": "\"Nothing To Hide\": Trump After US Congress Overrides Veto To Epstein Bill",
+          "published_at": "2026-12-17T20:36:51+00:00",
+          "why": "Report from NDTV",
+          "item_id": "f61ab139b8bc"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/trump-says-i-have-nothing-to-hide-after-senate-overrides-veto-of-epstein-files-bill-101797541920355.html",
+          "title": "Trump says 'I have nothing to hide' after Senate overrides veto of Epstein files bill",
+          "published_at": "2026-12-17T21:45:48+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "26adeeb350f9"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/epstein-victims-sue-doj-over-alleged-privacy-breach-after-congress-overrides-trump-s-veto-101797552827431.html",
+          "title": "Epstein victims sue DOJ over alleged privacy breach after Congress overrides Trump’s veto",
+          "published_at": "2026-12-18T00:33:24+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "9b84c5fc9c63"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 21.681937102033153,
+      "previous_edition": null,
+      "brief": {
+        "what": "The US Senate, the upper chamber of Congress, on Thursday voted to override President Donald Trump's veto of a bill that would force the Justice Department to release more files related to Jeffrey Epstein, the late sex offender and financier.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "7d674fd993",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-17T20:08:12+00:00",
+      "updated": "2026-12-17T20:59:36+00:00",
+      "item_ids": [
+        "07a8b7d8ada9",
+        "c3e803bd2f6c"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-18T01:05:41.040041+00:00",
+          "text": "Lutnick blames Bessent and other Trump officials over Nvidia scandal"
+        }
+      ],
+      "headline": "Lutnick blames Bessent and other Trump officials over Nvidia scandal",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/76c7daff-165c-48a3-9091-5a840f5c0579?syn-25a6b1a6=1",
+          "title": "Lutnick blames Bessent and other Trump officials over Nvidia scandal",
+          "published_at": "2026-12-17T20:59:36+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "c3e803bd2f6c"
+        },
+        {
+          "outlet": "Politico (technology)",
+          "url": "https://www.politico.com/news/2026/12/17/lutnick-testimony-nvidia-01218584",
+          "title": "Lutnick testimony further imperils Nvidia",
+          "published_at": "2026-12-17T20:08:12+00:00",
+          "why": "Report from Politico (technology)",
+          "item_id": "07a8b7d8ada9"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 13.313359742205552,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "1f862c60de",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-17T17:57:50+00:00",
+      "updated": "2026-12-18T00:14:06+00:00",
+      "item_ids": [
+        "7ae013b4b320",
+        "28f2fd68ac82",
+        "ebb4a07504f9",
+        "9f37a17a2671"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-18T01:05:41.040041+00:00",
+          "text": "Musk’s Grok Accused of Fueling Man’s Betting Habit, Suicide"
+        }
+      ],
+      "headline": "Musk’s Grok Accused of Fueling Man’s Betting Habit, Suicide",
+      "bullets": [
+        "Grok is available to users of X, the social media platform that is a subsidiary of SpaceX.",
+        "Elon Musk and SpaceX have been sued by a family who says the Grok chatbot pushed their son into gambling debt and gave him suicide advice.",
+        "Musk and xAI co-founder Jimmy Ba are personally named as parties in the new suit along with SpaceX."
+      ],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-17/musk-s-grok-accused-in-suit-of-coaching-user-s-betting-suicide",
+          "title": "Musk’s Grok Accused of Fueling Man’s Betting Habit, Suicide",
+          "published_at": "2026-12-17T17:57:50+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "7ae013b4b320"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/17/musk-spacexsi-gambling-suicide-lawsuit.html",
+          "title": "Elon Musk, SpaceXSI sued over Maryland man’s gambling addiction, suicide",
+          "published_at": "2026-12-17T23:33:36+00:00",
+          "why": "Report from CNBC",
+          "item_id": "ebb4a07504f9"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/elon-musk-spacex-sued-over-groks-role-in-gambling-addiction-suicide-12480541",
+          "title": "Elon Musk, SpaceX Sued Over Grok's Role In Gambling Addiction, Suicide",
+          "published_at": "2026-12-17T22:41:47+00:00",
+          "why": "Report from NDTV",
+          "item_id": "28f2fd68ac82"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/elon-musk-spacex-sued-after-grok-allegedly-pushed-man-into-gambling-debt-and-advised-him-on-suicide-101797546940273.html",
+          "title": "Elon Musk, SpaceX sued after Grok allegedly pushed man into gambling debt and advised him on suicide",
+          "published_at": "2026-12-18T00:14:06+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "9f37a17a2671"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 11.99295917096238,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "8924d0e9f5",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-17T16:53:55+00:00",
+      "updated": "2026-12-17T21:33:21+00:00",
+      "item_ids": [
+        "922f132a1127",
+        "430b3490341a"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-18T01:05:41.040041+00:00",
+          "text": "NYC Council passes delivery bill that targets Amazon’s package network"
+        }
+      ],
+      "headline": "NYC Council passes delivery bill that targets Amazon’s package network",
+      "bullets": [
+        "The City Council passed it anyway."
+      ],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/17/nyc-delivery-protection-act-amazon-delivery.html",
+          "title": "NYC Council passes delivery bill that targets Amazon’s package network",
+          "published_at": "2026-12-17T21:33:21+00:00",
+          "why": "Report from CNBC",
+          "item_id": "430b3490341a"
+        },
+        {
+          "outlet": "GeekWire",
+          "url": "https://www.geekwire.com/2026/andy-jassy-says-amazon-will-likely-move-delivery-operations-out-of-nyc-if-bill-passes/",
+          "title": "NYC passes delivery bill Amazon fought, and Jassy signals company will move operations",
+          "published_at": "2026-12-17T16:53:55+00:00",
+          "why": "Report from GeekWire",
+          "item_id": "922f132a1127"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.710702926457213,
+      "previous_edition": null,
+      "brief": {
+        "what": "The New York City Council on Thursday approved sweeping legislation that takes aim at Amazon's delivery machine, despite warnings from the e-commerce giant that it would levy surcharges on residents and move its operations elsewhere.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "30b3757891",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-17T09:14:00+00:00",
+        "updated": "2026-12-17T15:09:39+00:00",
+        "item_ids": [
+          "a13a7e3d09e3",
+          "d194d8fb20a9",
+          "8b9b61dacaee",
+          "c80e1d0b7b66"
+        ],
+        "independent_count": 4,
+        "places_found": 4,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-18T01:05:41.040041+00:00",
+            "text": "Philippine Senate ousts VP Sara Duterte from office"
+          }
+        ],
+        "headline": "Philippine Senate ousts VP Sara Duterte from office",
+        "bullets": [
+          "Duterte had been seen as a front-runner to succeed President Ferdinand Marcos Jr.",
+          "Sara Duterte once punched a sheriff on television while Rodrigo Duterte compared himself to Hitler.",
+          "Duterte is the daughter of former President Rodrigo Duterte."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/philippine-senate-ousts-vp-sara-duterte-from-office/a-80247305?maca=en-rss-en-all-1573-rdf",
+            "title": "Philippine Senate ousts VP Sara Duterte from office",
+            "published_at": "2026-12-17T09:14:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "a13a7e3d09e3"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/philippine-senators-find-sara-duterte-guilty-of-having-unexplained-wealth-after-impeachment-trial/article71826541.ece",
+            "title": "Philippine Senate convicts V-P Sara Duterte, disqualifies her from future office",
+            "published_at": "2026-12-17T09:49:20+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "d194d8fb20a9"
+          },
+          {
+            "outlet": "NPR",
+            "url": "https://www.npr.org/2026/12/17/nx-s1-6082614/philippines-sara-duterte-guilty-impeachment-trial",
+            "title": "Philippine senators find Sara Duterte guilty of having unexplained wealth",
+            "published_at": "2026-12-17T10:22:33+00:00",
+            "why": "Report from NPR",
+            "item_id": "8b9b61dacaee"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/17/philippines-senate-convicts-sara-duterte-ends-her-2028-presidential-bid",
+            "title": "Philippine senate convicts Sara Duterte in move that ends her 2028 presidential bid",
+            "published_at": "2026-12-17T15:09:39+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "c80e1d0b7b66"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.516392917358596,
+        "previous_edition": null,
+        "brief": {
+          "what": "Philippine senators, acting as impeachment judges, on Thursday found Vice President Sara Duterte guilty of amassing unexplained wealth in a verdict punishable by her expulsion from her post and permanent ban from public office.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "88e3736f8b",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-17T13:09:00+00:00",
+        "updated": "2026-12-17T18:21:32+00:00",
+        "item_ids": [
+          "15ad918156fe",
+          "e45d478a999f",
+          "eaaa835d78a0",
+          "bb4d8a5b672a"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-18T01:05:41.040041+00:00",
+            "text": "UK PM Andy Burnham vows to abolish the House of Lords"
+          }
+        ],
+        "headline": "UK PM Andy Burnham vows to abolish the House of Lords",
+        "bullets": [
+          "Burnham told the lower house of parliament that an elected chamber would help address \"that feeling people have, that they're not heard.\"",
+          "The House of Lords scrutinizes legislation passed by the elected House of Commons.",
+          "The wider plan is a test of whether Burnham can deliver tangible changes after replacing Keir Starmer in July."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/uk-pm-andy-burnham-vows-to-abolish-the-house-of-lords/a-80247438?maca=en-rss-en-all-1573-rdf",
+            "title": "UK PM Andy Burnham vows to abolish the House of Lords",
+            "published_at": "2026-12-17T13:09:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "15ad918156fe"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/andy-burnham-says-uk-will-abolish-parliaments-unelected-house-of-lords/article71827156.ece",
+            "title": "Andy Burnham says U.K. will abolish Parliament's unelected House of Lords",
+            "published_at": "2026-12-17T13:34:03+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "e45d478a999f"
+          },
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/news/world/uk-plans-to-abolish-700-year-old-house-of-lords-what-burnham-s-plan-means-for-britain-and-its-democracy-11797530265909.html",
+            "title": "UK plans to abolish 700-year-old House of Lords: What Burnham’s plan means for Britain and its democracy",
+            "published_at": "2026-12-17T18:21:32+00:00",
+            "why": "Report from Mint",
+            "item_id": "bb4d8a5b672a"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/andy-burnham-plans-to-abolish-700-year-old-house-of-lords-replace-it-with-elected-senate-by-2029-101797516802414.html",
+            "title": "Andy Burnham plans to abolish 700-year-old House of Lords, replace it with elected Senate by 2029",
+            "published_at": "2026-12-17T14:18:28+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "eaaa835d78a0"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.357931607458216,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "8741ca86ad",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-17T08:02:24+00:00",
+        "updated": "2026-12-17T14:00:00+00:00",
+        "item_ids": [
+          "8c7fa8f4ebb9",
+          "c6bfd96a81ab"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-18T01:05:41.040041+00:00",
+            "text": "Ukraine: Zelenskyy in Brussels as Trump takes 'Russia's side'"
+          }
+        ],
+        "headline": "Ukraine: Zelenskyy in Brussels as Trump takes 'Russia's side'",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/trump-taking-russias-side-zelenskyy/article71826213.ece",
+            "title": "Trump ‘taking Russia’s side’: Zelenskyy",
+            "published_at": "2026-12-17T08:02:24+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "8c7fa8f4ebb9"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/ukraine-zelenskyy-in-brussels-as-trump-takes-russia-s-side/live-80254829?maca=en-rss-en-all-1573-rdf",
+            "title": "Ukraine: Zelenskyy in Brussels as Trump takes 'Russia's side'",
+            "published_at": "2026-12-17T14:00:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "c6bfd96a81ab"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.491344603252836,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "3dcdb3b1ff",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-17T03:33:36+00:00",
+        "updated": "2026-12-17T07:49:20+00:00",
+        "item_ids": [
+          "ad6827e4cbb8",
+          "a380837d05fa",
+          "d21d7da6d79b"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-18T01:05:41.040041+00:00",
+            "text": "Indian-origin man kills wife and daughter before shooting self in California home: reports"
+          }
+        ],
+        "headline": "Indian-origin man kills wife and daughter before shooting self in California home: reports",
+        "bullets": [
+          "Fresh details have been emerging about an Indian-origin family found dead in a suspected murder-suicide in their California home last week.",
+          "An Indian-origin family has been found dead in a suspected murder-suicide in their California home."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/indian-origin-man-kills-wife-and-daughter-before-shooting-self-in-california-home-reports/article71826071.ece",
+            "title": "Indian-origin man kills wife and daughter before shooting self in California home: reports",
+            "published_at": "2026-12-17T07:30:03+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "a380837d05fa"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/indianorigin-family-found-dead-in-california-home-facing-foreclosure-cops-suspect-murdersuicide-101797475597500.html",
+            "title": "Indian-origin family found dead in California home facing foreclosure; cops suspect murder-suicide",
+            "published_at": "2026-12-17T03:33:36+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "ad6827e4cbb8"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/indianorigin-family-found-dead-in-california-was-in-debt-faced-foreclosure-on-3-5m-home-bought-in-2021-101797491498476.html",
+            "title": "Indian-origin family found dead in California was in debt, faced foreclosure on $3.5m home bought in 2021",
+            "published_at": "2026-12-17T07:49:20+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "d21d7da6d79b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.407678573786471,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [
+      {
+        "id": "d742d99d59",
+        "section": "tools_agents",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-17T02:23:52+00:00",
+        "updated": "2026-12-17T19:51:27+00:00",
+        "item_ids": [
+          "3bb6a07efc5c",
+          "daecdb2cff80"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-18T01:05:41.040041+00:00",
+            "text": "Apple inks $8.5B deal with Micron to buy its American-made memory chips"
+          }
+        ],
+        "headline": "Apple inks $8.5B deal with Micron to buy its American-made memory chips",
+        "bullets": [
+          "The deal will see Micron manufacture specialized memory chips for Apple’s cellular modems at its facility in Manassas, Virginia."
+        ],
+        "sources": [
+          {
+            "outlet": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/16/apple-inks-8-5b-deal-with-micron-to-buy-its-american-made-memory-chips/",
+            "title": "Apple inks $8.5B deal with Micron to buy its American-made memory chips",
+            "published_at": "2026-12-17T02:23:52+00:00",
+            "why": "Report from SiliconANGLE",
+            "item_id": "3bb6a07efc5c"
+          },
+          {
+            "outlet": "Ars Technica",
+            "url": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/",
+            "title": "Apple and Micron announce $8.5 billion deal for American-made memory",
+            "published_at": "2026-12-17T19:51:27+00:00",
+            "why": "Report from Ars Technica",
+            "item_id": "daecdb2cff80"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.388406755200611,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "research": [],
+    "tech": [
+      {
+        "id": "c44bf2fa56",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-17T18:00:00+00:00",
+        "updated": "2026-12-17T21:23:50+00:00",
+        "item_ids": [
+          "1e99e4fa4562",
+          "96e93181cf89",
+          "21c34ad1efa0"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-18T01:05:41.040041+00:00",
+            "text": "Meta makes the voice model that powers Muse available to developers"
+          }
+        ],
+        "headline": "Meta makes the voice model that powers Muse available to developers",
+        "bullets": [
+          "On Thursday, Meta made Muse Realtime Voice, the speech-to-speech model behind its Muse agent, available to developers.",
+          "Now that same model is available to developers who want to build a voice agent into their own app.",
+          "An online retailer, for example, could use Muse Realtime Voice to power a customer support agent."
+        ],
+        "sources": [
+          {
+            "outlet": "The New Stack",
+            "url": "https://thenewstack.io/meta-muse-realtime-voice/",
+            "title": "Meta makes the voice model that powers Muse available to developers",
+            "published_at": "2026-12-17T18:00:00+00:00",
+            "why": "Report from The New Stack",
+            "item_id": "1e99e4fa4562"
+          },
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
+            "title": "Meta’s Muse wants to be the voice of your app",
+            "published_at": "2026-12-17T18:00:31+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "96e93181cf89"
+          },
+          {
+            "outlet": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/17/meta-launches-muse-realtime-voice-speech-model/",
+            "title": "Meta launches Muse Realtime Voice speech model",
+            "published_at": "2026-12-17T21:23:50+00:00",
+            "why": "Report from SiliconANGLE",
+            "item_id": "21c34ad1efa0"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.244077890763037,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "3e66706267",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-17T01:22:57+00:00",
+        "updated": "2026-12-17T03:28:01+00:00",
+        "item_ids": [
+          "45f16bc93b5d",
+          "c123b6bcf7af"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-18T01:05:41.040041+00:00",
+            "text": "Microsoft and Amazon join Trump's voluntary AI safety pact"
+          }
+        ],
+        "headline": "Microsoft and Amazon join Trump's voluntary AI safety pact",
+        "bullets": [
+          "Trump described the pact at the time as \"morally binding.\""
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html",
+            "title": "Microsoft and Amazon join Trump's voluntary AI safety pact",
+            "published_at": "2026-12-17T01:22:57+00:00",
+            "why": "Report from CNBC",
+            "item_id": "45f16bc93b5d"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/cq98xxl48wy6o?at_medium=RSS&at_campaign=rss",
+            "title": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
+            "published_at": "2026-12-17T03:28:01+00:00",
+            "why": "Report from BBC News",
+            "item_id": "c123b6bcf7af"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.872318580849834,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "d1b90a071c",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-17T10:53:11+00:00",
+        "updated": "2026-12-17T11:07:39+00:00",
+        "item_ids": [
+          "df028fbb2f7f",
+          "c9cd2a9e495b"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-18T01:05:41.040041+00:00",
+            "text": "Anna’s Archive says it is locked out of servers and likely to “end”"
+          }
+        ],
+        "headline": "Anna’s Archive says it is locked out of servers and likely to “end”",
+        "bullets": [
+          "Should Anna's Archive ever come back online, its operators aim to \"honor existing memberships.\"",
+          "The message included a link to the site's source code and a request for others not to use the name of Anna's Archive."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/sci-tech/technology/piracy-database-annas-archive-says-it-is-locked-out-of-servers-and-likely-to-end/article71825510.ece",
+            "title": "Anna’s Archive says it is locked out of servers and likely to “end”",
+            "published_at": "2026-12-17T10:53:11+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "df028fbb2f7f"
+          },
+          {
+            "outlet": "Engadget",
+            "url": "https://www.engadget.com/2348992/shadow-library-search-engine-annas-archive-goes-offline-after-an-apparent-enforcement-action/",
+            "title": "Shadow library search engine Anna's Archive goes offline after an apparent enforcement action",
+            "published_at": "2026-12-17T11:07:39+00:00",
+            "why": "Report from Engadget",
+            "item_id": "c9cd2a9e495b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.803214194456291,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "db9f8c8883",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-17T18:10:00+00:00",
+        "updated": "2026-12-17T23:25:27+00:00",
+        "item_ids": [
+          "fd92ac2c516b",
+          "2d2da244a7a4",
+          "757f6dde84f1"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-18T01:05:41.040041+00:00",
+            "text": "Volkswagen to build new Audi vehicle at EV startup Scout Motors' U.S. plant"
+          }
+        ],
+        "headline": "Volkswagen to build new Audi vehicle at EV startup Scout Motors' U.S. plant",
+        "bullets": [
+          "The announcement Thursday marks a new role for Scout Motors as a contract manufacturer.",
+          "According to Scout, production of the new Audi vehicle is scheduled to begin around the turn of the decade."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/17/scout-motors-audi-suv-south-carolina.html",
+            "title": "Volkswagen to build new Audi vehicle at EV startup Scout Motors' U.S. plant",
+            "published_at": "2026-12-17T18:10:00+00:00",
+            "why": "Report from CNBC",
+            "item_id": "fd92ac2c516b"
+          },
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/17/vw-spinoff-scout-motors-will-build-an-off-road-audi-for-the-us-market/",
+            "title": "VW spinoff Scout Motors will build an off-road Audi for the US market",
+            "published_at": "2026-12-17T21:03:48+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "2d2da244a7a4"
+          },
+          {
+            "outlet": "Engadget",
+            "url": "https://www.engadget.com/2350061/scout-motors-will-manufacture-an-audi-vehicle-in-the-us/",
+            "title": "Scout Motors will manufacture an Audi vehicle in the US",
+            "published_at": "2026-12-17T23:25:27+00:00",
+            "why": "Report from Engadget",
+            "item_id": "757f6dde84f1"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.749263081634648,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "0a37014a94",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-17T16:38:25+00:00",
+        "updated": "2026-12-17T18:35:51+00:00",
+        "item_ids": [
+          "53ccede5130c",
+          "a8e86eb52820"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-18T01:05:41.040041+00:00",
+            "text": "PHP Security Updates Resolve Critical Code Execution Vulnerabilities"
+          }
+        ],
+        "headline": "PHP Security Updates Resolve Critical Code Execution Vulnerabilities",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
+            "title": "PHP fixes two critical RCE flaws in Apache mod_php",
+            "published_at": "2026-12-17T16:38:25+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "53ccede5130c"
+          },
+          {
+            "outlet": "SecurityWeek",
+            "url": "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/",
+            "title": "PHP Security Updates Resolve Critical Code Execution Vulnerabilities",
+            "published_at": "2026-12-17T18:35:51+00:00",
+            "why": "Report from SecurityWeek",
+            "item_id": "a8e86eb52820"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.703094023282633,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "6aa5ff1a25",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-17T09:27:56+00:00",
+        "updated": "2026-12-17T15:53:37+00:00",
+        "item_ids": [
+          "b3088184fbdb",
+          "d8ebf30866eb"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-18T01:05:41.040041+00:00",
+            "text": "Apple launches new repair programs in India"
+          }
+        ],
+        "headline": "Apple launches new repair programs in India",
+        "bullets": [
+          "Self Service Repair is intended for individuals with the knowledge and experience to repair electronic devices."
+        ],
+        "sources": [
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/technology/tech-news/apple-launches-self-service-repair-programme-in-india-users-can-now-buy-genuine-iphone-ipad-and-mac-parts-11797499301404.html",
+            "title": "Apple launches Self Service Repair programme in India: Users can now buy genuine iPhone, iPad and Mac parts",
+            "published_at": "2026-12-17T09:27:56+00:00",
+            "why": "Report from Mint",
+            "item_id": "b3088184fbdb"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/sci-tech/technology/apple-launches-new-repair-programs-in-india/article71828111.ece",
+            "title": "Apple launches new repair programs in India",
+            "published_at": "2026-12-17T15:53:37+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "d8ebf30866eb"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.521413748397971,
+        "previous_edition": null,
+        "brief": {
+          "what": "Apple has launched its Self Service Repair and Genuine Parts Distributor programmes in India, allowing individuals and independent repair businesses to access genuine parts, tools and manuals for supported iPhone, iPad, Mac and Studio Display models.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "b52aa03d30",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-17T17:00:00+00:00",
+        "updated": "2026-12-17T19:01:29+00:00",
+        "item_ids": [
+          "e5453592470c",
+          "529411201c6e"
+        ],
+        "independent_count": 1,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-18T01:05:41.040041+00:00",
+            "text": "Google Finance lands on iPhone with a dedicated iOS app"
+          }
+        ],
+        "headline": "Google Finance lands on iPhone with a dedicated iOS app",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/17/google-finance-lands-on-iphone-with-a-dedicated-ios-app/",
+            "title": "Google Finance lands on iPhone with a dedicated iOS app",
+            "published_at": "2026-12-17T19:01:29+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "529411201c6e"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 3.4637116680879103,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": [
+      {
+        "id": "33a6c0f8cd",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-17T03:04:00+00:00",
+        "updated": "2026-12-17T04:35:07+00:00",
+        "item_ids": [
+          "ae9769ddaeaf",
+          "6f923cb580f5"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-18T01:05:41.040041+00:00",
+            "text": "Two Indians arrested with Nvidia chips worth over $200 million in stolen trucks"
+          }
+        ],
+        "headline": "Two Indians arrested with Nvidia chips worth over $200 million in stolen trucks",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/two-indians-arrested-with-nvidia-chips-worth-over-200-million-in-stolen-trucks/article71824488.ece",
+            "title": "Two Indians arrested with Nvidia chips worth over $200 million in stolen trucks",
+            "published_at": "2026-12-17T04:35:07+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "6f923cb580f5"
+          },
+          {
+            "outlet": "Scroll",
+            "url": "https://scroll.in/latest/1097802/us-two-indians-arrested-with-stolen-nvidia-chips-worth-over-200-million",
+            "title": "US: Two Indians arrested with ‘stolen’ Nvidia chips worth over $200 million",
+            "published_at": "2026-12-17T03:04:00+00:00",
+            "why": "Report from Scroll",
+            "item_id": "ae9769ddaeaf"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.399384055485507,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "878c75f216",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-17T17:23:46+00:00",
+        "updated": "2026-12-18T00:44:03+00:00",
+        "item_ids": [
+          "eadc87bbd9cf",
+          "14c5bebb027e",
+          "18e2f5fe7d70",
+          "da290df0987c"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-18T01:05:41.040041+00:00",
+            "text": "Congress Quietly Bans Chinese Car Sales From the US for at Least 15 Years"
+          }
+        ],
+        "headline": "Congress Quietly Bans Chinese Car Sales From the US for at Least 15 Years",
+        "bullets": [
+          "The focus of the bill has been China, whose car industry has begun to rival that of the US."
+        ],
+        "sources": [
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/news/world/us-senate-passes-bill-to-ban-chinese-cars-until-2042-what-it-means-for-global-ev-competition-explained-11797523126652.html",
+            "title": "US Senate passes bill to ban Chinese cars until 2042: What it means for global EV competition | Explained",
+            "published_at": "2026-12-17T17:23:46+00:00",
+            "why": "Report from Mint",
+            "item_id": "eadc87bbd9cf"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/18/us-to-ban-chinese-car-sales-2042-trump-bill-connected-vehicle-security-act",
+            "title": "US to ban Chinese car sales until at least 2042 if Trump signs bill into law",
+            "published_at": "2026-12-18T00:44:03+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "da290df0987c"
+          },
+          {
+            "outlet": "Wired",
+            "url": "https://www.wired.com/story/congress-quietly-bans-chinese-car-sales-from-the-us-for-at-least-15-years/",
+            "title": "Congress Quietly Bans Chinese Car Sales From the US for at Least 15 Years",
+            "published_at": "2026-12-17T19:02:36+00:00",
+            "why": "Report from Wired",
+            "item_id": "14c5bebb027e"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/us-congress-passes-bill-to-ban-chinese-car-sales-for-at-least-15-years-101797539642240.html",
+            "title": "US Congress passes bill to ban Chinese car sales for at least 15 years",
+            "published_at": "2026-12-17T21:57:00+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "18e2f5fe7d70"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.475588960371033,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "b54cec337c",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-17T17:00:00+00:00",
+      "updated": "2026-12-17T17:00:00+00:00",
+      "item_ids": [
+        "2c7b0626cba3"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-18T01:05:41.040041+00:00",
+          "text": "Anthropic Wants to Solve Biology. It Needs Scientists’ Help"
+        }
+      ],
+      "headline": "Anthropic Wants to Solve Biology. It Needs Scientists’ Help",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Wired",
+          "url": "https://www.wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
+          "title": "Anthropic Wants to Solve Biology. It Needs Scientists’ Help",
+          "published_at": "2026-12-17T17:00:00+00:00",
+          "why": "Report from Wired",
+          "item_id": "2c7b0626cba3"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.96371166808791,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "229f983154",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-17T19:44:09+00:00",
+      "updated": "2026-12-17T19:44:09+00:00",
+      "item_ids": [
+        "f356e1c18873"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-18T01:05:41.040041+00:00",
+          "text": "Iran attacks most tankers in single day since start of war"
+        }
+      ],
+      "headline": "Iran attacks most tankers in single day since start of war",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war?traffic_source=rss",
+          "title": "Iran attacks most tankers in single day since start of war",
+          "published_at": "2026-12-17T19:44:09+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "f356e1c18873"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.799888313764894,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "6b8f5b69ce",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-17T19:13:12+00:00",
+      "updated": "2026-12-17T19:13:12+00:00",
+      "item_ids": [
+        "ad3297cd9514"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-18T01:05:41.040041+00:00",
+          "text": "Anthropic rolls out dictation tool for desktop, expands language support"
+        }
+      ],
+      "headline": "Anthropic rolls out dictation tool for desktop, expands language support",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/anthropic-rolls-out-dictation-tool-for-desktop-expands-language-support/articleshow/136832062.cms",
+          "title": "Anthropic rolls out dictation tool for desktop, expands language support",
+          "published_at": "2026-12-17T19:13:12+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "ad3297cd9514"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.7828797080105545,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "2671c1bc63",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-17T18:57:16+00:00",
+      "updated": "2026-12-17T18:57:16+00:00",
+      "item_ids": [
+        "0843618e1f64"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-18T01:05:41.040041+00:00",
+          "text": "Finland Warns Of Russian Phishing Attacks On Government Messaging Apps"
+        }
+      ],
+      "headline": "Finland Warns Of Russian Phishing Attacks On Government Messaging Apps",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/finland-warns-of-russian-phishing-attacks-on-government-messaging-apps-12480273",
+          "title": "Finland Warns Of Russian Phishing Attacks On Government Messaging Apps",
+          "published_at": "2026-12-17T18:57:16+00:00",
+          "why": "Report from NDTV",
+          "item_id": "0843618e1f64"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.774265036781158,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "365c6c4860",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-17T18:52:44+00:00",
+      "updated": "2026-12-17T18:52:44+00:00",
+      "item_ids": [
+        "c62213f50c87"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-18T01:05:41.040041+00:00",
+          "text": "Microsoft Outage Highlights: Users Face Sign-In Issues On Multiple Apps"
+        }
+      ],
+      "headline": "Microsoft Outage Highlights: Users Face Sign-In Issues On Multiple Apps",
+      "bullets": [
+        "Microsoft said in a statement that users have experienced sign-in issues to its app."
+      ],
+      "sources": [
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/microsoft-outage-live-updates-users-face-sign-in-issues-on-microsoft-365-applications-12477993",
+          "title": "Microsoft Outage Highlights: Users Face Sign-In Issues On Multiple Apps",
+          "published_at": "2026-12-17T18:52:44+00:00",
+          "why": "Report from NDTV",
+          "item_id": "c62213f50c87"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.771831368523523,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 949,
+    "items_kept": 836,
+    "stories_found": 762,
+    "printed": 19,
+    "forming": 5,
+    "sources_ok": 74,
+    "sources_unreachable": 1,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}

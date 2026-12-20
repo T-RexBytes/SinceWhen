@@ -1,0 +1,1263 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-13-weekly",
+  "kind": "weekly",
+  "date": "2026-12-13",
+  "release_at": "2026-12-13T08:00:00+05:30",
+  "built_at": "2026-12-13T01:04:51.565614+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "7b046b66db",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-12T14:33:23+00:00",
+      "updated": "2026-12-12T19:03:04+00:00",
+      "item_ids": [
+        "490beb7593f4",
+        "64d2d2c890b9",
+        "2998e5816ba0",
+        "5417ba10cb72",
+        "50cfa6bf69c9",
+        "d24a88a475cf",
+        "efb2c34d35ac",
+        "8d645032e189"
+      ],
+      "independent_count": 7,
+      "places_found": 7,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-13T01:04:51.565614+00:00",
+          "text": "Belgium's prime minister Bart De Wever resigns"
+        }
+      ],
+      "headline": "Belgium's prime minister Bart De Wever resigns",
+      "bullets": [
+        "Belgium's Prime Minister Bart De Wever has resigned after his government repeatedly failed to agree a deal on the country's budget.",
+        "Far-right Belgian Prime Minister Bart de Wever on Saturday brought down his country's coalition government after months of budget clashes.",
+        "De Wever tendered his resignation to King Philippe during an audience at the Royal Palace in Brussels."
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/international/world-news/belgiums-prime-minister-bart-de-wever-resigns-after-failing-to-break-budget-deadlock/articleshow/136683022.cms",
+          "title": "Belgium's prime minister Bart De Wever resigns",
+          "published_at": "2026-12-12T14:33:23+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "490beb7593f4"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/belgiums-prime-minister-resigns-after-failing-to-break-budget-deadlock/article71808231.ece",
+          "title": "Belgium’s Prime Minister resigns after failing to break budget deadlock",
+          "published_at": "2026-12-12T14:34:43+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "64d2d2c890b9"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/europe/20261212-belgium-government-collapses-pm-resigns-after-budget-talks-fail",
+          "title": "Belgium government collapses, PM resigns after budget talks fail",
+          "published_at": "2026-12-12T15:04:37+00:00",
+          "why": "Report from France 24",
+          "item_id": "2998e5816ba0"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/belgium-prime-minister-bart-de-wever-resigns-over-budget-impasse/a-80209316?maca=en-rss-en-all-1573-rdf",
+          "title": "Belgium: Prime Minister Bart de Wever resigns over budget impasse",
+          "published_at": "2026-12-12T16:41:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "50cfa6bf69c9"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/belgian-government-collapses-king-accepts-pm-s-resignation-after-budget-talks-fail",
+          "title": "Belgian government collapses: King accepts PM's resignation after budget talks fail",
+          "published_at": "2026-12-12T17:38:00+00:00",
+          "why": "Report from France 24",
+          "item_id": "d24a88a475cf"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/12/belgium-government-resigns-failure-agree-cost-cutting-budget",
+          "title": "Belgian prime minister resigns after failure to agree cost-cutting budget",
+          "published_at": "2026-12-12T18:38:29+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "efb2c34d35ac"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss",
+          "title": "Belgium's prime minister resigns after failed budget negotiations",
+          "published_at": "2026-12-12T19:03:04+00:00",
+          "why": "Report from BBC News",
+          "item_id": "8d645032e189"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/belgian-govt-collapses-as-pm-bart-de-wever-resigns-amid-coalitions-failure-to-agree-on-next-years-budget-101797092646492.html",
+          "title": "Belgian govt collapses as PM Bart De Wever resigns amid coalition's failure to agree on next year's budget",
+          "published_at": "2026-12-12T16:29:24+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "5417ba10cb72"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 18.144988363468126,
+      "previous_edition": null,
+      "brief": {
+        "what": "Far-right Belgian Prime Minister Bart de Wever on Saturday brought down his country's coalition government after months of budget clashes. De Wever tendered his resignation to King Philippe during an audience at the Royal Palace in Brussels.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "7ed75eabfb",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-12T00:28:21+00:00",
+      "updated": "2026-12-12T11:14:55+00:00",
+      "item_ids": [
+        "d1a5b4b29300",
+        "3810ee5cb2c6",
+        "9f34715a447e",
+        "86101eac36f6",
+        "d3d12ce9908f"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-13T01:04:51.565614+00:00",
+          "text": "Ryanair, Jet2 and Wizz Air suffer data breaches"
+        }
+      ],
+      "headline": "Ryanair, Jet2 and Wizz Air suffer data breaches",
+      "bullets": [
+        "Ryanair and Jet2 are among the latest companies to have been hit a cyber-security incident where customer data has been compromised."
+      ],
+      "sources": [
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/48ce1d2e-c967-474a-b156-be59fdbd7565?syn-25a6b1a6=1",
+          "title": "Ryanair, Jet2 and Wizz Air suffer data breaches",
+          "published_at": "2026-12-12T00:28:21+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "d1a5b4b29300"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/ryanair-data-breach-exposes-personal-details-of-500-000-passengers/a-80206375?maca=en-rss-en-all-1573-rdf",
+          "title": "Ryanair data breach exposes personal details of 500,000 passengers",
+          "published_at": "2026-12-12T03:45:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "3810ee5cb2c6"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/ryanair-data-breach-exposes-personal-details-of-500-000-passengers/a-80206375?maca=en-rss-en-science-4552-rdf",
+          "title": "Ryanair data breach exposes personal details of 500,000 passengers",
+          "published_at": "2026-12-12T03:45:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "9f34715a447e"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
+          "title": "Ryanair and Jet2 hit by data breach on 575,000 passengers",
+          "published_at": "2026-12-12T11:14:55+00:00",
+          "why": "Report from BBC News",
+          "item_id": "d3d12ce9908f"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/ryanair-hit-by-data-breach-personal-details-of-half-a-million-passengers-exposed-101797043135454.html",
+          "title": "Ryanair hit by data breach; personal details of half a million passengers exposed",
+          "published_at": "2026-12-12T04:03:03+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "86101eac36f6"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 12.858670296298811,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "9d38400204",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-12T22:24:00+00:00",
+      "updated": "2026-12-12T23:21:34+00:00",
+      "item_ids": [
+        "ede3730b83b4",
+        "61e214129407"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-13T01:04:51.565614+00:00",
+          "text": "India, Canada end trade talks to cut tariffs, Carney says"
+        }
+      ],
+      "headline": "India, Canada end trade talks to cut tariffs, Carney says",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/india-canada-end-trade-talks-to-cut-tariffs-carney-says/live-80206533?maca=en-rss-en-all-1573-rdf",
+          "title": "India, Canada end trade talks to cut tariffs, Carney says",
+          "published_at": "2026-12-12T22:24:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "ede3730b83b4"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/70e1687d-5dcb-4671-a2ed-1d74edb8ee49?syn-25a6b1a6=1",
+          "title": "Canada and India sign deal to cut or lower 95% of tariffs",
+          "published_at": "2026-12-12T23:21:34+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "61e214129407"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 12.144307257967782,
+      "previous_edition": null,
+      "brief": {
+        "what": "Beyond the trade agreements Narendra Modi and Mark Carney have announced, India and Canada have also pledged to \"work together resolutely against terrorism, extremism and radicalization,\" according to a statement from the Indian Prime Minister's Office (PMO).",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "cd8c208e37",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-12T17:49:36+00:00",
+      "updated": "2026-12-12T20:45:50+00:00",
+      "item_ids": [
+        "60658c39da50",
+        "65c2ed05b43f",
+        "5669ab51774d",
+        "8678f503cf9b"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-13T01:04:51.565614+00:00",
+          "text": "Trump accuses Zelenskyy of obstructing peace efforts in tense call"
+        }
+      ],
+      "headline": "Trump accuses Zelenskyy of obstructing peace efforts in tense call",
+      "bullets": [
+        "Trump has, meanwhile, shown repeated displays of warmth towards Putin, whom he has referred to as his “friend”.",
+        "Zelenskyy has called this characterization “strange” and has insisted Putin is an aggressor and a liar.",
+        "Trump says Putin has agreed to a short ceasefire in the Ukraine war over New Year and Orthodox Christmas, but the deal is not final yet."
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/12/trump-zelenskyy-phone-call-ukraine-russia",
+          "title": "Trump raises voice at Zelenskyy and urges trip to Moscow in tense phone call, FT reports",
+          "published_at": "2026-12-12T20:15:54+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "65c2ed05b43f"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/2c8f0854-29f2-4970-a6c3-2870a58c8722?syn-25a6b1a6=1",
+          "title": "Trump accuses Zelenskyy of obstructing peace efforts in tense call",
+          "published_at": "2026-12-12T20:40:15+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "5669ab51774d"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/europe/20261212-trump-urges-zelensky-to-go-to-moscow-for-talks-claims-putin-will-stop-escalating-ukraine-war",
+          "title": "Trump claims Putin 'will stop' escalating Ukraine war, urges Zelensky to go to Moscow for talks",
+          "published_at": "2026-12-12T20:45:50+00:00",
+          "why": "Report from France 24",
+          "item_id": "8678f503cf9b"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/trump-raises-voice-at-zelensky-in-tense-call-after-putin-ceasefire-announcement-clashes-over-ukraine-war-claims-101797095334475.html",
+          "title": "Trump raises voice at Zelensky in tense call after Putin ceasefire announcement, clashes over Ukraine war claims: Report",
+          "published_at": "2026-12-12T17:49:36+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "60658c39da50"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 11.989144805438595,
+      "previous_edition": null,
+      "brief": {
+        "what": "Donald Trump’s turbulent relationship with Volodymyr Zelenskyy has again hit trouble, with the US president reportedly raising his voice at his Ukrainian counterpart and questioning whether he was committed to ending the war being waged by Russia in his country.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "88ee09a46c",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-12T09:13:00+00:00",
+      "updated": "2026-12-12T14:52:36+00:00",
+      "item_ids": [
+        "b27763dce619",
+        "2e028370250d",
+        "513aefb79919",
+        "f84c0558bb4c",
+        "ada92da28acc"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-13T01:04:51.565614+00:00",
+          "text": "Catalan separatist Puigdemont lands in Spain as power shifts in Madrid"
+        }
+      ],
+      "headline": "Catalan separatist Puigdemont lands in Spain as power shifts in Madrid",
+      "bullets": [
+        "With a change in parliamentary power in Madrid, he now seeks to revive the push for Catalan independence.",
+        "The move deepened tensions between the central government in Madrid and Catalan separatists.",
+        "Hours after returning to Catalonia on a charter flight from Brussels, Puigdemont addressed the regional parliament."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/catalan-separatist-puigdemont-lands-in-spain-as-power-shifts-in-madrid/a-80207334?maca=en-rss-en-all-1573-rdf",
+          "title": "Catalan separatist Puigdemont lands in Spain as power shifts in Madrid",
+          "published_at": "2026-12-12T09:13:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "b27763dce619"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/catalan-separatist-leader-carles-puigdemont-returns-to-spain-after-nearly-a-decade-in-exile",
+          "title": "Catalan separatist leader Carles Puigdemont returns to Spain after nearly a decade in exile",
+          "published_at": "2026-12-12T09:27:35+00:00",
+          "why": "Report from France 24",
+          "item_id": "2e028370250d"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/europe/20261212-catalan-separatist-leader-puigdemont-arrives-in-spain-after-self-imposed-exile",
+          "title": "Catalan separatist Puigdemont renews call for independence after return to Spain",
+          "published_at": "2026-12-12T09:48:44+00:00",
+          "why": "Report from France 24",
+          "item_id": "513aefb79919"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/12/nx-s1-6076829/catalan-separatist-puigdemont-returns-to-spain",
+          "title": "Catalan separatist Puigdemont returns to Spain after 9 years in self-imposed exile",
+          "published_at": "2026-12-12T14:05:15+00:00",
+          "why": "Report from NPR",
+          "item_id": "f84c0558bb4c"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/12/catalan-separatist-leader-carles-puigdemont-returns-to-spain-after-nine-years-in-exile",
+          "title": "Catalan separatist leader returns to Spain after nine years in exile",
+          "published_at": "2026-12-12T14:52:36+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "ada92da28acc"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.516328840129166,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "d2b5ce7e26",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-12T00:14:00+00:00",
+        "updated": "2026-12-12T15:26:45+00:00",
+        "item_ids": [
+          "dfa7afd863d7",
+          "57b9076bdd0d",
+          "80155659164a"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-13T01:04:51.565614+00:00",
+            "text": "Milwaukee mosque shooting was a targeted attack; suspect killed at scene, police say"
+          }
+        ],
+        "headline": "Milwaukee mosque shooting was a targeted attack; suspect killed at scene, police say",
+        "bullets": [
+          "A shooting at a mosque in Milwaukee, Wisconsin Friday was a targeted attack according to police.",
+          "The shooting at the Milwaukee Islamic Dawah Center occurred on the holiest day of the Muslim week, when people gather for Friday prayers.",
+          "In a statement, Milwaukee police said the suspect \"immediately began shooting\" after stopping and exiting his vehicle outside the mosque."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/milwaukee-shooting-gunman-kills-1-injures-1-outside-mosque/a-80205992?maca=en-rss-en-all-1573-rdf",
+            "title": "Milwaukee shooting: Gunman kills 1, injures 1 outside mosque",
+            "published_at": "2026-12-12T00:14:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "dfa7afd863d7"
+          },
+          {
+            "outlet": "NPR",
+            "url": "https://www.npr.org/2026/12/12/nx-s1-6076374/milwaukee-mosque-shooting-was-a-targeted-attack-suspect-killed-at-scene-police-say",
+            "title": "Milwaukee mosque shooting was a targeted attack; suspect killed at scene, police say",
+            "published_at": "2026-12-12T12:40:44+00:00",
+            "why": "Report from NPR",
+            "item_id": "57b9076bdd0d"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/12/milwaukee-dawa-mosque-shooting",
+            "title": "Details emerge of deadly Milwaukee mosque shooting – and heroic response of security guards",
+            "published_at": "2026-12-12T15:26:45+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "80155659164a"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.35511379734752,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "b6cef14b41",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-12T17:48:45+00:00",
+        "updated": "2026-12-12T21:24:15+00:00",
+        "item_ids": [
+          "998a7e2b8c9a",
+          "98026a596299",
+          "9f0fb873b69c"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-13T01:04:51.565614+00:00",
+            "text": "Iran supreme leader declines leading religious rank"
+          }
+        ],
+        "headline": "Iran supreme leader declines leading religious rank",
+        "bullets": [
+          "In Shia Islam a Marja is a senior religious scholar who serves as a source of authority and guidance for ordinary believers.",
+          "Mojtaba Khamenei cited the existence of several senior clerics already serving as Marja in the country.",
+          "Mojtaba Khamenei was elected by Iran's clerical Assembly of Experts in March as the supreme leader but has not appeared in public since."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/iran-supreme-leader-declines-leading-religious-rank/article71808813.ece",
+            "title": "Iran supreme leader declines leading religious rank",
+            "published_at": "2026-12-12T17:48:45+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "998a7e2b8c9a"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/middle-east/20261212-iran-s-mojtaba-khamenei-declines-title-of-top-religious-authority",
+            "title": "Iran's Mojtaba Khamenei declines title of top religious authority",
+            "published_at": "2026-12-12T21:24:15+00:00",
+            "why": "Report from France 24",
+            "item_id": "9f0fb873b69c"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/irans-mojtaba-khamenei-refuses-to-assume-top-shia-authority-post-12455880",
+            "title": "Iran's Mojtaba Khamenei Refuses To Assume Top Shia Authority Post",
+            "published_at": "2026-12-12T18:39:05+00:00",
+            "why": "Report from NDTV",
+            "item_id": "98026a596299"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.488708633429372,
+        "previous_edition": null,
+        "brief": {
+          "what": "Iran's supreme leader Ayatollah Mojtaba Khamenei rejected calls by some ‌clerics and supporters to act as ‌a Marja, a top authority in Shia Islam, Iran's state media reported on Saturday. Khamenei has not appeared in public since his appointment as supreme leader and communicates only through written messages broadcast on state television.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "f5ecd08930",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-12T14:45:27+00:00",
+        "updated": "2026-12-12T16:54:11+00:00",
+        "item_ids": [
+          "a355577b8c6b",
+          "e0290eed5f19",
+          "fda9b777a738"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-13T01:04:51.565614+00:00",
+            "text": "Gaza doctors save baby from womb of mother killed in Israeli airstrike"
+          }
+        ],
+        "headline": "Gaza doctors save baby from womb of mother killed in Israeli airstrike",
+        "bullets": [
+          "\"An emergency caesarean section was immediately performed,\" he said, adding that doctors had been able to successfully resuscitate the baby."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/middle-east/20261212-gaza-doctors-say-saved-baby-from-womb-of-mother-killed-in-israeli-strike",
+            "title": "Gaza doctors save baby from womb of mother killed in Israeli airstrike",
+            "published_at": "2026-12-12T14:45:27+00:00",
+            "why": "Report from France 24",
+            "item_id": "a355577b8c6b"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/12/gaza-baby-saved-by-c-section-after-israeli-airstrike-kills-mother",
+            "title": "Gaza baby saved by C-section after Israeli airstrike kills mother",
+            "published_at": "2026-12-12T16:35:24+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "e0290eed5f19"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/gazan-infant-delivered-by-c-section-after-israeli-strike-kills-mother-medics-say/article71808630.ece",
+            "title": "Gazan infant delivered by C-section after Israeli strike kills mother, medics say",
+            "published_at": "2026-12-12T16:54:11+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "fda9b777a738"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.150415835412868,
+        "previous_edition": null,
+        "brief": {
+          "what": "A baby was delivered via an emergency C-section from the womb of his mother after both his parents were killed in an Israeli strike, doctors at a southern Gaza hospital said Saturday.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "92f2b4c6b1",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-12T05:57:10+00:00",
+        "updated": "2026-12-12T15:49:00+00:00",
+        "item_ids": [
+          "3f25c06a2d15",
+          "f349594a06dc",
+          "0b9bc02a08b8"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-13T01:04:51.565614+00:00",
+            "text": "Rest in peace, Punch: Japan bids tearful adieu to beloved baby monkey"
+          }
+        ],
+        "headline": "Rest in peace, Punch: Japan bids tearful adieu to beloved baby monkey",
+        "bullets": [
+          "The news of his death prompted widespread grief in Japan and beyond.",
+          "The zoo is still reviewing the cause of death."
+        ],
+        "sources": [
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/news/trends/still-can-t-accept-it-punch-the-monkey-no-more-why-the-world-is-mourning-the-young-japanese-macaque-11797053827872.html",
+            "title": "‘Still can’t accept it’: Punch the monkey no more; why the world is mourning the young Japanese macaque",
+            "published_at": "2026-12-12T05:57:10+00:00",
+            "why": "Report from Mint",
+            "item_id": "3f25c06a2d15"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/asia-pacific/20261212-rest-in-peace-punch-japan-bids-tearful-adieu-to-beloved-baby-monkey",
+            "title": "Rest in peace, Punch: Japan bids tearful adieu to beloved baby monkey",
+            "published_at": "2026-12-12T07:45:29+00:00",
+            "why": "Report from France 24",
+            "item_id": "f349594a06dc"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/japan-fans-of-punch-gather-at-zoo-to-mourn-his-death/a-80208832?maca=en-rss-en-all-1573-rdf",
+            "title": "Japan: Fans of Punch gather at zoo to mourn his death",
+            "published_at": "2026-12-12T15:49:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "0b9bc02a08b8"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.950675910505906,
+        "previous_edition": null,
+        "brief": {
+          "what": "Fans gathered at a Japanese zoo near Tokyo on Saturday to mourn the sudden death of Punch, the orphaned monkey carrying an orangutan plushie who stole hearts around the world.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "7bb9e92f18",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-12T17:58:58+00:00",
+        "updated": "2026-12-12T20:28:14+00:00",
+        "item_ids": [
+          "22636c44a348",
+          "513e327c49b6"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-13T01:04:51.565614+00:00",
+            "text": "Trump expected to sign Vietnam trade deal and meet China's Xi at G20 summit"
+          }
+        ],
+        "headline": "Trump expected to sign Vietnam trade deal and meet China's Xi at G20 summit",
+        "bullets": [
+          "Trump's meeting with Xi is expected to be a dinner Tuesday evening, hosted at the president's Miami-area golf course."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/12/trump-expected-to-sign-vietnam-trade-deal-meet-xi-at-g20-summit.html",
+            "title": "Trump expected to sign Vietnam trade deal and meet China's Xi at G20 summit",
+            "published_at": "2026-12-12T20:28:14+00:00",
+            "why": "Report from CNBC",
+            "item_id": "513e327c49b6"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/trump-to-sign-trade-deal-with-vietnam-during-g20-summit-white-house-says-101797098131735.html",
+            "title": "Trump to sign trade deal with Vietnam during G20 summit, White House says",
+            "published_at": "2026-12-12T17:58:58+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "22636c44a348"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.7439683392841765,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "e34af3035e",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-12T07:34:27+00:00",
+        "updated": "2026-12-12T12:03:45+00:00",
+        "item_ids": [
+          "85dc1f547173",
+          "68a412b7b173"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-13T01:04:51.565614+00:00",
+            "text": "SoftBank sold data centre startup SkyVault over possible Alice Huang link: WSJ report"
+          }
+        ],
+        "headline": "SoftBank sold data centre startup SkyVault over possible Alice Huang link: WSJ report",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/technology/softbank-sold-data-center-startup-skyvault-over-possible-alice-huang-link-wsj-report/articleshow/136675261.cms",
+            "title": "SoftBank sold data centre startup SkyVault over possible Alice Huang link: WSJ report",
+            "published_at": "2026-12-12T07:34:27+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "85dc1f547173"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/softbank-sells-data-centre-firm-skyvault-amid-concerns-over-links-to-alice-huang-report-101797076649237.html",
+            "title": "SoftBank sells data centre firm SkyVault amid concerns over links to Alice Huang: Report",
+            "published_at": "2026-12-12T12:03:45+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "68a412b7b173"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.482174629148045,
+        "previous_edition": null,
+        "brief": {
+          "what": "SoftBank Group bought and then quickly sold data-center company SkyVault after becoming concerned about potential connections to former Megaspeed executive Alice Huang, the Wall Street Journal reported on Friday, citing people familiar with the matter.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "bb4c849a2a",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-12T07:10:52+00:00",
+        "updated": "2026-12-12T08:10:07+00:00",
+        "item_ids": [
+          "32b0a34fb698",
+          "e50d52a0adfd"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-13T01:04:51.565614+00:00",
+            "text": "Abhishek Banerjee's convoy attacked in Kolkata"
+          }
+        ],
+        "headline": "Abhishek Banerjee's convoy attacked in Kolkata",
+        "bullets": [
+          "Vehicles in Trinamool Congress leader Abhishek Banerjee’s convoy were attacked by miscreants in Joka near Kolkata on Saturday.",
+          "Abhishek Banerjee was not injured.",
+          "The TMC alleged that the ruling Bharatiya Janata Party had “planted hooligans” along Abhishek Banerjee’s route."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/politics-and-nation/abhishek-banerjees-convoy-attacked-in-kolkatas-joka-tmc-mp-alleges-police-security-lapse/articleshow/136674819.cms",
+            "title": "Abhishek Banerjee's convoy attacked in Kolkata",
+            "published_at": "2026-12-12T07:10:52+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "32b0a34fb698"
+          },
+          {
+            "outlet": "Scroll",
+            "url": "https://scroll.in/latest/1097711/bengal-abhishek-banerjees-convoy-attacked-near-kolkata-tmc-alleges-bjp-planted-hooligans",
+            "title": "Abhishek Banerjee’s convoy attacked near Kolkata, TMC alleges BJP ‘planted hooligans’",
+            "published_at": "2026-12-12T08:10:07+00:00",
+            "why": "Report from Scroll",
+            "item_id": "e50d52a0adfd"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.474342215467469,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "189ea7cefb",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-11T23:39:15+00:00",
+        "updated": "2026-12-12T21:31:37+00:00",
+        "item_ids": [
+          "222e1cdf4a22",
+          "e89690345f1a"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-13T01:04:51.565614+00:00",
+            "text": "Netflix’s reported World Cup deal latest test of sport’s love affair with streaming"
+          }
+        ],
+        "headline": "Netflix’s reported World Cup deal latest test of sport’s love affair with streaming",
+        "bullets": [
+          "Netflix will acquire the English-language and Spanish-language rights."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/11/netflix-outbids-amazon-fox-univision-for-us-rights-to-2030-2034-world-cups.html",
+            "title": "Netflix outbids Amazon, Fox-Univision for U.S. rights to 2030 and 2034 World Cups",
+            "published_at": "2026-12-11T23:39:15+00:00",
+            "why": "Report from CNBC",
+            "item_id": "222e1cdf4a22"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/netflixs-reported-world-cup-deal-latest-test-of-sports-love-affair-with-streaming/article71808917.ece",
+            "title": "Netflix’s reported World Cup deal latest test of sport’s love affair with streaming",
+            "published_at": "2026-12-12T21:31:37+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "e89690345f1a"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.3466467845532675,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [],
+    "research": [
+      {
+        "id": "f043774b81",
+        "section": "research",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-12T02:34:18+00:00",
+        "updated": "2026-12-12T11:43:50+00:00",
+        "item_ids": [
+          "f6c0e9ce9cce",
+          "5fced66b9ccd",
+          "92fab949a518",
+          "97b4a20d23b9"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-13T01:04:51.565614+00:00",
+            "text": "World’s oldest person Ethel Caterham dies at 117: researchers"
+          }
+        ],
+        "headline": "World’s oldest person Ethel Caterham dies at 117: researchers",
+        "bullets": [
+          "Caterham died \"peacefully in her sleep\" on Thursday at the care home in Surrey, England, where she lived.",
+          "Caterham was the 10th-oldest person ever recorded and the longest-lived British person in history, LongeviQuest said."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/worlds-oldest-person-ethel-caterham-dies-at-117-researchers/article71806760.ece",
+            "title": "World’s oldest person Ethel Caterham dies at 117: researchers",
+            "published_at": "2026-12-12T02:34:18+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "f6c0e9ce9cce"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/ethel-caterham-world-s-oldest-person-dies-at-117/a-80207786?maca=en-rss-en-all-1573-rdf",
+            "title": "Ethel Caterham, world's oldest person, dies at 117",
+            "published_at": "2026-12-12T11:36:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "5fced66b9ccd"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/ethel-caterham-world-s-oldest-person-dies-at-117/a-80207786?maca=en-rss-en-science-4552-rdf",
+            "title": "Ethel Caterham, world's oldest person, dies at 117",
+            "published_at": "2026-12-12T11:36:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "92fab949a518"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/worlds-oldest-person-ethel-caterham-dies-at-117-lived-through-wars-covid-19-pandemic-and-more-101797070489815.html",
+            "title": "Lived through wars, Covid-19 pandemic and more: World's oldest person Ethel Caterham dies at 117",
+            "published_at": "2026-12-12T11:43:50+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "97b4a20d23b9"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.891454327980654,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "15518414eb",
+        "section": "research",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-12T15:16:54+00:00",
+        "updated": "2026-12-12T19:13:02+00:00",
+        "item_ids": [
+          "ae974a2158d6",
+          "6cdfccfe5e21"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-13T01:04:51.565614+00:00",
+            "text": "AI-powered cyberattacks can be disrupted by Tetris, Breakout"
+          }
+        ],
+        "headline": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+            "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+            "published_at": "2026-12-12T15:16:54+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "ae974a2158d6"
+          },
+          {
+            "outlet": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+            "title": "Researchers derailed AI cyberattacks with video games",
+            "published_at": "2026-12-12T19:13:02+00:00",
+            "why": "Report from The Verge",
+            "item_id": "6cdfccfe5e21"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.664777356875148,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tech": [],
+    "industry_policy": [
+      {
+        "id": "b06b06f337",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-12T19:21:06+00:00",
+        "updated": "2026-12-12T22:01:53+00:00",
+        "item_ids": [
+          "acce7c3a45bf",
+          "64b0bb31fce7"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-13T01:04:51.565614+00:00",
+            "text": "Trump signs funding bill to avoid government shutdown"
+          }
+        ],
+        "headline": "Trump signs funding bill to avoid government shutdown",
+        "bullets": [
+          "President Donald Trump signed a stopgap bill on Saturday to prevent a U.S. government shutdown."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/12/trump-signs-funding-bill-to-avoid-government-shutdown.html",
+            "title": "Trump signs funding bill to avoid government shutdown",
+            "published_at": "2026-12-12T22:01:53+00:00",
+            "why": "Report from CNBC",
+            "item_id": "64b0bb31fce7"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/12/trump-signs-spending-bill-averting-last-minute-government-shutdown?traffic_source=rss",
+            "title": "Trump signs spending bill, averting last-minute government shutdown",
+            "published_at": "2026-12-12T19:21:06+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "acce7c3a45bf"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.537635576281286,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "732c704c7e",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-12T19:36:43+00:00",
+      "updated": "2026-12-12T19:36:43+00:00",
+      "item_ids": [
+        "b3368552e6ac"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-13T01:04:51.565614+00:00",
+          "text": "Serbia explosion survivors describe waking to screams and blasts rocking homes"
+        }
+      ],
+      "headline": "Serbia explosion survivors describe waking to screams and blasts rocking homes",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/crjeqjz25z27o?at_medium=RSS&at_campaign=rss",
+          "title": "Serbia explosion survivors describe waking to screams and blasts rocking homes",
+          "published_at": "2026-12-12T19:36:43+00:00",
+          "why": "Report from BBC News",
+          "item_id": "b3368552e6ac"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.79622389677312,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "7a2528e473",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-12T21:59:37+00:00",
+      "updated": "2026-12-12T21:59:37+00:00",
+      "item_ids": [
+        "3d27f42dc36e"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-13T01:04:51.565614+00:00",
+          "text": "Houthis claim new strikes in Saudi Arabia following deadly attack in Yemen"
+        }
+      ],
+      "headline": "Houthis claim new strikes in Saudi Arabia following deadly attack in Yemen",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/middle-east/20261212-new-houthi-strikes-in-saudi-arabia-following-attack-in-yemen",
+          "title": "Houthis claim new strikes in Saudi Arabia following deadly attack in Yemen",
+          "published_at": "2026-12-12T21:59:37+00:00",
+          "why": "Report from France 24",
+          "item_id": "3d27f42dc36e"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.879291557329597,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "c522e34f68",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-13T00:16:43+00:00",
+      "updated": "2026-12-13T00:16:43+00:00",
+      "item_ids": [
+        "9bb4a1b175f0"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-13T01:04:51.565614+00:00",
+          "text": "Brother of security guard killed at Milwaukee mosque: ‘That was my baby’"
+        }
+      ],
+      "headline": "Brother of security guard killed at Milwaukee mosque: ‘That was my baby’",
+      "bullets": [
+        "Milwaukee police have praised him for thwarting the shooter from breaching the mosque."
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/12/milwaukee-mosque-security-guard-killed",
+          "title": "Brother of security guard killed at Milwaukee mosque: ‘That was my baby’",
+          "published_at": "2026-12-13T00:16:43+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "9bb4a1b175f0"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.717122210062438,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "c63d208f81",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-13T00:15:46+00:00",
+      "updated": "2026-12-13T00:15:46+00:00",
+      "item_ids": [
+        "54774f70e33f"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-13T01:04:51.565614+00:00",
+          "text": "Woolworths warns of pre-Christmas produce ‘gaps’ as fallout from cyber-attacks continues"
+        }
+      ],
+      "headline": "Woolworths warns of pre-Christmas produce ‘gaps’ as fallout from cyber-attacks continues",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/business/2026/dec/13/woolworths-warns-of-pre-christmas-produce-gaps-as-fallout-from-cyber-attacks-continues",
+          "title": "Woolworths warns of pre-Christmas produce ‘gaps’ as fallout from cyber-attacks continues",
+          "published_at": "2026-12-13T00:15:46+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "54774f70e33f"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.716484388464529,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "8987b4d958",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-12T23:35:00+00:00",
+      "updated": "2026-12-12T23:35:00+00:00",
+      "item_ids": [
+        "2ef4957c3414"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-13T01:04:51.565614+00:00",
+          "text": "Rallies and recrimination in wake of brutal NY killing of Asian cook"
+        }
+      ],
+      "headline": "Rallies and recrimination in wake of brutal NY killing of Asian cook",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/rallies-and-recrimination-in-wake-of-brutal-ny-killing-of-asian-cook/a-80210725?maca=en-rss-en-all-1573-rdf",
+          "title": "Rallies and recrimination in wake of brutal NY killing of Asian cook",
+          "published_at": "2026-12-12T23:35:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "2ef4957c3414"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.689506709773251,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 613,
+    "items_kept": 533,
+    "stories_found": 483,
+    "printed": 16,
+    "forming": 5,
+    "sources_ok": 73,
+    "sources_unreachable": 2,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}

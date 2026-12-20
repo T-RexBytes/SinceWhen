@@ -1,0 +1,1361 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-17-daily",
+  "kind": "daily",
+  "date": "2026-12-17",
+  "release_at": "2026-12-17T08:00:00+05:30",
+  "built_at": "2026-12-17T01:05:18.148313+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "04286276b7",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-16T16:49:54+00:00",
+      "updated": "2026-12-16T23:19:17+00:00",
+      "item_ids": [
+        "e040ccf4adfe",
+        "ea8eb6cc78ee",
+        "6cb439645477",
+        "fdb250af21ed",
+        "7d1a25a45394",
+        "aad1ee048169",
+        "64edeef24e0a",
+        "eb1bb2ceb1f4",
+        "4322f2f4d09d",
+        "391b91054528",
+        "c1366d547e61",
+        "ecbba8a23a9a"
+      ],
+      "independent_count": 10,
+      "places_found": 10,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-17T01:05:18.148313+00:00",
+          "text": "Google to Pay $1 Billion, Let Schools Limit AI in Searches"
+        }
+      ],
+      "headline": "Google to Pay $1 Billion, Let Schools Limit AI in Searches",
+      "bullets": [
+        "Google is conceding the fight over AI, at least when it comes to its use by schools and children.",
+        "The agreement will affect how schools across the country proceed with the use of Google products amid AI bans and restrictions.",
+        "Google said schools and parents worldwide would be able to choose which search features children could access."
+      ],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-16/google-to-let-schools-opt-out-of-ai-in-search-under-ftc-deal",
+          "title": "Google to Pay $1 Billion, Let Schools Limit AI in Searches",
+          "published_at": "2026-12-16T16:49:54+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "e040ccf4adfe"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/d5d6b14c-ba4d-4dc0-bdee-ff09e0190c2f?syn-25a6b1a6=1",
+          "title": "Google agrees to allow schools to turn off AI features in $1bn US settlement",
+          "published_at": "2026-12-16T19:38:10+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "7d1a25a45394"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cr782p8756ggo?at_medium=RSS&at_campaign=rss",
+          "title": "Google to pay record $1bn over 'pushing' AI tools on children and schools",
+          "published_at": "2026-12-16T21:15:58+00:00",
+          "why": "Report from BBC News",
+          "item_id": "eb1bb2ceb1f4"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/16/nx-s1-6081681/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement",
+          "title": "Google says it will let schools turn off its AI features following a $1B settlement",
+          "published_at": "2026-12-16T22:01:42+00:00",
+          "why": "Report from NPR",
+          "item_id": "391b91054528"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/technology/20261216-google-agrees-to-1-billion-children-s-privacy-settlement-over-ai-search",
+          "title": "Google agrees to $1 billion children's privacy settlement over AI search",
+          "published_at": "2026-12-16T22:37:13+00:00",
+          "why": "Report from France 24",
+          "item_id": "c1366d547e61"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/16/nx-s1-6081521/google-will-let-parents-schools-turn-off-ai-in-search-as-part-of-1-billion-ftc-deal",
+          "title": "Google will let parents, schools turn off AI in Search as part of $1 billion FTC deal",
+          "published_at": "2026-12-16T23:19:17+00:00",
+          "why": "Report from NPR",
+          "item_id": "ecbba8a23a9a"
+        },
+        {
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/",
+          "title": "Google will let schools switch off AI in Search after $1B FTC settlement",
+          "published_at": "2026-12-16T17:39:53+00:00",
+          "why": "Report from TechCrunch",
+          "item_id": "ea8eb6cc78ee"
+        },
+        {
+          "outlet": "Ars Technica",
+          "url": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/",
+          "title": "Google’s hard stance on AI search in schools just cost it $1 billion",
+          "published_at": "2026-12-16T17:49:10+00:00",
+          "why": "Report from Ars Technica",
+          "item_id": "6cb439645477"
+        },
+        {
+          "outlet": "Engadget",
+          "url": "https://www.engadget.com/2348265/google-has-agreed-to-play-1-billion-to-settle-ftc-case-involving-ai-and-child-privacy/",
+          "title": "Google has agreed to pay $1 billion to settle FTC case involving AI and child privacy",
+          "published_at": "2026-12-16T18:06:54+00:00",
+          "why": "Report from Engadget",
+          "item_id": "fdb250af21ed"
+        },
+        {
+          "outlet": "Politico (technology)",
+          "url": "https://www.politico.com/news/2026/12/16/google-artificial-intelligence-01215677",
+          "title": "Google to allow schools to turn off AI tools in $1B FTC settlement",
+          "published_at": "2026-12-16T20:08:45+00:00",
+          "why": "Report from Politico (technology)",
+          "item_id": "aad1ee048169"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/google-to-pay-1-billion-give-parents-and-schools-more-control-over-ai-features-in-ftc-settlement-101797448403386.html",
+          "title": "Google to pay $1 billion, give parents and schools more control over AI features in FTC settlement",
+          "published_at": "2026-12-16T20:15:08+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "64edeef24e0a"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2026/12/16/google-agrees-to-1bn-settlement-over-ai-use-in-schools?traffic_source=rss",
+          "title": "Google agrees to $1bn settlement over AI use in schools",
+          "published_at": "2026-12-16T21:48:39+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "4322f2f4d09d"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 23.20891042066757,
+      "previous_edition": null,
+      "brief": {
+        "what": "Google is conceding the fight over AI, at least when it comes to its use by schools and children. On Wednesday, the company announced that it will allow K-12 school administrators to choose a version of Google Search that does not have AI features, such as AI Overviews, AI Mode, or Google Lens.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "200c1f12ec",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-16T13:00:03+00:00",
+      "updated": "2026-12-16T21:43:25+00:00",
+      "item_ids": [
+        "432250d5f7f9",
+        "8dbad81c5eaf",
+        "d1294c68e77d",
+        "155eda460872",
+        "7b1e4f4683ea",
+        "8c65bfef756a",
+        "893d7620ffeb"
+      ],
+      "independent_count": 7,
+      "places_found": 7,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-17T01:05:18.148313+00:00",
+          "text": "States sue OpenAI, Meta, Anthropic and Chinese AI giants over 'catastrophic' risks"
+        }
+      ],
+      "headline": "States sue OpenAI, Meta, Anthropic and Chinese AI giants over 'catastrophic' risks",
+      "bullets": [
+        "Along with the U.S. tech companies, the lawsuit names the Chinese companies Alibaba, DeepSeek, Moonshot AI and Z.ai as defendants."
+      ],
+      "sources": [
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic",
+          "title": "States sue OpenAI, Meta, Anthropic and Chinese AI giants over 'catastrophic' risks",
+          "published_at": "2026-12-16T13:00:03+00:00",
+          "why": "Report from NPR",
+          "item_id": "432250d5f7f9"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/four-us-states-sue-american-chinese-ai-giants-demand-independent-safety-oversight/article71823432.ece",
+          "title": "Four U.S. states sue American, Chinese AI giants, demand independent safety oversight",
+          "published_at": "2026-12-16T14:26:24+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "d1294c68e77d"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/16/states-lawsuit-ai-child-safety",
+          "title": "Four states sue US and Chinese AI giants in demand for safety oversight",
+          "published_at": "2026-12-16T15:25:57+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "155eda460872"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/c3pw4glkp202o?at_medium=RSS&at_campaign=rss",
+          "title": "US states sue OpenAI, Anthropic and Google to stop 'ultrahazardous' AI",
+          "published_at": "2026-12-16T19:05:16+00:00",
+          "why": "Report from BBC News",
+          "item_id": "8c65bfef756a"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/openai-anthropic-google-and-meta-among-10-ai-companies-sued-by-four-us-states-over-safety-risks-101797428483011.html",
+          "title": "OpenAI, Anthropic, Google and Meta among 10 AI companies sued by four US states over safety risks",
+          "published_at": "2026-12-16T13:51:29+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "8dbad81c5eaf"
+        },
+        {
+          "outlet": "The Record",
+          "url": "https://therecord.media/states-sue-ai-giants-to-halt-development-of-new-models",
+          "title": "States sue AI giants to halt development of new models",
+          "published_at": "2026-12-16T18:54:00+00:00",
+          "why": "Report from The Record",
+          "item_id": "7b1e4f4683ea"
+        },
+        {
+          "outlet": "Engadget",
+          "url": "https://www.engadget.com/2348663/the-latest-lawsuit-against-ai-companies-claims-frontier-models-can-cause-ultrahazardous-activity/",
+          "title": "The latest lawsuit against AI companies claims frontier models can cause 'ultrahazardous activity'",
+          "published_at": "2026-12-16T21:43:25+00:00",
+          "why": "Report from Engadget",
+          "item_id": "893d7620ffeb"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 19.354324386172955,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "53be003255",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-16T02:10:51+00:00",
+      "updated": "2026-12-17T00:18:13+00:00",
+      "item_ids": [
+        "47468d2685db",
+        "90240d746c2a",
+        "9fc5b4e2c792",
+        "daf1142648a0",
+        "7746410a4d6d",
+        "7eaf6bb89ce9",
+        "6e68675eb90e"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-17T01:05:18.148313+00:00",
+          "text": "Nvidia CEO Jensen Huang acknowledged more affairs with foreigners: report"
+        }
+      ],
+      "headline": "Nvidia CEO Jensen Huang acknowledged more affairs with foreigners: report",
+      "bullets": [
+        "Nvidia’s Jensen Huang has reportedly admitted to having more affairs with foreign nationals than previously acknowledged in public.",
+        "Huang has said that he did not believe Alice Huang was an intelligence asset or spy.",
+        "The New York Times reports that Nvidia Chief Executive Jensen Huang has given conflicting testimonies that could put him at risk of perjury."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/nvidia-ceo-jensen-huang-acknowledged-more-affairs-with-foreigners-report/article71820750.ece",
+          "title": "Nvidia CEO Jensen Huang acknowledged more affairs with foreigners: report",
+          "published_at": "2026-12-16T02:10:51+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "47468d2685db"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/16/nvidia-jensen-huang-admits-more-affairs-foreign-nationals-reports",
+          "title": "Nvidia’s Jensen Huang ‘admits to more affairs with foreign nationals’",
+          "published_at": "2026-12-16T09:47:16+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "9fc5b4e2c792"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/tv-shows/press-review/20261216-nyt-jensen-huang-admits-to-sex-with-more-foreign-nationals-risks-perjury",
+          "title": "NYT: Jensen Huang admits to sex with more foreign nationals, risks perjury",
+          "published_at": "2026-12-16T11:29:06+00:00",
+          "why": "Report from France 24",
+          "item_id": "daf1142648a0"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/15/nvidia-jensen-huang-affairs-foreign-nationals-congress.html",
+          "title": "Nvidia’s Huang admitted to affairs with more foreign nationals, sources say",
+          "published_at": "2026-12-16T12:55:28+00:00",
+          "why": "Report from CNBC",
+          "item_id": "7746410a4d6d"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/crly5ke0gx7eo?at_medium=RSS&at_campaign=rss",
+          "title": "Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress",
+          "published_at": "2026-12-17T00:18:13+00:00",
+          "why": "Report from BBC News",
+          "item_id": "6e68675eb90e"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/nvidia-ceo-jensen-huang-admitted-to-having-sex-with-another-woman-in-taiwan-and-at-least-one-other-foreign-woman-amid-alice-huang-spy-row-101797322709494.html",
+          "title": "Nvidia CEO Jensen Huang admitted to having affairs with more foreign women amid Alice Huang spy row",
+          "published_at": "2026-12-16T02:38:28+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "90240d746c2a"
+        },
+        {
+          "outlet": "Engadget",
+          "url": "https://www.engadget.com/2348257/nvidia-ceo-jensen-huang-reportedly-admitted-to-more-affairs-involving-foreign-women/",
+          "title": "NVIDIA CEO Jensen Huang reportedly admitted to more affairs involving foreign women",
+          "published_at": "2026-12-16T18:02:12+00:00",
+          "why": "Report from Engadget",
+          "item_id": "7eaf6bb89ce9"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 17.885013263227098,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "419952521e",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-16T16:30:00+00:00",
+      "updated": "2026-12-17T01:00:52+00:00",
+      "item_ids": [
+        "fdc5891bbde4",
+        "72d5b9b00dcf",
+        "1f21b1503fdf",
+        "1a1ccaee5b07",
+        "b3b62c33a921",
+        "26c198d2b253"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-17T01:05:18.148313+00:00",
+          "text": "Several UN peacekeepers from Nepal killed in Israeli strike in Syria"
+        }
+      ],
+      "headline": "Several UN peacekeepers from Nepal killed in Israeli strike in Syria",
+      "bullets": [
+        "The deadly strike comes ahead of a UN Security Council vote on UNDOF’s mandate and poses a test for Israel’s government.",
+        "Israel expressed regret over the incident, which it said happened \"inadvertently\" while Syria denounced it as a \"blatant attack\".",
+        "The military said Israeli soldiers were dispatched to the UN post to assist in evacuating the peacekeepers injured in its strike."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/several-un-peacekeepers-from-nepal-killed-in-israeli-strike-in-syria/a-80243384?maca=en-rss-en-all-1573-rdf",
+          "title": "Several UN peacekeepers from Nepal killed in Israeli strike in Syria",
+          "published_at": "2026-12-16T16:30:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "fdc5891bbde4"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/world/israel-accidently-kills-two-un-peacekeepers-in-south-syria-11797451356319.html",
+          "title": "Israel Accidently Kills Two UN Peacekeepers in South Syria",
+          "published_at": "2026-12-16T20:02:35+00:00",
+          "why": "Report from Mint",
+          "item_id": "72d5b9b00dcf"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/middle-east/20261216-israeli-says-military-inadvertently-hit-un-post-in-syria-killing-two-peacekeepers",
+          "title": "🔴 Israeli military 'inadvertently' hit UN post in Syria, killing four peacekeepers",
+          "published_at": "2026-12-16T20:13:49+00:00",
+          "why": "Report from France 24",
+          "item_id": "1a1ccaee5b07"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/16/israel-kills-two-un-peacekeepers-southern-syria",
+          "title": "Israel ‘inadvertently’ kills four UN peacekeepers in strike in southern Syria",
+          "published_at": "2026-12-16T20:19:39+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "b3b62c33a921"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/c6j9mkke711no?at_medium=RSS&at_campaign=rss",
+          "title": "Four UN peacekeepers killed by Israeli artillery in southern Syria, agency says",
+          "published_at": "2026-12-17T01:00:52+00:00",
+          "why": "Report from BBC News",
+          "item_id": "26c198d2b253"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/16/israeli-strike-kills-four-un-peacekeepers-in-syria-what-we-know?traffic_source=rss",
+          "title": "Israeli strike kills four UN peacekeepers in Syria: What we know",
+          "published_at": "2026-12-16T20:08:52+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "1f21b1503fdf"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 16.94918105455031,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "324becc9c5",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-16T05:06:20+00:00",
+      "updated": "2026-12-16T07:17:14+00:00",
+      "item_ids": [
+        "cf0778a6720c",
+        "63480a708ef6"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-17T01:05:18.148313+00:00",
+          "text": "Trump open to AI guardrails, but only with China as other leaders voice concerns"
+        }
+      ],
+      "headline": "Trump open to AI guardrails, but only with China as other leaders voice concerns",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/16/trump-xi-g20-miami-ai-safety-guardrails-china",
+          "title": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20",
+          "published_at": "2026-12-16T05:06:20+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "cf0778a6720c"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/trump-open-to-ai-guardrails-but-only-with-china-as-other-leaders-voice-concerns/article71821428.ece",
+          "title": "Trump open to AI guardrails, but only with China as other leaders voice concerns",
+          "published_at": "2026-12-16T07:17:14+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "63480a708ef6"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.184910911759294,
+      "previous_edition": null,
+      "brief": {
+        "what": "The future of AI safety will depend on Beijing’s actions, Donald Trump said, as he sat down to dinner with China’s leader Xi Jinping at the close of the G20 summit in Miami.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "47c4eb9759",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-16T20:48:09+00:00",
+        "updated": "2026-12-16T23:03:40+00:00",
+        "item_ids": [
+          "eb6b36e81acb",
+          "c31313ac367f"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-17T01:05:18.148313+00:00",
+            "text": "Canada spy chief says Iran probably behind attacks on synagogues and US consulate"
+          }
+        ],
+        "headline": "Canada spy chief says Iran probably behind attacks on synagogues and US consulate",
+        "bullets": [
+          "The revelations about the shootings confirm previous reports that Iran was behind the network of contract gunmen."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/16/canada-spy-chief-iran-russia-china",
+            "title": "Canada spy chief says Iran probably behind attacks on synagogues and US consulate",
+            "published_at": "2026-12-16T20:48:09+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "eb6b36e81acb"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/americas/20261216-canada-iran-attacks-us-consulate-jewish-sites",
+            "title": "Canada accuses Iran of involvement in attacks on US consulate and Jewish sites",
+            "published_at": "2026-12-16T23:03:40+00:00",
+            "why": "Report from France 24",
+            "item_id": "c31313ac367f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.33646155616806,
+        "previous_edition": null,
+        "brief": {
+          "what": "Canada's intelligence chief on Wednesday accused Iran of involvement in attacks targeting the US consulate in Toronto, Jewish businesses and synagogues. Dan Rogers, head of the Canadian Security Intelligence Service, said authorities were investigating the incidents and had thwarted suspected plans for lethal attacks by an individual working for Iranian intelligence.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "7d3fa2120f",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-16T15:14:56+00:00",
+        "updated": "2026-12-16T23:42:12+00:00",
+        "item_ids": [
+          "10f6f099e18f",
+          "32e440f06f30"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-17T01:05:18.148313+00:00",
+            "text": "China says Donald Trump and Xi Jinping agreed to \"cooperate\" on chips"
+          }
+        ],
+        "headline": "China says Donald Trump and Xi Jinping agreed to \"cooperate\" on chips",
+        "bullets": [
+          "“Both sides agreed to carry out cooperation in the field of chips to achieve mutual benefit and win-win results,” said Xinhua."
+        ],
+        "sources": [
+          {
+            "outlet": "Ars Technica",
+            "url": "https://arstechnica.com/tech-policy/2026/12/china-says-donald-trump-and-xi-jinping-agreed-to-cooperate-on-chips/",
+            "title": "China says Donald Trump and Xi Jinping agreed to \"cooperate\" on chips",
+            "published_at": "2026-12-16T15:14:56+00:00",
+            "why": "Report from Ars Technica",
+            "item_id": "10f6f099e18f"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/china-says-trump-told-xi-us-willing-to-export-more-chips-to-beijing-12475469",
+            "title": "China Says Trump Told Xi US Willing To Export More Chips To Beijing",
+            "published_at": "2026-12-16T23:42:12+00:00",
+            "why": "Report from NDTV",
+            "item_id": "32e440f06f30"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.163666721786603,
+        "previous_edition": null,
+        "brief": {
+          "what": "Xi Jinping and Donald Trump have agreed to cooperate on semiconductors after meeting at the G20 summit in Miami, according to Chinese state media, despite US efforts to tighten controls over chip exports to China in the wake of the Nvidia scandal.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "08f300fb5d",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-16T16:40:39+00:00",
+        "updated": "2026-12-16T20:48:55+00:00",
+        "item_ids": [
+          "5f1a01f8297a",
+          "a560ceb6ac63"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-17T01:05:18.148313+00:00",
+            "text": "Apple announces $8.5 billion deal with Micron for memory"
+          }
+        ],
+        "headline": "Apple announces $8.5 billion deal with Micron for memory",
+        "bullets": [
+          "Micron will manufacture specialty memory for Apple's cellular modems at its facility in Virginia."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/16/apple-micron-memory-deal.html",
+            "title": "Apple announces $8.5 billion deal with Micron for memory",
+            "published_at": "2026-12-16T20:48:55+00:00",
+            "why": "Report from CNBC",
+            "item_id": "a560ceb6ac63"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/apple-micron-announce-8-5-billion-deal-to-make-us-made-memory-chips-for-future-iphones-and-5g-modems-101797438538822.html",
+            "title": "Apple, Micron announce $8.5 billion deal to make US-made memory chips for future iPhones and 5G modems",
+            "published_at": "2026-12-16T16:40:39+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "5f1a01f8297a"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.954371250353243,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "d4239a70b1",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-16T11:31:36+00:00",
+        "updated": "2026-12-16T13:00:49+00:00",
+        "item_ids": [
+          "e60e47cf564f",
+          "2762abd603d6"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-17T01:05:18.148313+00:00",
+            "text": "Punjab Congress leader shot dead outside party HQ"
+          }
+        ],
+        "headline": "Punjab Congress leader shot dead outside party HQ",
+        "bullets": [
+          "Punjab Congress leader Kamal Kishore Sharma was shot dead outside the party headquarters in Chandigarh on Wednesday."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/elections/assembly-elections/punjab/congress-leader-kamal-kishore-sharma-shot-dead-outside-punjab-party-office-in-chandigarh/articleshow/136788590.cms",
+            "title": "Punjab Congress leader shot dead outside party HQ",
+            "published_at": "2026-12-16T11:31:36+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "e60e47cf564f"
+          },
+          {
+            "outlet": "Scroll",
+            "url": "https://scroll.in/latest/1097798/punjab-congress-leader-shot-dead-outside-party-office-in-chandigarh",
+            "title": "Punjab Congress leader shot dead outside party office in Chandigarh",
+            "published_at": "2026-12-16T13:00:49+00:00",
+            "why": "Report from Scroll",
+            "item_id": "2762abd603d6"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.818321628519534,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "2b380e8a6d",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-16T18:05:33+00:00",
+        "updated": "2026-12-16T18:23:42+00:00",
+        "item_ids": [
+          "5625e3ee66fb",
+          "009858843852"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-17T01:05:18.148313+00:00",
+            "text": "PSG see off Sundowns to retain Intercontinental Cup"
+          }
+        ],
+        "headline": "PSG see off Sundowns to retain Intercontinental Cup",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/sport/20261216-psg-see-off-sundowns-to-retain-intercontinental-cup",
+            "title": "PSG see off Sundowns to retain Intercontinental Cup",
+            "published_at": "2026-12-16T18:05:33+00:00",
+            "why": "Report from France 24",
+            "item_id": "5625e3ee66fb"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/sports/2026/12/16/psg-beat-mamelodi-sundowns-to-retain-the-fifa-intercontinental-cup-in-qatar?traffic_source=rss",
+            "title": "PSG beat Mamelodi Sundowns to retain the FIFA Intercontinental Cup in Qatar",
+            "published_at": "2026-12-16T18:23:42+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "009858843852"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 3.747148450829882,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [],
+    "research": [
+      {
+        "id": "543e2e6b4f",
+        "section": "research",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-16T19:00:00+00:00",
+        "updated": "2026-12-16T19:50:39+00:00",
+        "item_ids": [
+          "dd5479ec67e1",
+          "b1c191e29a5f"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-17T01:05:18.148313+00:00",
+            "text": "The theory that Neanderthals were cannibals may be all wrong"
+          }
+        ],
+        "headline": "The theory that Neanderthals were cannibals may be all wrong",
+        "bullets": [
+          "A study of cut marks on Neanderthal and reindeer bones suggests our extinct cousins were probably not cannibals.",
+          "Wragg Sykes wrote that \"something quite different was going on with the Neanderthal bones here.\""
+        ],
+        "sources": [
+          {
+            "outlet": "Scientific American",
+            "url": "https://www.scientificamerican.com/article/the-theory-that-neanderthals-were-cannibals-may-be-all-wrong/",
+            "title": "The theory that Neanderthals were cannibals may be all wrong",
+            "published_at": "2026-12-16T19:00:00+00:00",
+            "why": "Report from Scientific American",
+            "item_id": "dd5479ec67e1"
+          },
+          {
+            "outlet": "Live Science",
+            "url": "https://www.livescience.com/archaeology/neanderthals/57-000-year-old-cut-marks-on-neanderthal-bones-reflect-something-far-more-complex-than-cannibalism-study-suggests",
+            "title": "57,000-year-old cut marks on Neanderthal bones reflect something far more complex than cannibalism, study suggests",
+            "published_at": "2026-12-16T19:50:39+00:00",
+            "why": "Report from Live Science",
+            "item_id": "b1c191e29a5f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.775940928909173,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "98431aacc2",
+        "section": "research",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-16T06:21:05+00:00",
+        "updated": "2026-12-16T11:08:31+00:00",
+        "item_ids": [
+          "660eb7ba4731",
+          "f967697d0475"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-17T01:05:18.148313+00:00",
+            "text": "‘Deepfake’ and ‘AI slop’ among new terms added to British Sign Language"
+          }
+        ],
+        "headline": "‘Deepfake’ and ‘AI slop’ among new terms added to British Sign Language",
+        "bullets": [
+          "The team have said it is also crucial for AI developers who rely on accurate and agreed signs for translation tools.",
+          "For many people who are deaf sign is the main language they use to communicate.",
+          "The team has created video animations to show how each sign depicts the technical meaning behind the term."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c6kg7leedxvlo?at_medium=RSS&at_campaign=rss",
+            "title": "'Deepfake' among 100 new AI terms developed for BSL users",
+            "published_at": "2026-12-16T06:21:05+00:00",
+            "why": "Report from BBC News",
+            "item_id": "660eb7ba4731"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/society/2026/dec/16/deepfake-ai-slop-new-terms-british-sign-language",
+            "title": "‘Deepfake’ and ‘AI slop’ among new terms added to British Sign Language",
+            "published_at": "2026-12-16T11:08:31+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "f967697d0475"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.458083247997182,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tech": [
+      {
+        "id": "2984f0a7a8",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-16T18:30:00+00:00",
+        "updated": "2026-12-16T20:46:19+00:00",
+        "item_ids": [
+          "a34afa437a6d",
+          "0ad3c50397ec",
+          "a1d9965faab9"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-17T01:05:18.148313+00:00",
+            "text": "You can talk to Muse on Meta’s AI smart glasses now"
+          }
+        ],
+        "headline": "You can talk to Muse on Meta’s AI smart glasses now",
+        "bullets": [
+          "As promised earlier this fall, Meta’s AI agent Muse is now rolling out to Meta glasses.",
+          "Before Muse, Meta’s glasses already offered AI assistance through multimodal and conversational capabilities."
+        ],
+        "sources": [
+          {
+            "outlet": "The Verge",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
+            "title": "You can talk to Muse on Meta’s AI smart glasses now",
+            "published_at": "2026-12-16T18:30:00+00:00",
+            "why": "Report from The Verge",
+            "item_id": "a34afa437a6d"
+          },
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/",
+            "title": "Muse arrives on Meta AI glasses in the US",
+            "published_at": "2026-12-16T20:38:07+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "0ad3c50397ec"
+          },
+          {
+            "outlet": "Engadget",
+            "url": "https://www.engadget.com/2348587/muse-is-starting-to-roll-out-to-meta-smart-glasses/",
+            "title": "Muse is starting to roll out to Meta's smart glasses but it can't do everything Meta AI can",
+            "published_at": "2026-12-16T20:46:19+00:00",
+            "why": "Report from Engadget",
+            "item_id": "a1d9965faab9"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.009942719539255,
+        "previous_edition": null,
+        "brief": {
+          "what": "Meta is starting to roll out Muse on its AI smart glasses in the US as a beta feature that lets users wake up their glasses with their Muse's name.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "5de40d3b92",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-16T13:28:18+00:00",
+        "updated": "2026-12-16T19:24:52+00:00",
+        "item_ids": [
+          "fd2cd215fac0",
+          "3251afe19fa0"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-17T01:05:18.148313+00:00",
+            "text": "New York AG probes Nvidia board on CEO’s affair"
+          }
+        ],
+        "headline": "New York AG probes Nvidia board on CEO’s affair",
+        "bullets": [
+          "AG Letitia James is investigating what Nvidia's board and leaders knew about Jensen Huang's extramarital affairs."
+        ],
+        "sources": [
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/new-york-ag-tish-james-expands-probe-into-nvidia-over-ceo-jensen-huang-s-affair-with-suspected-chinese-spy-101797426932593.html",
+            "title": "New York AG Letitia James expands probe into Nvidia over CEO Jensen Huang’s affair with suspected Chinese spy",
+            "published_at": "2026-12-16T13:28:18+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "fd2cd215fac0"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/economy/2026/12/16/new-york-ag-probes-nvidia-board-on-ceos-affair?traffic_source=rss",
+            "title": "New York AG probes Nvidia board on CEO’s affair",
+            "published_at": "2026-12-16T19:24:52+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "3251afe19fa0"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.616297112367385,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": [
+      {
+        "id": "abdb8d89c2",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-16T17:18:16+00:00",
+        "updated": "2026-12-16T21:52:47+00:00",
+        "item_ids": [
+          "a07d6f798bbb",
+          "3dfa1567d224",
+          "3de353bb3f16"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-17T01:05:18.148313+00:00",
+            "text": "US Supreme Court to hear Trump appeal in E. Jean Carroll case"
+          }
+        ],
+        "headline": "US Supreme Court to hear Trump appeal in E. Jean Carroll case",
+        "bullets": [
+          "A DOJ spokesperson, in a statement to CNBC, said that the department \"is pleased that the Supreme Court has granted its request for review.\"",
+          "Trump told a reporter that Carroll was \"not my type\" and said she had made up the rape allegations to boost sales of her memoir."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/16/supreme-court-trump-carroll-appeal.html",
+            "title": "Supreme Court to hear appeal of $83M verdict against Trump in E. Jean Carroll case",
+            "published_at": "2026-12-16T17:18:16+00:00",
+            "why": "Report from CNBC",
+            "item_id": "a07d6f798bbb"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/us-supreme-court-to-hear-trump-appeal-in-e-jean-carroll-case/a-80245201?maca=en-rss-en-all-1573-rdf",
+            "title": "US Supreme Court to hear Trump appeal in E. Jean Carroll case",
+            "published_at": "2026-12-16T19:34:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "3dfa1567d224"
+          },
+          {
+            "outlet": "NPR",
+            "url": "https://www.npr.org/2026/12/16/nx-s1-6081351/e-jean-carroll-trump-defamation-supreme-court",
+            "title": "Supreme Court to hear Trump's appeal of E. Jean Carroll defamation verdict",
+            "published_at": "2026-12-16T21:52:47+00:00",
+            "why": "Report from NPR",
+            "item_id": "3de353bb3f16"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.223013754800316,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "13d17a5c13",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-15T21:10:18+00:00",
+        "updated": "2026-12-15T22:18:38+00:00",
+        "item_ids": [
+          "2d9bda0683b8",
+          "94948b87b242"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-17T01:05:18.148313+00:00",
+            "text": "Tesla gets EU approval for assisted driving system"
+          }
+        ],
+        "headline": "Tesla gets EU approval for assisted driving system",
+        "bullets": [
+          "The European Union voted to approve Tesla's assisted driving software across the bloc, the company said Tuesday.",
+          "\"Rollout will begin once the European Commission publishes approval – the software is ready to go,\" Tesla said in a post on X on Tuesday.",
+          "Tesla had changed the name of the software from \"Full Self-Driving\" to \"Assisted Driving\" to avoid making drivers overly complacent."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/15/tesla-eu-assisted-driving.html",
+            "title": "Tesla gets EU approval for assisted driving system",
+            "published_at": "2026-12-15T21:10:18+00:00",
+            "why": "Report from CNBC",
+            "item_id": "2d9bda0683b8"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/tv-shows/business/20261215-tesla-s-self-driving-system-wins-eu-wide-approval",
+            "title": "Tesla's self-driving system wins EU-wide approval",
+            "published_at": "2026-12-15T22:18:38+00:00",
+            "why": "Report from France 24",
+            "item_id": "94948b87b242"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.562486886737853,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "556ec34ae6",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-15T17:54:04+00:00",
+        "updated": "2026-12-15T23:41:39+00:00",
+        "item_ids": [
+          "f6948357e4c5",
+          "d0fc08ea1cef"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-17T01:05:18.148313+00:00",
+            "text": "OpenAI's Altman, Brockman try to shape DC's AI regulation push"
+          }
+        ],
+        "headline": "OpenAI's Altman, Brockman try to shape DC's AI regulation push",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/15/open-ai-altman-brockman-ai-regulation.html",
+            "title": "OpenAI's Altman, Brockman try to shape DC's AI regulation push",
+            "published_at": "2026-12-15T23:41:39+00:00",
+            "why": "Report from CNBC",
+            "item_id": "d0fc08ea1cef"
+          },
+          {
+            "outlet": "Politico (technology)",
+            "url": "https://www.politico.com/news/2026/12/15/sam-altman-says-federal-ai-safety-plan-should-target-model-development-01211674",
+            "title": "Altman wants safety rules to follow AI models from the start",
+            "published_at": "2026-12-15T17:54:04+00:00",
+            "why": "Report from Politico (technology)",
+            "item_id": "f6948357e4c5"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.2726773853424795,
+        "previous_edition": null,
+        "brief": {
+          "what": "OpenAI CEO Sam Altman and President Greg Brockman pitched their vision for artificial intelligence regulation during meetings with members of Congress and the Trump administration in Washington on Tuesday, CNBC has confirmed.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "65ea8d1144",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-16T21:56:57+00:00",
+      "updated": "2026-12-16T21:56:57+00:00",
+      "item_ids": [
+        "d40b937e4180"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-17T01:05:18.148313+00:00",
+          "text": "EU, India sign 'mother of all trade deals'"
+        }
+      ],
+      "headline": "EU, India sign 'mother of all trade deals'",
+      "bullets": [
+        "The EU and India have signed what they've dubbed 'the mother of all trade deals.'"
+      ],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/eu-india-sign-mother-of-all-trade-deals",
+          "title": "EU, India sign 'mother of all trade deals'",
+          "published_at": "2026-12-16T21:56:57+00:00",
+          "why": "Report from France 24",
+          "item_id": "d40b937e4180"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.627395920501646,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "bd333af204",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-16T23:00:00+00:00",
+      "updated": "2026-12-16T23:00:00+00:00",
+      "item_ids": [
+        "23160e64c907"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-17T01:05:18.148313+00:00",
+          "text": "China Leans on Novel Chip Designs to Outsmart US Tech Curbs"
+        }
+      ],
+      "headline": "China Leans on Novel Chip Designs to Outsmart US Tech Curbs",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-16/china-leans-on-novel-chip-designs-to-outsmart-us-tech-curbs",
+          "title": "China Leans on Novel Chip Designs to Outsmart US Tech Curbs",
+          "published_at": "2026-12-16T23:00:00+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "23160e64c907"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.166665896135494,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "84287766c1",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-16T18:47:34+00:00",
+      "updated": "2026-12-16T18:47:34+00:00",
+      "item_ids": [
+        "57d64e86778e"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-17T01:05:18.148313+00:00",
+          "text": "Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools"
+        }
+      ],
+      "headline": "Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/",
+          "title": "Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools",
+          "published_at": "2026-12-16T18:47:34+00:00",
+          "why": "Report from Ars Technica",
+          "item_id": "57d64e86778e"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.01927009406063,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "2ce3221e95",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-16T20:59:39+00:00",
+      "updated": "2026-12-16T20:59:39+00:00",
+      "item_ids": [
+        "2e44bfb9fb50"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-17T01:05:18.148313+00:00",
+          "text": "Woolworths Boss Says Weeks Needed to Restore Online Services"
+        }
+      ],
+      "headline": "Woolworths Boss Says Weeks Needed to Restore Online Services",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-16/woolworths-boss-says-weeks-needed-to-restore-online-services",
+          "title": "Woolworths Boss Says Weeks Needed to Restore Online Services",
+          "published_at": "2026-12-16T20:59:39+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "2e44bfb9fb50"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.843168376155024,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "8839d9e38d",
+      "section": "research",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-16T20:52:00+00:00",
+      "updated": "2026-12-16T20:52:00+00:00",
+      "item_ids": [
+        "688d050c9b7d"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-17T01:05:18.148313+00:00",
+          "text": "CISA, cyber researchers warn of ransomware gangs using ‘NemesIIS’ bug"
+        }
+      ],
+      "headline": "CISA, cyber researchers warn of ransomware gangs using ‘NemesIIS’ bug",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Record",
+          "url": "https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS",
+          "title": "CISA, cyber researchers warn of ransomware gangs using ‘NemesIIS’ bug",
+          "published_at": "2026-12-16T20:52:00+00:00",
+          "why": "Report from The Record",
+          "item_id": "688d050c9b7d"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.8387009213405,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 1068,
+    "items_kept": 945,
+    "stories_found": 883,
+    "printed": 17,
+    "forming": 5,
+    "sources_ok": 74,
+    "sources_unreachable": 1,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}

@@ -1,0 +1,988 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-20-weekly",
+  "kind": "weekly",
+  "date": "2026-12-20",
+  "release_at": "2026-12-20T08:00:00+05:30",
+  "built_at": "2026-12-20T01:06:04.208932+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "a2e24d1e8e",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-19T20:17:34+00:00",
+      "updated": "2026-12-19T22:33:45+00:00",
+      "item_ids": [
+        "f6a66887cf61",
+        "0963b8dfbeba",
+        "8f5101a9c81b"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-20T01:06:04.208932+00:00",
+          "text": "Netanyahu urges protesters in Tel Aviv to fight new Israeli government 'everywhere'"
+        }
+      ],
+      "headline": "Netanyahu urges protesters in Tel Aviv to fight new Israeli government 'everywhere'",
+      "bullets": [
+        "Former prime minister Benjamin Netanyahu told the crowd to fight against his rival's new government \"in the streets and everywhere\".",
+        "Former Prime Minister Benjamin Netanyahu, who now leads the opposition, has encouraged the protests."
+      ],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/middle-east/20261219-netanyahu-urges-protesters-in-tel-aviv-to-fight-new-israeli-government-everywhere",
+          "title": "Netanyahu urges protesters in Tel Aviv to fight new Israeli government 'everywhere'",
+          "published_at": "2026-12-19T20:17:34+00:00",
+          "why": "Report from France 24",
+          "item_id": "f6a66887cf61"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/thousands-gather-for-israels-biggest-protest-yet-since-prime-minister-eisenkot-took-office/article71836361.ece",
+          "title": "Thousands gather for Israel's biggest protest yet since Prime Minister Eisenkot took office",
+          "published_at": "2026-12-19T22:33:45+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "8f5101a9c81b"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/netanyahu-steps-up-protests-against-eisenkot-s-new-israel-government-thousands-gather-in-tel-aviv-101797713928188.html",
+          "title": "Netanyahu steps up protests against Eisenkot’s new Israel government, thousands gather in Tel Aviv",
+          "published_at": "2026-12-19T21:25:10+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "0963b8dfbeba"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.818446316227828,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "41c7c91d38",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-19T01:27:18+00:00",
+      "updated": "2026-12-19T21:00:36+00:00",
+      "item_ids": [
+        "81e5b8fd031b",
+        "14dbae51dd4d",
+        "11513a549214",
+        "a475be70ac54"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-20T01:06:04.208932+00:00",
+          "text": "Rubio says Somali refugees in US without permanent residence status can be deported"
+        }
+      ],
+      "headline": "Rubio says Somali refugees in US without permanent residence status can be deported",
+      "bullets": [
+        "Secretary of State Marco Rubio issued an order that labeled a cohort of Somali refugees in the U.S. as a foreign policy threat."
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/19/somali-refugee-deportations-rubio-state-department",
+          "title": "Rubio says Somali refugees in US without permanent residence status can be deported",
+          "published_at": "2026-12-19T16:16:45+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "14dbae51dd4d"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/us-says-somali-refugees-without-permanent-residence-can-be-deported",
+          "title": "US says Somali refugees without permanent residence can be deported",
+          "published_at": "2026-12-19T16:22:53+00:00",
+          "why": "Report from France 24",
+          "item_id": "11513a549214"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/19/nx-s1-6086253/rubio-somali-refugees-threat",
+          "title": "Rubio says Somali refugees are a 'threat,' moves to deport thousands",
+          "published_at": "2026-12-19T21:00:36+00:00",
+          "why": "Report from NPR",
+          "item_id": "a475be70ac54"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/marco-rubio-clears-path-for-deportation-of-somali-refugees-without-us-permanent-residency-101797643352322.html",
+          "title": "Marco Rubio clears path for deportation of Somali refugees without US permanent residency",
+          "published_at": "2026-12-19T01:27:18+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "81e5b8fd031b"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.373344056979194,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "375fd2e306",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-19T21:10:29+00:00",
+      "updated": "2026-12-19T22:47:05+00:00",
+      "item_ids": [
+        "8799887db440",
+        "23a00788d6de",
+        "893dd7a33e4b",
+        "7e44e21b0b9c"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-20T01:06:04.208932+00:00",
+          "text": "Three people survive strike on drug boat in Pacific, U.S. military says"
+        }
+      ],
+      "headline": "Three people survive strike on drug boat in Pacific, U.S. military says",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/three-people-survive-strike-on-drug-boat-in-pacific-us-military-says/article71836360.ece",
+          "title": "Three people survive strike on drug boat in Pacific, U.S. military says",
+          "published_at": "2026-12-19T22:10:09+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "893dd7a33e4b"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/19/us-strike-alleged-drug-vessel-survivors",
+          "title": "US strike on alleged drug vessel in Pacific Ocean leaves three survivors",
+          "published_at": "2026-12-19T22:47:05+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "7e44e21b0b9c"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/19/three-survivors-rescued-after-us-boat-strike-in-pacific?traffic_source=rss",
+          "title": "Three survivors rescued after US boat strike in Pacific",
+          "published_at": "2026-12-19T21:10:29+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "8799887db440"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/three-rescued-after-surviving-us-strike-on-suspected-drug-boat-in-eastern-pacific-101797711496346.html",
+          "title": "Three rescued after surviving US strike on suspected drug boat in eastern Pacific",
+          "published_at": "2026-12-19T21:32:13+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "23a00788d6de"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.599081767341705,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "23214dffa0",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-19T18:44:00+00:00",
+      "updated": "2026-12-19T22:32:17+00:00",
+      "item_ids": [
+        "d00411117144",
+        "69de194d473e"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-20T01:06:04.208932+00:00",
+          "text": "France: Hundreds arrested in cost-of-living protests before Christmas"
+        }
+      ],
+      "headline": "France: Hundreds arrested in cost-of-living protests before Christmas",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/france-hundreds-arrested-in-cost-of-living-protests-before-christmas/a-80266005?maca=en-rss-en-all-1573-rdf",
+          "title": "France: Hundreds arrested in cost-of-living protests before Christmas",
+          "published_at": "2026-12-19T18:44:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "d00411117144"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/hundreds-arrested-as-france-protests-disrupt-christmas-shopping-weekend-101797717315037.html",
+          "title": "Hundreds arrested as France protests disrupt Christmas shopping weekend",
+          "published_at": "2026-12-19T22:32:17+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "69de194d473e"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.516957166890833,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "fde8b48aac",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-19T20:28:35+00:00",
+      "updated": "2026-12-20T00:26:00+00:00",
+      "item_ids": [
+        "7e5cefc22400",
+        "05e3bfc993c8"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-20T01:06:04.208932+00:00",
+          "text": "Melania Trump accuses Republican lawmaker of 'baseless lies' about Epstein files"
+        }
+      ],
+      "headline": "Melania Trump accuses Republican lawmaker of 'baseless lies' about Epstein files",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/melania-trump-accuses-republican-lawmaker-of-baseless-lies-about-epstein-files/article71836337.ece",
+          "title": "Melania Trump accuses Republican lawmaker of 'baseless lies' about Epstein files",
+          "published_at": "2026-12-19T20:28:35+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "7e5cefc22400"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/melania-trump-accuses-lawmaker-of-lies-about-epstein-files/a-80267201?maca=en-rss-en-all-1573-rdf",
+          "title": "Melania Trump accuses lawmaker of 'lies' about Epstein files",
+          "published_at": "2026-12-20T00:26:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "05e3bfc993c8"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.324731822315758,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "d1e9d5170b",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-19T11:21:26+00:00",
+        "updated": "2026-12-19T18:13:56+00:00",
+        "item_ids": [
+          "70119ea39aea",
+          "55354745236a",
+          "71d330f19f2b"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-20T01:06:04.208932+00:00",
+            "text": "US Senate to probe how Trump took US to war in Iran"
+          }
+        ],
+        "headline": "US Senate to probe how Trump took US to war in Iran",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/international/world-news/us-senate-will-probe-how-trump-took-us-to-war-in-iran-senior-lawmaker-says-report/articleshow/136875105.cms",
+            "title": "US Senate to probe how Trump took US to war in Iran",
+            "published_at": "2026-12-19T11:21:26+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "70119ea39aea"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/us-senate-will-probe-into-trumps-decision-to-enter-iran-war-says-senior-lawmaker-101797685373318.html",
+            "title": "US Senate will probe into Trump's decision to enter Iran war, says senior lawmaker",
+            "published_at": "2026-12-19T13:07:08+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "55354745236a"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/us-senate-to-probe-how-donald-trump-got-into-war-with-iran-report-12488581",
+            "title": "US Senate To Probe How Trump Got Into War With Iran: Report",
+            "published_at": "2026-12-19T18:13:56+00:00",
+            "why": "Report from NDTV",
+            "item_id": "71d330f19f2b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.064021849983146,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "efb295cd07",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-19T13:03:35+00:00",
+        "updated": "2026-12-19T18:26:33+00:00",
+        "item_ids": [
+          "2fb5def157d7",
+          "f40ea13da7cb"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-20T01:06:04.208932+00:00",
+            "text": "Hamas accuses Israel's Eisenkot of 'blatant disregard' for Gaza ceasefire"
+          }
+        ],
+        "headline": "Hamas accuses Israel's Eisenkot of 'blatant disregard' for Gaza ceasefire",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/middle-east/20261219-hamas-accuses-israel-s-eisenkot-of-blatant-disregard-for-gaza-ceasefire",
+            "title": "Hamas accuses Israel's Eisenkot of 'blatant disregard' for Gaza ceasefire",
+            "published_at": "2026-12-19T13:03:35+00:00",
+            "why": "Report from France 24",
+            "item_id": "2fb5def157d7"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/blatant-disregard-hamas-accuses-israeli-pm-of-ceasefire-violations-in-gaza-12488608",
+            "title": "\"Blatant Disregard\": Hamas Accuses Israeli PM Of Ceasefire Violations In Gaza",
+            "published_at": "2026-12-19T18:26:33+00:00",
+            "why": "Report from NDTV",
+            "item_id": "f40ea13da7cb"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.8554854250997606,
+        "previous_edition": null,
+        "brief": {
+          "what": "A senior Hamas official said Saturday that Israel had violated its ceasefire commitments, after Prime Minister Gadi Eisenkot said Friday that Israeli troops would be deployed in the Gaza Strip for \"a very long time\".",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "70e53edb01",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-19T09:22:00+00:00",
+        "updated": "2026-12-19T10:08:36+00:00",
+        "item_ids": [
+          "730570ef6084",
+          "88cb0d4ff9c2"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-20T01:06:04.208932+00:00",
+            "text": "Trump eyes talks with North Korea's Kim Jong Un 'next year'"
+          }
+        ],
+        "headline": "Trump eyes talks with North Korea's Kim Jong Un 'next year'",
+        "bullets": [
+          "While hosting South Korea's president, US President Donald Trump said he expected to meet with Kim Jong Un."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/trump-eyes-talks-with-north-korea-s-kim-jong-un-next-year/a-80265667?maca=en-rss-en-all-1573-rdf",
+            "title": "Trump eyes talks with North Korea's Kim Jong Un 'next year'",
+            "published_at": "2026-12-19T09:22:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "730570ef6084"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/trump-says-to-meet-north-koreas-kim-jong-un-sometime-next-year/article71834357.ece",
+            "title": "Trump says to meet North Korea's Kim Jong Un 'sometime next year'",
+            "published_at": "2026-12-19T10:08:36+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "88cb0d4ff9c2"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.769129399648065,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "85b6e71e6d",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-19T05:09:37+00:00",
+        "updated": "2026-12-19T15:05:23+00:00",
+        "item_ids": [
+          "b6f50a8e9a03",
+          "facf5b1b3001"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-20T01:06:04.208932+00:00",
+            "text": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia"
+          }
+        ],
+        "headline": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/yemens-houthis-say-they-targeted-energy-facilities-across-saudi-arabia/article71834119.ece",
+            "title": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia",
+            "published_at": "2026-12-19T05:09:37+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "b6f50a8e9a03"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/yemens-houthis-say-they-hit-power-stations-in-saudi-arabias-jazan-region-101797692604204.html",
+            "title": "Yemen's Houthis say they hit power stations in Saudi Arabia's Jazan region",
+            "published_at": "2026-12-19T15:05:23+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "facf5b1b3001"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.685670826596489,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "f49e14b086",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-19T22:02:29+00:00",
+        "updated": "2026-12-19T23:16:17+00:00",
+        "item_ids": [
+          "85c634c4df85",
+          "8197978796a9"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-20T01:06:04.208932+00:00",
+            "text": "King's Christmas message to come from Highgrove for first time"
+          }
+        ],
+        "headline": "King's Christmas message to come from Highgrove for first time",
+        "bullets": [
+          "Within the Highgrove grounds is a private retreat, the Sanctuary, which the King uses for spiritual reflection and prayer."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c617478zl2q8o?at_medium=RSS&at_campaign=rss",
+            "title": "King's Christmas message to come from Highgrove for first time",
+            "published_at": "2026-12-19T22:02:29+00:00",
+            "why": "Report from BBC News",
+            "item_id": "85c634c4df85"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/uk-news/2026/dec/19/king-charles-to-give-christmas-message-from-highgrove-home-for-first-time",
+            "title": "King Charles to give Christmas message from Highgrove home for first time",
+            "published_at": "2026-12-19T23:16:17+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "8197978796a9"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.880303384317002,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "fb6f758cd9",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-19T20:31:51+00:00",
+        "updated": "2026-12-19T20:56:48+00:00",
+        "item_ids": [
+          "4ca7244ef0cb",
+          "c6acee384125"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-20T01:06:04.208932+00:00",
+            "text": "Cuba’s leader warns of ‘hell on earth’ if attacked as tensions with US rise"
+          }
+        ],
+        "headline": "Cuba’s leader warns of ‘hell on earth’ if attacked as tensions with US rise",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/cuban-president-miguel-diaz-canel-warns-of-hell-on-earth-for-invaders-amid-reports-of-us-donald-trump-plans-for-military-action-101797709428562.html",
+            "title": "Cuban President warns of ‘hell on Earth’ for invaders amid reports of US plans for military action",
+            "published_at": "2026-12-19T20:31:51+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "4ca7244ef0cb"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/19/cubas-leader-warns-of-hell-on-earth-if-attacked-as-tensions-with-us-rise?traffic_source=rss",
+            "title": "Cuba’s leader warns of ‘hell on earth’ if attacked as tensions with US rise",
+            "published_at": "2026-12-19T20:56:48+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "c6acee384125"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.82660486544075,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "ca0f0bce12",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-19T16:01:02+00:00",
+        "updated": "2026-12-19T18:57:38+00:00",
+        "item_ids": [
+          "f9f06540c5b0",
+          "8dd809e43370"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-20T01:06:04.208932+00:00",
+            "text": "Syria, Nepal push for independent UN probe of Israeli fire that killed four peacekeepers"
+          }
+        ],
+        "headline": "Syria, Nepal push for independent UN probe of Israeli fire that killed four peacekeepers",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/syria-nepal-push-for-independent-un-probe-of-israeli-fire-that-killed-four-peacekeepers/article71835827.ece",
+            "title": "Syria, Nepal push for independent UN probe of Israeli fire that killed four peacekeepers",
+            "published_at": "2026-12-19T16:01:02+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "f9f06540c5b0"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/middle-east/20261219-nepal-syria-demand-independent-un-probe-of-israeli-strike-that-killed-four-peacekeepers",
+            "title": "Nepal, Syria demand independent UN probe of Israeli strike that killed four peacekeepers",
+            "published_at": "2026-12-19T18:57:38+00:00",
+            "why": "Report from France 24",
+            "item_id": "8dd809e43370"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.68489097055388,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "7c1577151d",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-19T01:31:44+00:00",
+        "updated": "2026-12-19T04:28:46+00:00",
+        "item_ids": [
+          "681afb6b7674",
+          "60e26cb90532",
+          "14a28ccb8bc8"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-20T01:06:04.208932+00:00",
+            "text": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid"
+          }
+        ],
+        "headline": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid",
+        "bullets": [
+          "Van Dyke was accused of using classified information about the U.S. operation in Venezuela on Polymarket."
+        ],
+        "sources": [
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/news/us-news/us-soldier-van-dyke-convicted-of-wire-fraud-over-polymarket-bets-on-maduro-raid-case-details-11797643382394.html",
+            "title": "US soldier Van Dyke convicted of wire fraud over Polymarket bets on Maduro raid | Case details",
+            "published_at": "2026-12-19T01:31:44+00:00",
+            "why": "Report from Mint",
+            "item_id": "681afb6b7674"
+          },
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html",
+            "title": "U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid",
+            "published_at": "2026-12-19T04:28:46+00:00",
+            "why": "Report from CNBC",
+            "item_id": "14a28ccb8bc8"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/us-soldier-guilty-of-wire-fraud-after-betting-on-maduros-ouster-using-classified-information-101797643751233.html",
+            "title": "US soldier guilty of wire fraud after betting on Maduro's ouster using classified information",
+            "published_at": "2026-12-19T01:33:37+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "60e26cb90532"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.374495243882578,
+        "previous_edition": null,
+        "brief": {
+          "what": "An Army Special Forces soldier who was accused of placing trades on prediction market platform Polymarket related to the U.S. raid that captured Venezuelan leader Nicolás Maduro was convicted of wire fraud on Friday.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [
+      {
+        "id": "51ee6475d4",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-19T00:26:20+00:00",
+        "updated": "2026-12-19T04:22:22+00:00",
+        "item_ids": [
+          "c77a61055bde",
+          "e692be9332a3"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-20T01:06:04.208932+00:00",
+            "text": "'Going too fast': Google engineer resigns publicly amid AI concerns"
+          }
+        ],
+        "headline": "'Going too fast': Google engineer resigns publicly amid AI concerns",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/sci-tech/technology/second-google-engineer-resigns-publicly-amid-ai-concerns/article71833962.ece",
+            "title": "Second Google engineer resigns publicly amid AI concerns",
+            "published_at": "2026-12-19T04:22:22+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "e692be9332a3"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/researcher-neel-nanda-quits-role-at-google-deepmind-with-a-warning-against-ai-chernobyl-101797639188894.html",
+            "title": "'Going too fast': Google engineer resigns publicly amid AI concerns",
+            "published_at": "2026-12-19T00:26:20+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "c77a61055bde"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.607867367637843,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": []
+  },
+  "forming": [
+    {
+      "id": "aff707bb58",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-19T18:04:30+00:00",
+      "updated": "2026-12-19T18:04:30+00:00",
+      "item_ids": [
+        "a1d7cdf284a4"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-20T01:06:04.208932+00:00",
+          "text": "China scraps ‘Dune’ premiere amid Dalai Lama-inspired costume controversy"
+        }
+      ],
+      "headline": "China scraps ‘Dune’ premiere amid Dalai Lama-inspired costume controversy",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/19/china-scraps-dune-premiere-amid-dalai-lama-inspired-costume-controversy?traffic_source=rss",
+          "title": "China scraps ‘Dune’ premiere amid Dalai Lama-inspired costume controversy",
+          "published_at": "2026-12-19T18:04:30+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "a1d7cdf284a4"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.246205028265388,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "8dbc83b42d",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-19T16:48:00+00:00",
+      "updated": "2026-12-19T16:48:00+00:00",
+      "item_ids": [
+        "f841ead6dcb4"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-20T01:06:04.208932+00:00",
+          "text": "Romania says Russia is targeting ships in Black Sea drone attacks"
+        }
+      ],
+      "headline": "Romania says Russia is targeting ships in Black Sea drone attacks",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/romania-says-russia-is-targeting-ships-in-black-sea-drone-attacks/a-80266664?maca=en-rss-en-all-1573-rdf",
+          "title": "Romania says Russia is targeting ships in Black Sea drone attacks",
+          "published_at": "2026-12-19T16:48:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "f841ead6dcb4"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.957597478807495,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "8cb15e8a40",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-19T22:38:37+00:00",
+      "updated": "2026-12-19T22:38:37+00:00",
+      "item_ids": [
+        "b0f31f9c3088"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-20T01:06:04.208932+00:00",
+          "text": "Vance fights through jeers and boos to give populist speech at Turning Point convention"
+        }
+      ],
+      "headline": "Vance fights through jeers and boos to give populist speech at Turning Point convention",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/19/jd-vance-turning-point-convention",
+          "title": "Vance fights through jeers and boos to give populist speech at Turning Point convention",
+          "published_at": "2026-12-19T22:38:37+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "b0f31f9c3088"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.652671947455565,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "64e09d96f2",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-19T22:31:42+00:00",
+      "updated": "2026-12-19T22:31:42+00:00",
+      "item_ids": [
+        "2d202ea3c721"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-20T01:06:04.208932+00:00",
+          "text": "'Pack your patience,' DOT says, as storms threaten holiday travel"
+        }
+      ],
+      "headline": "'Pack your patience,' DOT says, as storms threaten holiday travel",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/19/nx-s1-6086304/storms-holiday-travel-forecast",
+          "title": "'Pack your patience,' DOT says, as storms threaten holiday travel",
+          "published_at": "2026-12-19T22:31:42+00:00",
+          "why": "Report from NPR",
+          "item_id": "2d202ea3c721"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.64834659295739,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "af62dbd533",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-19T19:06:48+00:00",
+      "updated": "2026-12-19T19:06:48+00:00",
+      "item_ids": [
+        "ecbf520ce86f"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-20T01:06:04.208932+00:00",
+          "text": "Glasgow indoor carnival to shut for winter after woman critically injured on ride"
+        }
+      ],
+      "headline": "Glasgow indoor carnival to shut for winter after woman critically injured on ride",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/uk-news/2026/dec/18/glasgow-indoor-carnival-evacuated-after-people-injured-on-ride",
+          "title": "Glasgow indoor carnival to shut for winter after woman critically injured on ride",
+          "published_at": "2026-12-19T19:06:48+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "ecbf520ce86f"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.5291973007159925,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 571,
+    "items_kept": 506,
+    "stories_found": 472,
+    "printed": 14,
+    "forming": 5,
+    "sources_ok": 74,
+    "sources_unreachable": 1,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}

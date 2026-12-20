@@ -1,0 +1,739 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-14-daily",
+  "kind": "daily",
+  "date": "2026-12-14",
+  "release_at": "2026-12-14T08:00:00+05:30",
+  "built_at": "2026-12-14T01:04:24.501448+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "035c7a7618",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-13T20:24:00+00:00",
+      "updated": "2026-12-13T21:36:18+00:00",
+      "item_ids": [
+        "606a8e9d24a8",
+        "d6174dd29332"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-14T01:04:24.501448+00:00",
+          "text": "U.K.’s Burnham vows to call out Putin over Ukraine at G20"
+        }
+      ],
+      "headline": "U.K.’s Burnham vows to call out Putin over Ukraine at G20",
+      "bullets": [
+        "Peskov said that the proposal had come from Trump during a phone call with Putin on Friday, according to Tass."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/uks-burnham-vows-to-call-out-putin-over-ukraine-at-g20/article71811828.ece",
+          "title": "U.K.’s Burnham vows to call out Putin over Ukraine at G20",
+          "published_at": "2026-12-13T20:24:00+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "606a8e9d24a8"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&at_campaign=rss",
+          "title": "Burnham will call out Putin if he joins G20 via video",
+          "published_at": "2026-12-13T21:36:18+00:00",
+          "why": "Report from BBC News",
+          "item_id": "d6174dd29332"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 12.073059807483189,
+      "previous_edition": null,
+      "brief": {
+        "what": "Andy Burnham has said he will call out Vladimir Putin and not walk out of meetings at the G20 summit attended remotely by Russia's president, having \"thought carefully about this\". Speaking on his way to the summit in Miami, the prime minister vowed to \"stay in the room and unequivocally call out Russia's illegal invasion of Ukraine\".",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "b8943d8295",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-13T11:00:41+00:00",
+      "updated": "2026-12-13T17:15:15+00:00",
+      "item_ids": [
+        "3564e9f3538f",
+        "047d72e76eae",
+        "c8aeb6cfcef3"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-14T01:04:24.501448+00:00",
+          "text": "Serbia begins three days of mourning after deadly blast at explosives factory"
+        }
+      ],
+      "headline": "Serbia begins three days of mourning after deadly blast at explosives factory",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/serbia-explosives-factory-blast-death-toll-rises/article71810491.ece",
+          "title": "Serbia explosives factory blast: Rescuers find more bodies, raising death toll to 13",
+          "published_at": "2026-12-13T11:00:41+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "3564e9f3538f"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/serbia-death-toll-from-factory-blast-rises-to-13",
+          "title": "Serbia: Death toll from factory blast rises to 13",
+          "published_at": "2026-12-13T13:43:09+00:00",
+          "why": "Report from France 24",
+          "item_id": "047d72e76eae"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/13/serbia-three-days-of-mourning-deadly-blast-explosives-factory",
+          "title": "Serbia begins three days of mourning after deadly blast at explosives factory",
+          "published_at": "2026-12-13T17:15:15+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "c8aeb6cfcef3"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 11.806594372470848,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "c6e04e928b",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-13T02:25:54+00:00",
+      "updated": "2026-12-13T10:55:14+00:00",
+      "item_ids": [
+        "f0c222c9eb51",
+        "a858d1819435",
+        "ae44a5b390b7"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-14T01:04:24.501448+00:00",
+          "text": "Escaped tiger recaptured alive in India after a week on loose"
+        }
+      ],
+      "headline": "Escaped tiger recaptured alive in India after a week on loose",
+      "bullets": [
+        "A Bengal tiger that escaped from a wildlife rescue centre near Chennai in southern India has been recaptured alive, officials say.",
+        "\"A detailed investigation into the reasons for the tiger's escape will be conducted,\" Ranjithkumar said in an X post."
+      ],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/c6eq4ee2e997o?at_medium=RSS&at_campaign=rss",
+          "title": "Escaped tiger recaptured alive in India after a week on loose",
+          "published_at": "2026-12-13T02:25:54+00:00",
+          "why": "Report from BBC News",
+          "item_id": "f0c222c9eb51"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/india-escaped-tiger-recaptured-after-days-on-the-loose/a-80211086?maca=en-rss-en-all-1573-rdf",
+          "title": "India: Escaped tiger recaptured after days on the loose",
+          "published_at": "2026-12-13T06:47:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "a858d1819435"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/asia-pacific/20261213-indian-officials-capture-elusive-tiger-after-frustrating-eight-day-search",
+          "title": "Indian officials capture elusive tiger after frustrating eight-day search",
+          "published_at": "2026-12-13T10:55:14+00:00",
+          "why": "Report from France 24",
+          "item_id": "ae44a5b390b7"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 11.639299243962107,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "6f29f1d67f",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-13T19:47:11+00:00",
+      "updated": "2026-12-14T00:05:57+00:00",
+      "item_ids": [
+        "e73966289a69",
+        "15332ee94c76",
+        "567ace640d7b",
+        "e2695adfb4dc"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-14T01:04:24.501448+00:00",
+          "text": "Trump will host new Israeli PM Eisenkot for upcoming talks in Florida"
+        }
+      ],
+      "headline": "Trump will host new Israeli PM Eisenkot for upcoming talks in Florida",
+      "bullets": [
+        "Trump and Eisenkot face tough decisions on Iran and Gaza after Netanyahu’s divisive actions on both."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/trump-will-host-new-israeli-pm-eisenkot-for-upcoming-talks-in-florida/article71811827.ece",
+          "title": "Trump will host new Israeli PM Eisenkot for upcoming talks in Florida",
+          "published_at": "2026-12-13T20:17:49+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "15332ee94c76"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/middle-east/20261213-israel-s-eisenkot-expected-to-meet-trump-in-florida-later-this-month",
+          "title": "Israel's Eisenkot expected to meet Trump in Florida later this month",
+          "published_at": "2026-12-13T21:07:59+00:00",
+          "why": "Report from France 24",
+          "item_id": "567ace640d7b"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/israels-eisenkot-set-for-possible-first-meeting-with-trump-in-florida-next-week-report-101797188308939.html",
+          "title": "Israel’s Eisenkot set for possible first meeting with Trump in Florida next week: Report",
+          "published_at": "2026-12-13T19:47:11+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "e73966289a69"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/14/trump-to-host-israeli-prime-minister-gadi-eisenkot-at-mar-a-lago-next-week?traffic_source=rss",
+          "title": "Trump to host Israeli Prime Minister Gadi Eisenkot at Mar-a-Lago next week",
+          "published_at": "2026-12-14T00:05:57+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "e2695adfb4dc"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.802283260775953,
+      "previous_edition": null,
+      "brief": {
+        "what": "Israel's new Prime Minister Gadi Eisenkot is expected to meet US President Donald Trump later this month for talks about the Iran war and the situation in Gaza, officials said.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "db56e5fc84",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-13T10:44:32+00:00",
+      "updated": "2026-12-13T17:14:20+00:00",
+      "item_ids": [
+        "f7ec3d8842af",
+        "75e5ac7f3f31",
+        "42c9526370f5"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-14T01:04:24.501448+00:00",
+          "text": "French Green Party members approve alliance with far-left Mélenchon"
+        }
+      ],
+      "headline": "French Green Party members approve alliance with far-left Mélenchon",
+      "bullets": [
+        "Green leader Marine Tondelier withdraws from presidential race, throws support behind Melenchon to defeat far right."
+      ],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/france/20261213-french-green-party-members-approve-alliance-with-far-left-m%C3%A9lenchon",
+          "title": "French Green Party members approve alliance with far-left Mélenchon",
+          "published_at": "2026-12-13T10:44:32+00:00",
+          "why": "Report from France 24",
+          "item_id": "f7ec3d8842af"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/french-greens-back-hard-left-melenchon-for-president/article71811635.ece",
+          "title": "French Greens back hard-left Mélenchon for President",
+          "published_at": "2026-12-13T17:14:20+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "42c9526370f5"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/13/frances-greens-vote-to-back-melenchon-for-president?traffic_source=rss",
+          "title": "France’s Greens vote to back Melenchon for president",
+          "published_at": "2026-12-13T16:47:06+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "75e5ac7f3f31"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.300386886380375,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "81c4cd4c93",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-13T10:45:38+00:00",
+        "updated": "2026-12-13T13:02:30+00:00",
+        "item_ids": [
+          "f9b24a68520a",
+          "fc68978dc0b3"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-14T01:04:24.501448+00:00",
+            "text": "Nitish hands over JD(U) reins to Sanjay Kumar Jha"
+          }
+        ],
+        "headline": "Nitish hands over JD(U) reins to Sanjay Kumar Jha",
+        "bullets": [
+          "The proposal for Jha’s appointment was moved by Nitish Kumar at the party’s national executive and council meeting held in Patna."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/politics-and-nation/nitish-kumar-hands-over-jdu-reins-to-sanjay-kumar-jha/articleshow/136698932.cms",
+            "title": "Nitish hands over JD(U) reins to Sanjay Kumar Jha",
+            "published_at": "2026-12-13T10:45:38+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "f9b24a68520a"
+          },
+          {
+            "outlet": "Scroll",
+            "url": "https://scroll.in/latest/1097724/sanjay-kumar-jha-replaces-nitish-kumar-as-jd-u-chief",
+            "title": "Sanjay Kumar Jha replaces Nitish Kumar as JD(U) chief",
+            "published_at": "2026-12-13T13:02:30+00:00",
+            "why": "Report from Scroll",
+            "item_id": "fc68978dc0b3"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.800807481430962,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "000e81f60d",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-14T00:34:13+00:00",
+        "updated": "2026-12-14T00:40:02+00:00",
+        "item_ids": [
+          "c4ce2f53263e",
+          "f7416cdf94ab"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-14T01:04:24.501448+00:00",
+            "text": "Democratic socialist Nithya Raman Nithya Raman sworn in as Los Angeles mayor"
+          }
+        ],
+        "headline": "Democratic socialist Nithya Raman Nithya Raman sworn in as Los Angeles mayor",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/americas/20261214-democratic-socialist-nithya-raman-los-angeles-mayor",
+            "title": "Democratic socialist Nithya Raman Nithya Raman sworn in as Los Angeles mayor",
+            "published_at": "2026-12-14T00:34:13+00:00",
+            "why": "Report from France 24",
+            "item_id": "c4ce2f53263e"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/13/nithya-raman-los-angeles-mayor-swearing-in",
+            "title": "Democratic socialist Nithya Raman sworn in as Los Angeles mayor",
+            "published_at": "2026-12-14T00:40:02+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "f7416cdf94ab"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.979253397664367,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "4094c9ce29",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-13T17:26:04+00:00",
+        "updated": "2026-12-13T21:13:06+00:00",
+        "item_ids": [
+          "43dbaedcacbf",
+          "44833e65c973"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-14T01:04:24.501448+00:00",
+            "text": "Iran says five tankers hit naval mines in Strait of Hormuz"
+          }
+        ],
+        "headline": "Iran says five tankers hit naval mines in Strait of Hormuz",
+        "bullets": [
+          "Brad Cooper said the strait \"remains clear of sea mines.\""
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/iran-says-five-tankers-hit-naval-mines-in-strait-of-hormuz/article71811522.ece",
+            "title": "Iran says five tankers hit naval mines in Strait of Hormuz",
+            "published_at": "2026-12-13T17:26:04+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "43dbaedcacbf"
+          },
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html",
+            "title": "U.S. disputes Iran's claim that five oil tankers hit mines and caught fire in the Strait of Hormuz",
+            "published_at": "2026-12-13T21:13:06+00:00",
+            "why": "Report from CNBC",
+            "item_id": "44833e65c973"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.727390922655974,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "19154eaa43",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-13T01:01:06+00:00",
+        "updated": "2026-12-13T09:07:25+00:00",
+        "item_ids": [
+          "621514b9b4a9",
+          "29d9f846b1b2"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-14T01:04:24.501448+00:00",
+            "text": "New law bans Japanese princess from becoming empress, prompting protests"
+          }
+        ],
+        "headline": "New law bans Japanese princess from becoming empress, prompting protests",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "NPR",
+            "url": "https://www.npr.org/2026/12/13/nx-s1-6077346/japanese-princess-banned-from-becoming-empress",
+            "title": "New law bans Japanese princess from becoming empress, prompting protests",
+            "published_at": "2026-12-13T09:07:25+00:00",
+            "why": "Report from NPR",
+            "item_id": "29d9f846b1b2"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/new-law-bans-japanese-princess-from-becoming-empress-her-fans-are-taking-to-the-streets-to-protest-101797123667220.html",
+            "title": "New law bans Japanese princess from becoming empress. Her fans are taking to the streets to protest",
+            "published_at": "2026-12-13T01:01:06+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "621514b9b4a9"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.367035812002138,
+        "previous_edition": null,
+        "brief": {
+          "what": "New law bans Japanese princess from becoming empress. TOKYO — Admirers of Japan's Princess Aiko, the only child of the emperor, are known to cheer wildly for her whenever she appears in public, hoping to catch a glimpse of the woman they believe should succeed her father.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [],
+    "industry_policy": []
+  },
+  "forming": [
+    {
+      "id": "096b5fc5d5",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-13T20:30:08+00:00",
+      "updated": "2026-12-13T20:30:08+00:00",
+      "item_ids": [
+        "ca6a02b461fe"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-14T01:04:24.501448+00:00",
+          "text": "US judge blocks Trump’s plans to redevelop East Potomac golf course"
+        }
+      ],
+      "headline": "US judge blocks Trump’s plans to redevelop East Potomac golf course",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/13/us-judge-blocks-trumps-plans-to-redevelop-east-potomac-golf-course?traffic_source=rss",
+          "title": "US judge blocks Trump’s plans to redevelop East Potomac golf course",
+          "published_at": "2026-12-13T20:30:08+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "ca6a02b461fe"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.826572908882953,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "d990b1d89e",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-13T19:59:22+00:00",
+      "updated": "2026-12-13T19:59:22+00:00",
+      "item_ids": [
+        "efdf90fb2c35"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-14T01:04:24.501448+00:00",
+          "text": "Hamas says new Israel FM's empathy a bid to ‘whitewash’ Gaza war"
+        }
+      ],
+      "headline": "Hamas says new Israel FM's empathy a bid to ‘whitewash’ Gaza war",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/hamas-says-new-israel-fms-empathy-a-bid-to-whitewash-gaza-war/article71811822.ece",
+          "title": "Hamas says new Israel FM's empathy a bid to ‘whitewash’ Gaza war",
+          "published_at": "2026-12-13T19:59:22+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "efdf90fb2c35"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.809099893061568,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "0ab9bc1a1b",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-13T15:54:54+00:00",
+      "updated": "2026-12-13T15:54:54+00:00",
+      "item_ids": [
+        "ca39f70fd22f"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-14T01:04:24.501448+00:00",
+          "text": "Benjamin Netanyahu endorses violent, racist Israeli anti-government protest"
+        }
+      ],
+      "headline": "Benjamin Netanyahu endorses violent, racist Israeli anti-government protest",
+      "bullets": [
+        "Benjamin Netanyahu, who was replaced as prime minister late on Thursday, applauded the crowd."
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/13/violence-chants-of-death-to-arabs-israeli-anti-government-protest",
+          "title": "Benjamin Netanyahu endorses violent, racist Israeli anti-government protest",
+          "published_at": "2026-12-13T15:54:54+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "ca39f70fd22f"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.682767142546429,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "8386732b4b",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-13T12:31:35+00:00",
+      "updated": "2026-12-13T12:31:35+00:00",
+      "item_ids": [
+        "19d574f1c14f"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-14T01:04:24.501448+00:00",
+          "text": "Modi, Carney announce India-Canada trade deal and a new era in ties"
+        }
+      ],
+      "headline": "Modi, Carney announce India-Canada trade deal and a new era in ties",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/pm-modi-carney-hold-high-stakes-talks-in-canada-all-eyes-on-trade-deal/article71809003.ece",
+          "title": "Modi, Carney announce India-Canada trade deal and a new era in ties",
+          "published_at": "2026-12-13T12:31:35+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "19d574f1c14f"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.592862048371062,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "d4c7f9c99f",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-13T09:19:00+00:00",
+      "updated": "2026-12-13T09:19:00+00:00",
+      "item_ids": [
+        "5afb654f88b6"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-14T01:04:24.501448+00:00",
+          "text": "Trump plays down reports of possible US military action against Cuba"
+        }
+      ],
+      "headline": "Trump plays down reports of possible US military action against Cuba",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/trump-plays-down-reports-of-possible-us-military-action-against-cuba/a-80211462?maca=en-rss-en-all-1573-rdf",
+          "title": "Trump plays down reports of possible US military action against Cuba",
+          "published_at": "2026-12-13T09:19:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "5afb654f88b6"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.518646904027783,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 550,
+    "items_kept": 481,
+    "stories_found": 459,
+    "printed": 9,
+    "forming": 5,
+    "sources_ok": 75,
+    "sources_unreachable": 0,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}

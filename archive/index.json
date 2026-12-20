@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "editions": [
+    {
+      "key": "2026-12-20-weekly",
+      "kind": "weekly",
+      "release_at": "2026-12-20T08:00:00+05:30",
+      "path": "editions/2026-12-20-weekly.json",
+      "printed": 14
+    },
+    {
+      "key": "2026-12-19-daily",
+      "kind": "daily",
+      "release_at": "2026-12-19T08:00:00+05:30",
+      "path": "editions/2026-12-19-daily.json",
+      "printed": 16
+    },
+    {
+      "key": "2026-12-18-daily",
+      "kind": "daily",
+      "release_at": "2026-12-18T08:00:00+05:30",
+      "path": "editions/2026-12-18-daily.json",
+      "printed": 19
+    },
+    {
+      "key": "2026-12-17-daily",
+      "kind": "daily",
+      "release_at": "2026-12-17T08:00:00+05:30",
+      "path": "editions/2026-12-17-daily.json",
+      "printed": 17
+    },
+    {
+      "key": "2026-12-16-daily",
+      "kind": "daily",
+      "release_at": "2026-12-16T08:00:00+05:30",
+      "path": "editions/2026-12-16-daily.json",
+      "printed": 19
+    },
+    {
+      "key": "2026-12-15-daily",
+      "kind": "daily",
+      "release_at": "2026-12-15T08:00:00+05:30",
+      "path": "editions/2026-12-15-daily.json",
+      "printed": 21
+    },
+    {
+      "key": "2026-12-14-daily",
+      "kind": "daily",
+      "release_at": "2026-12-14T08:00:00+05:30",
+      "path": "editions/2026-12-14-daily.json",
+      "printed": 9
+    },
+    {
+      "key": "2026-12-13-weekly",
+      "kind": "weekly",
+      "release_at": "2026-12-13T08:00:00+05:30",
+      "path": "editions/2026-12-13-weekly.json",
+      "printed": 16
+    }
+  ]
+}
