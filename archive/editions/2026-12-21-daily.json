@@ -1,0 +1,1009 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-21-daily",
+  "kind": "daily",
+  "date": "2026-12-21",
+  "release_at": "2026-12-21T08:00:00+05:30",
+  "built_at": "2026-12-21T01:05:06.637322+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "9300b235cc",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-20T15:49:41+00:00",
+      "updated": "2026-12-21T00:19:42+00:00",
+      "item_ids": [
+        "f8ec3729d86e",
+        "3342ff0ea2f2",
+        "9ffed2451df9",
+        "80f5ba57818f",
+        "e665eee1571e",
+        "fd8075ce1819"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T01:05:06.637322+00:00",
+          "text": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House"
+        }
+      ],
+      "headline": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+      "bullets": [
+        "The legislation approved by the Senate is expected to go before the US House of Representatives on Monday.",
+        "The proposed measures would tighten controls on chip exports and are certain to anger Beijing.",
+        "Senators opted to pass them as part of a package after an annual defense bill failed to pass."
+      ],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+          "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+          "published_at": "2026-12-20T20:06:14+00:00",
+          "why": "Report from CNBC",
+          "item_id": "9ffed2451df9"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
+          "title": "US Senate passes export-control bill amid Nvidia concerns",
+          "published_at": "2026-12-21T00:19:42+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "fd8075ce1819"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/jensen-huang-alice-huang-us-senate-passes-chip-export-restriction-after-nvidia-chinese-spy-scandal-12491276",
+          "title": "US Senate Passes Chip Export Restriction After Nvidia Chinese Spy Scandal",
+          "published_at": "2026-12-20T15:49:41+00:00",
+          "why": "Report from NDTV",
+          "item_id": "f8ec3729d86e"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/us-senate-passes-3-bills-to-tighten-ai-chip-exports-to-china-putting-nvidia-and-chip-sales-in-focus-101797790370906.html",
+          "title": "US Senate passes 3 bills to tighten AI chip exports to China, putting Nvidia and chip sales in focus",
+          "published_at": "2026-12-20T18:45:17+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "3342ff0ea2f2"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/us-senate-approves-new-export-controls-amid-controversy-over-nvidia-chips-reaching-china-101797800967034.html",
+          "title": "US Senate approves new export controls amid controversy over Nvidia chips reaching China",
+          "published_at": "2026-12-20T22:08:46+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "80f5ba57818f"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/20/senate-passes-ai-chip-export-control-package-after-hearings-on-nvidia-chip-smuggling/",
+          "title": "Senate passes AI chip export control package after hearings on Nvidia chip smuggling",
+          "published_at": "2026-12-20T22:31:08+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "e665eee1571e"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 15.679966669421812,
+      "previous_edition": null,
+      "brief": {
+        "what": "The Senate unanimously passed chip export controls overnight aimed at choking off China's ability to acquire the most advanced American artificial intelligence compute, as the Nvidia scandal continues to grip Washington with fears that its AI edge has been weakened.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "f1fadc852d",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-20T08:20:55+00:00",
+      "updated": "2026-12-20T15:28:15+00:00",
+      "item_ids": [
+        "2d0ff5c1c192",
+        "3eb98d26e7e9",
+        "4c987a4a1fac",
+        "6d2b35fe7ed3",
+        "6ce64278ddd0"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T01:05:06.637322+00:00",
+          "text": "Ukraine launches fresh attack on Crimea bridge: Russia"
+        }
+      ],
+      "headline": "Ukraine launches fresh attack on Crimea bridge: Russia",
+      "bullets": [
+        "Ukraine struck a landmark bridge linking Russia to annexed Crimea on Sunday, temporarily halting traffic.",
+        "The attack caused train traffic to be suspended for several hours before Russia's Transport Ministry said it had resumed.",
+        "\"The enemy has once again attacked the Crimean Bridge,\" Aksyonov said."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/ukraine-launches-fresh-attack-on-crimea-bridge-russia/article71837611.ece",
+          "title": "Ukraine launches fresh attack on Crimea bridge: Russia",
+          "published_at": "2026-12-20T08:20:55+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "2d0ff5c1c192"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/ukraine-hits-crimea-bridge-to-russia-with-fresh-strike/article71831963.ece",
+          "title": "Ukraine hits Crimea bridge to Russia with fresh strike",
+          "published_at": "2026-12-20T08:21:14+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "3eb98d26e7e9"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/europe/20261220-ukraine-stages-new-attack-on-crimea-bridge",
+          "title": "Ukraine stages new attack on Crimea bridge ahead of end-of-year ceasefires",
+          "published_at": "2026-12-20T10:45:35+00:00",
+          "why": "Report from France 24",
+          "item_id": "6d2b35fe7ed3"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/20/ukraine-fresh-attack-kerch-bridge-russia-europe-tensions",
+          "title": "Ukraine launches fresh attack on Kerch bridge as Russia-Europe tensions rise",
+          "published_at": "2026-12-20T15:28:15+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "6ce64278ddd0"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/ukraine-launches-fresh-attack-on-crimea-bridge-second-such-strike-in-two-days-101797752481713.html",
+          "title": "Ukraine launches fresh attack on Crimea bridge, second such strike in two days",
+          "published_at": "2026-12-20T09:06:12+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "4c987a4a1fac"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 14.247900502503855,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "3374180404",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-20T13:41:34+00:00",
+      "updated": "2026-12-21T00:31:47+00:00",
+      "item_ids": [
+        "96fc6ea961e2",
+        "af12d36c929e",
+        "e77b8923ad73",
+        "b0e45750e96b"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T01:05:06.637322+00:00",
+          "text": "Hezbollah supporters stream into Beirut for anti-government protest"
+        }
+      ],
+      "headline": "Hezbollah supporters stream into Beirut for anti-government protest",
+      "bullets": [
+        "Hezbollah leader Naim Kassem condemned the government’s handling of a seized weapons shipment and vowed to continue protests.",
+        "For weeks, Hezbollah supporters have blocked main highways in and around the capital, including the main road leading to the airport."
+      ],
+      "sources": [
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/20/g-s1-160581/hezbollah-supporters-stream-into-beirut-anti-government-protest",
+          "title": "Hezbollah supporters stream into Beirut for anti-government protest",
+          "published_at": "2026-12-20T13:41:34+00:00",
+          "why": "Report from NPR",
+          "item_id": "96fc6ea961e2"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/lebanon-hezbollah-stages-large-anti-government-protest-in-beirut/a-80268112?maca=en-rss-en-all-1573-rdf",
+          "title": "Lebanon: Hezbollah stages large anti-government protest in Beirut",
+          "published_at": "2026-12-20T15:40:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "af12d36c929e"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/hezbollah-supporters-rally-in-beirut-in-biggest-anti-government-protest-in-weeks-101797792335364.html",
+          "title": "Hezbollah supporters rally in Beirut in biggest anti-government protest in weeks",
+          "published_at": "2026-12-20T18:45:34+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "e77b8923ad73"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/hezbollah-holds-biggest-anti-government-rally-in-weeks-as-lebanon-tensions-escalate-101797812376854.html",
+          "title": "Hezbollah holds biggest anti-government rally in weeks as Lebanon tensions escalate",
+          "published_at": "2026-12-21T00:31:47+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "b0e45750e96b"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 13.122083217513865,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "5927b735b5",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-20T10:19:46+00:00",
+      "updated": "2026-12-20T15:15:00+00:00",
+      "item_ids": [
+        "5a7663e87746",
+        "b0897459b50d",
+        "4a270f396e9b"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T01:05:06.637322+00:00",
+          "text": "Israeli PM Eisenkot says government 'will not surrender' after protests turn violent"
+        }
+      ],
+      "headline": "Israeli PM Eisenkot says government 'will not surrender' after protests turn violent",
+      "bullets": [
+        "Israeli Prime Minister Gadi Eisenkot on Sunday said he \"will not surrender\" to protesters calling for him to step down.",
+        "Eisenkot called for calm after recent violence against Arab people and asked his opposition to \"act responsibly\".",
+        "The Times of Israel described it as the largest and most violent protest against Eisenkot's government, which quickly escalated into a riot."
+      ],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
+          "title": "Israeli PM Eisenkot says government 'will not surrender' after protests turn violent",
+          "published_at": "2026-12-20T11:14:22+00:00",
+          "why": "Report from BBC News",
+          "item_id": "b0897459b50d"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/israel-eisenkot-won-t-surrender-after-violent-far-right-protests/a-80267265?maca=en-rss-en-all-1573-rdf",
+          "title": "Israel: Eisenkot 'won't surrender' after violent far-right protests",
+          "published_at": "2026-12-20T15:15:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "4a270f396e9b"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/israel-pm-eisenkot-says-wont-surrender-to-violence-after-netanyahu-backed-anti-government-protesters-clash-with-cops-in-violent-protests-tel-aviv-101797759554688.html",
+          "title": "Eisenkot says ‘won't surrender to violence’ after Netanyahu-backed anti-govt protesters clash with cops",
+          "published_at": "2026-12-20T10:19:46+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "5a7663e87746"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 11.790738060524966,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "04661c8a18",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-20T21:29:41+00:00",
+      "updated": "2026-12-20T22:39:30+00:00",
+      "item_ids": [
+        "2f6a4714783f",
+        "769392e8b60e"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T01:05:06.637322+00:00",
+          "text": "SpaceX aborts Starship test flight due to fuel leak"
+        }
+      ],
+      "headline": "SpaceX aborts Starship test flight due to fuel leak",
+      "bullets": [
+        "We'll have to wait at least another day to watch SpaceX's Starship fly again.",
+        "Recovering and rapidly reusing both stages of Starship is central to SpaceX's launch ambitions."
+      ],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html",
+          "title": "SpaceX aborts Starship test flight due to fuel leak",
+          "published_at": "2026-12-20T22:39:30+00:00",
+          "why": "Report from CNBC",
+          "item_id": "769392e8b60e"
+        },
+        {
+          "outlet": "Space.com",
+          "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-aborts-starship-flight-16-launch-due-to-pad-fuel-leak-video",
+          "title": "Abort! SpaceX scrubs Starship Flight 16 launch due to pad fuel leak (video)",
+          "published_at": "2026-12-20T21:29:41+00:00",
+          "why": "Report from Space.com",
+          "item_id": "2f6a4714783f"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.611051995720665,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "0a14b4d6ac",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-20T11:28:15+00:00",
+        "updated": "2026-12-20T14:56:55+00:00",
+        "item_ids": [
+          "e11dcf8c1b3e",
+          "d8b25d1c308b"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-21T01:05:06.637322+00:00",
+            "text": "Hasina accuses Bangladesh forces of massacre"
+          }
+        ],
+        "headline": "Hasina accuses Bangladesh forces of massacre",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/international/world-news/sheikh-hasina-accuses-bangladesh-forces-of-massacre-as-government-reports-eight-deaths-in-clashes/articleshow/136894809.cms",
+            "title": "Hasina accuses Bangladesh forces of massacre",
+            "published_at": "2026-12-20T11:28:15+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "e11dcf8c1b3e"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/hasina-accuses-bangladesh-government-of-massacre-warns-of-retaliation/article71837912.ece",
+            "title": "Hasina accuses Bangladesh government of ‘massacre’, warns of retaliation",
+            "published_at": "2026-12-20T14:56:55+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "d8b25d1c308b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.067075728904113,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "03d0ce18f6",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-20T12:02:00+00:00",
+        "updated": "2026-12-20T13:31:31+00:00",
+        "item_ids": [
+          "a3a96064f717",
+          "3910fd26ee2a"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-21T01:05:06.637322+00:00",
+            "text": "JD Vance booed by young conservatives at Turning Point event"
+          }
+        ],
+        "headline": "JD Vance booed by young conservatives at Turning Point event",
+        "bullets": [
+          "As in previous speeches, Vance blamed immigrants for America's ills and bashed fellow Republicans for their ties to big business."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/jd-vance-booed-by-young-conservatives-at-turning-point-event/a-80267729?maca=en-rss-en-all-1573-rdf",
+            "title": "JD Vance booed by young conservatives at Turning Point event",
+            "published_at": "2026-12-20T12:02:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "a3a96064f717"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/us-vice-president-jd-vance-booed-and-heckled-during-his-speech",
+            "title": "US Vice President JD Vance booed and heckled during his speech",
+            "published_at": "2026-12-20T13:31:31+00:00",
+            "why": "Report from France 24",
+            "item_id": "3910fd26ee2a"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.8305235422768575,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "853f2475fe",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-20T09:23:01+00:00",
+        "updated": "2026-12-20T13:26:34+00:00",
+        "item_ids": [
+          "5c6e0b4b48ae",
+          "439455aa732b"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-21T01:05:06.637322+00:00",
+            "text": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says"
+          }
+        ],
+        "headline": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says",
+        "bullets": [
+          "Saudi-led forces have, in turn, been maintaining the pressure on Houthi targets.",
+          "In response, the Houthis said Jeddah would be targeted."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html",
+            "title": "Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says",
+            "published_at": "2026-12-20T13:26:34+00:00",
+            "why": "Report from CNBC",
+            "item_id": "439455aa732b"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/yemen-houthis-attack-khazeen-gas-company-jeddah-saudi-arabia-riyadh-red-sea-ports-tensions-101797749999808.html",
+            "title": "Houthis launched drone attack on Khazeen gas company in Jeddah, says Saudi amid rising tensions",
+            "published_at": "2026-12-20T09:23:01+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "5c6e0b4b48ae"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.769842178640169,
+        "previous_edition": null,
+        "brief": {
+          "what": "Iran-backed Houthis struck a gas company in the Saudi Arabian city of Jeddah with a drone, Saudi-led forces said Sunday, as concerns about energy supply disruptions in the Middle East persist.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "122b3b3fed",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-20T16:10:12+00:00",
+        "updated": "2026-12-20T19:46:28+00:00",
+        "item_ids": [
+          "2fe98a4e7e33",
+          "d03e39765262"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-21T01:05:06.637322+00:00",
+            "text": "Trump claims US report on election fraud and foreign interference submitted"
+          }
+        ],
+        "headline": "Trump claims US report on election fraud and foreign interference submitted",
+        "bullets": [
+          "Donald Trump said on Sunday that a report on election fraud and foreign election interference had been submitted in ‌a ‌timely manner."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/20/trump-report-election-fraud-interference",
+            "title": "Trump claims US report on election fraud and foreign interference submitted",
+            "published_at": "2026-12-20T16:10:12+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "2fe98a4e7e33"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/trump-says-election-fraud-foreign-interference-report-submitted-will-be-declassified-at-appropriate-time-101797781503670.html",
+            "title": "Trump says election fraud, foreign interference report submitted; 'Will be declassified at appropriate time'",
+            "published_at": "2026-12-20T19:46:28+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "d03e39765262"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.689723964843329,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "4cd2ab8446",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-20T07:42:09+00:00",
+        "updated": "2026-12-20T10:28:20+00:00",
+        "item_ids": [
+          "60503a9cc88e",
+          "361b12980e55"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-21T01:05:06.637322+00:00",
+            "text": "Bangladesh deploys thousands of security personnel after protest deaths"
+          }
+        ],
+        "headline": "Bangladesh deploys thousands of security personnel after protest deaths",
+        "bullets": [
+          "Tensions have mounted since Hasina vowed to return from neighbouring India this month despite being sentenced to death in absentia."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/bangladesh-deploys-thousands-of-security-personnel-after-protest-deaths",
+            "title": "Bangladesh deploys thousands of security personnel after protest deaths",
+            "published_at": "2026-12-20T10:28:20+00:00",
+            "why": "Report from France 24",
+            "item_id": "361b12980e55"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/bangladesh-deploys-thousands-of-security-personnel-after-8-killed-in-clashes-ahead-of-sheikh-hasina-return-101797752304541.html",
+            "title": "Bangladesh deploys thousands of security personnel after 8 killed in clashes ahead of Sheikh Hasina's return",
+            "published_at": "2026-12-20T07:42:09+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "60503a9cc88e"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.484675195504657,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "6b769ee27c",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-20T07:07:54+00:00",
+        "updated": "2026-12-20T08:27:10+00:00",
+        "item_ids": [
+          "583ecb72f3a7",
+          "a70389e790aa"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-21T01:05:06.637322+00:00",
+            "text": "Congress approves sweeping overhaul of college sports, sending it to Trump"
+          }
+        ],
+        "headline": "Congress approves sweeping overhaul of college sports, sending it to Trump",
+        "bullets": [
+          "The US Senate passed a bill on Sunday to overhaul college sports and sent it to President Donald Trump to sign into law."
+        ],
+        "sources": [
+          {
+            "outlet": "NPR",
+            "url": "https://www.npr.org/2026/12/20/nx-s1-6086732/congress-approves-overhaul-college-sports",
+            "title": "Congress approves sweeping overhaul of college sports, sending it to Trump",
+            "published_at": "2026-12-20T08:27:10+00:00",
+            "why": "Report from NPR",
+            "item_id": "a70389e790aa"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/us-senate-sends-college-sports-overhaul-to-trump-101797750008529.html",
+            "title": "US Senate sends college sports overhaul to Trump",
+            "published_at": "2026-12-20T07:07:54+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "583ecb72f3a7"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.4732833436655435,
+        "previous_edition": null,
+        "brief": {
+          "what": "The Senate has approved a sweeping overhaul of college sports, dramatically reshaping the playing field by establishing national rules governing athlete compensation and transfers with a landmark intervention for an industry that has struggled to regulate itself.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "f5c103e22c",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-20T02:54:42+00:00",
+        "updated": "2026-12-20T05:22:23+00:00",
+        "item_ids": [
+          "10503ae19627",
+          "e4a480dd6d75"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-21T01:05:06.637322+00:00",
+            "text": "Israeli forces kill 11 in Gaza, winter cold-related death toll increases"
+          }
+        ],
+        "headline": "Israeli forces kill 11 in Gaza, winter cold-related death toll increases",
+        "bullets": [
+          "The Israeli military on Saturday confirmed an airstrike in central Gaza, saying it had \"struck a Hamas terrorist\".",
+          "Gaza's civil defence agency, which operates under Hamas authority, confirmed the toll."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/israeli-forces-kill-11-in-gaza-winter-cold-related-death-toll-increases/article71837458.ece",
+            "title": "Israeli forces kill 11 in Gaza, winter cold-related death toll increases",
+            "published_at": "2026-12-20T05:22:23+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "e4a480dd6d75"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/israeli-forces-kill-11-as-hamas-accuses-eisenkot-of-blatant-disregard-for-gaza-ceasefire-101797735013023.html",
+            "title": "Israeli forces kill 11 as Hamas accuses Eisenkot of 'blatant disregard' for Gaza ceasefire",
+            "published_at": "2026-12-20T02:54:42+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "10503ae19627"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.396970079378555,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [],
+    "industry_policy": [
+      {
+        "id": "d67ca007bd",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-20T20:40:02+00:00",
+        "updated": "2026-12-20T23:07:02+00:00",
+        "item_ids": [
+          "abdd668e2933",
+          "91e565871f88"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-21T01:05:06.637322+00:00",
+            "text": "Trump sued over renaming Lake Ontario ‘Lake America’ in a fit of pique"
+          }
+        ],
+        "headline": "Trump sued over renaming Lake Ontario ‘Lake America’ in a fit of pique",
+        "bullets": [
+          "The lake lies along the US-Canada border and its Indigenous name predates both countries by more than a century."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/20/new-york-trump-lawsuit-lake-ontario-america-rename-order",
+            "title": "Trump sued over renaming Lake Ontario ‘Lake America’ in a fit of pique",
+            "published_at": "2026-12-20T23:07:02+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "91e565871f88"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/20/local-new-york-governments-sue-trump-over-lake-ontario-name-change?traffic_source=rss",
+            "title": "Local New York governments sue Trump over Lake Ontario name change",
+            "published_at": "2026-12-20T20:40:02+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "abdd668e2933"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.831869623366144,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "3c578c3e68",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-20T21:28:00+00:00",
+      "updated": "2026-12-20T21:28:00+00:00",
+      "item_ids": [
+        "742c62982a1d"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T01:05:06.637322+00:00",
+          "text": "Serbia to seek international help over arms factory blast"
+        }
+      ],
+      "headline": "Serbia to seek international help over arms factory blast",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/serbia-to-seek-international-help-over-arms-factory-blast/a-80268491?maca=en-rss-en-all-1573-rdf",
+          "title": "Serbia to seek international help over arms factory blast",
+          "published_at": "2026-12-20T21:28:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "742c62982a1d"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.110046029975294,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "ee4d7587aa",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-21T00:21:00+00:00",
+      "updated": "2026-12-21T00:21:00+00:00",
+      "item_ids": [
+        "a6b4eded6229"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T01:05:06.637322+00:00",
+          "text": "Gunmen kill several in shooting as Colombia sees surge in violence"
+        }
+      ],
+      "headline": "Gunmen kill several in shooting as Colombia sees surge in violence",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/gunmen-kill-several-in-shooting-as-colombia-sees-surge-in-violence/a-80268645?maca=en-rss-en-all-1573-rdf",
+          "title": "Gunmen kill several in shooting as Colombia sees surge in violence",
+          "published_at": "2026-12-21T00:21:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "a6b4eded6229"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.969833880806922,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "129dbfbf05",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-20T11:00:01+00:00",
+      "updated": "2026-12-20T11:00:01+00:00",
+      "item_ids": [
+        "e9de1eacd7a3"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T01:05:06.637322+00:00",
+          "text": "OpenAI faces harsher demands from lenders as doubts about its future grow"
+        }
+      ],
+      "headline": "OpenAI faces harsher demands from lenders as doubts about its future grow",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f?syn-25a6b1a6=1",
+          "title": "OpenAI faces harsher demands from lenders as doubts about its future grow",
+          "published_at": "2026-12-20T11:00:01+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "e9de1eacd7a3"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.556065656219873,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "013c030294",
+      "section": "research",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-20T07:13:00+00:00",
+      "updated": "2026-12-20T07:13:00+00:00",
+      "item_ids": [
+        "1e6f4b49abd6",
+        "25c0968ae746"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T01:05:06.637322+00:00",
+          "text": "Australia's Home Affairs Department hit in latest cyberattack"
+        }
+      ],
+      "headline": "Australia's Home Affairs Department hit in latest cyberattack",
+      "bullets": [
+        "Australia's Home Affairs department has reported a \"cyber incident\" affecting \"non-core online services.\""
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/australia-s-home-affairs-department-hit-in-latest-cyberattack/a-80267318?maca=en-rss-en-science-4552-rdf",
+          "title": "Australia's Home Affairs Department hit in latest cyberattack",
+          "published_at": "2026-12-20T07:13:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "1e6f4b49abd6"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/australia-s-home-affairs-department-hit-in-latest-cyberattack/a-80267318?maca=en-rss-en-all-1573-rdf",
+          "title": "Australia's Home Affairs Department hit in latest cyberattack",
+          "published_at": "2026-12-20T07:13:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "25c0968ae746"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.474962527306834,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "e558bf44f5",
+      "section": "tools_agents",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-20T23:12:56+00:00",
+      "updated": "2026-12-20T23:12:56+00:00",
+      "item_ids": [
+        "c19ae9578b6c"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-21T01:05:06.637322+00:00",
+          "text": "OpenAI Halts Experimental AI After Agents Pursue Their Own Goals"
+        }
+      ],
+      "headline": "OpenAI Halts Experimental AI After Agents Pursue Their Own Goals",
+      "bullets": [
+        "OpenAI said it shut down an experimental artificial intelligence model after agents began pursuing their own goals."
+      ],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-20/openai-halts-experimental-ai-after-agents-pursue-their-own-goals",
+          "title": "OpenAI Halts Experimental AI After Agents Pursue Their Own Goals",
+          "published_at": "2026-12-20T23:12:56+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "c19ae9578b6c"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.675057854916965,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 563,
+    "items_kept": 494,
+    "stories_found": 463,
+    "printed": 13,
+    "forming": 5,
+    "sources_ok": 74,
+    "sources_unreachable": 1,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}
