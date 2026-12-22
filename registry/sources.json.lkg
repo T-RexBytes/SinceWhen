@@ -18,12 +18,12 @@
       "tier": 1,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 32 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 31 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 32,
+        "items_7d": 31,
         "corroboration_rate": 0.0
       }
     },
@@ -45,9 +45,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 45 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 45,
         "corroboration_rate": 0.0
@@ -70,9 +70,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 10 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 10,
         "corroboration_rate": 0.0
@@ -93,12 +93,12 @@
       "tier": 1,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 68 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 63 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 68,
+        "items_7d": 63,
         "corroboration_rate": 0.0
       }
     },
@@ -119,9 +119,9 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 60 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 60,
         "corroboration_rate": 0.0
@@ -144,7 +144,7 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 1. No working feed at setup: https://indianexpress.com/section/world/feed/: HTTP 403 from https://indianexpress.com/section/world/feed/; homepage https://india...",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
         "last_ok": null,
         "fail_streak": 1,
@@ -168,9 +168,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 2. Feed tested at setup: 25 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 25,
         "corroboration_rate": 0.0
@@ -192,9 +192,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 24 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 24,
         "corroboration_rate": 0.0
@@ -216,9 +216,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 25 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 25,
         "corroboration_rate": 0.0
@@ -240,7 +240,7 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 1. No working feed at setup: homepage https://cbc.ca/news: robots.txt disallows https://cbc.ca/news; https://cbc.ca/news/feed: RemoteProtocolError fetching htt...",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
         "last_ok": null,
         "fail_streak": 1,
@@ -264,9 +264,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 2. Feed tested at setup: 20 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 20,
         "corroboration_rate": 0.0
@@ -288,9 +288,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 2. Feed tested at setup: 100 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 100,
         "corroboration_rate": 0.0
@@ -312,9 +312,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 2. Feed tested at setup: 100 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 100,
         "corroboration_rate": 0.0
@@ -338,9 +338,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 20 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 20,
         "corroboration_rate": 0.0
@@ -363,9 +363,9 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 50 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 50,
         "corroboration_rate": 0.0
@@ -388,9 +388,9 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 10 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 10,
         "corroboration_rate": 0.0
@@ -414,9 +414,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 20 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 20,
         "corroboration_rate": 0.0
@@ -438,9 +438,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 15 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 15,
         "corroboration_rate": 0.0
@@ -462,9 +462,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 26 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 26,
         "corroboration_rate": 0.0
@@ -486,12 +486,12 @@
       "tier": 2,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 6 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 5 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 6,
+        "items_7d": 5,
         "corroboration_rate": 0.0
       }
     },
@@ -513,9 +513,9 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 10 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 10,
         "corroboration_rate": 0.0
@@ -536,12 +536,12 @@
       "tier": 2,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 23 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 24 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 23,
+        "items_7d": 24,
         "corroboration_rate": 0.0
       }
     },
@@ -561,9 +561,9 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 15 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 15,
         "corroboration_rate": 0.0
@@ -584,12 +584,12 @@
       "tier": 2,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 3 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 2 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 3,
+        "items_7d": 2,
         "corroboration_rate": 0.0
       }
     },
@@ -609,9 +609,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 20 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 20,
         "corroboration_rate": 0.0
@@ -633,9 +633,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 15 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 15,
         "corroboration_rate": 0.0
@@ -658,9 +658,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 5 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 5,
         "corroboration_rate": 0.0
@@ -683,9 +683,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 10 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 10,
         "corroboration_rate": 0.0
@@ -707,9 +707,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 10 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 10,
         "corroboration_rate": 0.0
@@ -733,9 +733,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 30 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 30,
         "corroboration_rate": 0.0
@@ -758,9 +758,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 35 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 35,
         "corroboration_rate": 0.0
@@ -782,9 +782,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence tech_press, tier 2. Feed tested at setup: 50 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 50,
         "corroboration_rate": 0.0
@@ -807,9 +807,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence business, tier 1. Feed tested at setup: 30 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 30,
         "corroboration_rate": 0.0
@@ -830,12 +830,12 @@
       "tier": 2,
       "paywalled": true,
       "language": "en",
-      "reason_accepted": "Starting list: evidence business, tier 2. Feed tested at setup: 28 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence business, tier 2. Feed tested at setup: 14 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 28,
+        "items_7d": 14,
         "corroboration_rate": 0.0
       }
     },
@@ -856,9 +856,9 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence business, tier 1. Feed tested at setup: 35 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 35,
         "corroboration_rate": 0.0
@@ -880,9 +880,9 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence business, tier 1. Feed tested at setup: 20 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 20,
         "corroboration_rate": 0.0
@@ -903,12 +903,12 @@
       "tier": 1,
       "paywalled": true,
       "language": "en",
-      "reason_accepted": "Starting list: evidence business, tier 1. Feed tested at setup: 10 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence business, tier 1. Feed tested at setup: 11 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 10,
+        "items_7d": 11,
         "corroboration_rate": 0.0
       }
     },
@@ -928,7 +928,7 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence business, tier 2. No working feed at setup: homepage https://moneycontrol.com: robots.txt disallows https://moneycontrol.com; https://moneycontrol.com/feed: HTTP 403 from ht...",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
         "last_ok": null,
         "fail_streak": 1,
@@ -951,12 +951,12 @@
       "tier": 1,
       "paywalled": true,
       "language": "en",
-      "reason_accepted": "Starting list: evidence business, tier 1. Feed tested at setup: 45 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence business, tier 1. Feed tested at setup: 44 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 45,
+        "items_7d": 44,
         "corroboration_rate": 0.0
       }
     },
@@ -976,9 +976,9 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence science, tier 2. Feed tested at setup: 75 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 75,
         "corroboration_rate": 0.0
@@ -1000,9 +1000,9 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence science, tier 2. Feed tested at setup: 10 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 10,
         "corroboration_rate": 0.0
@@ -1024,9 +1024,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence science, tier 2. Feed tested at setup: 3 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 3,
         "corroboration_rate": 0.0
@@ -1047,12 +1047,12 @@
       "tier": 2,
       "paywalled": true,
       "language": "en",
-      "reason_accepted": "Starting list: evidence science, tier 2. Feed tested at setup: 32 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence science, tier 2. Feed tested at setup: 37 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 32,
+        "items_7d": 37,
         "corroboration_rate": 0.0
       }
     },
@@ -1071,12 +1071,12 @@
       "tier": 2,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: evidence science, tier 2. Feed tested at setup: 37 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence science, tier 2. Feed tested at setup: 41 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 37,
+        "items_7d": 41,
         "corroboration_rate": 0.0
       }
     },
@@ -1096,9 +1096,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence science, tier 2. Feed tested at setup: 50 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 50,
         "corroboration_rate": 0.0
@@ -1120,9 +1120,9 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence science, tier 2. Feed tested at setup: 20 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 20,
         "corroboration_rate": 0.0
@@ -1144,9 +1144,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 15 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 15,
         "corroboration_rate": 0.0
@@ -1167,12 +1167,12 @@
       "tier": 1,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 26 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 28 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 26,
+        "items_7d": 28,
         "corroboration_rate": 0.0
       }
     },
@@ -1192,12 +1192,12 @@
       "tier": 1,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 23 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 26 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 23,
+        "items_7d": 26,
         "corroboration_rate": 0.0
       }
     },
@@ -1216,12 +1216,12 @@
       "tier": 1,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 13 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 20 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 13,
+        "items_7d": 20,
         "corroboration_rate": 0.0
       }
     },
@@ -1241,9 +1241,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 10 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 10,
         "corroboration_rate": 0.0
@@ -1264,12 +1264,12 @@
       "tier": 1,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 3 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 5 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 3,
+        "items_7d": 5,
         "corroboration_rate": 0.0
       }
     },
@@ -1288,12 +1288,12 @@
       "tier": 1,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 8 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 5 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 8,
+        "items_7d": 5,
         "corroboration_rate": 0.0
       }
     },
@@ -1313,12 +1313,12 @@
       "tier": 1,
       "paywalled": true,
       "language": "en",
-      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 43 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 57 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 43,
+        "items_7d": 57,
         "corroboration_rate": 0.0
       }
     },
@@ -1337,12 +1337,12 @@
       "tier": 1,
       "paywalled": true,
       "language": "en",
-      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 42 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 20 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 42,
+        "items_7d": 20,
         "corroboration_rate": 0.0
       }
     },
@@ -1362,7 +1362,7 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 1. No working feed at setup: https://indianexpress.com/section/technology/feed/: HTTP 403 from https://indianexpress.com/section/technology/feed/; homepage htt...",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
         "last_ok": null,
         "fail_streak": 1,
@@ -1385,12 +1385,12 @@
       "tier": 2,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: evidence general, tier 2. Feed tested at setup: 5 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence general, tier 2. Feed tested at setup: 6 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 5,
+        "items_7d": 6,
         "corroboration_rate": 0.0
       }
     },
@@ -1411,9 +1411,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence business, tier 1. Feed tested at setup: 30 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 30,
         "corroboration_rate": 0.0
@@ -1436,9 +1436,9 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence business, tier 1. Feed tested at setup: 35 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 35,
         "corroboration_rate": 0.0
@@ -1460,12 +1460,12 @@
       "tier": 1,
       "paywalled": true,
       "language": "en",
-      "reason_accepted": "Starting list: evidence business, tier 1. Feed tested at setup: 36 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: evidence business, tier 1. Feed tested at setup: 44 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 36,
+        "items_7d": 44,
         "corroboration_rate": 0.0
       }
     },
@@ -1486,9 +1486,9 @@
       "paywalled": true,
       "language": "en",
       "reason_accepted": "Starting list: evidence business, tier 1. Feed tested at setup: 25 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 25,
         "corroboration_rate": 0.0
@@ -1511,9 +1511,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: evidence general, tier 1. Feed tested at setup: 10 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 10,
         "corroboration_rate": 0.0
@@ -1537,9 +1537,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: discovery community. Read as api, not a feed; homepage reachable at setup.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 0,
         "corroboration_rate": 0.0
@@ -1560,8 +1560,8 @@
       "tier": null,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: discovery community. No working feed at setup: rate_limited: HTTP 429 from www.reddit.com; homepage https://www.reddit.com/r/opencode: robots.txt disallows https://www.reddit.com/r/o...",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: discovery community. No working feed at setup: homepage https://www.reddit.com/r/opencode: robots.txt disallows https://www.reddit.com/r/opencode; https://www.reddit.com/r/opencode/f...",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
         "last_ok": null,
         "fail_streak": 1,
@@ -1585,7 +1585,7 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: discovery community. No working feed at setup: rate_limited: HTTP 429 from www.reddit.com; homepage https://www.reddit.com/r/google_antigravity: robots.txt disallows https://www.redd...",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
         "last_ok": null,
         "fail_streak": 1,
@@ -1610,7 +1610,7 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: discovery community. No working feed at setup: rate_limited: HTTP 429 from www.reddit.com; homepage https://www.reddit.com/r/LocalLLaMA: robots.txt disallows https://www.reddit.com/r...",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
         "last_ok": null,
         "fail_streak": 1,
@@ -1634,7 +1634,7 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: discovery community. No working feed at setup: rate_limited: HTTP 429 from www.reddit.com; homepage https://www.reddit.com/r/MachineLearning: robots.txt disallows https://www.reddit....",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
         "last_ok": null,
         "fail_streak": 1,
@@ -1658,9 +1658,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: discovery community. Read as page, not a feed; homepage reachable at setup.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 0,
         "corroboration_rate": 0.0
@@ -1682,9 +1682,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: discovery preprint. Read as api, not a feed; homepage reachable at setup.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 0,
         "corroboration_rate": 0.0
@@ -1706,9 +1706,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: discovery preprint. Read as api, not a feed; homepage reachable at setup.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 0,
         "corroboration_rate": 0.0
@@ -1730,9 +1730,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: discovery preprint. Read as api, not a feed; homepage reachable at setup.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 0,
         "corroboration_rate": 0.0
@@ -1754,12 +1754,12 @@
       "tier": null,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 15 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 19 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 15,
+        "items_7d": 19,
         "corroboration_rate": 0.0
       }
     },
@@ -1780,7 +1780,7 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: discovery company_blog. No working feed at setup: https://anthropic.com/news/feed: HTTP 404 from https://www.anthropic.com/news/feed; https://anthropic.com/news/rss: HTTP 404 from ht...",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
         "last_ok": null,
         "fail_streak": 1,
@@ -1805,9 +1805,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 20 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 20,
         "corroboration_rate": 0.0
@@ -1829,12 +1829,12 @@
       "tier": null,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 2 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 4 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 2,
+        "items_7d": 4,
         "corroboration_rate": 0.0
       }
     },
@@ -1855,7 +1855,7 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: discovery company_blog. No working feed at setup: https://ai.meta.com/blog/feed: HTTP 404 from https://ai.meta.com/blog/feed/; https://ai.meta.com/blog/rss: unsafe XML rejected (DTDF...",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
         "last_ok": null,
         "fail_streak": 1,
@@ -1867,7 +1867,7 @@
       "id": "microsoft-blog",
       "name": "Microsoft blogs",
       "homepage": "https://blogs.microsoft.com",
-      "feed_url": null,
+      "feed_url": "https://blogs.microsoft.com/feed/",
       "kind": "rss",
       "role": "discovery",
       "category": "company_blog",
@@ -1879,12 +1879,12 @@
       "tier": null,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: discovery company_blog. No working feed at setup: https://blogs.microsoft.com/feed/: 10 items, 0 in the last 7 days; https://blogs.microsoft.com/comments/feed/: 0 items, 0 in the las...",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 1 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": null,
-        "fail_streak": 1,
-        "items_7d": 0,
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
+        "fail_streak": 0,
+        "items_7d": 1,
         "corroboration_rate": 0.0
       }
     },
@@ -1904,12 +1904,12 @@
       "tier": null,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 10 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 7 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 10,
+        "items_7d": 7,
         "corroboration_rate": 0.0
       }
     },
@@ -1928,12 +1928,12 @@
       "tier": null,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 18 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 3 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 18,
+        "items_7d": 3,
         "corroboration_rate": 0.0
       }
     },
@@ -1954,9 +1954,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 11 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 11,
         "corroboration_rate": 0.0
@@ -1966,7 +1966,7 @@
       "id": "mistral-blog",
       "name": "Mistral AI news",
       "homepage": "https://mistral.ai/news",
-      "feed_url": "https://mistral.ai/news/rss",
+      "feed_url": null,
       "kind": "rss",
       "role": "discovery",
       "category": "company_blog",
@@ -1977,12 +1977,12 @@
       "tier": null,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 6 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: discovery company_blog. No working feed at setup: https://mistral.ai/news/rss: 99 items, 0 in the last 7 days; https://mistral.ai/news/feed: HTTP 404 from https://mistral.ai/news/fee...",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
-        "fail_streak": 0,
-        "items_7d": 6,
+        "last_ok": null,
+        "fail_streak": 1,
+        "items_7d": 0,
         "corroboration_rate": 0.0
       }
     },
@@ -2001,12 +2001,12 @@
       "tier": null,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 3 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 5 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 3,
+        "items_7d": 5,
         "corroboration_rate": 0.0
       }
     },
@@ -2026,9 +2026,9 @@
       "paywalled": false,
       "language": "en",
       "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 10 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
         "items_7d": 10,
         "corroboration_rate": 0.0
@@ -2050,12 +2050,12 @@
       "tier": null,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 3 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 2 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 3,
+        "items_7d": 2,
         "corroboration_rate": 0.0
       }
     },
@@ -2075,12 +2075,12 @@
       "tier": null,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 4 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 1 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 4,
+        "items_7d": 1,
         "corroboration_rate": 0.0
       }
     },
@@ -2099,12 +2099,12 @@
       "tier": null,
       "paywalled": false,
       "language": "en",
-      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 5 recent items.",
-      "added_at": "2026-12-07T02:56:08.974449+00:00",
+      "reason_accepted": "Starting list: discovery company_blog. Feed tested at setup: 4 recent items.",
+      "added_at": "2026-12-15T01:01:42.047361+00:00",
       "health": {
-        "last_ok": "2026-12-07T02:56:08.974449+00:00",
+        "last_ok": "2026-12-15T01:01:42.047361+00:00",
         "fail_streak": 0,
-        "items_7d": 5,
+        "items_7d": 4,
         "corroboration_rate": 0.0
       }
     }

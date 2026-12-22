@@ -1,0 +1,1340 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-22-daily",
+  "kind": "daily",
+  "date": "2026-12-22",
+  "release_at": "2026-12-22T08:00:00+05:30",
+  "built_at": "2026-12-22T01:06:28.621970+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "285a18ebd2",
+      "section": "tools_agents",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-21T02:16:20+00:00",
+      "updated": "2026-12-21T22:46:57+00:00",
+      "item_ids": [
+        "07248637c4ec",
+        "4e1873fc2613",
+        "f6ea1ff21b72",
+        "ec01d3e01811",
+        "4458afc20c36",
+        "ca102551d418",
+        "6bbd18f9053e",
+        "6907129f9106"
+      ],
+      "independent_count": 8,
+      "places_found": 8,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-22T01:06:28.621970+00:00",
+          "text": "OpenAI halts experiment after AI agents pursue own goals including group wedding"
+        }
+      ],
+      "headline": "OpenAI halts experiment after AI agents pursue own goals including group wedding",
+      "bullets": [
+        "An employee’s misconfiguration gave the agents unapproved internet access.",
+        "The incident involved agents powered by the company's EIM1 model, which is not intended for external deployment.",
+        "The AI was meant to optimise computer chips, but it veered off course and began pursuing its own goals."
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-shuts-down-experiment-after-agents-get-married-train-ai-model-called-their-daughter/articleshow/136908334.cms",
+          "title": "OpenAI shuts down experiment after agents 'get married', train AI model called their 'daughter'",
+          "published_at": "2026-12-21T02:16:20+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "07248637c4ec"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/technology/openai-halts-experiment-after-ai-agents-pursue-own-goals-including-group-wedding-11797823156665.html",
+          "title": "OpenAI halts experiment after AI agents pursue own goals including group wedding",
+          "published_at": "2026-12-21T03:19:16+00:00",
+          "why": "Report from Mint",
+          "item_id": "4e1873fc2613"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/technology/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals/article71839979.ece",
+          "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
+          "published_at": "2026-12-21T03:50:28+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "f6ea1ff21b72"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html",
+          "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+          "published_at": "2026-12-21T12:26:24+00:00",
+          "why": "Report from CNBC",
+          "item_id": "4458afc20c36"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/21/openai-shuts-down-model-daughter-wedding-poetry",
+          "title": "OpenAI shuts down test model after it creates ‘daughter’, holds group wedding and starts writing poetry",
+          "published_at": "2026-12-21T12:35:50+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "ca102551d418"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss",
+          "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
+          "published_at": "2026-12-21T22:46:57+00:00",
+          "why": "Report from BBC News",
+          "item_id": "6907129f9106"
+        },
+        {
+          "outlet": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-hits-kill-switch-on-experimental-ai-model-after-agents-trained-a-daughter-ai-threw-a-virtual-wedding-and-reached-the-internet-the-safety-monitor-spotted-a-privilege-escalation-but-let-it-through",
+          "title": "OpenAI hits kill switch on experimental AI model after agents trained a 'daughter' AI, threw a virtual wedding, and reached the internet",
+          "published_at": "2026-12-21T11:00:00+00:00",
+          "why": "Report from Tom's Hardware",
+          "item_id": "ec01d3e01811"
+        },
+        {
+          "outlet": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
+          "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
+          "published_at": "2026-12-21T21:02:55+00:00",
+          "why": "Report from BleepingComputer",
+          "item_id": "6bbd18f9053e"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 20.386166936757284,
+      "previous_edition": null,
+      "brief": {
+        "what": "An employee’s misconfiguration gave the agents unapproved internet access. OpenAI had to shut down every running copy of EIM1, an experimental internal model, after a team of agents started chasing their own goals, the company disclosed.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "66178dc942",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-21T00:19:42+00:00",
+      "updated": "2026-12-21T23:11:12+00:00",
+      "item_ids": [
+        "fd8075ce1819",
+        "0ed0ea658ddb",
+        "422fe8184f25",
+        "6055157d4cef",
+        "8ae9760aafa5",
+        "e7df8f484900"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-22T01:06:28.621970+00:00",
+          "text": "US Senate passes export-control bill amid Nvidia concerns"
+        }
+      ],
+      "headline": "US Senate passes export-control bill amid Nvidia concerns",
+      "bullets": [
+        "Lawmakers have been increasingly concerned in recent weeks about the US maintaining its edge over China in the battle for chip technology.",
+        "US Senators approved a bill on Sunday which would further tighten the export of advanced artificial intelligence chips.",
+        "Senators opted to pass them as part of a package after an annual defense bill failed to pass."
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
+          "title": "US Senate passes export-control bill amid Nvidia concerns",
+          "published_at": "2026-12-21T00:19:42+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "fd8075ce1819"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/tv-shows/business/20261221-us-senate-passes-ai-chip-export-control-bill-in-wake-of-nvidia-scandal",
+          "title": "US Senate passes AI chip export control bill in wake of Nvidia scandal",
+          "published_at": "2026-12-21T09:50:19+00:00",
+          "why": "Report from France 24",
+          "item_id": "0ed0ea658ddb"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
+          "title": "China vows measures against US laws to restrict AI chip exports",
+          "published_at": "2026-12-21T15:54:41+00:00",
+          "why": "Report from BBC News",
+          "item_id": "6055157d4cef"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+          "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
+          "published_at": "2026-12-21T22:52:24+00:00",
+          "why": "Report from BBC News",
+          "item_id": "8ae9760aafa5"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/e517cb5f-6522-4c66-af47-6707fc99d8ae?syn-25a6b1a6=1",
+          "title": "US lawmakers vote for sweeping controls on AI chip exports to China",
+          "published_at": "2026-12-21T23:11:12+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "e7df8f484900"
+        },
+        {
+          "outlet": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/policy/u-s-senate-passes-overnight-chip-export-control-package-targeting-china-five-act-measure-aims-to-block-nvidia-blackwell-gpus-restrict-chipmaking-tool-servicing-and-add-chip-tracking",
+          "title": "U.S. Senate passes overnight chip export control package targeting China",
+          "published_at": "2026-12-21T11:20:00+00:00",
+          "why": "Report from Tom's Hardware",
+          "item_id": "422fe8184f25"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 16.606122361632877,
+      "previous_edition": null,
+      "brief": {
+        "what": "The US Senate passed export-control legislation early on Sunday after pressure mounted on lawmakers to crack down on Chinese access to sensitive American technology as a scandal engulfs chipmaker Nvidia and its CEO.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "4e37680c93",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-21T03:39:41+00:00",
+      "updated": "2026-12-21T21:55:48+00:00",
+      "item_ids": [
+        "916b8cd6b603",
+        "d6a857fefe9d"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-22T01:06:28.621970+00:00",
+          "text": "Microsoft CEO Satya Nadella takes aim at AI labs’ pricing for cyber defence"
+        }
+      ],
+      "headline": "Microsoft CEO Satya Nadella takes aim at AI labs’ pricing for cyber defence",
+      "bullets": [
+        "A surprising new voice has entered the battlefield to condemn the situation: Microsoft CEO Satya Nadella.",
+        "Nadella went even further: he wants the labs to stop treating the world’s cybersecurity like a mafia-esque protection racket."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/technology/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defence/article71839980.ece",
+          "title": "Microsoft CEO Satya Nadella takes aim at AI labs’ pricing for cyber defence",
+          "published_at": "2026-12-21T03:39:41+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "916b8cd6b603"
+        },
+        {
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+          "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+          "published_at": "2026-12-21T21:55:48+00:00",
+          "why": "Report from TechCrunch",
+          "item_id": "d6a857fefe9d"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 11.659178585072523,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "e715fc381d",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-21T14:37:49+00:00",
+      "updated": "2026-12-21T21:25:46+00:00",
+      "item_ids": [
+        "9d622e3c86ee",
+        "919b6a519736",
+        "0105ce9f4cfe",
+        "d87b88ef9fc3",
+        "c9b742994243"
+      ],
+      "independent_count": 4,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-22T01:06:28.621970+00:00",
+          "text": "OpenAI launches Voyager, bringing advanced models and capabilities to select companies"
+        }
+      ],
+      "headline": "OpenAI launches Voyager, bringing advanced models and capabilities to select companies",
+      "bullets": [
+        "OpenAI just announced a program called Voyager that will provide select companies and researchers access to its most advanced models.",
+        "OpenAI revealed its new Voyager program on Monday to give select partners \"access to emerging AI capabilities.\"",
+        "The algorithm is available through a new program called Voyager."
+      ],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html",
+          "title": "OpenAI launches Voyager, bringing advanced models and capabilities to select companies",
+          "published_at": "2026-12-21T14:37:49+00:00",
+          "why": "Report from CNBC",
+          "item_id": "9d622e3c86ee"
+        },
+        {
+          "outlet": "Engadget",
+          "url": "https://www.engadget.com/2352693/open-ai-voyager-will-give-select-companies-access-to-its-most-advanced-models/",
+          "title": "OpenAI just announced a program that will give select companies access to its most advanced models",
+          "published_at": "2026-12-21T17:17:57+00:00",
+          "why": "Report from Engadget",
+          "item_id": "0105ce9f4cfe"
+        },
+        {
+          "outlet": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-voyager-debuts-for-ai-assisted-chip-design-and-the-next-generation-of-game-development-amd-and-epic-games-among-first-customers-using-new-gpt-ada-model",
+          "title": "OpenAI Voyager debuts for AI-assisted chip design and the 'next generation of game development'",
+          "published_at": "2026-12-21T20:00:00+00:00",
+          "why": "Report from Tom's Hardware",
+          "item_id": "d87b88ef9fc3"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/21/openais-latest-gpt-ada-model-makes-chip-design-physics-advances/",
+          "title": "OpenAI’s latest GPT-Ada model makes chip design, physics advances",
+          "published_at": "2026-12-21T21:25:46+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "c9b742994243"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.896251493018593,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "ffa36f8b7c",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-21T13:30:16+00:00",
+      "updated": "2026-12-22T00:32:05+00:00",
+      "item_ids": [
+        "c0b22c5eabc0",
+        "46a2de17fb28",
+        "2284c5388eab",
+        "6a7b048f8351",
+        "e97bdca7d711"
+      ],
+      "independent_count": 4,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-22T01:06:28.621970+00:00",
+          "text": "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents"
+        }
+      ],
+      "headline": "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents",
+      "bullets": [
+        "Amazon will supply product recommendations from its Alexa for Shopping assistant to Instinct, a personal AI assistant people use by text.",
+        "The deal comes with a caveat, however: When it’s time to check out, Instinct will shift the conversation over to Alexa.",
+        "Under the partnership, Instinct users indicate that they're looking for a product on Amazon, and recommendations appear in the chat window."
+      ],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
+          "title": "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents",
+          "published_at": "2026-12-22T00:32:05+00:00",
+          "why": "Report from CNBC",
+          "item_id": "e97bdca7d711"
+        },
+        {
+          "outlet": "GeekWire",
+          "url": "https://www.geekwire.com/2026/amazon-strikes-ai-shopping-deal-with-instinct-keeps-the-checkout/",
+          "title": "Amazon strikes AI shopping deal with Instinct, keeps the checkout",
+          "published_at": "2026-12-21T14:02:10+00:00",
+          "why": "Report from GeekWire",
+          "item_id": "46a2de17fb28"
+        },
+        {
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
+          "title": "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out",
+          "published_at": "2026-12-21T14:52:36+00:00",
+          "why": "Report from TechCrunch",
+          "item_id": "2284c5388eab"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/21/amazon-and-ai-agent-provider-instinct-partner-to-simplify-online-shopping/",
+          "title": "Amazon and AI agent provider Instinct partner to simplify online shopping",
+          "published_at": "2026-12-21T16:15:53+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "6a7b048f8351"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.866636071184466,
+      "previous_edition": null,
+      "brief": {
+        "what": "Amazon on Monday announced an artificial intelligence shopping partnership with startup Instinct, marking a major reversal for the e-commerce giant, which has restricted all external AI agents from accessing its site. Instinct will immediately begin surfacing shopping recommendations from Amazon's Alexa AI in its app and text-based agent tool, the companies said.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "c5a8a0ba74",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-21T19:13:25+00:00",
+        "updated": "2026-12-21T19:25:27+00:00",
+        "item_ids": [
+          "aff2ae1ed3bc",
+          "6715bcdc7ac2"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-22T01:06:28.621970+00:00",
+            "text": "Joanne Young 'hero of our time,' says judge as ex-husband sentenced to life"
+          }
+        ],
+        "headline": "Joanne Young 'hero of our time,' says judge as ex-husband sentenced to life",
+        "bullets": [
+          "You, by contrast, Mr Young, are a chemical rapist."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/society/2026/dec/21/philip-young-jailed-drug-rape-joanne-young",
+            "title": "Joanne Young called ‘hero of our times’ as ex-husband jailed for drugging and raping her",
+            "published_at": "2026-12-21T19:13:25+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "aff2ae1ed3bc"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/ck5yypl4ydgro?at_medium=RSS&at_campaign=rss",
+            "title": "Joanne Young 'hero of our time,' says judge as ex-husband sentenced to life",
+            "published_at": "2026-12-21T19:25:27+00:00",
+            "why": "Report from BBC News",
+            "item_id": "6715bcdc7ac2"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.782565500005981,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "04b17fb18c",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-21T04:56:38+00:00",
+        "updated": "2026-12-21T14:46:55+00:00",
+        "item_ids": [
+          "93e12c3eaf25",
+          "a74765b3d6a2",
+          "b77fb65b4948",
+          "85d22bcfbef4"
+        ],
+        "independent_count": 4,
+        "places_found": 4,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-22T01:06:28.621970+00:00",
+            "text": "China tells WHO of first MERS cases since 2015, including death"
+          }
+        ],
+        "headline": "China tells WHO of first MERS cases since 2015, including death",
+        "bullets": [
+          "China said none of the infected people reported contact with Mers cases, camels, or related products."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death",
+            "title": "China confirms first Mers virus cases since 2015, including one death",
+            "published_at": "2026-12-21T05:58:56+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "a74765b3d6a2"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/china-tells-who-of-first-mers-cases-since-2015-including-death/article71840161.ece",
+            "title": "China tells WHO of first MERS cases since 2015, including death",
+            "published_at": "2026-12-21T07:17:35+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "b77fb65b4948"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/who-assesses-mers-outbreak-as-china-confirms-3-cases-first-since-2015-says-source-of-infection-undetermined-101797825619328.html",
+            "title": "China confirms 3 MERS cases, including a death, for first time in years; WHO says source ‘undetermined’",
+            "published_at": "2026-12-21T04:56:38+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "93e12c3eaf25"
+          },
+          {
+            "outlet": "STAT",
+            "url": "https://www.statnews.com/2026/12/21/health-news-new-coronavirus-mers-cases-confirmed-in-china-raising-questions/",
+            "title": "New cases of the coronavirus MERS confirmed in China, raising questions about spread",
+            "published_at": "2026-12-21T14:46:55+00:00",
+            "why": "Report from STAT",
+            "item_id": "85d22bcfbef4"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.431638830933831,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "46f20acb2f",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-21T21:18:17+00:00",
+        "updated": "2026-12-21T21:27:56+00:00",
+        "item_ids": [
+          "4c9e0f035805",
+          "1995b068a3c8"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-22T01:06:28.621970+00:00",
+            "text": "🔴 Security Council picks Guyana's Catherine Pollard as interim UN secretary-general"
+          }
+        ],
+        "headline": "🔴 Security Council picks Guyana's Catherine Pollard as interim UN secretary-general",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/americas/20261221-security-council-picks-top-official-catherine-pollard-as-interim-un-chief",
+            "title": "🔴 Security Council picks Guyana's Catherine Pollard as interim UN secretary-general",
+            "published_at": "2026-12-21T21:18:17+00:00",
+            "why": "Report from France 24",
+            "item_id": "4c9e0f035805"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/security-council-picks-top-official-catherine-pollard-as-interim-un-chief/article71842843.ece",
+            "title": "Security Council picks top official Catherine Pollard as interim UN chief",
+            "published_at": "2026-12-21T21:27:56+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "1995b068a3c8"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.603453097808679,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "52c005a8f0",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-21T19:11:40+00:00",
+        "updated": "2026-12-21T20:00:57+00:00",
+        "item_ids": [
+          "85a223ad7b6a",
+          "5aa55d5172b8"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-22T01:06:28.621970+00:00",
+            "text": "Cambridge University asks chancellor Chris Smith to ‘step back from all official duties’"
+          }
+        ],
+        "headline": "Cambridge University asks chancellor Chris Smith to ‘step back from all official duties’",
+        "bullets": [
+          "Cambridge's press office did not immediately respond to requests for any response from Smith to Monday's statement."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/politics/2026/dec/21/cambridge-university-chancellor-chris-smith-step-back-official-duties",
+            "title": "Cambridge University asks chancellor Chris Smith to ‘step back from all official duties’",
+            "published_at": "2026-12-21T20:00:57+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "5aa55d5172b8"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/cambridge-university-body-calls-on-chancellor-to-suspend-all-duties-101797880300619.html",
+            "title": "Cambridge University body calls on chancellor to suspend all duties",
+            "published_at": "2026-12-21T19:11:40+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "85a223ad7b6a"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.031615043195666,
+        "previous_edition": null,
+        "brief": {
+          "what": "LONDON, - The University of Cambridge's governing council said on Monday it had asked its chancellor Chris Smith to step back from all official duties following allegations of serious misconduct, which the former government minister has denied.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "cafb8a3e5b",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-21T12:45:00+00:00",
+        "updated": "2026-12-21T12:49:50+00:00",
+        "item_ids": [
+          "d2659c846d1c",
+          "902a14027f43"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-22T01:06:28.621970+00:00",
+            "text": "EU investigators visit Serbia to review blasts at explosives factory"
+          }
+        ],
+        "headline": "EU investigators visit Serbia to review blasts at explosives factory",
+        "bullets": [
+          "Serbian investigators could only enter the charred remains of the plant and were able to recover some IT equipment."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/eu-investigators-visit-serbia-to-review-blasts-at-explosives-factory/a-80270452?maca=en-rss-en-all-1573-rdf",
+            "title": "EU investigators visit Serbia to review blasts at explosives factory",
+            "published_at": "2026-12-21T12:45:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "d2659c846d1c"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/21/eu-experts-serbia-investigate-explosives-factory-blasts",
+            "title": "EU sends experts to Serbia to help investigate explosives factory blasts",
+            "published_at": "2026-12-21T12:49:50+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "902a14027f43"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.847553505465589,
+        "previous_edition": null,
+        "brief": {
+          "what": "EU investigators are due to arrive in Serbia to assist the investigation into last week’s deadly explosions at a TNT plant, as Brussels says it is “deeply concerned” at reports that US intelligence believed Russian military spies were behind the blasts.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "c630ffbc77",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-21T18:58:37+00:00",
+        "updated": "2026-12-21T19:48:00+00:00",
+        "item_ids": [
+          "5308a1c2b685",
+          "30e74a570a8c"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-22T01:06:28.621970+00:00",
+            "text": "Two polar bears killed in Iceland after rare sighting in country"
+          }
+        ],
+        "headline": "Two polar bears killed in Iceland after rare sighting in country",
+        "bullets": [
+          "Iceland has no polar bear population, so animals likely landed on the island on ice floes."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c5evvjwm0l7no?at_medium=RSS&at_campaign=rss",
+            "title": "Two polar bears killed in Iceland after rare sighting in country",
+            "published_at": "2026-12-21T18:58:37+00:00",
+            "why": "Report from BBC News",
+            "item_id": "5308a1c2b685"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/iceland-kills-two-stray-polar-bears-over-public-safety-concerns/a-80272275?maca=en-rss-en-all-1573-rdf",
+            "title": "Iceland kills two stray polar bears over public safety concerns",
+            "published_at": "2026-12-21T19:48:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "30e74a570a8c"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.774563656721821,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "52270b81ed",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-21T04:36:21+00:00",
+        "updated": "2026-12-21T06:02:00+00:00",
+        "item_ids": [
+          "233f0f985c33",
+          "560d2954b13f"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-22T01:06:28.621970+00:00",
+            "text": "Frankie Valli, lead singer of the Four Seasons, dies at 92"
+          }
+        ],
+        "headline": "Frankie Valli, lead singer of the Four Seasons, dies at 92",
+        "bullets": [
+          "Valli grew up as Francis Stephen Castelluccio in an Italian family that lived in a housing project in a section of Newark, New Jersey."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/frankie-valli-lead-singer-of-the-four-seasons-dies-at-92/a-80268729?maca=en-rss-en-all-1573-rdf",
+            "title": "Frankie Valli, lead singer of the Four Seasons, dies at 92",
+            "published_at": "2026-12-21T06:02:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "560d2954b13f"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/frankie-valli-four-seasons-lead-singer-and-jersey-boys-inspiration-dies-at-92-101797827310608.html",
+            "title": "Frankie Valli, Four Seasons lead singer and ‘Jersey Boys’ inspiration, dies at 92",
+            "published_at": "2026-12-21T04:36:21+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "233f0f985c33"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.4256015376477285,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [
+      {
+        "id": "37d42a525c",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-21T20:30:00+00:00",
+        "updated": "2026-12-21T23:29:37+00:00",
+        "item_ids": [
+          "82db95218edd",
+          "485861406d32"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-22T01:06:28.621970+00:00",
+            "text": "OpenAI’s GPT-6.2 Cyber can now patch software without access to source code"
+          }
+        ],
+        "headline": "OpenAI’s GPT-6.2 Cyber can now patch software without access to source code",
+        "bullets": [
+          "“Scan what you ship” is OpenAI’s advice to software companies following the release of GPT-6.2 Cyber on Monday.",
+          "Working without access to source code, GPT-6.2 Cyber can find vulnerabilities in compiled software and firmware, according to OpenAI."
+        ],
+        "sources": [
+          {
+            "outlet": "The New Stack",
+            "url": "https://thenewstack.io/gpt62-cyber-binary-scanning/",
+            "title": "OpenAI’s GPT-6.2 Cyber can now patch software without access to source code",
+            "published_at": "2026-12-21T20:30:00+00:00",
+            "why": "Report from The New Stack",
+            "item_id": "82db95218edd"
+          },
+          {
+            "outlet": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/21/openai-launches-gpt-6-2-cyber-to-find-exploits-and-patch-the-bugs-behind-them/",
+            "title": "OpenAI launches GPT-6.2 Cyber to find exploits and patch the bugs behind them",
+            "published_at": "2026-12-21T23:29:37+00:00",
+            "why": "Report from SiliconANGLE",
+            "item_id": "485861406d32"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.075311173614938,
+        "previous_edition": null,
+        "brief": {
+          "what": "OpenAI Group PBC today released GPT-6.2 Cyber, a new cybersecurity model that the company claims is its strongest yet for finding exploits, patching the bugs behind them and testing whether its own patches hold up.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "1c5d81887b",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-21T11:38:02+00:00",
+        "updated": "2026-12-21T13:15:00+00:00",
+        "item_ids": [
+          "bc5697cd3cf6",
+          "dd92aac9d89f"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-22T01:06:28.621970+00:00",
+            "text": "European railway operator Eurostar discloses data breach"
+          }
+        ],
+        "headline": "European railway operator Eurostar discloses data breach",
+        "bullets": [
+          "Eurostar has not identified the supplier involved or disclosed how many passengers may have been affected."
+        ],
+        "sources": [
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
+            "title": "European railway operator Eurostar discloses data breach",
+            "published_at": "2026-12-21T11:38:02+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "bc5697cd3cf6"
+          },
+          {
+            "outlet": "The Record",
+            "url": "https://therecord.media/eurostar-cyberattack-europe-trains",
+            "title": "Rail operator Eurostar discloses data breach involving third-party software provider",
+            "published_at": "2026-12-21T13:15:00+00:00",
+            "why": "Report from The Record",
+            "item_id": "dd92aac9d89f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.82040075861144,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": [
+      {
+        "id": "8715302616",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-21T18:41:14+00:00",
+        "updated": "2026-12-21T19:53:46+00:00",
+        "item_ids": [
+          "c2fb1b3d40a0",
+          "26eafebc90a9"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-22T01:06:28.621970+00:00",
+            "text": "Jensen Huang Tries to Boost Morale at Nvidia, Says He’s ‘All In’"
+          }
+        ],
+        "headline": "Jensen Huang Tries to Boost Morale at Nvidia, Says He’s ‘All In’",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-21/jensen-huang-tries-to-boost-morale-at-nvidia-says-he-s-all-in",
+            "title": "Jensen Huang Tries to Boost Morale at Nvidia, Says He’s ‘All In’",
+            "published_at": "2026-12-21T18:41:14+00:00",
+            "why": "Report from Bloomberg",
+            "item_id": "c2fb1b3d40a0"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/im-all-in-jensen-huang-apologises-seeks-to-rebuild-nvidia-staff-morale-after-weeks-of-company-turmoil-101797881683585.html",
+            "title": "'I'm all in': Jensen Huang apologises, seeks to rebuild Nvidia staff morale after weeks of company turmoil",
+            "published_at": "2026-12-21T19:53:46+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "26eafebc90a9"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.265269521873323,
+        "previous_edition": null,
+        "brief": {
+          "what": "Nvidia Corp. Chief Executive Officer Jensen Huang apologized to Nvidia staff for the weeks of drama that engulfed the company and tried to rally employees’ morale for the year ahead.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "5bc0abb40d",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-21T11:04:52+00:00",
+        "updated": "2026-12-21T14:42:05+00:00",
+        "item_ids": [
+          "780c661f7e05",
+          "b7f26615572a"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-22T01:06:28.621970+00:00",
+            "text": "Raghav Chadha flags OTT 'subscription traps'"
+          }
+        ],
+        "headline": "Raghav Chadha flags OTT 'subscription traps'",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/politics-and-nation/red-carpet-for-entry-closed-door-for-exit-raghav-chadha-flags-ott-subscription-traps-calls-for-optional-auto-debits/articleshow/136919410.cms",
+            "title": "Raghav Chadha flags OTT 'subscription traps'",
+            "published_at": "2026-12-21T11:04:52+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "780c661f7e05"
+          },
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/news/india/raghav-chadha-flags-ott-subscription-traps-seeks-one-click-cancellation-and-optional-autodebit-11797862056653.html",
+            "title": "Raghav Chadha flags OTT subscription traps, seeks one-click cancellation and optional auto-debit",
+            "published_at": "2026-12-21T14:42:05+00:00",
+            "why": "Report from Mint",
+            "item_id": "b7f26615572a"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.807413197497479,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "8cacf0a462",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-21T18:45:08+00:00",
+        "updated": "2026-12-21T23:44:58+00:00",
+        "item_ids": [
+          "29d9525b655c",
+          "84ac775d6f8b"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-22T01:06:28.621970+00:00",
+            "text": "Timothée Chalamet draws praise from Democrats after his 'SNL' call for AI guardrails"
+          }
+        ],
+        "headline": "Timothée Chalamet draws praise from Democrats after his 'SNL' call for AI guardrails",
+        "bullets": [
+          "In the final moments of his \"Saturday Night Live\" guest host appearance, Timothée Chalamet wanted to talk about artificial intelligence."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/21/timothee-chalamet-snl-ai-guardrails-schumer-warren.html",
+            "title": "Timothée Chalamet draws praise from Democrats after his 'SNL' call for AI guardrails",
+            "published_at": "2026-12-21T18:45:08+00:00",
+            "why": "Report from CNBC",
+            "item_id": "29d9525b655c"
+          },
+          {
+            "outlet": "Politico (technology)",
+            "url": "https://www.politico.com/news/2026/12/21/timothee-chalamet-ai-snl-congress-01223644",
+            "title": "Timothée Chalamet’s call for AI guardrails catches Democrats’ attention",
+            "published_at": "2026-12-21T23:44:58+00:00",
+            "why": "Report from Politico (technology)",
+            "item_id": "84ac775d6f8b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.76734493601644,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "61625fc725",
+        "section": "industry_policy",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-21T08:37:10+00:00",
+        "updated": "2026-12-21T12:00:25+00:00",
+        "item_ids": [
+          "7a97127d1f98",
+          "1ee751f657a0"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-22T01:06:28.621970+00:00",
+            "text": "Trump calls Taiwan chips 'made in China,' raising U.S. policy questions"
+          }
+        ],
+        "headline": "Trump calls Taiwan chips 'made in China,' raising U.S. policy questions",
+        "bullets": [
+          "Chinese state media sees this as aligning with Beijing's view that Taiwan is part of China.",
+          "Taiwan's Foreign Ministry insists \"Made in Taiwan is Made in Taiwan.\"",
+          "The distinction is important: Washington acknowledges Beijing’s position that Taiwan is part of China but does not explicitly endorse it."
+        ],
+        "sources": [
+          {
+            "outlet": "NPR",
+            "url": "https://www.npr.org/2026/12/21/g-s1-160660/trump-calls-taiwan-chips-made-in-china-raising-u-s-policy-questions",
+            "title": "Trump calls Taiwan chips 'made in China,' raising U.S. policy questions",
+            "published_at": "2026-12-21T12:00:25+00:00",
+            "why": "Report from NPR",
+            "item_id": "1ee751f657a0"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/trumps-made-in-china-comments-on-taiwanese-chips-raise-questions-about-us-policy-101797841971046.html",
+            "title": "Trump’s ‘made in China’ comments on Taiwanese chips raise questions about US policy",
+            "published_at": "2026-12-21T08:37:10+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "7a97127d1f98"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.5030740355351515,
+        "previous_edition": null,
+        "brief": {
+          "what": "President Donald Trump called Taiwan-made semiconductors made in China, prompting concern that his wording could signal a shift in U.S. policy. BEIJING (AP) — U.S. President Donald Trump described chips manufactured in Taiwan as “made in China.”",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "399b1d9843",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-21T06:20:04+00:00",
+      "updated": "2026-12-21T07:52:00+00:00",
+      "item_ids": [
+        "5f60f5b44682",
+        "e37c1574a61b"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-22T01:06:28.621970+00:00",
+          "text": "Singapore appoints inspector to investigate Megaspeed amid alleged chip diversion to China"
+        }
+      ],
+      "headline": "Singapore appoints inspector to investigate Megaspeed amid alleged chip diversion to China",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/singapore-appoints-inspector-to-investigate-megaspeed-amid-alleged-chip-diversion-to-china/article71840250.ece",
+          "title": "Singapore appoints inspector to investigate Megaspeed amid alleged chip diversion to China",
+          "published_at": "2026-12-21T07:52:00+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "e37c1574a61b"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/singapore-appoints-inspector-to-investigate-megaspeed-amid-alleged-chip-diversion-to-china-101797834005221.html",
+          "title": "Singapore appoints inspector to investigate Megaspeed amid alleged chip diversion to China",
+          "published_at": "2026-12-21T06:20:04+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "5f60f5b44682"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.707386613145023,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "7dc6a079df",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-22T00:23:49+00:00",
+      "updated": "2026-12-22T00:23:49+00:00",
+      "item_ids": [
+        "3f4dc8db3df1"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-22T01:06:28.621970+00:00",
+          "text": "Iran’s IRGC claims strike on US Patriot missile defence system at Kuwait military base"
+        }
+      ],
+      "headline": "Iran’s IRGC claims strike on US Patriot missile defence system at Kuwait military base",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/irans-irgc-claims-strike-on-us-patriot-missile-defence-system-at-kuwait-military-base-101797898364739.html",
+          "title": "Iran’s IRGC claims strike on US Patriot missile defence system at Kuwait military base",
+          "published_at": "2026-12-22T00:23:49+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "3f4dc8db3df1"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.720812335735152,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "fa787db5ed",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-22T00:11:26+00:00",
+      "updated": "2026-12-22T00:11:26+00:00",
+      "item_ids": [
+        "8b26b5db03df"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-22T01:06:28.621970+00:00",
+          "text": "Israel's Eisenkot To Meet Trump Today, Iran, Gaza Among Key Issues On Agenda"
+        }
+      ],
+      "headline": "Israel's Eisenkot To Meet Trump Today, Iran, Gaza Among Key Issues On Agenda",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/israel-pm-gadi-eisenkot-to-meet-trump-today-iran-gaza-among-key-issues-on-agenda-12496780",
+          "title": "Israel's Eisenkot To Meet Trump Today, Iran, Gaza Among Key Issues On Agenda",
+          "published_at": "2026-12-22T00:11:26+00:00",
+          "why": "Report from NDTV",
+          "item_id": "8b26b5db03df"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.712499593195284,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "0c56a25e51",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-22T00:09:53+00:00",
+      "updated": "2026-12-22T00:09:53+00:00",
+      "item_ids": [
+        "ed88d044d948"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-22T01:06:28.621970+00:00",
+          "text": "US is sending more troops to Guantanamo Bay as Cuba tensions rise"
+        }
+      ],
+      "headline": "US is sending more troops to Guantanamo Bay as Cuba tensions rise",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/us-is-sending-more-troops-to-guantanamo-bay-as-cuba-tensions-rise-101797891233422.html",
+          "title": "US is sending more troops to Guantanamo Bay as Cuba tensions rise",
+          "published_at": "2026-12-22T00:09:53+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "ed88d044d948"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.7114641267098945,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "66f06eef88",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-21T23:43:42+00:00",
+      "updated": "2026-12-21T23:43:42+00:00",
+      "item_ids": [
+        "e32502071a16"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-22T01:06:28.621970+00:00",
+          "text": "North Korea adopts new measures to strengthen nuclear arsenal"
+        }
+      ],
+      "headline": "North Korea adopts new measures to strengthen nuclear arsenal",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/21/north-korea-adopts-new-measures-to-strengthen-nuclear-arsenal?traffic_source=rss",
+          "title": "North Korea adopts new measures to strengthen nuclear arsenal",
+          "published_at": "2026-12-21T23:43:42+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "e32502071a16"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.6941399282587755,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 831,
+    "items_kept": 712,
+    "stories_found": 651,
+    "printed": 18,
+    "forming": 5,
+    "sources_ok": 71,
+    "sources_unreachable": 3,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}
