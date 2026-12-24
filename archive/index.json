@@ -2,6 +2,13 @@
   "schema_version": 1,
   "editions": [
     {
+      "key": "2026-12-24-daily",
+      "kind": "daily",
+      "release_at": "2026-12-24T08:00:00+05:30",
+      "path": "editions/2026-12-24-daily.json",
+      "printed": 15
+    },
+    {
       "key": "2026-12-23-daily",
       "kind": "daily",
       "release_at": "2026-12-23T08:00:00+05:30",
@@ -49,13 +56,6 @@
       "release_at": "2026-12-17T08:00:00+05:30",
       "path": "editions/2026-12-17-daily.json",
       "printed": 17
-    },
-    {
-      "key": "2026-12-16-daily",
-      "kind": "daily",
-      "release_at": "2026-12-16T08:00:00+05:30",
-      "path": "editions/2026-12-16-daily.json",
-      "printed": 19
     }
   ]
 }
