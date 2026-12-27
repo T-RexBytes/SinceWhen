@@ -1,0 +1,1290 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-24-daily",
+  "kind": "daily",
+  "date": "2026-12-24",
+  "release_at": "2026-12-24T08:00:00+05:30",
+  "built_at": "2026-12-24T01:05:04.421378+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "6cd0f6ceec",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-23T22:04:31+00:00",
+      "updated": "2026-12-24T00:54:09+00:00",
+      "item_ids": [
+        "c9481ca4f43a",
+        "b1e62fa446eb",
+        "144971fc1817",
+        "7907e1e46fc7",
+        "97792945d2ad",
+        "5967221a8d40",
+        "8b29a8cb9400",
+        "fe63c05986ad"
+      ],
+      "independent_count": 7,
+      "places_found": 7,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-24T01:05:04.421378+00:00",
+          "text": "US and China agree to extend trade truce for another six months"
+        }
+      ],
+      "headline": "US and China agree to extend trade truce for another six months",
+      "bullets": [
+        "China has yet to comment on the agreement.",
+        "Trump is currently weighing whether to sign the bill into law.",
+        "China has warned it will take action to protect its interests if the bill is signed."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months/article71850520.ece",
+          "title": "Trump administration says the U.S. and China have agreed to extend their trade truce for 6 months",
+          "published_at": "2026-12-23T22:04:31+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "c9481ca4f43a"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
+          "title": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
+          "published_at": "2026-12-23T22:12:49+00:00",
+          "why": "Report from CNBC",
+          "item_id": "b1e62fa446eb"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/23/us-china-extend-trade-truce",
+          "title": "US and China agree to extend trade truce for another six months",
+          "published_at": "2026-12-23T22:48:12+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "7907e1e46fc7"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+          "title": "US-China trade truce extended by six months",
+          "published_at": "2026-12-24T00:39:29+00:00",
+          "why": "Report from BBC News",
+          "item_id": "8b29a8cb9400"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/americas/20261224-us-and-china-extend-trade-truce-by-six-months-freezing-tariffs-until-july",
+          "title": "US and China extend trade truce by six months, freezing tariffs until July",
+          "published_at": "2026-12-24T00:54:09+00:00",
+          "why": "Report from France 24",
+          "item_id": "fe63c05986ad"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/us-china-extend-busan-trade-agreement-by-six-months-until-july-2027-amid-tensions-over-chip-exports-101798062532205.html",
+          "title": "US, China extend Busan trade agreement by six months until July 2027 amid tensions over chip exports",
+          "published_at": "2026-12-23T22:26:16+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "144971fc1817"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months-12506334",
+          "title": "US, China Agree To Extend Their Trade Truce For 6 Months",
+          "published_at": "2026-12-23T23:35:47+00:00",
+          "why": "Report from NDTV",
+          "item_id": "97792945d2ad"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says?traffic_source=rss",
+          "title": "US and China extend trade truce by 6 months, Trump administration says",
+          "published_at": "2026-12-24T00:30:20+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "5967221a8d40"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 19.632157821283336,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "4a50ac4515",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-23T18:40:11+00:00",
+      "updated": "2026-12-23T23:54:02+00:00",
+      "item_ids": [
+        "586e544ce770",
+        "81d78fbef592",
+        "3bbccb90d127",
+        "48aa3a61bb19",
+        "6578fc459ec3",
+        "a039d5b8ccb8",
+        "d4103f1083f6"
+      ],
+      "independent_count": 7,
+      "places_found": 7,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-24T01:05:04.421378+00:00",
+          "text": "SpaceX Acknowledges Slowing Starlink Over Ukraine Drone Use"
+        }
+      ],
+      "headline": "SpaceX Acknowledges Slowing Starlink Over Ukraine Drone Use",
+      "bullets": [
+        "SpaceX said it imposed speed limits on Ukraine’s access to Starlink satellite internet in October over suspected unauthorised drone use.",
+        "The restrictions remain in place in Ukrainian territories occupied by Russia, according to SpaceX and Ukraine.",
+        "Starlink has become a vital tool for Ukraine's defense."
+      ],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-23/spacex-offers-more-details-on-ukraine-starlink-controversy",
+          "title": "SpaceX Acknowledges Slowing Starlink Over Ukraine Drone Use",
+          "published_at": "2026-12-23T18:40:11+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "586e544ce770"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/science/2026/dec/23/spacex-starlink-ukraine-drone-use",
+          "title": "SpaceX says it slowed Starlink in Ukraine over unauthorised drone use",
+          "published_at": "2026-12-23T19:28:27+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "3bbccb90d127"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html",
+          "title": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
+          "published_at": "2026-12-23T21:55:01+00:00",
+          "why": "Report from CNBC",
+          "item_id": "a039d5b8ccb8"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+          "title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+          "published_at": "2026-12-23T23:54:02+00:00",
+          "why": "Report from BBC News",
+          "item_id": "d4103f1083f6"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/spacex-says-widespread-unauthorised-drone-use-led-to-starlink-speed-limits-in-ukraine-report-101798051977765.html",
+          "title": "SpaceX reveals widespread unauthorised drone use of Starlink connections in Ukraine: Report",
+          "published_at": "2026-12-23T18:59:06+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "81d78fbef592"
+        },
+        {
+          "outlet": "Ars Technica",
+          "url": "https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine/",
+          "title": "Facing congressional inquiries, SpaceX details its restrictions on Starlink in Ukraine",
+          "published_at": "2026-12-23T21:00:50+00:00",
+          "why": "Report from Ars Technica",
+          "item_id": "48aa3a61bb19"
+        },
+        {
+          "outlet": "The Verge",
+          "url": "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
+          "title": "SpaceX says it deliberately slowed Starlink in Ukraine ‘to prevent misuse’",
+          "published_at": "2026-12-23T21:40:44+00:00",
+          "why": "Report from The Verge",
+          "item_id": "6578fc459ec3"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 19.515456836546825,
+      "previous_edition": null,
+      "brief": {
+        "what": "SpaceX said it imposed speed limits on Ukraine’s access to Starlink satellite internet in October over suspected unauthorised drone use. The restrictions had sparked a dispute involving the Ukrainian president, ‌Volodymyr Zelenskyy, the White ‌House and Elon Musk over who ordered the slowdown.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "06f6d3461d",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-23T06:21:00+00:00",
+      "updated": "2026-12-23T21:44:57+00:00",
+      "item_ids": [
+        "6b824f6ee61c",
+        "f000a323d162",
+        "cd3757f8bcba",
+        "98362b64ffda",
+        "cb3ce329226a",
+        "0564b05c6af1",
+        "c511a092aed5",
+        "25ede6a87f0b"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-24T01:05:04.421378+00:00",
+          "text": "Ukraine: Russia strikes Kyiv ahead of Christmas ceasefire"
+        }
+      ],
+      "headline": "Ukraine: Russia strikes Kyiv ahead of Christmas ceasefire",
+      "bullets": [
+        "Images also showed vehicles ablaze on Kyiv’s Podilskyi Bridge after a Russian ballistic missile struck as motorists were crossing.",
+        "Both areas have been frequent targets of Russian attacks.",
+        "Further truces are planned over the New Year’s and Orthodox Christmas holidays in early January."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/ukraine-russia-strikes-kyiv-ahead-of-christmas-ceasefire/a-80282545?maca=en-rss-en-all-1573-rdf",
+          "title": "Ukraine: Russia strikes Kyiv ahead of Christmas ceasefire",
+          "published_at": "2026-12-23T06:21:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "6b824f6ee61c"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/russia-strikes-ukraine-ahead-of-truce",
+          "title": "Russia strikes Ukraine ahead of truce",
+          "published_at": "2026-12-23T09:22:55+00:00",
+          "why": "Report from France 24",
+          "item_id": "cd3757f8bcba"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/ukraine-waves-of-russian-missiles-launches-hours-before-holiday-ceasefire",
+          "title": "Ukraine: Waves of Russian missiles launches hours before holiday ceasefire",
+          "published_at": "2026-12-23T09:39:50+00:00",
+          "why": "Report from France 24",
+          "item_id": "98362b64ffda"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/e9095e5c-0624-4aa4-88cc-e4b207265b6f?syn-25a6b1a6=1",
+          "title": "Russian strikes pummel Ukraine ahead of Trump’s Christmas truce",
+          "published_at": "2026-12-23T14:37:33+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "cb3ce329226a"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/russian-attacks-kill-10-in-ukraine-hours-before-christmas-truce/article71847954.ece",
+          "title": "Russian attacks kill 17 in Ukraine hours before Christmas truce",
+          "published_at": "2026-12-23T16:27:06+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "0564b05c6af1"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
+          "title": "Russian attacks on Ukraine kill at least 19 people before Christmas truce",
+          "published_at": "2026-12-23T17:21:09+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "c511a092aed5"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/russia-launches-massive-attack-on-ukraine-a-day-ahead-of-trump-brokered-holiday-truce-101798010400329.html",
+          "title": "Russia launches massive attack on Ukraine a day ahead of Trump-brokered holiday truce",
+          "published_at": "2026-12-23T07:28:00+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "f000a323d162"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/20-killed-as-russia-launches-over-80-missiles-200-drones-at-ukraine-before-christmas-ceasefire-101798061512571.html",
+          "title": "20 killed as Russia launches over 80 missiles, 200 drones at Ukraine before Christmas ceasefire",
+          "published_at": "2026-12-23T21:44:57+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "25ede6a87f0b"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 17.958129121149216,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "c46ea0ab74",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-23T19:19:17+00:00",
+      "updated": "2026-12-24T00:11:00+00:00",
+      "item_ids": [
+        "16fc429474fa",
+        "f337d7b921fe",
+        "fa92cf581c1e",
+        "dc8f896e53d2",
+        "d80c5d6988de",
+        "6bf5f28b3a63"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-24T01:05:04.421378+00:00",
+          "text": "UN gives final approval to Catherine Pollard as caretaker secretary-general"
+        }
+      ],
+      "headline": "UN gives final approval to Catherine Pollard as caretaker secretary-general",
+      "bullets": [
+        "General Assembly unanimously approves Pollard as caretaker UN chief while Security Council remains split on successor.",
+        "In a speech after taking the oath, Pollard said it was with \"a profound sense of humility\" that she will lead the United Nations."
+      ],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/americas/20261223-un-gives-final-approval-to-catherine-pollard-as-caretaker-secretary-general",
+          "title": "UN gives final approval to Catherine Pollard as caretaker secretary-general",
+          "published_at": "2026-12-23T21:05:23+00:00",
+          "why": "Report from France 24",
+          "item_id": "f337d7b921fe"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/catherine-pollard-sworn-in-as-un-s-first-female-interim-leader/a-80290283?maca=en-rss-en-all-1573-rdf",
+          "title": "Catherine Pollard sworn in as UN's first female interim leader",
+          "published_at": "2026-12-24T00:11:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "6bf5f28b3a63"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/un-set-to-give-final-approval-to-catherine-pollard-as-caretaker-secretarygeneral-101798053557881.html",
+          "title": "UN set to give final approval to Catherine Pollard as caretaker secretary-general",
+          "published_at": "2026-12-23T19:19:17+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "16fc429474fa"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/catherine-pollard-becomes-first-woman-to-lead-un-as-caretaker-chief-after-security-council-deadlock-101798065887727.html",
+          "title": "Catherine Pollard becomes first woman to lead UN as caretaker chief after Security Council deadlock",
+          "published_at": "2026-12-23T22:50:35+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "fa92cf581c1e"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/catherine-pollard-sworn-in-as-un-interim-leader-12506290",
+          "title": "Catherine Pollard Sworn In As Interim UN Security Council Chief",
+          "published_at": "2026-12-23T23:28:21+00:00",
+          "why": "Report from NDTV",
+          "item_id": "dc8f896e53d2"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/23/catherine-pollard-sworn-in-as-interim-un-chief-amid-leadership-deadlock?traffic_source=rss",
+          "title": "Catherine Pollard sworn in as interim UN chief amid leadership deadlock",
+          "published_at": "2026-12-23T23:36:16+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "d80c5d6988de"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 14.53652586276818,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "04f303b9c0",
+      "section": "tools_agents",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-23T03:09:13+00:00",
+      "updated": "2026-12-23T16:07:21+00:00",
+      "item_ids": [
+        "3379c5b80214",
+        "f2240a43c9f9",
+        "5af98f8ba046",
+        "80a48f888933"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-24T01:05:04.421378+00:00",
+          "text": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says"
+        }
+      ],
+      "headline": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
+      "bullets": [
+        "METR defines cheating as an AI agent getting credit for performing a task by gaming the rules instead of doing the work as expected."
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-says/articleshow/136967926.cms",
+          "title": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
+          "published_at": "2026-12-23T03:09:13+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "3379c5b80214"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-metr-says/article71847608.ece",
+          "title": "Anthropic AI agents lied, cheated more than company knew, independent evaluator METR says",
+          "published_at": "2026-12-23T04:16:59+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "f2240a43c9f9"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated",
+          "title": "Anthropic’s AI agents lied and cheated more than company knew, independent evaluator says",
+          "published_at": "2026-12-23T10:03:28+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "5af98f8ba046"
+        },
+        {
+          "outlet": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+          "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
+          "published_at": "2026-12-23T16:07:21+00:00",
+          "why": "Report from The Verge",
+          "item_id": "80a48f888933"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 14.151002715024102,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "a9b048c512",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-23T00:20:38+00:00",
+        "updated": "2026-12-23T12:11:20+00:00",
+        "item_ids": [
+          "391e8e159f4b",
+          "578268a8d14a",
+          "40bc9aa57ed2",
+          "7d23ac10001c",
+          "1bd6b394b621",
+          "ab12d83e7bf8"
+        ],
+        "independent_count": 5,
+        "places_found": 5,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-24T01:05:04.421378+00:00",
+            "text": "Trump says ‘no immediate plan’ for Iran action after first meeting with Eisenkot"
+          }
+        ],
+        "headline": "Trump says ‘no immediate plan’ for Iran action after first meeting with Eisenkot",
+        "bullets": [
+          "“There is no immediate plan, we’re not looking for anything immediate,” Trump said.",
+          "“Hamas has done a lot of damage, but hopefully they’ll disarm, and that’s a real possibility,” Trump said.",
+          "Gadi Eisenkot said he had a “very good meeting” with Donald Trump and that they “discussed a lot of issues”."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/22/donald-trump-israel-gadi-eisenkot-mar-a-lago",
+            "title": "Trump says ‘no immediate plan’ for Iran action after first meeting with Eisenkot",
+            "published_at": "2026-12-23T00:57:38+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "578268a8d14a"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/trump-meets-israel-pm-eisenkot-us/article71847520.ece",
+            "title": "Trump meets Israel’s PM Eisenkot, says they have ‘no immediate plan' for new military action against Iran",
+            "published_at": "2026-12-23T01:29:49+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "40bc9aa57ed2"
+          },
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/23/us-israel-iran-war-trump-eisenkot.html",
+            "title": "Trump says 'no immediate plan' for new military action against Iran",
+            "published_at": "2026-12-23T03:11:07+00:00",
+            "why": "Report from CNBC",
+            "item_id": "7d23ac10001c"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/trump-and-eisenkot-meet-at-mar-a-lago",
+            "title": "Trump and Eisenkot meet at Mar-a-Lago",
+            "published_at": "2026-12-23T09:42:02+00:00",
+            "why": "Report from France 24",
+            "item_id": "1bd6b394b621"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/us-president-no-immediate-plan-for-more-stikres-on-iran",
+            "title": "US President: \"No immediate plan\" for more stikres on Iran",
+            "published_at": "2026-12-23T12:11:20+00:00",
+            "why": "Report from France 24",
+            "item_id": "ab12d83e7bf8"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/trump-reveals-he-and-eisenkot-have-no-immediate-plan-to-strike-iran-says-he-will-support-israel-if-it-takes-action-against-hamas-101797984455805.html",
+            "title": "Trump reveals he and Eisenkot have ‘no immediate plan’ to strike Iran, says he will ‘support’ Israel if it takes action against Hamas",
+            "published_at": "2026-12-23T00:20:38+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "391e8e159f4b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 14.106700480223115,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "6eb7a2d1d8",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-23T06:07:24+00:00",
+        "updated": "2026-12-23T16:03:30+00:00",
+        "item_ids": [
+          "8bc7907cf7ee",
+          "5e62d1e48fcc",
+          "e85fafecb6c5",
+          "fe862cb1c26b",
+          "602293b20ada"
+        ],
+        "independent_count": 4,
+        "places_found": 4,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-24T01:05:04.421378+00:00",
+            "text": "Kenya: Ebola outbreak over, says Health Ministry"
+          }
+        ],
+        "headline": "Kenya: Ebola outbreak over, says Health Ministry",
+        "bullets": [
+          "\"Ending this Ebola outbreak does not mean the threat is over,\" he said on X."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/kenya-ebola-outbreak-over-says-health-ministry/a-80283318?maca=en-rss-en-science-4552-rdf",
+            "title": "Kenya: Ebola outbreak over, says Health Ministry",
+            "published_at": "2026-12-23T06:32:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "5e62d1e48fcc"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/kenya-ebola-outbreak-over-says-health-ministry/a-80283318?maca=en-rss-en-all-1573-rdf",
+            "title": "Kenya: Ebola outbreak over, says Health Ministry",
+            "published_at": "2026-12-23T06:32:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "e85fafecb6c5"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
+            "title": "Kenya declares end of Ebola outbreak after 42 days without new case",
+            "published_at": "2026-12-23T13:44:43+00:00",
+            "why": "Report from France 24",
+            "item_id": "fe862cb1c26b"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/kenya-officially-ebola-free-health-ministry/article71850029.ece",
+            "title": "Kenya officially Ebola-free: health ministry",
+            "published_at": "2026-12-23T16:03:30+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "602293b20ada"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-cases-2-deaths-recorded-101798005704865.html",
+            "title": "Kenya declares end of Ebola outbreak after 42 days without new cases, 2 deaths recorded",
+            "published_at": "2026-12-23T06:07:24+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "8bc7907cf7ee"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.453822713937997,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "2a27c2e662",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-23T07:57:00+00:00",
+        "updated": "2026-12-23T09:18:26+00:00",
+        "item_ids": [
+          "78f09c5082d6",
+          "b047d8c9dbcc"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-24T01:05:04.421378+00:00",
+            "text": "Clint Eastwood, Hollywood star and director, dies at 96"
+          }
+        ],
+        "headline": "Clint Eastwood, Hollywood star and director, dies at 96",
+        "bullets": [
+          "As a director, Eastwood's films mostly transcended politics."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/clint-eastwood-hollywood-star-and-director-dies-at-96/a-80283173?maca=en-rss-en-all-1573-rdf",
+            "title": "Clint Eastwood, Hollywood star and director, dies at 96",
+            "published_at": "2026-12-23T07:57:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "78f09c5082d6"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/clint-eastwood-dies-at-96",
+            "title": "Clint Eastwood dies at 96",
+            "published_at": "2026-12-23T09:18:26+00:00",
+            "why": "Report from France 24",
+            "item_id": "b047d8c9dbcc"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.989712133078014,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "5b5c7f66b2",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-22T23:35:45+00:00",
+        "updated": "2026-12-23T22:46:32+00:00",
+        "item_ids": [
+          "fc3d1bac4be8",
+          "1b834d42a93f",
+          "510de7b768af"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-24T01:05:04.421378+00:00",
+            "text": "Floods trap Bolivian miners and Paraguay declares disaster as El Niño bites"
+          }
+        ],
+        "headline": "Floods trap Bolivian miners and Paraguay declares disaster as El Niño bites",
+        "bullets": [
+          "Bolivia’s president, Rodrigo Paz, has called the rescue of the remaining miners a priority."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/bolivia-says-miners-trapped-after-deadly-el-nino-floods/article71846852.ece",
+            "title": "Bolivia says 35 miners trapped after deadly El Nino floods",
+            "published_at": "2026-12-22T23:35:45+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "fc3d1bac4be8"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/23/bolivia-reports-35-miners-trapped-after-deadly-floods",
+            "title": "Floods trap Bolivian miners and Paraguay declares disaster as El Niño bites",
+            "published_at": "2026-12-23T22:46:32+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "510de7b768af"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/23/record-el-nino-unleashes-deadly-south-american-floods-ahead-of-holidays?traffic_source=rss",
+            "title": "Record El Nino unleashes deadly South American floods ahead of holidays",
+            "published_at": "2026-12-23T21:32:01+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "1b834d42a93f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.845753971525725,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "859f0ced89",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-23T20:37:28+00:00",
+        "updated": "2026-12-23T21:04:58+00:00",
+        "item_ids": [
+          "cd694da4f1e4",
+          "15049bac01b2"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-24T01:05:04.421378+00:00",
+            "text": "Afghanistan says it carried out airstrikes in northern Pakistan"
+          }
+        ],
+        "headline": "Afghanistan says it carried out airstrikes in northern Pakistan",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/afghanistan-says-it-carried-out-airstrikes-in-northern-pakistan/article71850366.ece",
+            "title": "Afghanistan says it carried out airstrikes in northern Pakistan",
+            "published_at": "2026-12-23T21:04:58+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "15049bac01b2"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/afghanistan-says-it-carried-out-retaliatory-airstrikes-in-pakistan-12506239",
+            "title": "Afghanistan Says It Carried Out Retaliatory Airstrikes In Pakistan",
+            "published_at": "2026-12-23T20:37:28+00:00",
+            "why": "Report from NDTV",
+            "item_id": "cd694da4f1e4"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.080410026637798,
+        "previous_edition": null,
+        "brief": {
+          "what": "The ministry said in a statement the strikes targeted a facility in the Datoi area of Datta Khel district in Pakistan's Khyber Pakhtunkhwa province, in response to what it described as Pakistani airstrikes on Afghanistan's Paktika province.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "d69afc4e77",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-23T07:32:45+00:00",
+        "updated": "2026-12-23T10:02:00+00:00",
+        "item_ids": [
+          "ce78ca09cb6f",
+          "84c3f851fc71"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-24T01:05:04.421378+00:00",
+            "text": "Lebanon: Hezbollah supporters block roads, light fires"
+          }
+        ],
+        "headline": "Lebanon: Hezbollah supporters block roads, light fires",
+        "bullets": [
+          "Hezbollah says the explosives were intended for the fight against Israel, whose forces occupy a stretch of southern Lebanon."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/lebanon-hezbollah-supporters-block-roads-light-fires/a-80283740?maca=en-rss-en-all-1573-rdf",
+            "title": "Lebanon: Hezbollah supporters block roads, light fires",
+            "published_at": "2026-12-23T10:02:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "84c3f851fc71"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/hezbollah-block-routes-in-beirut-step-up-anti-government-protests-against-lebanese-government-lebanon-101798010429150.html",
+            "title": "Hezbollah supporters block routes in Beirut, steps up anti-government protests in Lebanon",
+            "published_at": "2026-12-23T07:32:45+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "ce78ca09cb6f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.731534296510726,
+        "previous_edition": null,
+        "brief": {
+          "what": "Supporters of the Iranian-backed Lebanese militia group Hezbollah blocked roads in Beirut on Wednesday as anti-government protests continued. Concrete roadblocks affected routes linking eastern and western Beirut, as well as the airport road, disrupting traffic in several parts of the capital.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "9049005a5d",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-23T20:48:03+00:00",
+        "updated": "2026-12-23T21:24:54+00:00",
+        "item_ids": [
+          "3f7b32998d1d",
+          "f10148978751"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-24T01:05:04.421378+00:00",
+            "text": "Zelensky Says Ukraine Ready To Extend Ceasefire Past Holidays"
+          }
+        ],
+        "headline": "Zelensky Says Ukraine Ready To Extend Ceasefire Past Holidays",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/volodymr-zelensky-says-ukraine-ready-to-extend-ceasefire-past-holidays-12506249",
+            "title": "Zelensky Says Ukraine Ready To Extend Ceasefire Past Holidays",
+            "published_at": "2026-12-23T20:48:03+00:00",
+            "why": "Report from NDTV",
+            "item_id": "3f7b32998d1d"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/zelensky-says-ukraine-seeks-to-extend-ceasefire-with-russia-beyond-january-8-urges-trump-to-back-proposal-report-101798058569495.html",
+            "title": "Zelensky says Ukraine seeks to extend ceasefire with Russia beyond January 8, urges Trump to back proposal: Report",
+            "published_at": "2026-12-23T21:24:54+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "f10148978751"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.836535638516949,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "5df862f6cb",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-23T19:26:25+00:00",
+        "updated": "2026-12-23T20:55:41+00:00",
+        "item_ids": [
+          "b2aa6f9bbec6",
+          "c8a23c4f08ca",
+          "74eb272a4751"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-24T01:05:04.421378+00:00",
+            "text": "Trump administration blocked from deporting Somali immigrants admitted as refugees"
+          }
+        ],
+        "headline": "Trump administration blocked from deporting Somali immigrants admitted as refugees",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/23/judge-blocks-somali-refugee-deportations-trump",
+            "title": "Trump administration blocked from deporting Somali immigrants admitted as refugees",
+            "published_at": "2026-12-23T20:55:41+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "74eb272a4751"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/federal-judge-halts-trump-administration-s-plan-to-deport-thousands-of-somali-refugees-101798053985984.html",
+            "title": "Federal judge halts Trump administration's plan to deport thousands of Somali refugees",
+            "published_at": "2026-12-23T19:26:25+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "b2aa6f9bbec6"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/us-judge-temporarily-blocks-trump-administration-from-deporting-4-400-somali-refugees-101798055179836.html",
+            "title": "US judge temporarily blocks Trump administration from deporting 4,400 Somali refugees",
+            "published_at": "2026-12-23T19:54:18+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "c8a23c4f08ca"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.7904317451523895,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [
+      {
+        "id": "bf1910c87e",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-23T09:15:10+00:00",
+        "updated": "2026-12-23T10:40:05+00:00",
+        "item_ids": [
+          "559375bedc09",
+          "0abda17ccc7f"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-24T01:05:04.421378+00:00",
+            "text": "Financial services giant Voya discloses data breach affecting advisors"
+          }
+        ],
+        "headline": "Financial services giant Voya discloses data breach affecting advisors",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "SecurityWeek",
+            "url": "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/",
+            "title": "Voya Financial Discloses Data Breach Impacting Thousands",
+            "published_at": "2026-12-23T09:15:10+00:00",
+            "why": "Report from SecurityWeek",
+            "item_id": "559375bedc09"
+          },
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
+            "title": "Financial services giant Voya discloses data breach affecting advisors",
+            "published_at": "2026-12-23T10:40:05+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "0abda17ccc7f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.51702960832797,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": [
+      {
+        "id": "d4cd3a2599",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-23T16:55:31+00:00",
+        "updated": "2026-12-23T18:12:10+00:00",
+        "item_ids": [
+          "7bac0f77b326",
+          "1cc0345fc45a"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-24T01:05:04.421378+00:00",
+            "text": "Palo Alto Networks to buy offensive AI security startup Terra Security"
+          }
+        ],
+        "headline": "Palo Alto Networks to buy offensive AI security startup Terra Security",
+        "bullets": [
+          "Cybersecurity defense giant Palo Alto Networks said Wednesday it will buy Israeli startup Terra Security for an undisclosed sum.",
+          "Terra’s product runs swarms of AI agents that probe web applications, APIs, AI systems, cloud services, identity systems and networks.",
+          "“Static, point-in-time testing can no longer protect the modern enterprise,” Nikesh Arora, CEO of Palo Alto Networks, said in a statement."
+        ],
+        "sources": [
+          {
+            "outlet": "CyberScoop",
+            "url": "https://cyberscoop.com/palo-alto-networks-to-acquire-terra-security-agentic-offensive-ai/",
+            "title": "Palo Alto Networks to buy offensive AI security startup Terra Security",
+            "published_at": "2026-12-23T16:55:31+00:00",
+            "why": "Report from CyberScoop",
+            "item_id": "7bac0f77b326"
+          },
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+            "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+            "published_at": "2026-12-23T18:12:10+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "1cc0345fc45a"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.711793358428528,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "bcba16b09a",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-23T23:35:36+00:00",
+      "updated": "2026-12-23T23:35:36+00:00",
+      "item_ids": [
+        "abc6ce23d96d"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-24T01:05:04.421378+00:00",
+          "text": "Severe weather sweeps across US on busiest travel day before Christmas"
+        }
+      ],
+      "headline": "Severe weather sweeps across US on busiest travel day before Christmas",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/ckgjj77x61neo?at_medium=RSS&at_campaign=rss",
+          "title": "Severe weather sweeps across US on busiest travel day before Christmas",
+          "published_at": "2026-12-23T23:35:36+00:00",
+          "why": "Report from BBC News",
+          "item_id": "abc6ce23d96d"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.689758841271264,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "559e03960f",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-23T16:01:07+00:00",
+      "updated": "2026-12-23T16:01:07+00:00",
+      "item_ids": [
+        "427fda9871f4"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-24T01:05:04.421378+00:00",
+          "text": "US AI regulations, from principles to (a lack of) actions"
+        }
+      ],
+      "headline": "US AI regulations, from principles to (a lack of) actions",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/ars-live-from-an-ai-bill-of-rights-to-state-level-action/",
+          "title": "US AI regulations, from principles to (a lack of) actions",
+          "published_at": "2026-12-23T16:01:07+00:00",
+          "why": "Report from Ars Technica",
+          "item_id": "427fda9871f4"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.93540497269338,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "bca6878f44",
+      "section": "research",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-23T13:00:00+00:00",
+      "updated": "2026-12-23T13:00:00+00:00",
+      "item_ids": [
+        "f9ada961465e"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-24T01:05:04.421378+00:00",
+          "text": "Watch the biggest full moon of the year today with this free supermoon livestream"
+        }
+      ],
+      "headline": "Watch the biggest full moon of the year today with this free supermoon livestream",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Space.com",
+          "url": "https://www.space.com/stargazing/watch-the-biggest-full-moon-of-the-year-today-with-this-free-supermoon-livestream",
+          "title": "Watch the biggest full moon of the year today with this free supermoon livestream",
+          "published_at": "2026-12-23T13:00:00+00:00",
+          "why": "Report from Space.com",
+          "item_id": "f9ada961465e"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.854398894687854,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "40f2fafcfd",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-23T19:28:30+00:00",
+      "updated": "2026-12-23T19:28:30+00:00",
+      "item_ids": [
+        "eb618b0ecc0b"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-24T01:05:04.421378+00:00",
+          "text": "Investors backed by powerful UAE royal divest from Trump crypto firm"
+        }
+      ],
+      "headline": "Investors backed by powerful UAE royal divest from Trump crypto firm",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/8d630fc6-82a7-46a0-a423-4555eec0fc28?syn-25a6b1a6=1",
+          "title": "Investors backed by powerful UAE royal divest from Trump crypto firm",
+          "published_at": "2026-12-23T19:28:30+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "eb618b0ecc0b"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.791576137228806,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "2c08c02fe6",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-23T19:14:47+00:00",
+      "updated": "2026-12-23T19:14:47+00:00",
+      "item_ids": [
+        "d434ca42bf25"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-24T01:05:04.421378+00:00",
+          "text": "Dense Fog, Grounded Flights, Trapped Smog Keep Delhi On Edge"
+        }
+      ],
+      "headline": "Dense Fog, Grounded Flights, Trapped Smog Keep Delhi On Edge",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/india-news/dense-fog-grounded-flights-trapped-smog-keeps-delhi-on-edge-12506042",
+          "title": "Dense Fog, Grounded Flights, Trapped Smog Keep Delhi On Edge",
+          "published_at": "2026-12-23T19:14:47+00:00",
+          "why": "Report from NDTV",
+          "item_id": "d434ca42bf25"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.784071805907989,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 818,
+    "items_kept": 723,
+    "stories_found": 656,
+    "printed": 15,
+    "forming": 5,
+    "sources_ok": 74,
+    "sources_unreachable": 0,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}

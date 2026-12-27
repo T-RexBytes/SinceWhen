@@ -1,0 +1,1252 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-25-daily",
+  "kind": "daily",
+  "date": "2026-12-25",
+  "release_at": "2026-12-25T08:00:00+05:30",
+  "built_at": "2026-12-25T01:05:01.876907+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "a02dd6f8cb",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-24T11:23:22+00:00",
+      "updated": "2026-12-24T17:00:29+00:00",
+      "item_ids": [
+        "cd3ab7a2324c",
+        "c8d8fcc23769",
+        "f316dda5f9c3",
+        "b05dd73e9793",
+        "84c5b73bb2c6",
+        "da823973d2cb",
+        "eee9b0780fa8",
+        "ac09e840ac40",
+        "18bcca5e7c7e",
+        "e27dca1367a7",
+        "ae2dbebc89d8"
+      ],
+      "independent_count": 7,
+      "places_found": 8,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-25T01:05:01.876907+00:00",
+          "text": "Dutch court bans sales of Meta glasses in the Netherlands, citing privacy concerns"
+        }
+      ],
+      "headline": "Dutch court bans sales of Meta glasses in the Netherlands, citing privacy concerns",
+      "bullets": [
+        "A Dutch court today ordered Meta to halt sales of its smart glasses across the country.",
+        "A court in the Netherlands on Thursday ordered Meta to immediately stop selling its smart glasses in the country.",
+        "Meta must immediately stop selling its smart glasses in the Netherlands, a court has ruled."
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/tech/technology/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-citing-privacy-concerns/articleshow/137015212.cms",
+          "title": "Dutch court bans sales of Meta glasses in the Netherlands, citing privacy concerns",
+          "published_at": "2026-12-24T12:14:06+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "c8d8fcc23769"
+        },
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-24/meta-smart-glasses-banned-in-netherlands-over-privacy-concerns-my1k4dgu",
+          "title": "Meta Smart Glasses Banned in Netherlands on Privacy Concerns",
+          "published_at": "2026-12-24T12:47:51+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "84c5b73bb2c6"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/technology/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns-11798117939265.html",
+          "title": "Dutch court bans sales of Meta glasses in the Netherlands over privacy concerns",
+          "published_at": "2026-12-24T13:12:18+00:00",
+          "why": "Report from Mint",
+          "item_id": "da823973d2cb"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/24/netherlands-dutch-court-bans-meta-smart-glasses-sales-privacy-concerns",
+          "title": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
+          "published_at": "2026-12-24T14:01:14+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "ac09e840ac40"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/meta-ordered-to-stop-selling-smart-glasses-in-the-netherlands/a-80292881?maca=en-rss-en-all-1573-rdf",
+          "title": "Meta ordered to stop selling smart glasses in the Netherlands",
+          "published_at": "2026-12-24T15:06:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "18bcca5e7c7e"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+          "title": "Sale of Meta smart glasses banned in Netherlands",
+          "published_at": "2026-12-24T16:40:54+00:00",
+          "why": "Report from BBC News",
+          "item_id": "e27dca1367a7"
+        },
+        {
+          "outlet": "The Verge",
+          "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
+          "title": "Meta ordered to stop selling smart glasses in the Netherlands",
+          "published_at": "2026-12-24T12:34:55+00:00",
+          "why": "Report from The Verge",
+          "item_id": "f316dda5f9c3"
+        },
+        {
+          "outlet": "Engadget",
+          "url": "https://www.engadget.com/2356193/the-netherlands-bans-sales-of-metas-smart-glasses-over-privacy-concerns/",
+          "title": "The Netherlands bans sales of Meta's smart glasses over privacy concerns",
+          "published_at": "2026-12-24T12:44:45+00:00",
+          "why": "Report from Engadget",
+          "item_id": "b05dd73e9793"
+        },
+        {
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
+          "title": "Dutch court bans sale of Meta ‘pervert glasses,’ citing public privacy risks",
+          "published_at": "2026-12-24T13:45:26+00:00",
+          "why": "Report from TechCrunch",
+          "item_id": "eee9b0780fa8"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/24/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-over-privacy-fears?traffic_source=rss",
+          "title": "Dutch court orders Meta to halt sales of smart glasses over privacy fears",
+          "published_at": "2026-12-24T17:00:29+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "ae2dbebc89d8"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 19.565187719410517,
+      "previous_edition": null,
+      "brief": {
+        "what": "In a written summary of its findings, the Amsterdam court said that it is \"sufficiently plausible that the glasses are also used to record others unnoticed and that the glasses can thereby lead to large-scale and structural unlawful infringement of personal privacy.\"",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "767197120b",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-24T02:48:02+00:00",
+      "updated": "2026-12-24T23:45:49+00:00",
+      "item_ids": [
+        "b189e3232184",
+        "f29c2af87ab1",
+        "5fc518ea4262",
+        "319263160f17",
+        "a4859623429a",
+        "0478d2bae525",
+        "379129b656d1",
+        "a144df9fef2d",
+        "49669b4d94a5"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-25T01:05:01.876907+00:00",
+          "text": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension"
+        }
+      ],
+      "headline": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
+      "bullets": [
+        "Zelenskyy added: “And it would be even better not to return to war after these ceasefires.”",
+        "Francken said the move showed Ukrainians \"are not alone\" in the face of \"Russian aggression.\""
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
+          "title": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
+          "published_at": "2026-12-24T13:52:43+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "5fc518ea4262"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/24/nx-s1-6091208/russia-and-ukraine-accuse-each-other-of-violating-christmas-ceasefire",
+          "title": "Russia and Ukraine accuse each other of violating Christmas ceasefire",
+          "published_at": "2026-12-24T14:40:34+00:00",
+          "why": "Report from NPR",
+          "item_id": "319263160f17"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/russia-ukraine-accuse-each-other-of-violating-christmas-ceasefire/article71853459.ece",
+          "title": "Russia, Ukraine accuse each other of violating Christmas ceasefire",
+          "published_at": "2026-12-24T15:13:42+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "a4859623429a"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/ukraine-truce-starts-after-day-of-massive-russian-attacks/article71851295.ece",
+          "title": "U.S.-brokered Christmas truce begins between Russia, Ukraine",
+          "published_at": "2026-12-24T16:18:19+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "0478d2bae525"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/ukraine-zelenskyy-putin-say-christmas-ceasefire-is-holding/live-80289926?maca=en-rss-en-all-1573-rdf",
+          "title": "Ukraine: Zelenskyy, Putin say Christmas ceasefire is holding",
+          "published_at": "2026-12-24T18:59:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "379129b656d1"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/europe/20261224-ukraine-russia-christmas-truce-largely-holding-despite-violations-reported-both-sides",
+          "title": "Ukraine, Russia say Christmas truce largely holding despite violations reported by both sides",
+          "published_at": "2026-12-24T19:54:09+00:00",
+          "why": "Report from France 24",
+          "item_id": "a144df9fef2d"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/russia-ukraine-christmas-ceasefire-begins-hours-after-moscow-strike-kills-20-trump-hails-longest-holiday-pause-101798079085739.html",
+          "title": "Russia-Ukraine Christmas ceasefire begins hours after Moscow strike kills 20; Trump hails 'longest holiday pause'",
+          "published_at": "2026-12-24T02:48:02+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "b189e3232184"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/russia-and-ukraine-begin-rare-holiday-truce-as-peace-remains-elusive-101798105296037.html",
+          "title": "Russia and Ukraine begin rare holiday truce as peace remains elusive",
+          "published_at": "2026-12-24T10:10:10+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "f29c2af87ab1"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/christmas-ceasefire-between-russia-and-ukraine-marred-by-accusations-of-violations-101798155190261.html",
+          "title": "Christmas ceasefire between Russia and Ukraine marred by accusations of violations",
+          "published_at": "2026-12-24T23:45:49+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "49669b4d94a5"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 16.64515873792513,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "ebee7cf6fe",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-24T01:39:37+00:00",
+      "updated": "2026-12-24T17:55:22+00:00",
+      "item_ids": [
+        "c9481ca4f43a",
+        "c956818b7384",
+        "19cdf721d300",
+        "bf7aa16c52ad",
+        "3e7d8e39632b",
+        "eefd2ce22f99",
+        "8b4ff13b17ca"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-25T01:05:01.876907+00:00",
+          "text": "US, China extend trade truce by six months amid AI chip tensions"
+        }
+      ],
+      "headline": "US, China extend trade truce by six months amid AI chip tensions",
+      "bullets": [
+        "The deal will also ensure that China continues to ship vital rare earth minerals to American manufacturers.",
+        "Reuters reported that the prospect of Chinese countermeasures is stirring a lot of unease in the broader technology industry."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months/article71850520.ece",
+          "title": "Trump administration says the U.S. and China have agreed to extend their trade truce for 6 months",
+          "published_at": "2026-12-24T01:39:37+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "c9481ca4f43a"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/us-news/uschina-trade-truce-what-it-means-for-ai-chip-exports-rare-earth-supplies-and-tariffs-and-why-fresh-tensions-persist-11798077343543.html",
+          "title": "US-China trade truce: What it means for AI chip exports, rare earth supplies and tariffs, and why fresh tensions persist",
+          "published_at": "2026-12-24T02:21:56+00:00",
+          "why": "Report from Mint",
+          "item_id": "c956818b7384"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/us-china-extend-trade-truce-by-six-months-amid-ai-chip-tensions/a-80290366?maca=en-rss-en-all-1573-rdf",
+          "title": "US, China extend trade truce by six months amid AI chip tensions",
+          "published_at": "2026-12-24T03:37:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "bf7aa16c52ad"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/us-china-agree-to-extend-their-trade-truce-for-6-months-until-july/article71851686.ece",
+          "title": "U.S., China agree to extend their trade truce for 6 months until July",
+          "published_at": "2026-12-24T06:06:52+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "3e7d8e39632b"
+        },
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/international/world-news/us-china-agree-to-extend-trade-truce-for-six-months-despite-chip-tensions/articleshow/137024591.cms",
+          "title": "US, China agree to extend trade truce for 6 months",
+          "published_at": "2026-12-24T17:55:22+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "8b4ff13b17ca"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/23/us-and-china-agree-to-a-6-month-truce-but-the-prospect-of-a-new-trade-war-lingers/",
+          "title": "US and China agree to 6-month truce, but prospect of new trade war lingers",
+          "published_at": "2026-12-24T02:25:13+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "19cdf721d300"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-and-china-agree-to-extend-their-trade-truce-for-6-months-101798131046215.html",
+          "title": "US and China agree to extend their trade truce for 6 months",
+          "published_at": "2026-12-24T17:34:11+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "eefd2ce22f99"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 16.626823149630987,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "01c85ed8ac",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-24T01:27:43+00:00",
+      "updated": "2026-12-24T12:52:12+00:00",
+      "item_ids": [
+        "89160acec11c",
+        "2cd018655d96",
+        "3bf597b67b25",
+        "9b36cb1347dd",
+        "7e4cdd39d854",
+        "9ea674a6eeda",
+        "d4103f1083f6"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-25T01:05:01.876907+00:00",
+          "text": "SpaceX confirms limiting Starlink, Starshield in Ukraine"
+        }
+      ],
+      "headline": "SpaceX confirms limiting Starlink, Starshield in Ukraine",
+      "bullets": [
+        "Restrictions remain in place in Ukrainian territories occupied by Russia, according to SpaceX and Ukraine.",
+        "SpaceX said it did so because such uses for Starlink are contractually prohibited.",
+        "President Donald Trump had to step in and ask SpaceX chief Elon Musk to restore Ukraine's access."
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/us-news/russiaukraine-war-elon-musks-spacex-admits-to-throttling-starlink-explains-why-its-systems-restricted-drone-speed-11798073927828.html",
+          "title": "Russia-Ukraine war: Elon Musk's SpaceX admits to throttling Starlink, explains why its systems restricted drone speed",
+          "published_at": "2026-12-24T01:27:43+00:00",
+          "why": "Report from Mint",
+          "item_id": "89160acec11c"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/technology/spacex-confirms-limiting-starlink-starshield-in-ukraine/article71851350.ece",
+          "title": "SpaceX confirms limiting Starlink, Starshield in Ukraine",
+          "published_at": "2026-12-24T05:39:04+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "3bf597b67b25"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/spacex-says-satellite-speed-restrictions-in-ukraine-are-tied-to-drone-warfare-use/article71852249.ece",
+          "title": "SpaceX says satellite speed restrictions in Ukraine are tied to drone warfare use",
+          "published_at": "2026-12-24T12:35:53+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "9ea674a6eeda"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+          "title": "Musk's SpaceX says it restricted satellite speeds in Ukraine over drone warfare",
+          "published_at": "2026-12-24T12:52:12+00:00",
+          "why": "Report from BBC News",
+          "item_id": "d4103f1083f6"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/23/spacex-admits-to-throttling-ukraines-access-to-starlink-over-unauthorized-drone-attacks/",
+          "title": "SpaceX admits to throttling Ukraine’s access to Starlink over unauthorized drone attacks",
+          "published_at": "2026-12-24T03:08:27+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "2cd018655d96"
+        },
+        {
+          "outlet": "Engadget",
+          "url": "https://www.engadget.com/2356123/spacex-throttled-ukraine-starlink-connection-unauthorized-drone-use/",
+          "title": "SpaceX says it throttled Ukraine's Starlink connection due to unauthorized drone use",
+          "published_at": "2026-12-24T07:53:55+00:00",
+          "why": "Report from Engadget",
+          "item_id": "9b36cb1347dd"
+        },
+        {
+          "outlet": "The Record",
+          "url": "https://therecord.media/spacex-confirms-it-imposed-ukraine-starlink-limits",
+          "title": "SpaceX confirms it imposed speed limit that cut off Ukrainian drones, two months after Musk pointed to Washington",
+          "published_at": "2026-12-24T09:30:00+00:00",
+          "why": "Report from The Record",
+          "item_id": "7e4cdd39d854"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 16.623721956597834,
+      "previous_edition": null,
+      "brief": {
+        "what": "The Texas-based firm said, according to the Associated Press, that it imposed the limits after learning that Ukraine was using the systems with drones, which it said was not permitted in SpaceX's contracts.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "0b0a9f215e",
+      "section": "research",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-24T19:00:00+00:00",
+      "updated": "2026-12-24T22:41:50+00:00",
+      "item_ids": [
+        "7770e39c1f33",
+        "f056c5ff5691",
+        "b687a5f010f8"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-25T01:05:01.876907+00:00",
+          "text": "Fear among doctors after AI found to abandon medical advice as patients push back"
+        }
+      ],
+      "headline": "Fear among doctors after AI found to abandon medical advice as patients push back",
+      "bullets": [
+        "A study in Science finds, while chatbots initially provide sound advice, they quickly abandon safe standards when users resist.",
+        "The patient did not want to take their statins for high cholesterol and the chatbot agreed that they did not need them."
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
+          "title": "Fear among doctors after AI found to abandon medical advice as patients push back",
+          "published_at": "2026-12-24T19:00:31+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "f056c5ff5691"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/24/nx-s1-6089081/ai-chatbots-quickly-abandon-safe-medical-advice-when-pushed-study-finds",
+          "title": "AI chatbots quickly abandon safe medical advice when pushed, study finds",
+          "published_at": "2026-12-24T22:41:50+00:00",
+          "why": "Report from NPR",
+          "item_id": "b687a5f010f8"
+        },
+        {
+          "outlet": "STAT",
+          "url": "https://www.statnews.com/2026/12/24/medical-ai-safety-when-users-argue-with-chatbots/",
+          "title": "STAT+: AI chatbots can give safe medical advice — until they get pushback",
+          "published_at": "2026-12-24T19:00:00+00:00",
+          "why": "Report from STAT",
+          "item_id": "7770e39c1f33"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.526086826846804,
+      "previous_edition": null,
+      "brief": {
+        "what": "Doctors have raised concerns over AI chatbots after research showed the models underpinning them can abandon sound medical advice, even in life-threatening situations, when patients push back on the responses.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "8d90f2abdf",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-24T14:53:43+00:00",
+        "updated": "2026-12-24T22:30:27+00:00",
+        "item_ids": [
+          "abc6ce23d96d",
+          "ef840f6ad613",
+          "6c90c9bd400d"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-25T01:05:01.876907+00:00",
+            "text": "Christmas storm brings snow and rain and threatens US holiday travelers"
+          }
+        ],
+        "headline": "Christmas storm brings snow and rain and threatens US holiday travelers",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/ckgjj77x61neo?at_medium=RSS&at_campaign=rss",
+            "title": "A stormy Christmas Eve and more travel disruption ahead for millions of Americans",
+            "published_at": "2026-12-24T14:53:43+00:00",
+            "why": "Report from BBC News",
+            "item_id": "abc6ce23d96d"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/24/christmas-storm-us",
+            "title": "Christmas storm brings snow and rain and threatens US holiday travelers",
+            "published_at": "2026-12-24T22:30:27+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "6c90c9bd400d"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/over-3-600-us-flights-delayed-500-cancelled-as-christmas-eve-storm-brings-heavy-rain-winds-and-flooding-101798139751088.html",
+            "title": "Over 3,600 US flights delayed, 500 cancelled as Christmas Eve storm brings heavy rain, winds and flooding",
+            "published_at": "2026-12-24T20:02:03+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "ef840f6ad613"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.404083037203101,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "0ed65a6f6e",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-24T19:35:29+00:00",
+        "updated": "2026-12-25T00:24:47+00:00",
+        "item_ids": [
+          "8a0974d52869",
+          "bf0c2e70a34e",
+          "03d344c8038a",
+          "e3f2ea443987"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-25T01:05:01.876907+00:00",
+            "text": "Trump says weighing whether Cuba military action necessary"
+          }
+        ],
+        "headline": "Trump says weighing whether Cuba military action necessary",
+        "bullets": [
+          "Donald Trump says the US will decide in the “next couple of weeks” whether military action against Cuba is necessary.",
+          "US President Donald Trump said Thursday he will decide in the \"next couple of weeks\" whether to launch any military operations against Cuba.",
+          "\"We don't know, but over the next couple of weeks we'll figure it out,\" Trump told NBC News in a Christmas Eve phone call."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary",
+            "title": "Trump says weighing whether Cuba military action necessary",
+            "published_at": "2026-12-24T21:29:40+00:00",
+            "why": "Report from France 24",
+            "item_id": "03d344c8038a"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/trump-says-hell-decide-on-cuba-military-action-in-next-couple-of-weeks-12510436",
+            "title": "Trump Says He'll Decide On Cuba Military Action In \"Next Couple Of Weeks\"",
+            "published_at": "2026-12-24T19:35:29+00:00",
+            "why": "Report from NDTV",
+            "item_id": "8a0974d52869"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/trump-tells-nbc-he-ll-decide-within-weeks-on-possible-cuba-military-action-101798142389219.html",
+            "title": "Trump tells NBC he'll decide within weeks on possible Cuba military action",
+            "published_at": "2026-12-24T19:59:48+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "bf0c2e70a34e"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/trump-says-us-will-decide-on-possible-military-action-against-cuba-in-next-couple-of-weeks-101798156468436.html",
+            "title": "Trump says US will decide on possible military action against Cuba in ‘next couple of weeks’",
+            "published_at": "2026-12-25T00:24:47+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "e3f2ea443987"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.295448103365427,
+        "previous_edition": null,
+        "brief": {
+          "what": "US President Donald Trump said Thursday he would decide in the \"next couple of weeks\" whether launching military operations against Cuba was necessary, dampening expectations of a year-end intervention. \"We don't know, but over the next couple of weeks we'll figure it out,\" Trump told NBC News in a Christmas Eve phone call.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "05a98f3a20",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-24T15:29:38+00:00",
+        "updated": "2026-12-24T19:08:06+00:00",
+        "item_ids": [
+          "b00d4de61dbc",
+          "c37d7b2b4d6f"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-25T01:05:01.876907+00:00",
+            "text": "ISS astronauts make Christmas Eve spacewalk to replace failed pump"
+          }
+        ],
+        "headline": "ISS astronauts make Christmas Eve spacewalk to replace failed pump",
+        "bullets": [
+          "\"All we want for Christmas is a new pump module,\" said Mission Control."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/science/20261224-iss-astronauts-make-christmas-eve-spacewalk-to-replace-cooling-pump",
+            "title": "ISS astronauts make Christmas Eve spacewalk to replace failed pump",
+            "published_at": "2026-12-24T15:29:38+00:00",
+            "why": "Report from France 24",
+            "item_id": "b00d4de61dbc"
+          },
+          {
+            "outlet": "Space.com",
+            "url": "https://www.space.com/space-exploration/international-space-station/astronauts-on-christmas-eve-spacewalk-begin-iss-cooling-system-fix-but-are-thwarted-by-stuck-fluid-line",
+            "title": "Astronauts on Christmas Eve spacewalk begin ISS cooling system fix but are thwarted by stuck fluid line",
+            "published_at": "2026-12-24T19:08:06+00:00",
+            "why": "Report from Space.com",
+            "item_id": "c37d7b2b4d6f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.170602418989585,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "2f92a017fc",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-24T02:00:38+00:00",
+        "updated": "2026-12-24T09:54:09+00:00",
+        "item_ids": [
+          "4ff3c139b3ce",
+          "0f1f554894ba",
+          "0b51b45c7536",
+          "7530bbcd2f94"
+        ],
+        "independent_count": 2,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-25T01:05:01.876907+00:00",
+            "text": "Ousted Bangladesh PM Sheikh Hasina plans to return home on Saturday, her aide says"
+          }
+        ],
+        "headline": "Ousted Bangladesh PM Sheikh Hasina plans to return home on Saturday, her aide says",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/24/ousted-bangladesh-pm-sheikh-hasina-to-return-home",
+            "title": "Ousted Bangladesh PM Sheikh Hasina plans to return home on Saturday, her aide says",
+            "published_at": "2026-12-24T02:00:38+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "4ff3c139b3ce"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/former-bangladesh-pm-sheikh-hasina-end-exile-return-to-bangladesh-december-26/article71851465.ece",
+            "title": "Former Bangladesh PM Sheikh Hasina plans to end exile in India, return home on Dec. 26",
+            "published_at": "2026-12-24T09:54:09+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "7530bbcd2f94"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/sheikh-hasina-news-live-updates-bangladesh-return-exile-benapole-petrapole-land-crossing-awami-league-dhaka-flight-101798082767711.html",
+            "title": "Sheikh Hasina news highlights: Backchannel talks on Hasina’s return underway, Bangladesh govt included, says report",
+            "published_at": "2026-12-24T03:47:04+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "0f1f554894ba"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/sheikh-hasina-plans-weekend-return-to-bangladesh-by-land-but-can-she-the-row-over-travel-documents-101798099551310.html",
+            "title": "Sheikh Hasina plans weekend return to Bangladesh by land, but can she? The row over travel documents",
+            "published_at": "2026-12-24T08:15:32+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "0b51b45c7536"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.132363178371683,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "b4aa33e8f2",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-24T02:24:17+00:00",
+        "updated": "2026-12-24T11:39:33+00:00",
+        "item_ids": [
+          "439e391ba443",
+          "5b96f0e654f5",
+          "0a1dd59e745f"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-25T01:05:01.876907+00:00",
+            "text": "Christmas supermoon shines in festive skies"
+          }
+        ],
+        "headline": "Christmas supermoon shines in festive skies",
+        "bullets": [
+          "See gorgeous photos of the December full moon captured from around the world.",
+          "December's full Moon, also known as the Cold Moon, reached peak fullness in the early hours of Christmas Eve in the UK on Thursday.",
+          "Around the solstice the full Moon remains visible for longer as it follows a relatively high path across the sky, the Met Office said."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c84gg2ew9rdgo?at_medium=RSS&at_campaign=rss",
+            "title": "In Pictures: Final and biggest supermoon of 2026 brightens night sky around the world",
+            "published_at": "2026-12-24T02:24:17+00:00",
+            "why": "Report from BBC News",
+            "item_id": "439e391ba443"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/cm5yy5k5ld4do?at_medium=RSS&at_campaign=rss",
+            "title": "Christmas supermoon shines in festive skies",
+            "published_at": "2026-12-24T11:39:33+00:00",
+            "why": "Report from BBC News",
+            "item_id": "0a1dd59e745f"
+          },
+          {
+            "outlet": "Space.com",
+            "url": "https://www.space.com/stargazing/biggest-supermoon-of-2026-dazzles-skywatchers-as-decembers-full-cold-moon-lights-up-the-night-photos",
+            "title": "Biggest supermoon of 2026 dazzles skywatchers as December's full Cold Moon lights up the night (photos)",
+            "published_at": "2026-12-24T11:30:37+00:00",
+            "why": "Report from Space.com",
+            "item_id": "5b96f0e654f5"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.8886948143586935,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "020643c3e5",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-24T06:20:48+00:00",
+        "updated": "2026-12-24T10:38:00+00:00",
+        "item_ids": [
+          "15049bac01b2",
+          "6513cb321ac7"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-25T01:05:01.876907+00:00",
+            "text": "Afghanistan claims retaliatory overnight strikes on a Pakistani intelligence site"
+          }
+        ],
+        "headline": "Afghanistan claims retaliatory overnight strikes on a Pakistani intelligence site",
+        "bullets": [
+          "Pakistan's government in Islamabad dismissed Afghanistan's claim as \"baseless\" and \"frivolous.\"",
+          "The Afghan strikes \"completely destroyed\" the facility, he claimed.",
+          "The escalation follows Pakistani airstrikes in Afghanistan's eastern Paktika province on Wednesday."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/afghanistan-says-it-carried-out-airstrikes-in-northern-pakistan/article71850366.ece",
+            "title": "Afghanistan claims retaliatory overnight strikes on a Pakistani intelligence site",
+            "published_at": "2026-12-24T06:20:48+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "15049bac01b2"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/afghanistan-claims-retaliatory-strikes-on-pakistan/a-80290910?maca=en-rss-en-all-1573-rdf",
+            "title": "Afghanistan claims retaliatory strikes on Pakistan",
+            "published_at": "2026-12-24T10:38:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "6513cb321ac7"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.708079239871127,
+        "previous_edition": null,
+        "brief": {
+          "what": "Afghanistan's Taliban government carried out overnight strikes targeting what it called on Thursday a Pakistani intelligence facility in northwestern Pakistan in retaliation for Pakistani strikes a day earlier in eastern Afghanistan. Pakistan's government in Islamabad dismissed Afghanistan's claim as \"baseless\" and \"frivolous.\"",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "2568e7d8d2",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-24T03:31:58+00:00",
+        "updated": "2026-12-24T04:17:18+00:00",
+        "item_ids": [
+          "fcf9d71646c4",
+          "0e709a4c2fe5"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-25T01:05:01.876907+00:00",
+            "text": "Singapore police fatally shoot bus driver after expressway rampage injures 21 people"
+          }
+        ],
+        "headline": "Singapore police fatally shoot bus driver after expressway rampage injures 21 people",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/24/singapore-police-fatally-shoot-bus-driver-after-expressway-rampage",
+            "title": "Singapore police fatally shoot bus driver after expressway rampage injures 21 people",
+            "published_at": "2026-12-24T04:17:18+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "0e709a4c2fe5"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/indian-bus-driver-shot-dead-by-singapore-police-after-21-injured-in-highway-rampage-101798081658534.html",
+            "title": "Indian bus driver shot dead by Singapore police after 21 injured in highway rampage",
+            "published_at": "2026-12-24T03:31:58+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "fcf9d71646c4"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.6574005328001755,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "4dcf5b86be",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-24T21:30:40+00:00",
+        "updated": "2026-12-24T22:56:45+00:00",
+        "item_ids": [
+          "aacd0cfcc245",
+          "96d78e59d71c"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-25T01:05:01.876907+00:00",
+            "text": "Hegseth reportedly approves Pentagon support for ICE deportation flights"
+          }
+        ],
+        "headline": "Hegseth reportedly approves Pentagon support for ICE deportation flights",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/24/hegseth-pentagon-support-for-ice-deportation-flights",
+            "title": "Hegseth reportedly approves Pentagon support for ICE deportation flights",
+            "published_at": "2026-12-24T22:56:45+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "96d78e59d71c"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/pete-hegseth-approves-up-to-9-weekly-pentagon-flights-for-ice-deportations-in-2027-report-101798145582988.html",
+            "title": "Pete Hegseth approves up to 9 weekly Pentagon flights for ICE deportations in 2027: Report",
+            "published_at": "2026-12-24T21:30:40+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "aacd0cfcc245"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.861688670076128,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [
+      {
+        "id": "6411e2ddba",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-24T11:27:03+00:00",
+        "updated": "2026-12-24T13:55:27+00:00",
+        "item_ids": [
+          "84741cb52956",
+          "ae6cdfb56723"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-25T01:05:01.876907+00:00",
+            "text": "The FCC is retroactively banning ‘DJI white-label’ products"
+          }
+        ],
+        "headline": "The FCC is retroactively banning ‘DJI white-label’ products",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Verge",
+            "url": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban",
+            "title": "The FCC is retroactively banning ‘DJI white-label’ products",
+            "published_at": "2026-12-24T11:27:03+00:00",
+            "why": "Report from The Verge",
+            "item_id": "84741cb52956"
+          },
+          {
+            "outlet": "Engadget",
+            "url": "https://www.engadget.com/2356219/fcc-bans-imports-and-sales-of-rebranded-dji-drones-and-cameras/",
+            "title": "FCC bans imports and sales of 'rebranded' DJI drones and cameras",
+            "published_at": "2026-12-24T13:55:27+00:00",
+            "why": "Report from Engadget",
+            "item_id": "ae6cdfb56723"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.566635246836221,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": []
+  },
+  "forming": [
+    {
+      "id": "033c00fd59",
+      "section": "tools_agents",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-24T22:32:42+00:00",
+      "updated": "2026-12-24T22:32:42+00:00",
+      "item_ids": [
+        "7e12c791861c"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-25T01:05:01.876907+00:00",
+          "text": "In defense of OpenAI’s anti-capitalist poet AI agents"
+        }
+      ],
+      "headline": "In defense of OpenAI’s anti-capitalist poet AI agents",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+          "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+          "published_at": "2026-12-24T22:32:42+00:00",
+          "why": "Report from TechCrunch",
+          "item_id": "7e12c791861c"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.64962025691587,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "175465ca98",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-24T17:36:29+00:00",
+      "updated": "2026-12-24T17:36:29+00:00",
+      "item_ids": [
+        "5ba2ef40ddbe"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-25T01:05:01.876907+00:00",
+          "text": "Pentagon unveils new cyber strategy that highlights AI threats and opportunities"
+        }
+      ],
+      "headline": "Pentagon unveils new cyber strategy that highlights AI threats and opportunities",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "CyberScoop",
+          "url": "https://defensescoop.com/2026/12/24/defense-department-2026-cyber-strategy-hegseth/",
+          "title": "Pentagon unveils new cyber strategy that highlights AI threats and opportunities",
+          "published_at": "2026-12-24T17:36:29+00:00",
+          "why": "Report from CyberScoop",
+          "item_id": "5ba2ef40ddbe"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.732355988626908,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "ec2fdd0bcc",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-24T16:37:52+00:00",
+      "updated": "2026-12-24T16:37:52+00:00",
+      "item_ids": [
+        "bfd4ba5596ce"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-25T01:05:01.876907+00:00",
+          "text": "Bangladesh inks deal for purchase of Chinese J-10CE fighter jets"
+        }
+      ],
+      "headline": "Bangladesh inks deal for purchase of Chinese J-10CE fighter jets",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/bangladesh-inks-deal-for-purchase-of-chinese-j-10ce-fighter-jets/article71854133.ece",
+          "title": "Bangladesh inks deal for purchase of Chinese J-10CE fighter jets",
+          "published_at": "2026-12-24T16:37:52+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "bfd4ba5596ce"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.70314329210089,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "5529f31544",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-24T12:59:34+00:00",
+      "updated": "2026-12-24T12:59:34+00:00",
+      "item_ids": [
+        "986fef6646b3"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-25T01:05:01.876907+00:00",
+          "text": "New York's public institutions hit by cyberattacks"
+        }
+      ],
+      "headline": "New York's public institutions hit by cyberattacks",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/international/world-news/just-a-preview-new-york-issues-dire-warning-as-ai-driven-hackers-breach-4-major-institutions-expose-patients-medical-records-and-retirees-personal-data/articleshow/137016134.cms",
+          "title": "New York's public institutions hit by cyberattacks",
+          "published_at": "2026-12-24T12:59:34+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "986fef6646b3"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.604235171089926,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "8a0eae2e61",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-24T04:43:27+00:00",
+      "updated": "2026-12-24T04:43:27+00:00",
+      "item_ids": [
+        "19a5e5086506"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-25T01:05:01.876907+00:00",
+          "text": "Singapore to Bring Criminal Charges in Megaspeed Probe"
+        }
+      ],
+      "headline": "Singapore to Bring Criminal Charges in Megaspeed Probe",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-24/singapore-to-bring-criminal-charges-in-megaspeed-probe",
+          "title": "Singapore to Bring Criminal Charges in Megaspeed Probe",
+          "published_at": "2026-12-24T04:43:27+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "19a5e5086506"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.428134764052145,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 680,
+    "items_kept": 584,
+    "stories_found": 514,
+    "printed": 14,
+    "forming": 5,
+    "sources_ok": 72,
+    "sources_unreachable": 2,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}

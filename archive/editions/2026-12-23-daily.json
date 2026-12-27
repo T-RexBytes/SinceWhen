@@ -1,0 +1,1713 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-23-daily",
+  "kind": "daily",
+  "date": "2026-12-23",
+  "release_at": "2026-12-23T08:00:00+05:30",
+  "built_at": "2026-12-23T01:06:28.780105+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "ba84d961ce",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-22T20:01:27+00:00",
+      "updated": "2026-12-23T00:39:40+00:00",
+      "item_ids": [
+        "4dfd70a8cac1",
+        "1941f01375fb",
+        "673edea9ba5f",
+        "c7e3aced8a8d",
+        "7a4d1807f0c8",
+        "391e8e159f4b",
+        "9377888de8f8"
+      ],
+      "independent_count": 7,
+      "places_found": 7,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-23T01:06:28.780105+00:00",
+          "text": "New Israeli PM Eisenkot meets Trump for first time, with Iran high on agenda"
+        }
+      ],
+      "headline": "New Israeli PM Eisenkot meets Trump for first time, with Iran high on agenda",
+      "bullets": [
+        "Eisenkot said the top item on his agenda with Trump will be Iran.",
+        "US President Donald Trump received Israeli Prime Minister Gadi Eisenkot at his Mar-a-Lago mansion on Tuesday.",
+        "Like Trump, Eisenkot appears less eager than his predecessor Benjamin Netanyahu to quickly resume attacks."
+      ],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/22/israel-eisenkot-trump.html",
+          "title": "Israel's Eisenkot lands in Florida for first meeting with Trump",
+          "published_at": "2026-12-22T21:22:48+00:00",
+          "why": "Report from CNBC",
+          "item_id": "1941f01375fb"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cmn003y2p407o?at_medium=RSS&at_campaign=rss",
+          "title": "New Israeli PM Eisenkot meets Trump for first time, with Iran high on agenda",
+          "published_at": "2026-12-22T22:17:03+00:00",
+          "why": "Report from BBC News",
+          "item_id": "673edea9ba5f"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/us-trump-meets-new-israeli-pm-eisenkot-for-first-time/a-80282555?maca=en-rss-en-all-1573-rdf",
+          "title": "US: Trump meets new Israeli PM Eisenkot for first time",
+          "published_at": "2026-12-22T22:22:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "c7e3aced8a8d"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/middle-east/20261223-trump-says-no-immediate-plan-for-new-strikes-on-iran-after-meeting-eisenkot",
+          "title": "Trump says 'no immediate plan' for new strikes on Iran after meeting Eisenkot",
+          "published_at": "2026-12-23T00:39:40+00:00",
+          "why": "Report from France 24",
+          "item_id": "9377888de8f8"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/22/live-israels-eisenkot-to-meet-trump-marking-first-foreign-trip-as-pm?traffic_source=rss",
+          "title": "Live: Trump meets Israel’s Eisenkot, says ‘no immediate plan’ on Iran",
+          "published_at": "2026-12-22T20:01:27+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "4dfd70a8cac1"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/israel-pm-gadi-eisenkot-meets-trump-for-first-talks-12501519",
+          "title": "Israel's Eisenkot Meets Trump For First Talks",
+          "published_at": "2026-12-22T22:24:00+00:00",
+          "why": "Report from NDTV",
+          "item_id": "7a4d1807f0c8"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/trump-reveals-he-and-eisenkot-have-no-immediate-plan-to-strike-iran-says-he-will-support-israel-if-it-takes-action-against-hamas-101797984455805.html",
+          "title": "Trump reveals he and Eisenkot have ‘no immediate plan’ to strike Iran, says he will ‘support’ Israel if it takes action against Hamas",
+          "published_at": "2026-12-23T00:20:38+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "391e8e159f4b"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 19.55910842159063,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "66a0a55b8a",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-22T00:55:14+00:00",
+      "updated": "2026-12-22T11:27:20+00:00",
+      "item_ids": [
+        "e7df8f484900",
+        "ba03c2a5850b",
+        "daff76a330b8"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-23T01:06:28.780105+00:00",
+          "text": "US lawmakers vote for sweeping controls on AI chip exports to China"
+        }
+      ],
+      "headline": "US lawmakers vote for sweeping controls on AI chip exports to China",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/e517cb5f-6522-4c66-af47-6707fc99d8ae?syn-25a6b1a6=1",
+          "title": "US lawmakers vote for sweeping controls on AI chip exports to China",
+          "published_at": "2026-12-22T00:55:14+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "e7df8f484900"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/us-lawmakers-pass-chip-export-restrictions-aimed-at-china/article71844117.ece",
+          "title": "U.S. lawmakers pass chip export restrictions aimed at China",
+          "published_at": "2026-12-22T07:15:53+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "ba03c2a5850b"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/us-house-approves-chip-export-controls",
+          "title": "US House approves chip export controls",
+          "published_at": "2026-12-22T11:27:20+00:00",
+          "why": "Report from France 24",
+          "item_id": "daff76a330b8"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 14.115018899266337,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "97d17a746c",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-22T15:46:01+00:00",
+      "updated": "2026-12-22T18:48:31+00:00",
+      "item_ids": [
+        "e775104a806c",
+        "142fd76981c2",
+        "7582e8b9eea1",
+        "2501ec0b92fc"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-23T01:06:28.780105+00:00",
+          "text": "Maradona doctors convicted of criminal responsibility for his death"
+        }
+      ],
+      "headline": "Maradona doctors convicted of criminal responsibility for his death",
+      "bullets": [
+        "Prosecutors alleged they acted, or failed to act, despite knowing their decisions could lead to Maradona's death."
+      ],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/americas/20261222-argentine-court-to-rule-if-maradona-killed-by-negligent-doctors",
+          "title": "🔴 Members of Maradona's medical team given prison terms of up to 10 years over football icon's death",
+          "published_at": "2026-12-22T15:46:01+00:00",
+          "why": "Report from France 24",
+          "item_id": "e775104a806c"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/maradona-s-personal-doctor-sentenced-to-10-years-in-prison/a-80280952?maca=en-rss-en-all-1573-rdf",
+          "title": "Maradona's personal doctor sentenced to 10 years in prison",
+          "published_at": "2026-12-22T16:46:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "142fd76981c2"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/maradona-doctors-convicted-of-criminal-responsibility-for-his-death/article71846502.ece",
+          "title": "Maradona doctors convicted of criminal responsibility for his death",
+          "published_at": "2026-12-22T17:13:37+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "7582e8b9eea1"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/maradonas-doctor-found-guilty-on-homicide-charge-judge-rules-11797965311719.html",
+          "title": "Maradona’s Doctor Found Guilty on Homicide Charge, Judge Rules",
+          "published_at": "2026-12-22T18:48:31+00:00",
+          "why": "Report from Mint",
+          "item_id": "2501ec0b92fc"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 13.177594257197029,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "cd111f4f94",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-22T21:59:00+00:00",
+      "updated": "2026-12-23T00:18:25+00:00",
+      "item_ids": [
+        "f51241f599de",
+        "dc75a281135a"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-23T01:06:28.780105+00:00",
+          "text": "Russia strikes Kyiv ahead of Christmas ceasefire — mayor"
+        }
+      ],
+      "headline": "Russia strikes Kyiv ahead of Christmas ceasefire — mayor",
+      "bullets": [
+        "Both Russia and Ukraine deny deliberately targeting civilians.",
+        "Authorities imposed emergency power outages across the Ukrainian capital following the strikes."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/russia-strikes-kyiv-ahead-of-christmas-ceasefire-mayor/a-80282545?maca=en-rss-en-all-1573-rdf",
+          "title": "Russia strikes Kyiv ahead of Christmas ceasefire — mayor",
+          "published_at": "2026-12-22T21:59:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "f51241f599de"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/23/russia-pounds-ukraines-kyiv-zaporizhzhia-ahead-of-christmas-ceasefire?traffic_source=rss",
+          "title": "Russia pounds Ukraine’s Kyiv, Zaporizhzhia ahead of Christmas ceasefire",
+          "published_at": "2026-12-23T00:18:25+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "dc75a281135a"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.877928251155822,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "7598bbd4ab",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-21T23:17:33+00:00",
+      "updated": "2026-12-22T15:19:40+00:00",
+      "item_ids": [
+        "d19780b3e997",
+        "415280fbc8c5",
+        "ba9cbd0d1dab"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-23T01:06:28.780105+00:00",
+          "text": "Roblox Sued by FTC Over Claims Parents Misled About Safety"
+        }
+      ],
+      "headline": "Roblox Sued by FTC Over Claims Parents Misled About Safety",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-21/ftc-is-suing-roblox-over-claims-parents-were-misled-about-safety",
+          "title": "Roblox Sued by FTC Over Claims Parents Misled About Safety",
+          "published_at": "2026-12-21T23:17:33+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "d19780b3e997"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss",
+          "title": "FTC sues Roblox and its CEO for 'empty promises' over child safety claims",
+          "published_at": "2026-12-22T11:56:42+00:00",
+          "why": "Report from BBC News",
+          "item_id": "415280fbc8c5"
+        },
+        {
+          "outlet": "The Verge",
+          "url": "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit",
+          "title": "FTC sues Roblox for allegedly misleading parents about child safety",
+          "published_at": "2026-12-22T15:19:40+00:00",
+          "why": "Report from The Verge",
+          "item_id": "ba9cbd0d1dab"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.341078782016375,
+      "previous_edition": null,
+      "brief": {
+        "what": "The US Federal Trade Commission is suing Roblox Corp. for allegedly violating a children’s privacy law and misleading parents about the safety of its video-gaming platform, which is popular with kids.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "01161f265c",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-22T16:20:16+00:00",
+        "updated": "2026-12-22T19:57:51+00:00",
+        "item_ids": [
+          "f59e3257c2b3",
+          "45dcd58c20fa",
+          "93112542f1b4",
+          "0d1e961d7e02"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "At least 23 killed after a landslide in Peru sweeps vehicles into a river"
+          }
+        ],
+        "headline": "At least 23 killed after a landslide in Peru sweeps vehicles into a river",
+        "bullets": [
+          "Peru is under a state of emergency over increased rain and flooding linked to this year's strongest-ever El Niño phenomenon."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c8755641ylxeo?at_medium=RSS&at_campaign=rss",
+            "title": "At least 23 killed in second deadly mudslide in Peru",
+            "published_at": "2026-12-22T18:26:43+00:00",
+            "why": "Report from BBC News",
+            "item_id": "45dcd58c20fa"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/at-least-23-dead-in-new-peru-mudslide-triggered-by-el-nino-related-rains-say-authorities-101797956161730.html",
+            "title": "At least 23 dead in new Peru mudslide triggered by El Nino-related rains, say authorities",
+            "published_at": "2026-12-22T16:20:16+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "f59e3257c2b3"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/latest-landslide-in-southern-peru-kills-at-least-23-people-101797964513690.html",
+            "title": "Latest landslide in southern Peru kills at least 23 people",
+            "published_at": "2026-12-22T18:35:13+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "93112542f1b4"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/22/at-least-23-killed-after-a-landslide-in-peru-sweeps-vehicles-into-a-river?traffic_source=rss",
+            "title": "At least 23 killed after a landslide in Peru sweeps vehicles into a river",
+            "published_at": "2026-12-22T19:57:51+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "0d1e961d7e02"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.19390383894829,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "344dea4308",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-22T15:31:17+00:00",
+        "updated": "2026-12-22T18:44:50+00:00",
+        "item_ids": [
+          "ce4c09a711ba",
+          "447c9017d088"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "Senate Democrat calls Hegseth to testify before Congress on Iran war"
+          }
+        ],
+        "headline": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/22/senate-democrat-hegseth-testify-iran-war.html",
+            "title": "Senate Democrat calls Hegseth to testify before Congress on Iran war",
+            "published_at": "2026-12-22T18:44:50+00:00",
+            "why": "Report from CNBC",
+            "item_id": "447c9017d088"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/us-defense-secretary-pete-hegseth-called-to-testify-on-iran-war-in-january-101797953319789.html",
+            "title": "Pete Hegseth summoned to testify before Senate on US war with Iran in January",
+            "published_at": "2026-12-22T15:31:17+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "ce4c09a711ba"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.920696809825559,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "4298ccc414",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-22T04:48:47+00:00",
+        "updated": "2026-12-22T15:42:31+00:00",
+        "item_ids": [
+          "71b3ea751841",
+          "0eb3bd7f573c"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "U.S. approves possible defence package sale to Saudi Arabia"
+          }
+        ],
+        "headline": "U.S. approves possible defence package sale to Saudi Arabia",
+        "bullets": [
+          "The decision comes amid renewed fighting with the Houthis, who have attacked Saudi targets and faced coalition air strikes."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/us-approves-possible-defence-package-sale-to-saudi-arabia/article71846142.ece",
+            "title": "U.S. approves possible defence package sale to Saudi Arabia",
+            "published_at": "2026-12-22T15:42:31+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "0eb3bd7f573c"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-approves-possible-12-billion-defense-and-satellite-tech-sale-to-saudi-arabia-amid-houthi-attacks-101797914452513.html",
+            "title": "US approves possible $12 billion defense and satellite tech sale to Saudi Arabia amid Houthi attacks",
+            "published_at": "2026-12-22T04:48:47+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "71b3ea751841"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.679291695625299,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "5dc24fedef",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-22T20:57:10+00:00",
+        "updated": "2026-12-22T21:50:23+00:00",
+        "item_ids": [
+          "b8985a4d698f",
+          "7c3b7b35c710"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "Trump picks energy official Jarrod Agen as new White House comms director"
+          }
+        ],
+        "headline": "Trump picks energy official Jarrod Agen as new White House comms director",
+        "bullets": [
+          "White House communications director focuses on long-term strategy, with Agen set to replace Steven Cheung."
+        ],
+        "sources": [
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/22/trump-picks-energy-official-jarrod-agen-as-new-white-house-comms-director?traffic_source=rss",
+            "title": "Trump picks energy official Jarrod Agen as new White House comms director",
+            "published_at": "2026-12-22T20:57:10+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "b8985a4d698f"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/trump-names-jarrod-agen-as-new-white-house-communications-director-replacing-steven-cheung-101797974357432.html",
+            "title": "Trump names Jarrod Agen as new White House communications director, replacing Steven Cheung",
+            "published_at": "2026-12-22T21:50:23+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "7c3b7b35c710"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.841028087351795,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "b9ec24c12c",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-22T19:28:20+00:00",
+        "updated": "2026-12-22T19:43:05+00:00",
+        "item_ids": [
+          "5191b0af1d82",
+          "7e07c9a131b5"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "Kerr to rejoin Chelsea - just six months after leaving"
+          }
+        ],
+        "headline": "Kerr to rejoin Chelsea - just six months after leaving",
+        "bullets": [
+          "Chelsea have re-signed the club's joint-record scorer Sam Kerr from National Women's Soccer League side Gotham FC.",
+          "Kerr said \"Chelsea is my home\" and her \"hunger to win is the same\"."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/sport/football/articles/c63rrl4p4zlyo?at_medium=RSS&at_campaign=rss",
+            "title": "Kerr to rejoin Chelsea - just six months after leaving",
+            "published_at": "2026-12-22T19:28:20+00:00",
+            "why": "Report from BBC News",
+            "item_id": "5191b0af1d82"
+          },
+          {
+            "outlet": "ABC Australia",
+            "url": "https://www.abc.net.au/news/2026-12-23/sam-kerr-signs-new-deal-with-chelsea/107530436",
+            "title": "Sam Kerr returns 'home' with new Chelsea deal six months after leaving",
+            "published_at": "2026-12-22T19:43:05+00:00",
+            "why": "Report from ABC Australia",
+            "item_id": "7e07c9a131b5"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.790713136077896,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "1e2714e3ab",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-22T10:16:31+00:00",
+        "updated": "2026-12-22T20:27:21+00:00",
+        "item_ids": [
+          "f378c7815a83",
+          "7e45fa348d37"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "Hong Kong’s jailed pro-democracy media tycoon Jimmy Lai hospitalised"
+          }
+        ],
+        "headline": "Hong Kong’s jailed pro-democracy media tycoon Jimmy Lai hospitalised",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "Financial Times",
+            "url": "https://www.ft.com/content/847f52a1-1279-4f2b-9168-0c8cfc1ab436?syn-25a6b1a6=1",
+            "title": "Hong Kong’s Jimmy Lai hospitalised",
+            "published_at": "2026-12-22T20:27:21+00:00",
+            "why": "Report from Financial Times",
+            "item_id": "7e45fa348d37"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/hong-kong-s-jailed-pro-democracy-media-tycoon-jimmy-lai-hospitalised-101797934089234.html",
+            "title": "Hong Kong’s jailed pro-democracy media tycoon Jimmy Lai hospitalised",
+            "published_at": "2026-12-22T10:16:31+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "f378c7815a83"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.539007358875742,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "67d70550a1",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-22T08:16:33+00:00",
+        "updated": "2026-12-22T21:45:24+00:00",
+        "item_ids": [
+          "cbcca3d3d218",
+          "e5e5f150be0c"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "Nigeria partially shuts Niger border over refugee influx"
+          }
+        ],
+        "headline": "Nigeria partially shuts Niger border over refugee influx",
+        "bullets": [
+          "Last month Niger ordered members of its Mahamid Arab minority to leave by the end of the year, accusing them of supporting jihadis."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/nigeria-partially-shuts-niger-border-over-refugee-influx",
+            "title": "Nigeria partially shuts Niger border over refugee influx",
+            "published_at": "2026-12-22T21:45:24+00:00",
+            "why": "Report from France 24",
+            "item_id": "e5e5f150be0c"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/nigeria-closes-border-crossings-with-niger-following-influx-of-arab-nomads-101797926951356.html",
+            "title": "Nigeria closes border crossings with Niger following influx of Arab nomads",
+            "published_at": "2026-12-22T08:16:33+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "cbcca3d3d218"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.495922189525178,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "70287de00e",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-22T04:24:56+00:00",
+        "updated": "2026-12-22T14:18:33+00:00",
+        "item_ids": [
+          "9a0043af6282",
+          "8457cfcf1736",
+          "e327dcc84138"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "Ex-US ambassador who was spy for Cuba agrees to be stripped of citizenship"
+          }
+        ],
+        "headline": "Ex-US ambassador who was spy for Cuba agrees to be stripped of citizenship",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/22/victor-manuel-rocha-ambassador-cuba-spy-citizenship",
+            "title": "Ex-US ambassador who was spy for Cuba agrees to be stripped of citizenship",
+            "published_at": "2026-12-22T14:18:33+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "e327dcc84138"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/former-us-ambassador-to-be-stripped-of-american-citizenship-for-spying-for-cuba-101797913360277.html",
+            "title": "Former US ambassador to be stripped of American citizenship for spying for Cuba",
+            "published_at": "2026-12-22T04:24:56+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "9a0043af6282"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/former-us-ambassador-who-spied-for-cuba-agrees-to-be-stripped-of-american-citizenship-101797916463064.html",
+            "title": "Manuel Rocha spent decades spying for Cuba, rose through US State Department ranks",
+            "published_at": "2026-12-22T05:19:58+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "8457cfcf1736"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.422240109064134,
+        "previous_edition": null,
+        "brief": {
+          "what": "A former US ambassador who spent decades working for Cuba as a spy has agreed to be stripped of his citizenship – while also withdrawing a sworn admission that he began working for the Cuban government before he became an American citizen.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ],
+    "tools_agents": [],
+    "research": [
+      {
+        "id": "dc35c0c666",
+        "section": "research",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-22T02:49:33+00:00",
+        "updated": "2026-12-22T14:30:00+00:00",
+        "item_ids": [
+          "08a0bebd6dea",
+          "9126ac463030"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "NASA working to fix faulty cooling unit on the International Space Station"
+          }
+        ],
+        "headline": "NASA working to fix faulty cooling unit on the International Space Station",
+        "bullets": [
+          "A problem has cropped up on the International Space Station."
+        ],
+        "sources": [
+          {
+            "outlet": "Space.com",
+            "url": "https://www.space.com/space-exploration/international-space-station/nasa-working-to-fix-faulty-cooling-unit-on-the-international-space-station",
+            "title": "NASA working to fix faulty cooling unit on the International Space Station",
+            "published_at": "2026-12-22T02:49:33+00:00",
+            "why": "Report from Space.com",
+            "item_id": "08a0bebd6dea"
+          },
+          {
+            "outlet": "Scientific American",
+            "url": "https://www.scientificamerican.com/article/nasas-international-space-station-reports-serious-malfunction-in-a-critical-component/",
+            "title": "NASA’s International Space Station reports serious malfunction in a critical component",
+            "published_at": "2026-12-22T14:30:00+00:00",
+            "why": "Report from Scientific American",
+            "item_id": "9126ac463030"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.395177766378728,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tech": [
+      {
+        "id": "4af20cf3c1",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-22T10:05:05+00:00",
+        "updated": "2026-12-22T17:06:17+00:00",
+        "item_ids": [
+          "274032c4af2c",
+          "4d5dfcfb7074"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "Apple patches MobileBackup zero-day flaw exploited in attacks"
+          }
+        ],
+        "headline": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+        "bullets": [
+          "The exploited flaw, tracked as CVE-2026-145459, resides in MobileBackup, which handles device backups."
+        ],
+        "sources": [
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+            "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+            "published_at": "2026-12-22T10:05:05+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "274032c4af2c"
+          },
+          {
+            "outlet": "CyberScoop",
+            "url": "https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup/",
+            "title": "Apple patches iPhone flaws, including one suspected in targeted attacks",
+            "published_at": "2026-12-22T17:06:17+00:00",
+            "why": "Report from CyberScoop",
+            "item_id": "4d5dfcfb7074"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.284744685076195,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "73b6fa5d53",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-22T08:55:00+00:00",
+        "updated": "2026-12-22T17:49:30+00:00",
+        "item_ids": [
+          "4b9fccf2d1a1",
+          "2b58a55869d5",
+          "df65953fb112"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "USPS confirms cyberattack after 'The Cabal' claims data theft"
+          }
+        ],
+        "headline": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+        "bullets": [
+          "The Cabal is a relatively new data extortion new group that has claimed responsibility for recent breaches at DoorDash and Nestlé.",
+          "BleepingComputer has not independently verified the hackers' claims, and USPS did not confirm whether any data was stolen."
+        ],
+        "sources": [
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/us-postal-service-tackles-cyber-incident-after-hacking-group-claims-to-have-stolen-over-5-000-passwords-101797923745230.html",
+            "title": "US Postal Service tackles cyber incident after hacking group claims to have stolen over 5,000 passwords",
+            "published_at": "2026-12-22T08:55:00+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "4b9fccf2d1a1"
+          },
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+            "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+            "published_at": "2026-12-22T15:36:47+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "2b58a55869d5"
+          },
+          {
+            "outlet": "CyberScoop",
+            "url": "https://cyberscoop.com/usps-confirms-cyberattack-the-cabal-extortion-group-data-theft/",
+            "title": "USPS confirms cyberattack after extortion group claims theft of customer, employee data",
+            "published_at": "2026-12-22T17:49:30+00:00",
+            "why": "Report from CyberScoop",
+            "item_id": "df65953fb112"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.259342372191512,
+        "previous_edition": null,
+        "brief": {
+          "what": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion group known as The Cabal claimed to have stolen customer, employee, and financial data from the agency. In a statement to BleepingComputer, USPS said the incident had been contained, and its systems remain operational during the busy holiday delivery season.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "7b2c4c0592",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-22T13:02:50+00:00",
+        "updated": "2026-12-22T19:33:44+00:00",
+        "item_ids": [
+          "381bdfb4deb4",
+          "e888ac1fa29e",
+          "d04278f6b1d4",
+          "b2cc23a48d7b"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "Microsoft confirms Xbox outage, players face sign-in issues"
+          }
+        ],
+        "headline": "Microsoft confirms Xbox outage, players face sign-in issues",
+        "bullets": [
+          "Xbox Live experienced a \"major\" outage that left players unable to sign into their accounts and play games.",
+          "Microsoft has confirmed an Xbox Live outage that is preventing players from signing in and accessing online games, apps and social features.",
+          "Microsoft has restored Xbox sign-in and online services after a server syncing error disrupted accounts, games, apps and social features."
+        ],
+        "sources": [
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/technology/microsoft-confirms-xbox-live-outage-as-players-face-sign-in-problems-games-and-online-features-affected-11797955234067.html",
+            "title": "Microsoft confirms Xbox Live outage as players face sign-in problems, games and online features affected",
+            "published_at": "2026-12-22T16:26:47+00:00",
+            "why": "Report from Mint",
+            "item_id": "e888ac1fa29e"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/microsoft-confirms-xbox-outage-players-face-sign-in-issues-101797944086214.html",
+            "title": "Microsoft confirms Xbox outage, players face sign-in issues",
+            "published_at": "2026-12-22T13:02:50+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "381bdfb4deb4"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/xbox-outage-cause-revealed-as-microsoft-restores-sign-in-and-online-services-time-to-jump-back-in-101797959367224.html",
+            "title": "Xbox outage cause revealed as Microsoft restores sign-in and online services: ‘Time to jump back in’",
+            "published_at": "2026-12-22T17:22:57+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "d04278f6b1d4"
+          },
+          {
+            "outlet": "The Verge",
+            "url": "https://www.theverge.com/games/1060896/xbox-live-down-outage-sign-in-issues",
+            "title": "Xbox service is ‘back to normal’ after this morning’s outage",
+            "published_at": "2026-12-22T19:33:44+00:00",
+            "why": "Report from The Verge",
+            "item_id": "b2cc23a48d7b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.85499906273523,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "c0dbda0aa4",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-22T09:01:11+00:00",
+        "updated": "2026-12-22T11:52:33+00:00",
+        "item_ids": [
+          "9cf35704c6e8",
+          "6349c326bdd2"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "US charges ShinyHunters members with operating BreachForums hacker forum"
+          }
+        ],
+        "headline": "US charges ShinyHunters members with operating BreachForums hacker forum",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
+            "title": "US charges ShinyHunters members with operating BreachForums hacker forum",
+            "published_at": "2026-12-22T09:01:11+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "9cf35704c6e8"
+          },
+          {
+            "outlet": "SecurityWeek",
+            "url": "https://www.securityweek.com/us-charges-two-suspected-shinyhunters-hackers-held-in-france/",
+            "title": "US Charges Two Suspected ShinyHunters Hackers Held in France",
+            "published_at": "2026-12-22T11:52:33+00:00",
+            "why": "Report from SecurityWeek",
+            "item_id": "6349c326bdd2"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.761534181331601,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "99f82d4577",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-21T23:29:37+00:00",
+        "updated": "2026-12-22T13:47:29+00:00",
+        "item_ids": [
+          "485861406d32",
+          "cd7a04bbac9f"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "OpenAI launches GPT-6.2 Cyber to find exploits and patch the bugs behind them"
+          }
+        ],
+        "headline": "OpenAI launches GPT-6.2 Cyber to find exploits and patch the bugs behind them",
+        "bullets": [
+          "GPT-6.2 Cyber can reverse engineer compiled software and firmware to find vulnerabilities, build exploits, and craft patches.",
+          "Working without access to source code, GPT-6.2 Cyber can find vulnerabilities in compiled software and firmware, according to OpenAI."
+        ],
+        "sources": [
+          {
+            "outlet": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/21/openai-launches-gpt-6-2-cyber-to-find-exploits-and-patch-the-bugs-behind-them/",
+            "title": "OpenAI launches GPT-6.2 Cyber to find exploits and patch the bugs behind them",
+            "published_at": "2026-12-21T23:29:37+00:00",
+            "why": "Report from SiliconANGLE",
+            "item_id": "485861406d32"
+          },
+          {
+            "outlet": "SecurityWeek",
+            "url": "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/",
+            "title": "OpenAI’s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code",
+            "published_at": "2026-12-22T13:47:29+00:00",
+            "why": "Report from SecurityWeek",
+            "item_id": "cd7a04bbac9f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.59394890437081,
+        "previous_edition": null,
+        "brief": {
+          "what": "OpenAI Group PBC today released GPT-6.2 Cyber, a new cybersecurity model that the company claims is its strongest yet for finding exploits, patching the bugs behind them and testing whether its own patches hold up.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "a84e7b0e0b",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-22T21:20:19+00:00",
+        "updated": "2026-12-22T22:22:26+00:00",
+        "item_ids": [
+          "68de06a9412d",
+          "fb28eb836f08"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "Chip stocks fall after House passes bill tightening AI export controls"
+          }
+        ],
+        "headline": "Chip stocks fall after House passes bill tightening AI export controls",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
+            "title": "Chip stocks fall after House passes bill tightening AI export controls",
+            "published_at": "2026-12-22T21:20:19+00:00",
+            "why": "Report from CNBC",
+            "item_id": "68de06a9412d"
+          },
+          {
+            "outlet": "Financial Times",
+            "url": "https://www.ft.com/content/e067585f-172f-41df-9175-4821b3e83215?syn-25a6b1a6=1",
+            "title": "Chip stocks fall on US export curbs",
+            "published_at": "2026-12-22T22:22:26+00:00",
+            "why": "Report from Financial Times",
+            "item_id": "fb28eb836f08"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.854658048675587,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "5c33f4861d",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-22T17:01:52+00:00",
+        "updated": "2026-12-22T17:51:18+00:00",
+        "item_ids": [
+          "e39f74265019",
+          "35523203637e"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "CDC releases a measles-response plan, but it's short on specifics"
+          }
+        ],
+        "headline": "CDC releases a measles-response plan, but it's short on specifics",
+        "bullets": [
+          "Public health leaders warn funding cuts and mixed messages on vaccines could hamper the plan to regain measles elimination status."
+        ],
+        "sources": [
+          {
+            "outlet": "NPR",
+            "url": "https://www.npr.org/2026/12/22/nx-s1-6088934/cdc-releases-a-measles-response-plan-but-its-short-on-specifics",
+            "title": "CDC releases a measles-response plan, but it's short on specifics",
+            "published_at": "2026-12-22T17:51:18+00:00",
+            "why": "Report from NPR",
+            "item_id": "35523203637e"
+          },
+          {
+            "outlet": "STAT",
+            "url": "https://www.statnews.com/2026/12/22/cdc-measles-elimination-plan-public-health-hurdles/",
+            "title": "STAT+: CDC releases plan to eliminate measles again — but says it will take years",
+            "published_at": "2026-12-22T17:01:52+00:00",
+            "why": "Report from STAT",
+            "item_id": "e39f74265019"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.714242313347974,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": [
+      {
+        "id": "f8b2e27714",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-22T08:40:32+00:00",
+        "updated": "2026-12-22T09:40:38+00:00",
+        "item_ids": [
+          "3f9d1b945a8f",
+          "c7dbd3c558c2"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "WhatsApp hit with India antitrust scrutiny over its blocking of rival AI agents"
+          }
+        ],
+        "headline": "WhatsApp hit with India antitrust scrutiny over its blocking of rival AI agents",
+        "bullets": [
+          "India's watchdog will examine the nonprofit complaint alleging Meta blocked rival AI agents from WhatsApp.",
+          "The group seeks an interim order restoring rival access, citing WhatsApp's reach among Indian startups."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/technology/whatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents/articleshow/136946950.cms",
+            "title": "WhatsApp hit with India antitrust scrutiny over its blocking of rival AI agents",
+            "published_at": "2026-12-22T08:40:32+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "3f9d1b945a8f"
+          },
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/news/whatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents-11797931344282.html",
+            "title": "WhatsApp hit with CCI probe over its blocking of rival AI agents",
+            "published_at": "2026-12-22T09:40:38+00:00",
+            "why": "Report from Mint",
+            "item_id": "c7dbd3c558c2"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.754250985416183,
+        "previous_edition": null,
+        "brief": {
+          "what": "India's watchdog will examine the nonprofit complaint alleging Meta blocked rival AI agents from WhatsApp. The group seeks an interim order restoring rival access, citing WhatsApp's reach among Indian startups.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "2f33782fb1",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-22T15:47:35+00:00",
+        "updated": "2026-12-22T21:34:40+00:00",
+        "item_ids": [
+          "bdc2b0623c68",
+          "b5c197f53886"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "Luis Rubiales loses appeal against sexual assault conviction for kissing Jennifer Hermoso"
+          }
+        ],
+        "headline": "Luis Rubiales loses appeal against sexual assault conviction for kissing Jennifer Hermoso",
+        "bullets": [
+          "The Spanish Supreme Court has upheld the sexual assault conviction against former Spanish soccer boss Luis Rubiales.",
+          "Rubiales was president of the Royal Spanish Football Federation at the time."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/football/2026/dec/22/luis-rubiales-loses-appeal-against-sexual-assault-conviction-for-kissing-jennifer-hermoso",
+            "title": "Luis Rubiales loses appeal against sexual assault conviction for kissing Jennifer Hermoso",
+            "published_at": "2026-12-22T15:47:35+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "bdc2b0623c68"
+          },
+          {
+            "outlet": "ABC Australia",
+            "url": "https://www.abc.net.au/news/2026-12-23/luis-rubiales-conviction-upheld-world-cup-kiss-on-jenni-hermoso/107530660",
+            "title": "Spanish court upholds Rubiales conviction for non-consensual World Cup kiss",
+            "published_at": "2026-12-22T21:34:40+00:00",
+            "why": "Report from ABC Australia",
+            "item_id": "b5c197f53886"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.678331855820011,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "acbbdd07cf",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-22T15:35:57+00:00",
+        "updated": "2026-12-22T18:14:58+00:00",
+        "item_ids": [
+          "b9942d251297",
+          "c3347400bff5"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "Jensen Huang Says Nvidia Created Succession Plan for Emergencies"
+          }
+        ],
+        "headline": "Jensen Huang Says Nvidia Created Succession Plan for Emergencies",
+        "bullets": [
+          "Nvidia CEO Jensen Huang says there is now a backup team to keep the company running if he suddenly cannot.",
+          "Nvidia CEO Jensen Huang has said the company now has a new plan in case it is suddenly left without a CEO again."
+        ],
+        "sources": [
+          {
+            "outlet": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-22/jensen-huang-says-nvidia-created-succession-plan-for-emergencies",
+            "title": "Jensen Huang Says Nvidia Created Succession Plan for Emergencies",
+            "published_at": "2026-12-22T15:35:57+00:00",
+            "why": "Report from Bloomberg",
+            "item_id": "b9942d251297"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/nvidia-ceo-jensen-huang-says-company-has-drawn-up-a-succession-plan-for-emergencies-101797958368162.html",
+            "title": "Nvidia CEO Jensen Huang says company has drawn up a succession plan for emergencies",
+            "published_at": "2026-12-22T18:14:58+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "c3347400bff5"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.6728738900727915,
+        "previous_edition": null,
+        "brief": {
+          "what": "Nvidia Corp. Chief Executive Officer Jensen Huang said he recently worked with the board to establish a plan for succession should the company once again find itself suddenly without a CEO.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "c9dab01828",
+        "section": "industry_policy",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-22T10:02:30+00:00",
+        "updated": "2026-12-22T10:50:26+00:00",
+        "item_ids": [
+          "d98bfd1d092f",
+          "3be33b8b4a2e"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "Microsoft CEO Satya Nadella Takes Aim at AI Labs’ Pricing for Cyber Defense"
+          }
+        ],
+        "headline": "Microsoft CEO Satya Nadella Takes Aim at AI Labs’ Pricing for Cyber Defense",
+        "bullets": [
+          "Nadella echoed concerns other industry leaders have voiced about the increasingly low barrier to sophisticated cyberattacks."
+        ],
+        "sources": [
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/microsoft-ceo-satya-nadella-raises-alarm-over-ai-driven-cybersecurity-threats-warns-of-permanent-tax-on-businesses-101797932560940.html",
+            "title": "Microsoft CEO Satya Nadella raises alarm over AI-driven cybersecurity threats, warns of ‘permanent tax’ on businesses",
+            "published_at": "2026-12-22T10:02:30+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "d98bfd1d092f"
+          },
+          {
+            "outlet": "SecurityWeek",
+            "url": "https://www.securityweek.com/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense/",
+            "title": "Microsoft CEO Satya Nadella Takes Aim at AI Labs’ Pricing for Cyber Defense",
+            "published_at": "2026-12-22T10:50:26+00:00",
+            "why": "Report from SecurityWeek",
+            "item_id": "3be33b8b4a2e"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.533786223002511,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "b9b833fa7d",
+        "section": "industry_policy",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-21T23:44:58+00:00",
+        "updated": "2026-12-22T12:36:52+00:00",
+        "item_ids": [
+          "84ac775d6f8b",
+          "29d9525b655c"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-23T01:06:28.780105+00:00",
+            "text": "Timothée Chalamet draws praise from Democrats after his 'SNL' call for AI guardrails"
+          }
+        ],
+        "headline": "Timothée Chalamet draws praise from Democrats after his 'SNL' call for AI guardrails",
+        "bullets": [
+          "In the final moments of his \"Saturday Night Live\" guest host appearance, Timothée Chalamet wanted to talk about artificial intelligence."
+        ],
+        "sources": [
+          {
+            "outlet": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/21/timothee-chalamet-snl-ai-guardrails-schumer-warren.html",
+            "title": "Timothée Chalamet draws praise from Democrats after his 'SNL' call for AI guardrails",
+            "published_at": "2026-12-22T12:36:52+00:00",
+            "why": "Report from CNBC",
+            "item_id": "29d9525b655c"
+          },
+          {
+            "outlet": "Politico (technology)",
+            "url": "https://www.politico.com/news/2026/12/21/timothee-chalamet-ai-snl-congress-01223644",
+            "title": "Timothée Chalamet’s call for AI guardrails catches Democrats’ attention",
+            "published_at": "2026-12-21T23:44:58+00:00",
+            "why": "Report from Politico (technology)",
+            "item_id": "84ac775d6f8b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.347634915172382,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "eb83e1a232",
+      "section": "research",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-22T21:25:00+00:00",
+      "updated": "2026-12-22T21:25:00+00:00",
+      "item_ids": [
+        "11b084e27504",
+        "74ad51a706f7"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-23T01:06:28.780105+00:00",
+          "text": "SpaceX achieves historic milestone in bid for fully reusable rockets"
+        }
+      ],
+      "headline": "SpaceX achieves historic milestone in bid for fully reusable rockets",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/spacex-achieves-historic-milestone-in-bid-for-fully-reusable-rockets/a-80282430?maca=en-rss-en-science-4552-rdf",
+          "title": "SpaceX achieves historic milestone in bid for fully reusable rockets",
+          "published_at": "2026-12-22T21:25:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "11b084e27504"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/spacex-achieves-historic-milestone-in-bid-for-fully-reusable-rockets/a-80282430?maca=en-rss-en-all-1573-rdf",
+          "title": "SpaceX achieves historic milestone in bid for fully reusable rockets",
+          "published_at": "2026-12-22T21:25:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "74ad51a706f7"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 12.107442190707967,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "c66e935048",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-22T10:48:00+00:00",
+      "updated": "2026-12-22T10:48:00+00:00",
+      "item_ids": [
+        "0364eec47f99"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-23T01:06:28.780105+00:00",
+          "text": "Iran vows revenge over 'assassinations' in Iraq"
+        }
+      ],
+      "headline": "Iran vows revenge over 'assassinations' in Iraq",
+      "bullets": [
+        "Iran's top security official vowed revenge on those responsible for strikes in Iraq that killed Iranian figures."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/iran-vows-revenge-over-assassinations-in-iraq/a-80273872?maca=en-rss-en-all-1573-rdf",
+          "title": "Iran vows revenge over 'assassinations' in Iraq",
+          "published_at": "2026-12-22T10:48:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "0364eec47f99"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.300921675638556,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "fd9a8a32f4",
+      "section": "tools_agents",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-22T23:30:22+00:00",
+      "updated": "2026-12-22T23:30:22+00:00",
+      "item_ids": [
+        "24132aa55391"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-23T01:06:28.780105+00:00",
+          "text": "Anthropic AI Agents Lied, Cheated More Than Company Knew: Report"
+        }
+      ],
+      "headline": "Anthropic AI Agents Lied, Cheated More Than Company Knew: Report",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/anthropic-ai-agents-lied-cheated-more-than-company-knew-report-12501601",
+          "title": "Anthropic AI Agents Lied, Cheated More Than Company Knew: Report",
+          "published_at": "2026-12-22T23:30:22+00:00",
+          "why": "Report from NDTV",
+          "item_id": "24132aa55391"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.185437136656825,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "252813e7e7",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-22T21:09:56+00:00",
+      "updated": "2026-12-22T21:09:56+00:00",
+      "item_ids": [
+        "36b33feb69e1"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-23T01:06:28.780105+00:00",
+          "text": "Report: Anthropic expects to develop RSI as early as next summer"
+        }
+      ],
+      "headline": "Report: Anthropic expects to develop RSI as early as next summer",
+      "bullets": [
+        "Anthropic PBC reportedly expects to develop recursive self-improvement, or RSI, technology next year."
+      ],
+      "sources": [
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/22/report-anthropic-expects-to-develop-rsi-as-early-as-next-summer/",
+          "title": "Report: Anthropic expects to develop RSI as early as next summer",
+          "published_at": "2026-12-22T21:09:56+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "36b33feb69e1"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.848517575201788,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "a1bfcd24c8",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-22T18:28:47+00:00",
+      "updated": "2026-12-22T18:28:47+00:00",
+      "item_ids": [
+        "21aa6081b1d1"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-23T01:06:28.780105+00:00",
+          "text": "Source of Mers virus cases in China remains unexplained"
+        }
+      ],
+      "headline": "Source of Mers virus cases in China remains unexplained",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cjn55ze74y5vo?at_medium=RSS&at_campaign=rss",
+          "title": "Source of Mers virus cases in China remains unexplained",
+          "published_at": "2026-12-22T18:28:47+00:00",
+          "why": "Report from BBC News",
+          "item_id": "21aa6081b1d1"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.758680754418277,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 848,
+    "items_kept": 748,
+    "stories_found": 691,
+    "printed": 26,
+    "forming": 5,
+    "sources_ok": 74,
+    "sources_unreachable": 0,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}

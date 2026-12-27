@@ -1,0 +1,691 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-26-daily",
+  "kind": "daily",
+  "date": "2026-12-26",
+  "release_at": "2026-12-26T08:00:00+05:30",
+  "built_at": "2026-12-26T01:04:51.528327+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "414467e311",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-25T11:19:34+00:00",
+      "updated": "2026-12-25T15:10:00+00:00",
+      "item_ids": [
+        "2e5617dae2f3",
+        "0e064c109070",
+        "99083d2547d3",
+        "a697d524f6da",
+        "7d93555dfb3d"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-26T01:04:51.528327+00:00",
+          "text": "Finland downed suspected Russian cruise missile, Stubb says"
+        }
+      ],
+      "headline": "Finland downed suspected Russian cruise missile, Stubb says",
+      "bullets": [
+        "Finland summons Russia’s ambassador as its president says there is no evidence the country was deliberately targeted.",
+        "The cruise missile, known as a Kh-101, has been extensively used in Russian attacks on Ukrainian cities and energy infrastructure.",
+        "Finnish President Stubb said there was “no reason to believe” that the incident was a deliberate act to target Finland."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/finland-downed-suspected-russian-cruise-missile-stubb-says/a-80295962?maca=en-rss-en-all-1573-rdf",
+          "title": "Finland downed suspected Russian cruise missile, Stubb says",
+          "published_at": "2026-12-25T13:45:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "0e064c109070"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/finnish-president-says-downed-object-was-likely-russian-cruise-missile/article71856784.ece",
+          "title": "Finnish President says downed object was likely Russian cruise missile",
+          "published_at": "2026-12-25T14:34:08+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "99083d2547d3"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/europe/20261225-finland-summons-russian-ambassador-after-serious-and-exceptional-violation-of-country-s-airspace",
+          "title": "Finland summons Russian ambassador after 'serious and exceptional' violation of country's airspace",
+          "published_at": "2026-12-25T14:42:36+00:00",
+          "why": "Report from France 24",
+          "item_id": "a697d524f6da"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/finland-president-says-object-shot-down-by-finnish-air-force-was-likely-russian-cruise-missile-101798197385489.html",
+          "title": "Finland President says object shot down by air force was likely Russian cruise missile",
+          "published_at": "2026-12-25T11:19:34+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "2e5617dae2f3"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile?traffic_source=rss",
+          "title": "Finland says it likely shot down an armed Russian cruise missile",
+          "published_at": "2026-12-25T15:10:00+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "7d93555dfb3d"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 16.81376536701967,
+      "previous_edition": null,
+      "brief": {
+        "what": "Finland's foreign ministry on Friday summoned Russia's ambassador over the \"serious and exceptional\" violation of the country's airspace earlier this week in which a Finnish fighter jet shot down an object believed to be a Russian cruise missile. The cruise missile, known as a Kh-101, has been extensively used in Russian attacks on Ukrainian cities and energy infrastructure.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "8a7793322b",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-25T05:13:50+00:00",
+      "updated": "2026-12-26T00:27:26+00:00",
+      "item_ids": [
+        "af82e6c43631",
+        "f33a09dcf130",
+        "8a6d7fe4c83a",
+        "1c664f2b5312",
+        "520b6637999d"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-26T01:04:51.528327+00:00",
+          "text": "Wretched weather in U.S. prompts holiday travel chaos"
+        }
+      ],
+      "headline": "Wretched weather in U.S. prompts holiday travel chaos",
+      "bullets": [
+        "Cleanup efforts were underway in many communities after storms with high winds pummeled the East Coast on Thursday and into Friday."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/wretched-weather-in-us-prompts-holiday-travel-chaos/article71855658.ece",
+          "title": "Wretched weather in U.S. prompts holiday travel chaos",
+          "published_at": "2026-12-25T05:13:50+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "af82e6c43631"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/americas/20261225-wretched-us-weather-prompts-holiday-travel-chaos",
+          "title": "Hundreds of flights cancelled as wretched US weather sparks holiday travel chaos",
+          "published_at": "2026-12-25T10:09:40+00:00",
+          "why": "Report from France 24",
+          "item_id": "f33a09dcf130"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/25/us-winter-storm-christmas",
+          "title": "Potent US Christmas storm knocks out power and disrupts travel",
+          "published_at": "2026-12-25T15:00:48+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "8a6d7fe4c83a"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
+          "title": "US storms leave thousands without power and travel disrupted on Christmas Day",
+          "published_at": "2026-12-25T21:15:05+00:00",
+          "why": "Report from BBC News",
+          "item_id": "1c664f2b5312"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/us-winter-storms-disrupt-christmas-travel-as-flights-cancelled-floods-and-power-outages-hit-east-coast-101798244330108.html",
+          "title": "US winter storms disrupt Christmas travel as flights cancelled, floods and power outages hit East Coast",
+          "published_at": "2026-12-26T00:27:26+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "520b6637999d"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 14.187316271849376,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "80862c7221",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-25T04:29:00+00:00",
+      "updated": "2026-12-25T09:37:54+00:00",
+      "item_ids": [
+        "a1e84bc9104f",
+        "78417bc3cc1d"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-26T01:04:51.528327+00:00",
+          "text": "Trump doesn't rule out US military action against Cuba"
+        }
+      ],
+      "headline": "Trump doesn't rule out US military action against Cuba",
+      "bullets": [
+        "Cuban President Miguel Diaz-Canel has warned that any US military attack would trigger a \"hell on Earth\" response."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/trump-doesn-t-rule-out-us-military-action-against-cuba/a-80293716?maca=en-rss-en-all-1573-rdf",
+          "title": "Trump doesn't rule out US military action against Cuba",
+          "published_at": "2026-12-25T04:29:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "a1e84bc9104f"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/trump-refuses-to-rule-out-military-action-against-cuba",
+          "title": "Trump refuses to rule out military action against Cuba",
+          "published_at": "2026-12-25T09:37:54+00:00",
+          "why": "Report from France 24",
+          "item_id": "78417bc3cc1d"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.923910525532714,
+      "previous_edition": null,
+      "brief": {
+        "what": "US President Donald Trump on Thursday refused to rule out any military action against Cuba in the coming days, saying a decision would be made in the \"next couple of weeks.\"",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "ec124d4f95",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-25T21:09:21+00:00",
+      "updated": "2026-12-25T21:30:16+00:00",
+      "item_ids": [
+        "57aa92c6e799",
+        "b75348452107"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-26T01:04:51.528327+00:00",
+          "text": "Iraq's Kataeb Hezbollah claims it targeted U.S. base in Kuwait"
+        }
+      ],
+      "headline": "Iraq's Kataeb Hezbollah claims it targeted U.S. base in Kuwait",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/iraqs-kataeb-hezbollah-claims-it-targeted-us-base-in-kuwait/article71857447.ece",
+          "title": "Iraq's Kataeb Hezbollah claims it targeted U.S. base in Kuwait",
+          "published_at": "2026-12-25T21:30:16+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "b75348452107"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/iranbacked-kataeb-hezbollah-claims-kuwait-drone-attack-amid-escalating-us-iraq-tensions-101798232365663.html",
+          "title": "Iran-backed Kataeb Hezbollah claims Kuwait drone attack amid escalating US-Iraq tensions",
+          "published_at": "2026-12-25T21:09:21+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "57aa92c6e799"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.0991279725919885,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "762af8b423",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-25T18:38:47+00:00",
+      "updated": "2026-12-25T18:57:55+00:00",
+      "item_ids": [
+        "c9294b306470",
+        "29e10d47aae8"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-26T01:04:51.528327+00:00",
+          "text": "'Sickos': Trump Targets 'Illegal Immigrants' In Christmas Message"
+        }
+      ],
+      "headline": "'Sickos': Trump Targets 'Illegal Immigrants' In Christmas Message",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/trump-turns-christmas-message-into-political-attack-against-illegal-migrants-crimes-in-blue-states-sickos-and-barbarians-101798222472201.html",
+          "title": "Trump turns Christmas message into political attack against illegal migrants, crimes in Blue States: ‘Sickos and barbarians’",
+          "published_at": "2026-12-25T18:38:47+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "c9294b306470"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/sickos-trump-targets-illegal-immigrants-in-christmas-message-12513398",
+          "title": "'Sickos': Trump Targets 'Illegal Immigrants' In Christmas Message",
+          "published_at": "2026-12-25T18:57:55+00:00",
+          "why": "Report from NDTV",
+          "item_id": "29e10d47aae8"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.01482704484151,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "c0c950c2b6",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-25T13:26:38+00:00",
+        "updated": "2026-12-25T20:18:59+00:00",
+        "item_ids": [
+          "9630f6f72f03",
+          "538e1c8f2eb9"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-26T01:04:51.528327+00:00",
+            "text": "Vessel struck at Yemen's Ras Isa port, military sources say"
+          }
+        ],
+        "headline": "Vessel struck at Yemen's Ras Isa port, military sources say",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/vessel-struck-at-yemens-ras-isa-port-military-sources-say/article71856564.ece",
+            "title": "Vessel struck at Yemen's Ras Isa port, military sources say",
+            "published_at": "2026-12-25T13:26:38+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "9630f6f72f03"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/vessel-was-struck-at-yemen-s-ras-isa-port-yemeni-government-military-sources-say-101798229940164.html",
+            "title": "Vessel was struck at Yemen's Ras Isa port, Yemeni government military sources say",
+            "published_at": "2026-12-25T20:18:59+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "538e1c8f2eb9"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.865773308276232,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "2908a03a32",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-25T19:24:54+00:00",
+        "updated": "2026-12-25T19:26:38+00:00",
+        "item_ids": [
+          "5111546039e1",
+          "75e52bf72b46"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-26T01:04:51.528327+00:00",
+            "text": "Fitness influencer Sbahle Mpisane found dead in Johannesburg, police probe fatal stabbing"
+          }
+        ],
+        "headline": "Fitness influencer Sbahle Mpisane found dead in Johannesburg, police probe fatal stabbing",
+        "bullets": [
+          "A South African fitness influencer and reality TV star, Sbahle Mpisane, has been found dead in Johannesburg, local media report.",
+          "Police say Mpisane had been stabbed.",
+          "South African fitness influencer and reality television personality Sbahle Mpisane has been found dead in Johannesburg, police confirmed."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
+            "title": "South African influencer Sbahle Mpisane, 33, found dead in Johannesburg",
+            "published_at": "2026-12-25T19:26:38+00:00",
+            "why": "Report from BBC News",
+            "item_id": "75e52bf72b46"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/fitness-influencer-sbahle-mpisane-found-dead-in-johannesburg-police-probe-fatal-stabbing-101798225897375.html",
+            "title": "Fitness influencer Sbahle Mpisane found dead in Johannesburg, police probe fatal stabbing",
+            "published_at": "2026-12-25T19:24:54+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "5111546039e1"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.7897174206190645,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "96c757754a",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-25T05:03:06+00:00",
+        "updated": "2026-12-25T05:30:02+00:00",
+        "item_ids": [
+          "c6f5191bb31b",
+          "7732d804de43"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-26T01:04:51.528327+00:00",
+            "text": "Trump's Christmas Eve message included Iran, his watches and ‘Home Alone 2’"
+          }
+        ],
+        "headline": "Trump's Christmas Eve message included Iran, his watches and ‘Home Alone 2’",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/iran-his-watches-home-alone-2-what-trump-told-kids-service-members-on-christmas-eve/article71855656.ece",
+            "title": "Iran, his watches, 'Home Alone 2’: What Trump told kids, service members on Christmas Eve",
+            "published_at": "2026-12-25T05:30:02+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "7732d804de43"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/donald-trumps-christmas-eve-message-included-iran-his-watches-and-home-alone-2-101798173828983.html",
+            "title": "Trump's Christmas Eve message included Iran, his watches and ‘Home Alone 2’",
+            "published_at": "2026-12-25T05:03:06+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "c6f5191bb31b"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.4340687639503535,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [],
+    "industry_policy": []
+  },
+  "forming": [
+    {
+      "id": "f69bce1857",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-25T18:18:55+00:00",
+      "updated": "2026-12-25T18:18:55+00:00",
+      "item_ids": [
+        "8e3ed8294804"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-26T01:04:51.528327+00:00",
+          "text": "US chip controls would cause ‘massive shocks’ to supply chains, warns China"
+        }
+      ],
+      "headline": "US chip controls would cause ‘massive shocks’ to supply chains, warns China",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/a1c420b6-a0a0-48f5-8b28-5b22ade35aa2?syn-25a6b1a6=1",
+          "title": "US chip controls would cause ‘massive shocks’ to supply chains, warns China",
+          "published_at": "2026-12-25T18:18:55+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "8e3ed8294804"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 12.004347718478328,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "3ba9c39997",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-25T14:57:53+00:00",
+      "updated": "2026-12-25T14:57:53+00:00",
+      "item_ids": [
+        "dd88f4d6545e"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-26T01:04:51.528327+00:00",
+          "text": "Pope Leo laments ‘darkness of wars’ and warns of AI risks in Christmas message"
+        }
+      ],
+      "headline": "Pope Leo laments ‘darkness of wars’ and warns of AI risks in Christmas message",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/25/pope-leo-laments-darkness-of-wars-warns-ai-risks-christmas-message",
+          "title": "Pope Leo laments ‘darkness of wars’ and warns of AI risks in Christmas message",
+          "published_at": "2026-12-25T14:57:53+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "dd88f4d6545e"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.656056521012895,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "a95d6185dc",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-26T00:21:11+00:00",
+      "updated": "2026-12-26T00:21:11+00:00",
+      "item_ids": [
+        "03e7dcfb8992"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-26T01:04:51.528327+00:00",
+          "text": "Bangladesh Tightens Security Ahead Of Sheikh Hasina's New Return Date"
+        }
+      ],
+      "headline": "Bangladesh Tightens Security Ahead Of Sheikh Hasina's New Return Date",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/bangladesh-tightens-security-ahead-of-ousted-pm-hasinas-new-return-date-12513495",
+          "title": "Bangladesh Tightens Security Ahead Of Sheikh Hasina's New Return Date",
+          "published_at": "2026-12-26T00:21:11+00:00",
+          "why": "Report from NDTV",
+          "item_id": "03e7dcfb8992"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.470127494868246,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "a1e6774c28",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-25T18:39:21+00:00",
+      "updated": "2026-12-25T18:39:21+00:00",
+      "item_ids": [
+        "54f83720b5b4"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-26T01:04:51.528327+00:00",
+          "text": "Pakistan Revokes Al Jazeera Office Permits Over Coverage Of Balochistan Mine Attack"
+        }
+      ],
+      "headline": "Pakistan Revokes Al Jazeera Office Permits Over Coverage Of Balochistan Mine Attack",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/pakistan-revokes-al-jazeera-office-permits-over-coverage-of-balochistan-mine-attack-12513387",
+          "title": "Pakistan Revokes Al Jazeera Office Permits Over Coverage Of Balochistan Mine Attack",
+          "published_at": "2026-12-25T18:39:21+00:00",
+          "why": "Report from NDTV",
+          "item_id": "54f83720b5b4"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.26512807767423,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "bd36dfbc1d",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-25T17:18:34+00:00",
+      "updated": "2026-12-25T17:18:34+00:00",
+      "item_ids": [
+        "a760f78f4b12"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-26T01:04:51.528327+00:00",
+          "text": "King Charles III says technology must not 'eclipse' humanity in annual Christmas message"
+        }
+      ],
+      "headline": "King Charles III says technology must not 'eclipse' humanity in annual Christmas message",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/europe/20261225-king-charles-iii-technology-must-not-eclipse-humanity-annual-christmas-message",
+          "title": "King Charles III says technology must not 'eclipse' humanity in annual Christmas message",
+          "published_at": "2026-12-25T17:18:34+00:00",
+          "why": "Report from France 24",
+          "item_id": "a760f78f4b12"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.9733865340737,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 510,
+    "items_kept": 458,
+    "stories_found": 423,
+    "printed": 8,
+    "forming": 5,
+    "sources_ok": 73,
+    "sources_unreachable": 1,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}

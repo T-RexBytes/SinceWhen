@@ -1,0 +1,997 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-27-weekly",
+  "kind": "weekly",
+  "date": "2026-12-27",
+  "release_at": "2026-12-27T08:00:00+05:30",
+  "built_at": "2026-12-27T01:04:49.106860+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "5936db75c0",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-26T00:11:49+00:00",
+      "updated": "2026-12-26T21:11:33+00:00",
+      "item_ids": [
+        "33f0c0978423",
+        "add6b532df39",
+        "562ca3a03a8d",
+        "1de60631627c",
+        "c5acf91ee627",
+        "de2a15641b8a",
+        "f9b623171fa8",
+        "d1e143f3cc9c",
+        "7784cd4d137b"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-27T01:04:49.106860+00:00",
+          "text": "Russian missiles target Kyiv after Christmas truce ends"
+        }
+      ],
+      "headline": "Russian missiles target Kyiv after Christmas truce ends",
+      "bullets": [
+        "Russia has struck Kyiv with missiles soon after a Christmas ceasefire ended, taking out the water supply in large parts of the city.",
+        "The brief Christmas ceasefire between Russia and Ukraine has come to an end, with fresh Russian attacks reported on Kyiv.",
+        "Explosions rocked the Ukrainian capital and residents were urged to take shelter, Kyiv Mayor Vitali Klitschko said."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/russian-missiles-target-kyiv-after-christmas-truce-ends/article71858317.ece",
+          "title": "Russian missiles target Kyiv after Christmas truce ends",
+          "published_at": "2026-12-26T02:56:36+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "add6b532df39"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/26/g-s1-161161/russia-hits-kyiv-with-missiles-after-christmas-truce-ends",
+          "title": "Russia hits Kyiv with missiles after Christmas truce ends",
+          "published_at": "2026-12-26T09:09:57+00:00",
+          "why": "Report from NPR",
+          "item_id": "562ca3a03a8d"
+        },
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/defence/russia-hits-kyiv-after-christmas-truce-ends-as-finland-probes-suspected-russian-airspace-breach/articleshow/137062393.cms",
+          "title": "Russia attacks Kyiv after Christmas truce ends",
+          "published_at": "2026-12-26T12:44:35+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "1de60631627c"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/ukraine-several-russian-strikes-reported-after-christmas-truce-ends",
+          "title": "Ukraine: Several Russian strikes reported after Christmas truce ends",
+          "published_at": "2026-12-26T12:55:31+00:00",
+          "why": "Report from France 24",
+          "item_id": "c5acf91ee627"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/russia-restarts-strikes-across-ukraine",
+          "title": "Russia restarts strikes across Ukraine",
+          "published_at": "2026-12-26T14:18:37+00:00",
+          "why": "Report from France 24",
+          "item_id": "de2a15641b8a"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia",
+          "title": "Kyiv hit with missiles shortly after Christmas ceasefire ends, mayor says",
+          "published_at": "2026-12-26T14:39:23+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "f9b623171fa8"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/ukraine-one-killed-13-wounded-in-kyiv-as-christmas-ceasefire-ends",
+          "title": "Ukraine: One killed, 13 wounded in Kyiv as Christmas ceasefire ends",
+          "published_at": "2026-12-26T16:58:49+00:00",
+          "why": "Report from France 24",
+          "item_id": "d1e143f3cc9c"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/europe/20261226-russian-strikes-on-kyiv-kill-1-wound-13-after-christmas-ceasefire-ends",
+          "title": "Russian strikes on Kyiv kill 1, wound 13 after Christmas ceasefire ends",
+          "published_at": "2026-12-26T21:11:33+00:00",
+          "why": "Report from France 24",
+          "item_id": "7784cd4d137b"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/russia-targets-kyiv-with-missiles-as-christmas-ceasefire-expires-101798243658911.html",
+          "title": "Russia targets Kyiv with missiles as Christmas ceasefire expires",
+          "published_at": "2026-12-26T00:11:49+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "33f0c0978423"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 17.854585818465164,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "0d8900b427",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-26T13:32:56+00:00",
+      "updated": "2026-12-26T16:23:08+00:00",
+      "item_ids": [
+        "ab13ff336519",
+        "9ddbb033409c",
+        "c146531ac1ba",
+        "b548e10f6f86"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-27T01:04:49.106860+00:00",
+          "text": "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz"
+        }
+      ],
+      "headline": "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz",
+      "bullets": [
+        "The strike came amid escalating fighting between Yemen's Iran-aligned Houthis and government forces.",
+        "An official in Taiz province told Reuters that the Houthis had launched the drone.",
+        "In September, the Houthis launched a renewed assault against Yemeni government forces after months of tension."
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/defence/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says/articleshow/137065238.cms",
+          "title": "7 killed in Houthi drone strike on Yemen school",
+          "published_at": "2026-12-26T14:52:37+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "9ddbb033409c"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says/article71859599.ece",
+          "title": "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz, government says",
+          "published_at": "2026-12-26T15:12:00+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "c146531ac1ba"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
+          "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+          "published_at": "2026-12-26T16:23:08+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "b548e10f6f86"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/seven-killed-in-strike-on-school-in-yemens-taiz-medical-sources-say-report-101798291635601.html",
+          "title": "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz",
+          "published_at": "2026-12-26T13:32:56+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "ab13ff336519"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 14.368490244153769,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "4de685d7bc",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-26T13:19:54+00:00",
+      "updated": "2026-12-26T23:28:00+00:00",
+      "item_ids": [
+        "a447fd77523e",
+        "7bc9b3279b47",
+        "5d01e67d8c07",
+        "455d98c1353a"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-27T01:04:49.106860+00:00",
+          "text": "Hezbollah supporters block Beirut airport as anti-government protests resume"
+        }
+      ],
+      "headline": "Hezbollah supporters block Beirut airport as anti-government protests resume",
+      "bullets": [
+        "Hezbollah has been holding demonstrations for weeks to reverse government decisions banning its military activities.",
+        "Hezbollah suspended the protests over Christmas Eve and Christmas Day, only to resume them on Saturday."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/hezbollah-supporters-block-beirut-airport-as-anti-government-protests-resume/article71859167.ece",
+          "title": "Hezbollah supporters block Beirut airport as anti-government protests resume",
+          "published_at": "2026-12-26T13:19:54+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "a447fd77523e"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/middle-east/20261226-hezbollah-supporters-keep-up-beirut-airport-roads-blockade-in-fresh-protests",
+          "title": "Hezbollah supporters keep up Beirut airport roads blockade in fresh protests",
+          "published_at": "2026-12-26T19:35:39+00:00",
+          "why": "Report from France 24",
+          "item_id": "5d01e67d8c07"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/hezbollah-blocks-roads-to-beirut-airport-flights-canceled/a-80299510?maca=en-rss-en-all-1573-rdf",
+          "title": "Hezbollah blocks roads to Beirut airport, flights canceled",
+          "published_at": "2026-12-26T23:28:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "455d98c1353a"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/hezbollah-supporters-keep-up-beirut-airport-roads-blockade-in-fresh-anti-govt-protests-101798312816090.html",
+          "title": "Hezbollah supporters keep up Beirut airport roads blockade in fresh anti-govt protests",
+          "published_at": "2026-12-26T19:20:15+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "7bc9b3279b47"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.362917591642816,
+      "previous_edition": null,
+      "brief": {
+        "what": "Hezbollah supporters blocked roads to Beirut's airport Saturday as the group demanded the release of people detained over seized explosives and the reversal of a March ban on its military and security activities.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "f85e39c00d",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-26T08:47:51+00:00",
+      "updated": "2026-12-26T21:04:40+00:00",
+      "item_ids": [
+        "f2ffcdea193f",
+        "19d87b1fdd85",
+        "6283efe43d08",
+        "5fc9035df54a"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-27T01:04:49.106860+00:00",
+          "text": "US warship spotted off Cuban coast"
+        }
+      ],
+      "headline": "US warship spotted off Cuban coast",
+      "bullets": [
+        "Passengers aboard a cruise ship spotted the US Navy vessel Hershel Woody Williams off Cuba on Christmas Eve.",
+        "Fears that the Trump administration is considering possible military action against political leaders in Cuba have the region on edge.",
+        "The Cuban government has responded by updating its defense plans and stepping up military preparations for possible US attacks."
+      ],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/us-warship-spotted-off-cuban-coast",
+          "title": "US warship spotted off Cuban coast",
+          "published_at": "2026-12-26T10:48:12+00:00",
+          "why": "Report from France 24",
+          "item_id": "19d87b1fdd85"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/americas/20261226-us-warship-spotted-off-the-coast-of-cuba-amid-mounting-tensions",
+          "title": "US warship spotted off the coast of Cuba amid mounting tensions",
+          "published_at": "2026-12-26T11:11:43+00:00",
+          "why": "Report from France 24",
+          "item_id": "6283efe43d08"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html",
+          "title": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
+          "published_at": "2026-12-26T21:04:40+00:00",
+          "why": "Report from CNBC",
+          "item_id": "5fc9035df54a"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-warship-spotted-off-cuba-as-fears-of-military-strike-mount-101798274758832.html",
+          "title": "US warship spotted off Cuba as fears of military strike mount",
+          "published_at": "2026-12-26T08:47:51+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "f2ffcdea193f"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.257403670599992,
+      "previous_edition": null,
+      "brief": {
+        "what": "Fears that the Trump administration is considering possible military action against political leaders in Cuba have the region on edge. Cruise passengers spotted a U.S. Navy warship off Cuba on Christmas Eve as the island's communist government prepared for a possible U.S. strike and the Trump administration raised the prospect of an invasion.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "13aa4a22e1",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-26T05:27:33+00:00",
+      "updated": "2026-12-26T08:00:00+00:00",
+      "item_ids": [
+        "43d93bc783d6",
+        "7b5372f2f81c",
+        "c4a45fa2f59c"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-27T01:04:49.106860+00:00",
+          "text": "Fire at retirement home in Brazil leaves several dead"
+        }
+      ],
+      "headline": "Fire at retirement home in Brazil leaves several dead",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/26/deadly-retirement-home-fire-brazil",
+          "title": "At least 14 die in retirement home fire in Brazil",
+          "published_at": "2026-12-26T05:27:33+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "43d93bc783d6"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/brazil-retirement-home-fire-deaths-injury-december-26-2026/article71858440.ece",
+          "title": "Retirement home fire kills 14, injures eight in Brazil",
+          "published_at": "2026-12-26T06:27:19+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "7b5372f2f81c"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/fire-at-retirement-home-in-brazil-leaves-several-dead/a-80296808?maca=en-rss-en-all-1573-rdf",
+          "title": "Fire at retirement home in Brazil leaves several dead",
+          "published_at": "2026-12-26T08:00:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "c4a45fa2f59c"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.94151396884282,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "98a3d2e081",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-26T03:09:00+00:00",
+        "updated": "2026-12-26T08:25:23+00:00",
+        "item_ids": [
+          "f409c400b26f",
+          "ee52321c5865",
+          "ce6e9c3b2436"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-27T01:04:49.106860+00:00",
+            "text": "Ecuador floods and landslides kill at least 17"
+          }
+        ],
+        "headline": "Ecuador floods and landslides kill at least 17",
+        "bullets": [
+          "The deaths in Ecuador occurred in the cantons of ‌Esmeraldas and Atacames in ‌the coastal province of Esmeraldas, officials said.",
+          "Peru has also been hit hard by heavy rain and landslides."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/ecuador-floods-and-landslides-kill-at-least-17/a-80296630?maca=en-rss-en-all-1573-rdf",
+            "title": "Ecuador floods and landslides kill at least 17",
+            "published_at": "2026-12-26T03:09:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "f409c400b26f"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/environment/2026/dec/26/ecuador-landslides-deadly-mudslide-deaths-peru",
+            "title": "Ecuador landslides kill at least 17 as mudslide death toll in Peru climbs over 70",
+            "published_at": "2026-12-26T07:27:33+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "ee52321c5865"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/americas/20261226-el-nino-linked-landslides-kill-at-least-17-in-ecuador",
+            "title": "El Nino-linked landslides kill at least 17 in Ecuador",
+            "published_at": "2026-12-26T08:25:23+00:00",
+            "why": "Report from France 24",
+            "item_id": "ce6e9c3b2436"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.901013214758599,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "6044a81b65",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-26T02:33:22+00:00",
+        "updated": "2026-12-26T09:31:29+00:00",
+        "item_ids": [
+          "ee16f27f545b",
+          "c0753138e6b3"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-27T01:04:49.106860+00:00",
+            "text": "Finland reports new suspected Russian plane violation after protest over downed missile"
+          }
+        ],
+        "headline": "Finland reports new suspected Russian plane violation after protest over downed missile",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/finland-reports-new-suspected-russian-plane-violation-after-protest-over-downed-missile/article71858326.ece",
+            "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
+            "published_at": "2026-12-26T02:33:22+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "ee16f27f545b"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/suspected-russian-plane-near-porvoo",
+            "title": "Suspected Russian plane near Porvoo",
+            "published_at": "2026-12-26T09:31:29+00:00",
+            "why": "Report from France 24",
+            "item_id": "c0753138e6b3"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.891211764633868,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "52462e12bd",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-27T00:00:02+00:00",
+        "updated": "2026-12-27T00:51:18+00:00",
+        "item_ids": [
+          "905d9353d90e",
+          "7c60aa765508"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-27T01:04:49.106860+00:00",
+            "text": "Dominican Republic seizes Cuba-bound fuel shipment"
+          }
+        ],
+        "headline": "Dominican Republic seizes Cuba-bound fuel shipment",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/27/dominican-republic-seizes-cuba-bound-fuel-shipment?traffic_source=rss",
+            "title": "Dominican Republic seizes Cuba-bound fuel shipment",
+            "published_at": "2026-12-27T00:00:02+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "905d9353d90e"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/dominican-republic-says-it-seized-diesel-fuel-headed-for-cuba-101798332417629.html",
+            "title": "Dominican Republic says it seized diesel fuel headed for Cuba",
+            "published_at": "2026-12-27T00:51:18+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "7c60aa765508"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.956009193294449,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "82449080f8",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-26T19:03:59+00:00",
+        "updated": "2026-12-27T00:29:51+00:00",
+        "item_ids": [
+          "ca00577a794f",
+          "7fc1592c7cab"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-27T01:04:49.106860+00:00",
+            "text": "Hamas chief was placed under protection in Turkey over Israeli assassination fears: Report"
+          }
+        ],
+        "headline": "Hamas chief was placed under protection in Turkey over Israeli assassination fears: Report",
+        "bullets": [
+          "The BBC has approached Turkish and Israeli officials for comment."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
+            "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+            "published_at": "2026-12-26T19:03:59+00:00",
+            "why": "Report from BBC News",
+            "item_id": "ca00577a794f"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/hamas-chief-khalil-al-hayya-was-placed-under-protection-in-turkey-over-israeli-assassination-fears-report-101798327350607.html",
+            "title": "Hamas chief was placed under protection in Turkey over Israeli assassination fears: Report",
+            "published_at": "2026-12-27T00:29:51+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "7fc1592c7cab"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.778350745007645,
+        "previous_edition": null,
+        "brief": {
+          "what": "Turkey placed the head of Hamas under tight security protection and restricted his communications in the final weeks of Israeli Prime Minister Benjamin Netanyahu's time in office over fears of an assassination attempt, a Palestinian official familiar with the step has told the BBC.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "90237b4910",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-26T11:10:48+00:00",
+        "updated": "2026-12-26T13:45:26+00:00",
+        "item_ids": [
+          "e1084f57c3ae",
+          "96d888f2413f"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-27T01:04:49.106860+00:00",
+            "text": "Pakistan closes Al Jazeera’s Islamabad bureau over regulatory issues"
+          }
+        ],
+        "headline": "Pakistan closes Al Jazeera’s Islamabad bureau over regulatory issues",
+        "bullets": [
+          "The move came as the Pakistani government imposed new restrictions on journalists in the country."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/pakistan-closes-al-jazeeras-islamabad-bureau-over-regulatory-issues/article71857593.ece",
+            "title": "Pakistan closes Al Jazeera’s Islamabad bureau over regulatory issues",
+            "published_at": "2026-12-26T11:10:48+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "e1084f57c3ae"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/26/pakistan-shuts-al-jazeeras-islamabad-bureau-after-taking-issue-with-separatist-attack-coverage",
+            "title": "Pakistan bans Al Jazeera from operating in country in move that ‘undermines press freedom’",
+            "published_at": "2026-12-26T13:45:26+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "96d888f2413f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.560359036338094,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "2bf2bb316a",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-26T07:04:44+00:00",
+        "updated": "2026-12-26T16:39:26+00:00",
+        "item_ids": [
+          "29aa40248864",
+          "b419b8418961"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-27T01:04:49.106860+00:00",
+            "text": "US lawmakers increasingly warn Trump against taking military action in Cuba"
+          }
+        ],
+        "headline": "US lawmakers increasingly warn Trump against taking military action in Cuba",
+        "bullets": [
+          "President Trump's escalating pressure on Havana has raised fears of another US military intervention in Latin America.",
+          "Republican and Democratic lawmakers urged President Donald Trump not to launch a military action against Cuba."
+        ],
+        "sources": [
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/this-is-reckless-dangerous-us-lawmakers-raise-concerns-about-trumps-potential-military-action-against-cuba-101798267228656.html",
+            "title": "‘This is reckless, dangerous’: US lawmakers raise concerns about Trump's potential military action against Cuba",
+            "published_at": "2026-12-26T07:04:44+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "29aa40248864"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/26/us-lawmakers-increasingly-warn-trump-against-taking-military-action-in-cuba?traffic_source=rss",
+            "title": "US lawmakers increasingly warn Trump against taking military action in Cuba",
+            "published_at": "2026-12-26T16:39:26+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "b419b8418961"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.4723395369787875,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [],
+    "industry_policy": [
+      {
+        "id": "9f0b3f56d1",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-26T06:07:30+00:00",
+        "updated": "2026-12-26T13:49:30+00:00",
+        "item_ids": [
+          "a19c0f19e618",
+          "6d8275f4e57a",
+          "0df0333716f4"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-27T01:04:49.106860+00:00",
+            "text": "U.S. hits out at Maldives government for restrictions on Christmas celebrations"
+          }
+        ],
+        "headline": "U.S. hits out at Maldives government for restrictions on Christmas celebrations",
+        "bullets": [
+          "Maldives has imposed a ban on non-Islamic religious festivities, practically imposing a nationwide ban on celebrating Christmas publicly."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/us-hits-out-at-maldives-government-for-restrictions-on-christmas-celebrations/article71858502.ece",
+            "title": "U.S. hits out at Maldives government for restrictions on Christmas celebrations",
+            "published_at": "2026-12-26T10:31:12+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "6d8275f4e57a"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/maldives-reassures-tourists-over-christmas-celebrations-after-ban-drew-criticism/article71859377.ece",
+            "title": "Maldives reassures tourists over Christmas celebrations after ban drew criticism",
+            "published_at": "2026-12-26T13:49:30+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "0df0333716f4"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/americans-deserve-to-know-us-slams-maldives-over-christmas-ban-tells-tourists-ready-to-help-101798257608047.html",
+            "title": "‘Americans deserve to know’: US slams Maldives over Christmas ban, tells tourists ready to help",
+            "published_at": "2026-12-26T06:07:30+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "a19c0f19e618"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.45393440925937,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "37b95aa714",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-27T00:38:41+00:00",
+      "updated": "2026-12-27T00:38:41+00:00",
+      "item_ids": [
+        "c6caf96f59b1"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-27T01:04:49.106860+00:00",
+          "text": "Hezbollah's top military commander targeted in air strike, Israel says"
+        }
+      ],
+      "headline": "Hezbollah's top military commander targeted in air strike, Israel says",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+          "title": "Hezbollah's top military commander targeted in air strike, Israel says",
+          "published_at": "2026-12-27T00:38:41+00:00",
+          "why": "Report from BBC News",
+          "item_id": "c6caf96f59b1"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.232016201999706,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "f97dcaf95a",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-26T16:45:26+00:00",
+      "updated": "2026-12-26T16:45:26+00:00",
+      "item_ids": [
+        "ce530ccfc5fa"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-27T01:04:49.106860+00:00",
+          "text": "Iraq authorities vow to respond 'with iron fist' after pro-Iran group threats"
+        }
+      ],
+      "headline": "Iraq authorities vow to respond 'with iron fist' after pro-Iran group threats",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/iraq-authorities-vow-to-respond-with-iron-fist-after-pro-iran-group-threats/article71860041.ece",
+          "title": "Iraq authorities vow to respond 'with iron fist' after pro-Iran group threats",
+          "published_at": "2026-12-26T16:45:26+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "ce530ccfc5fa"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.95695143640265,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "195635b6d9",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-26T15:12:08+00:00",
+      "updated": "2026-12-26T15:12:08+00:00",
+      "item_ids": [
+        "1c664f2b5312"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-27T01:04:49.106860+00:00",
+          "text": "US storm continues to disrupt holiday travel"
+        }
+      ],
+      "headline": "US storm continues to disrupt holiday travel",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
+          "title": "US storm continues to disrupt holiday travel",
+          "published_at": "2026-12-26T15:12:08+00:00",
+          "why": "Report from BBC News",
+          "item_id": "1c664f2b5312"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.662599216365928,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "127a74aa59",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-26T09:36:30+00:00",
+      "updated": "2026-12-26T09:36:30+00:00",
+      "item_ids": [
+        "41de637df2ca"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-27T01:04:49.106860+00:00",
+          "text": "Ex PM Hasina to return to Bangladesh on Monday"
+        }
+      ],
+      "headline": "Ex PM Hasina to return to Bangladesh on Monday",
+      "bullets": [
+        "Tensions have been mounting at the India-Bangladesh border since she indicated she would return in the coming days."
+      ],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/ex-pm-hasina-to-return-to-bangladesh-on-monday",
+          "title": "Ex PM Hasina to return to Bangladesh on Monday",
+          "published_at": "2026-12-26T09:36:30+00:00",
+          "why": "Report from France 24",
+          "item_id": "41de637df2ca"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.524839028657736,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "c23e74f2db",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-26T22:26:08+00:00",
+      "updated": "2026-12-26T22:26:08+00:00",
+      "item_ids": [
+        "dc826c99e4c2"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-27T01:04:49.106860+00:00",
+          "text": "Eisenkot warns against incitement as violent anti-government protests continue in Israel"
+        }
+      ],
+      "headline": "Eisenkot warns against incitement as violent anti-government protests continue in Israel",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/eisenkot-warns-against-incitement-as-violent-anti-government-protests-continue-in-israel-101798323603570.html",
+          "title": "Eisenkot warns against incitement as violent anti-government protests continue in Israel",
+          "published_at": "2026-12-26T22:26:08+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "dc826c99e4c2"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.6456584947677815,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 512,
+    "items_kept": 457,
+    "stories_found": 410,
+    "printed": 12,
+    "forming": 5,
+    "sources_ok": 73,
+    "sources_unreachable": 1,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}

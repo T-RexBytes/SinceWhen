@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "edition": "2026-12-22-daily",
+  "started_at": "2026-12-22T01:01:31.950210+00:00",
+  "staged_at": "2026-12-22T01:06:28.653163+00:00",
+  "steps": [
+    {
+      "block": "a1_collector",
+      "started_at": "2026-12-22T01:03:03.540482+00:00",
+      "ended_at": "2026-12-22T01:05:07.921223+00:00",
+      "counts": {
+        "sources_ok": 71,
+        "sources_unreachable": 3,
+        "sources_skipped": 12,
+        "items": 831,
+        "undated": 15
+      },
+      "drops": {
+        "outside_window": 1911,
+        "duplicate_url": 5
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a2_gatekeeper",
+      "started_at": "2026-12-22T01:05:07.921375+00:00",
+      "ended_at": "2026-12-22T01:05:21.175202+00:00",
+      "counts": {
+        "items_in": 831,
+        "kept": 712,
+        "dropped": 119,
+        "unsure": 43,
+        "republished": 2,
+        "ai_calls": 0
+      },
+      "drops": {
+        "url_pattern:/videos/": 12,
+        "unsure_no_ai:headline_question": 34,
+        "url_pattern:/live/": 1,
+        "unsure_no_ai:headline_clickbait:here's what": 3,
+        "unsure_no_ai:headline_clickbait:here's why": 2,
+        "url_pattern:/video/": 17,
+        "label:entertainment": 6,
+        "unsure_no_ai:headline_clickbait:review:": 1,
+        "label:analysis": 4,
+        "url_pattern:/podcast/": 2,
+        "label:sponsored": 6,
+        "unsure_no_ai:headline_listicle": 3,
+        "label:opinion": 2,
+        "url_pattern:/commentisfree/": 1,
+        "url_pattern:/opinion/": 1,
+        "duplicate_url": 24
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a3_grouper",
+      "started_at": "2026-12-22T01:05:21.175371+00:00",
+      "ended_at": "2026-12-22T01:05:37.709486+00:00",
+      "counts": {
+        "candidates": 651
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a4_verifier",
+      "started_at": "2026-12-22T01:05:37.709682+00:00",
+      "ended_at": "2026-12-22T01:06:27.468573+00:00",
+      "counts": {
+        "forming": 623,
+        "print": 28
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a8_auditor",
+      "started_at": "2026-12-22T01:06:27.469449+00:00",
+      "ended_at": "2026-12-22T01:06:28.621781+00:00",
+      "counts": {
+        "written": 27
+      },
+      "drops": {
+        "headline": 10
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a6_editor",
+      "started_at": "2026-12-22T01:06:28.348910+00:00",
+      "ended_at": "2026-12-22T01:06:28.621896+00:00",
+      "counts": {
+        "trending": 5,
+        "printed": 18,
+        "forming": 5
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a9_assembler",
+      "started_at": "2026-12-22T01:06:28.622501+00:00",
+      "ended_at": "2026-12-22T01:06:28.627444+00:00",
+      "counts": {
+        "printed": 18
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "publisher",
+      "started_at": "2026-12-22T01:06:28.635467+00:00",
+      "ended_at": "2026-12-22T01:06:28.653013+00:00",
+      "counts": {
+        "editions": 8,
+        "pruned": 1
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    }
+  ],
+  "quality_level": 4,
+  "errors": [
+    {
+      "at": "2026-12-22T01:06:28.635467+00:00",
+      "block": "a1_collector",
+      "type": "HttpStatusError",
+      "msg": "source arxiv-ai: HTTP 429 from https://export.arxiv.org/api/query?search_query=cat%3Acs.AI&sortBy=submittedDate&sortOrder=descending&max_results=100"
+    },
+    {
+      "at": "2026-12-22T01:06:28.635467+00:00",
+      "block": "a1_collector",
+      "type": "HttpStatusError",
+      "msg": "source arxiv-cl: HTTP 429 from https://export.arxiv.org/api/query?search_query=cat%3Acs.CL&sortBy=submittedDate&sortOrder=descending&max_results=100"
+    },
+    {
+      "at": "2026-12-22T01:06:28.635467+00:00",
+      "block": "a1_collector",
+      "type": "HttpStatusError",
+      "msg": "source arxiv-lg: HTTP 429 from https://export.arxiv.org/api/query?search_query=cat%3Acs.LG&sortBy=submittedDate&sortOrder=descending&max_results=100"
+    }
+  ]
+}
