@@ -1,0 +1,1210 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-28-daily",
+  "kind": "daily",
+  "date": "2026-12-28",
+  "release_at": "2026-12-28T08:00:00+05:30",
+  "built_at": "2026-12-28T01:05:01.382561+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "4b42b3c9d5",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-27T22:01:44+00:00",
+      "updated": "2026-12-27T23:35:03+00:00",
+      "item_ids": [
+        "97559a4f0efb",
+        "87f1664e3688",
+        "6263e927d1d2",
+        "4633a6860aaa",
+        "b1dd0d440c99"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-28T01:05:01.382561+00:00",
+          "text": "Trump says he will not sign bill tightening AI chip export restrictions"
+        }
+      ],
+      "headline": "Trump says he will not sign bill tightening AI chip export restrictions",
+      "bullets": [
+        "Trump on Tuesday declined to commit to signing the bill, which passed both chambers of Congress."
+      ],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/technology/20261227-trump-bill-ai-chip-export-restrictions",
+          "title": "Trump says he will not sign bill tightening AI chip export restrictions",
+          "published_at": "2026-12-27T22:38:00+00:00",
+          "why": "Report from France 24",
+          "item_id": "87f1664e3688"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+          "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+          "published_at": "2026-12-27T22:57:46+00:00",
+          "why": "Report from BBC News",
+          "item_id": "6263e927d1d2"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+          "title": "Trump says he will let export-control bill become law without his signature",
+          "published_at": "2026-12-27T22:58:31+00:00",
+          "why": "Report from CNBC",
+          "item_id": "4633a6860aaa"
+        },
+        {
+          "outlet": "Politico (technology)",
+          "url": "https://www.politico.com/news/2026/12/27/trump-now-says-he-will-not-sign-bill-restricting-chip-exports-01228192",
+          "title": "Trump now says he will not sign bill restricting chip exports",
+          "published_at": "2026-12-27T22:01:44+00:00",
+          "why": "Report from Politico (technology)",
+          "item_id": "97559a4f0efb"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/27/trump-flip-flops-on-chip-export-bill-says-he-wont-sign-it-after-all-but-will-allow-it-to-become-law/",
+          "title": "Trump flip-flops on chip export bill, says he won’t sign it after all, but will allow it to become law",
+          "published_at": "2026-12-27T23:35:03+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "b1dd0d440c99"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 17.130485183718434,
+      "previous_edition": null,
+      "brief": {
+        "what": "US President Donald Trump said on Sunday he would allow legislation tightening chip export controls to become law without his signature, citing national security concerns and risks to relations with China.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "140d536d6f",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-27T20:31:00+00:00",
+      "updated": "2026-12-27T23:02:59+00:00",
+      "item_ids": [
+        "7e5dc4159865",
+        "92ddef62bfe9",
+        "3f73da3aab01",
+        "b33b5d6d167b",
+        "3c631c6546f8"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-28T01:05:01.382561+00:00",
+          "text": "Serbia's student movement declares victory in presidential election"
+        }
+      ],
+      "headline": "Serbia's student movement declares victory in presidential election",
+      "bullets": [
+        "Serbia's Student List candidate Radomir Saicic was set to win Sunday night's presidential election, the movement said.",
+        "Radomir Saicic, a key figure in the student protest movement, was widely seen as the frontrunner."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/serbia-s-student-movement-declares-victory-in-presidential-election/a-80299723?maca=en-rss-en-all-1573-rdf",
+          "title": "Serbia's student movement declares victory in presidential election",
+          "published_at": "2026-12-27T20:31:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "7e5dc4159865"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+          "title": "Serbia's student-led movement declares victory in presidential election",
+          "published_at": "2026-12-27T21:08:48+00:00",
+          "why": "Report from BBC News",
+          "item_id": "3f73da3aab01"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/27/serbias-saicic-set-to-win-presidential-election-exit-polls-suggest",
+          "title": "Political newcomer Saičić declares victory in Serbia’s presidential election",
+          "published_at": "2026-12-27T22:33:48+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "b33b5d6d167b"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/serbia-election-result-radomir-saicic-president-december-28-2026/article71863137.ece",
+          "title": "Serbia’s student movement says its candidate Radomir Saicic won the presidential election",
+          "published_at": "2026-12-27T23:02:59+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "3c631c6546f8"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/27/serbias-student-backed-saicic-projected-to-win-presidential-election?traffic_source=rss",
+          "title": "Serbia’s student-backed Saicic declares victory in presidential election",
+          "published_at": "2026-12-27T20:50:19+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "92ddef62bfe9"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 17.076718162099166,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "f4e3b87bf4",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-27T05:40:00+00:00",
+      "updated": "2026-12-27T23:15:28+00:00",
+      "item_ids": [
+        "e31d59641e03",
+        "fcaf45066380",
+        "aef19c280c0c",
+        "e5d7bc75562c",
+        "246530feec9a",
+        "7817f5201c28",
+        "46216ceac021",
+        "1298669aebba"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-28T01:05:01.382561+00:00",
+          "text": "Hezbollah says top commander killed in Israeli strike near Beirut"
+        }
+      ],
+      "headline": "Hezbollah says top commander killed in Israeli strike near Beirut",
+      "bullets": [
+        "Hezbollah chief of staff Mohammad Ali Sharaf died in “a treacherous Israeli attack”, the group said.",
+        "Israel has carried out airstrikes in Lebanon's eastern Bekaa Valley after telling residents to evacuate.",
+        "The attacks come a day after an Israeli strike killed a senior Hezbollah commander near Beirut."
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire",
+          "title": "Hezbollah says top commander killed in Israeli strike near Beirut",
+          "published_at": "2026-12-27T05:40:00+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "e31d59641e03"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/israel-kills-hezbollah-chief-of-staff-in-strike-south-of-beirut/a-80299524?maca=en-rss-en-all-1573-rdf",
+          "title": "Israel kills Hezbollah chief of staff in strike south of Beirut",
+          "published_at": "2026-12-27T06:17:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "aef19c280c0c"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/israeli-military-says-it-struck-senior-hezbollah-member/article71860237.ece",
+          "title": "Hezbollah senior commander killed in Israeli strike, armed group confirms",
+          "published_at": "2026-12-27T07:07:59+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "e5d7bc75562c"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/israel-hits-east-lebanon-after-strike-kills-hezbollah-leader/a-80300556?maca=en-rss-en-all-1573-rdf",
+          "title": "Israel hits east Lebanon after strike kills Hezbollah leader",
+          "published_at": "2026-12-27T10:53:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "246530feec9a"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/hezbollah-commander-killed-near-beirut",
+          "title": "Hezbollah commander killed near Beirut",
+          "published_at": "2026-12-27T13:36:18+00:00",
+          "why": "Report from France 24",
+          "item_id": "7817f5201c28"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/27/g-s1-161208/israel-kills-hezbollah-military-chief-in-major-attack-in-lebanon",
+          "title": "Israel kills Hezbollah military chief in major attack in Lebanon",
+          "published_at": "2026-12-27T14:56:47+00:00",
+          "why": "Report from NPR",
+          "item_id": "46216ceac021"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/world/israel-kills-hezbollah-military-chief-as-mideast-tensions-flare-11798413328465.html",
+          "title": "Israel Kills Hezbollah Military Chief as Mideast Tensions Flare",
+          "published_at": "2026-12-27T23:15:28+00:00",
+          "why": "Report from Mint",
+          "item_id": "1298669aebba"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/israel-kills-senior-hezbollah-commander-mohammad-ali-sharaf-hajj-abu-issa-in-strike-near-beirut-first-under-eisenkot-govt-101798347935883.html",
+          "title": "Israel kills senior Hezbollah commander in strike near Beirut, first under Eisenkot govt",
+          "published_at": "2026-12-27T06:03:41+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "fcaf45066380"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 16.695284694894593,
+      "previous_edition": null,
+      "brief": {
+        "what": "Israel has carried out airstrikes in Lebanon's eastern Bekaa Valley after telling residents to evacuate. The attacks come a day after an Israeli strike killed a senior Hezbollah commander near Beirut.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "37bae4e1ed",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-27T15:41:04+00:00",
+      "updated": "2026-12-27T21:55:31+00:00",
+      "item_ids": [
+        "e8d7ea33497a",
+        "9d7e42ebb096",
+        "50e520ee23ce",
+        "69b7c52f2928",
+        "393d1392e444"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-28T01:05:01.382561+00:00",
+          "text": "Cameroon: Many killed in Tiakola concert crush"
+        }
+      ],
+      "headline": "Cameroon: Many killed in Tiakola concert crush",
+      "bullets": [
+        "Photos from the scene published by Cameroonian broadcaster CRTV showed pieces of clothing and shoes scattered on the ground."
+      ],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/africa/20261227-at-least-nine-people-killed-in-stadium-crush-before-french-rapper-s-cameroon-concert",
+          "title": "🔴 Cameroon: At least 21 killed in stadium crush before French rapper's concert",
+          "published_at": "2026-12-27T15:41:04+00:00",
+          "why": "Report from France 24",
+          "item_id": "e8d7ea33497a"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
+          "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
+          "published_at": "2026-12-27T16:48:23+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "9d7e42ebb096"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/cameroon-many-killed-in-tiakola-concert-crush/a-80301642?maca=en-rss-en-all-1573-rdf",
+          "title": "Cameroon: Many killed in Tiakola concert crush",
+          "published_at": "2026-12-27T17:10:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "50e520ee23ce"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/several-dead-in-crowd-crush-at-rapper-concert-in-cameroon/article71863133.ece",
+          "title": "At least 21 dead in crowd crush at rapper's concert in Cameroon",
+          "published_at": "2026-12-27T21:55:12+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "69b7c52f2928"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
+          "title": "More than 20 killed in crush at Cameroon stadium before Tiakola concert",
+          "published_at": "2026-12-27T21:55:31+00:00",
+          "why": "Report from BBC News",
+          "item_id": "393d1392e444"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 14.425951446541095,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "7d13ad501a",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-27T03:18:28+00:00",
+      "updated": "2026-12-27T13:15:52+00:00",
+      "item_ids": [
+        "3cb6bc356067",
+        "e86f74471a1a",
+        "1920c666a9e3"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-28T01:05:01.382561+00:00",
+          "text": "Cuban President says will not surrender in face of U.S. aggression: reports"
+        }
+      ],
+      "headline": "Cuban President says will not surrender in face of U.S. aggression: reports",
+      "bullets": [
+        "Tensions between Cuba and the United States have been building up for months.",
+        "A US navy warship, Hershel \"Woody\" Williams, was also spotted over the Christmas holiday off the Cuban coast."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/cuban-president-says-will-not-surrender-in-face-of-us-aggression-reports/article71861215.ece",
+          "title": "Cuban President says will not surrender in face of U.S. aggression: reports",
+          "published_at": "2026-12-27T03:18:28+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "3cb6bc356067"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/cuba-s-president-vows-no-surrender-as-us-tensions-rise/a-80299523?maca=en-rss-en-all-1573-rdf",
+          "title": "Cuba's president vows 'no surrender' as US tensions rise",
+          "published_at": "2026-12-27T03:43:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "e86f74471a1a"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/us-warship-spotted-off-cuba-cuban-president-promeses-he-will-not-surrender",
+          "title": "US warship spotted off Cuba, Cuban president promises he will not surrender",
+          "published_at": "2026-12-27T13:15:52+00:00",
+          "why": "Report from France 24",
+          "item_id": "1920c666a9e3"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 14.153601015416985,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "125f66efe1",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-27T02:22:06+00:00",
+        "updated": "2026-12-27T23:43:00+00:00",
+        "item_ids": [
+          "ef40aad7aa6d",
+          "762ab81402f1",
+          "8afe04177bda",
+          "27238764a606",
+          "a88aa8b8921e",
+          "a76bc5f2620f"
+        ],
+        "independent_count": 4,
+        "places_found": 4,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-28T01:05:01.382561+00:00",
+            "text": "Ex PM Hasina to return to Bangladesh"
+          }
+        ],
+        "headline": "Ex PM Hasina to return to Bangladesh",
+        "bullets": [
+          "Bangladesh is warning that ousted Prime Minister Sheikh Hasina will be arrested immediately if she attempts to return from exile in India.",
+          "Security has been tightened at the Benapole border crossing, where her supporters are being urged to gather.",
+          "The high-stakes move has triggered security deployments on both sides of the India-Bangladesh border, as unrest continued in Bangladesh."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/sheikh-hasina-exile-timeline-from-resignation-and-exile-to-december-28-return-to-bangladesh/article71858442.ece",
+            "title": "Sheikh Hasina exile timeline: From 2024 ouster to December 28 return to Bangladesh",
+            "published_at": "2026-12-27T02:22:06+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "ef40aad7aa6d"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/27/bangladesh-sheikh-hasina-return-immediate-arrest-prosecutor",
+            "title": "Bangladesh’s ousted PM Sheikh Hasina faces ‘immediate’ arrest if she returns Monday, prosecutor warns",
+            "published_at": "2026-12-27T07:15:17+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "762ab81402f1"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/ex-pm-hasina-to-return-to-bangladesh",
+            "title": "Ex PM Hasina to return to Bangladesh",
+            "published_at": "2026-12-27T13:17:31+00:00",
+            "why": "Report from France 24",
+            "item_id": "8afe04177bda"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/hasina-faces-arrest-threat-from-bangladeshi-government",
+            "title": "Hasina faces arrest threat from Bangladeshi government",
+            "published_at": "2026-12-27T15:59:07+00:00",
+            "why": "Report from France 24",
+            "item_id": "27238764a606"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/asia-pacific/20261227-bangladesh-sheikh-hasina-return-exile-death-sentence",
+            "title": "Ousted Bangladesh PM Sheikh Hasina plans return from exile despite death sentence",
+            "published_at": "2026-12-27T23:43:00+00:00",
+            "why": "Report from France 24",
+            "item_id": "a76bc5f2620f"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/sheikh-hasina-bangladesh-return-live-news-kolkata-petrapole-benapole-border-awami-league-bnp-tarique-rahman-dhaka-101798384681439.html",
+            "title": "Sheikh Hasina Bangladesh return LIVE: Ousted PM likely to renew bid to return via Petrapole-Benapole border today",
+            "published_at": "2026-12-27T23:31:21+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "a88aa8b8921e"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 12.888107858127425,
+        "previous_edition": null,
+        "brief": {
+          "what": "Ousted Bangladesh prime minister Sheikh Hasina faces immediate arrest if she returns from exile in India, the country’s chief prosecutor warned on Sunday, a day before her avowed homecoming. Hasina, who faces a death sentence for crimes against humanity, will attempt to enter Bangladesh on Monday through the Benapole crossing on the border with India, her Awami League party said.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "695bac9994",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-27T06:23:39+00:00",
+        "updated": "2026-12-27T17:59:10+00:00",
+        "item_ids": [
+          "f6f1abf11873",
+          "a5c6ec18a81c",
+          "5a24286c2d7f",
+          "738820a42d2b",
+          "7ccfed19b660"
+        ],
+        "independent_count": 4,
+        "places_found": 4,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-28T01:05:01.382561+00:00",
+            "text": "Nepal helicopter crash kills four, including pilot, in eastern Dolakha district"
+          }
+        ],
+        "headline": "Nepal helicopter crash kills four, including pilot, in eastern Dolakha district",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/international/world-news/nepal-helicopter-crash-near-lamabagar-kills-four-as-simrik-air-chopper-hits-cable/articleshow/137076930.cms",
+            "title": "Nepal helicopter crash near Lamabagar kills 4",
+            "published_at": "2026-12-27T07:00:58+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "a5c6ec18a81c"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/four-killed-in-helicopter-crash-in-nepal/a-80299941?maca=en-rss-en-all-1573-rdf",
+            "title": "Four killed in helicopter crash in Nepal",
+            "published_at": "2026-12-27T09:12:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "5a24286c2d7f"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/chopper-carrying-construction-materials-crashes-in-nepal-s-dolakha-dead-101798352486576.html",
+            "title": "Chopper carrying construction materials crashes in Nepal’s Dolakha, 4 dead",
+            "published_at": "2026-12-27T06:23:39+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "f6f1abf11873"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/nepal-helicopter-crash-kills-four-including-pilot-in-eastern-dolakha-district-101798372850861.html",
+            "title": "Nepal helicopter crash kills four, including pilot, in eastern Dolakha district",
+            "published_at": "2026-12-27T12:17:35+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "738820a42d2b"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/27/helicopter-crash-in-nepal-kills-all-four-on-board?traffic_source=rss",
+            "title": "Helicopter crash in Nepal kills all four on board",
+            "published_at": "2026-12-27T17:59:10+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "7ccfed19b660"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 11.708989044421383,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "c621ae876d",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-27T08:44:00+00:00",
+        "updated": "2026-12-27T09:52:58+00:00",
+        "item_ids": [
+          "8e1b2934f358",
+          "49b8daa7ee17",
+          "01264d19d88a"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-28T01:05:01.382561+00:00",
+            "text": "Israel: Pro-Netanyahu protesters clash with police in Tel Aviv"
+          }
+        ],
+        "headline": "Israel: Pro-Netanyahu protesters clash with police in Tel Aviv",
+        "bullets": [
+          "Netanyahu has accused his successor of working with supporters of terrorism by cooperating with Arab political parties.",
+          "Residents of the Tel Aviv area, where the protests took place, reported acts of vandalism, including having stones thrown at their windows."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/israel-pro-netanyahu-protesters-clash-with-police-in-tel-aviv/a-80299682?maca=en-rss-en-all-1573-rdf",
+            "title": "Israel: Pro-Netanyahu protesters clash with police in Tel Aviv",
+            "published_at": "2026-12-27T08:44:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "8e1b2934f358"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/pro-netanyahu-supporters-clash-with-police-set-fires",
+            "title": "Pro-Netanyahu supporters clash with police, set fires",
+            "published_at": "2026-12-27T09:51:51+00:00",
+            "why": "Report from France 24",
+            "item_id": "49b8daa7ee17"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/israel-gadi-eisenkot-holds-emergency-meeting",
+            "title": "Israel: Gadi Eisenkot holds emergency meeting",
+            "published_at": "2026-12-27T09:52:58+00:00",
+            "why": "Report from France 24",
+            "item_id": "01264d19d88a"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.00597720516438,
+        "previous_edition": null,
+        "brief": {
+          "what": "Demonstrators opposed to the new Israeli government under Prime Minister Gadi Eisenkot have clashed with police, lit bonfires, and blocked a major highway in Tel Aviv in protests called by his predecessor, Benjamin Netanyahu.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "0d33200ddd",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-27T01:36:59+00:00",
+        "updated": "2026-12-27T20:55:45+00:00",
+        "item_ids": [
+          "0466639abe2e",
+          "87b6cf9e6d0f"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-28T01:05:01.382561+00:00",
+            "text": "Powerful storm poised to hit US east coast amid busy holiday travel season"
+          }
+        ],
+        "headline": "Powerful storm poised to hit US east coast amid busy holiday travel season",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/news/us-news/noreaster-on-the-east-coast-series-of-pacific-storms-on-the-west-force-americans-to-gear-up-for-holiday-travel-chaos-11798334531918.html",
+            "title": "Nor’easter on the East Coast, series of Pacific storms on the West force Americans to gear up for holiday travel chaos",
+            "published_at": "2026-12-27T01:36:59+00:00",
+            "why": "Report from Mint",
+            "item_id": "0466639abe2e"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/27/noreaster-storm-busy-holiday-travel-season",
+            "title": "Powerful storm poised to hit US east coast amid busy holiday travel season",
+            "published_at": "2026-12-27T20:55:45+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "87b6cf9e6d0f"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.876136559397214,
+        "previous_edition": null,
+        "brief": {
+          "what": "A ferocious US east coast storm was poised to disrupt travelers returning from a holiday weekend on Monday or commuting in the year’s final week, marking another milestone in a month that spilled heavy rain on to many coastal communities in the nation’s eastern and western perimeters.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "d49bbf7694",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-27T17:21:05+00:00",
+        "updated": "2026-12-27T18:39:39+00:00",
+        "item_ids": [
+          "f6c0b788697a",
+          "2a2003ed44d4"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-28T01:05:01.382561+00:00",
+            "text": "Police officer shot dead in Bangladesh ahead of Hasina’s planned return"
+          }
+        ],
+        "headline": "Police officer shot dead in Bangladesh ahead of Hasina’s planned return",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/police-officer-shot-dead-in-bangladesh-ahead-of-hasinas-planned-return/article71862933.ece",
+            "title": "Police officer shot dead in Bangladesh ahead of Hasina’s planned return",
+            "published_at": "2026-12-27T18:39:39+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "2a2003ed44d4"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/police-officer-shot-dead-in-bangladesh-ahead-of-hasina-s-planned-return-12518479",
+            "title": "Cop Shot Dead In Clashes In Bangladesh Ahead Of Sheikh Hasina's Planned Return",
+            "published_at": "2026-12-27T17:21:05+00:00",
+            "why": "Report from NDTV",
+            "item_id": "f6c0b788697a"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.724569197095477,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "721b276952",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-27T15:14:10+00:00",
+        "updated": "2026-12-27T16:20:26+00:00",
+        "item_ids": [
+          "9013ff6ac0e5",
+          "96ac5f42f7b1"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-28T01:05:01.382561+00:00",
+            "text": "Man charged with murder of teen stabbed in Eltham"
+          }
+        ],
+        "headline": "Man charged with murder of teen stabbed in Eltham",
+        "bullets": [
+          "A man has been charged with murder following the death of a teenager in south-east London.",
+          "Cruxton was found with stab wounds at a roundabout in Greenwich just a few days before Christmas.",
+          "Cruxton had suffered stab wounds and died at the scene."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/cv8eedpjkle5o?at_medium=RSS&at_campaign=rss",
+            "title": "Man charged with murder of teen stabbed in Eltham",
+            "published_at": "2026-12-27T15:14:10+00:00",
+            "why": "Report from BBC News",
+            "item_id": "9013ff6ac0e5"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/uk-news/2026/dec/27/adam-salah-charged-murder-archie-cruxton-greenwich-south-east-london",
+            "title": "Man charged with murder of Archie Cruxton, 17, in Greenwich, south-east London",
+            "published_at": "2026-12-27T16:20:26+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "96ac5f42f7b1"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.663441508081506,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "f4d5308bb3",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-27T11:26:54+00:00",
+        "updated": "2026-12-27T16:12:57+00:00",
+        "item_ids": [
+          "a62c0f9d0ede",
+          "7846631d0c98"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-28T01:05:01.382561+00:00",
+            "text": "100 arrested, scores injured, police horse wounded in Israel’s anti-govt protests"
+          }
+        ],
+        "headline": "100 arrested, scores injured, police horse wounded in Israel’s anti-govt protests",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/israels-latest-anti-government-protest-turns-violent-as-new-leader-warns-against-incitement/article71860346.ece",
+            "title": "100 arrested, 31 police injured in Israel’s anti-government riots",
+            "published_at": "2026-12-27T16:12:57+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "7846631d0c98"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/100-arrested-scores-injured-police-horse-wounded-in-israel-s-anti-govt-protests-101798369569255.html",
+            "title": "100 arrested, scores injured, police horse wounded in Israel’s anti-govt protests",
+            "published_at": "2026-12-27T11:26:54+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "a62c0f9d0ede"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.566579054201678,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [],
+    "industry_policy": [
+      {
+        "id": "14f9b30710",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-27T18:08:31+00:00",
+        "updated": "2026-12-27T21:44:15+00:00",
+        "item_ids": [
+          "a6c5d6227cc9",
+          "931c148d6405",
+          "445d1eebfc47",
+          "2e5fb2de6391",
+          "c2be5fe16746"
+        ],
+        "independent_count": 4,
+        "places_found": 4,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-28T01:05:01.382561+00:00",
+            "text": "Trump seeks to ban remittances from U.S. to Somalia"
+          }
+        ],
+        "headline": "Trump seeks to ban remittances from U.S. to Somalia",
+        "bullets": [
+          "US President Donald Trump has said that his administration will soon ban money transfers from the US to Somalia.",
+          "The president claims Somali immigrants send stolen welfare funds to armed groups back home, without providing evidence.",
+          "Trump has been a frequent critic of the American Somali community, and has said he does not want Somali immigrants in the US."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/trump-seeks-to-ban-remittances-from-us-to-somalia/article71862882.ece",
+            "title": "Trump seeks to ban remittances from U.S. to Somalia",
+            "published_at": "2026-12-27T19:09:32+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "931c148d6405"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/cqm223kp3py8o?at_medium=RSS&at_campaign=rss",
+            "title": "Trump says he plans to ban US cash transfers to Somalia",
+            "published_at": "2026-12-27T21:44:15+00:00",
+            "why": "Report from BBC News",
+            "item_id": "c2be5fe16746"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/trump-announces-plan-to-ban-us-money-transfers-to-somalia-looted-billions-in-welfare-dollars-101798393417445.html",
+            "title": "Trump announces plan to ban US money transfers to Somalia: 'looted BILLIONS in Welfare Dollars…'",
+            "published_at": "2026-12-27T18:08:31+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "a6c5d6227cc9"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/27/trump-threatens-us-remittance-ban-to-stop-alleged-somali-scammers?traffic_source=rss",
+            "title": "Trump threatens US remittance ban to stop alleged Somali ‘scammers’",
+            "published_at": "2026-12-27T20:45:19+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "445d1eebfc47"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/trump-seeks-to-ban-remittances-from-us-to-somalia-101798404639801.html",
+            "title": "Trump seeks to ban remittances from US to Somalia",
+            "published_at": "2026-12-27T20:50:39+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "2e5fb2de6391"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.74883381431762,
+        "previous_edition": null,
+        "brief": {
+          "what": "US President Donald Trump has said that his administration will soon ban money transfers from the US to Somalia. Trump said on social media on Sunday that he would soon sign an executive order preventing remittances, claiming the money \"routinely winds up in the hands of criminals, terrorists, and radical jihadists\".",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "ae770d82c6",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-27T15:29:40+00:00",
+        "updated": "2026-12-27T17:18:49+00:00",
+        "item_ids": [
+          "92ba11bb3f97",
+          "453f653d6366"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-28T01:05:01.382561+00:00",
+            "text": "Vodafone hit by cyberattack, limited data accessed"
+          }
+        ],
+        "headline": "Vodafone hit by cyberattack, limited data accessed",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/international/world-news/uks-biggest-cellphone-company-vodafone-says-digital-business-hit-by-a-cyberattack/articleshow/137085562.cms",
+            "title": "Vodafone hit by cyberattack, limited data accessed",
+            "published_at": "2026-12-27T15:29:40+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "92ba11bb3f97"
+          },
+          {
+            "outlet": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/",
+            "title": "Vodafone says cyberattack affected ‘limited information about some customers’",
+            "published_at": "2026-12-27T17:18:49+00:00",
+            "why": "Report from TechCrunch",
+            "item_id": "453f653d6366"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.170621290628114,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "7a3c313200",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-27T17:03:44+00:00",
+      "updated": "2026-12-27T17:03:44+00:00",
+      "item_ids": [
+        "ac00603f9d26"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-28T01:05:01.382561+00:00",
+          "text": "Kremlin’s war against Ukraine spills across borders"
+        }
+      ],
+      "headline": "Kremlin’s war against Ukraine spills across borders",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/7ed8961c-0c36-46de-b256-9e3c67005e42?syn-25a6b1a6=1",
+          "title": "Kremlin’s war against Ukraine spills across borders",
+          "published_at": "2026-12-27T17:03:44+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "ac00603f9d26"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.215891526532728,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "69795d9cc6",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-27T23:05:52+00:00",
+      "updated": "2026-12-27T23:05:52+00:00",
+      "item_ids": [
+        "aa1b5f8143bb"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-28T01:05:01.382561+00:00",
+          "text": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles"
+        }
+      ],
+      "headline": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+          "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+          "published_at": "2026-12-27T23:05:52+00:00",
+          "why": "Report from BBC News",
+          "item_id": "aa1b5f8143bb"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.920585736634072,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "445b305c49",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-27T23:00:18+00:00",
+      "updated": "2026-12-27T23:00:18+00:00",
+      "item_ids": [
+        "703ef9483555"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-28T01:05:01.382561+00:00",
+          "text": "Caribbean bloc offers to facilitate dialogue amid escalating tensions between US and Cuba"
+        }
+      ],
+      "headline": "Caribbean bloc offers to facilitate dialogue amid escalating tensions between US and Cuba",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/caribbean-bloc-offers-to-facilitate-dialogue-amid-escalating-tensions-between-us-and-cuba-101798411596402.html",
+          "title": "Caribbean bloc offers to facilitate dialogue amid escalating tensions between US and Cuba",
+          "published_at": "2026-12-27T23:00:18+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "703ef9483555"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.917033860585848,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "ded25fc6a8",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-27T14:42:35+00:00",
+      "updated": "2026-12-27T14:42:35+00:00",
+      "item_ids": [
+        "8a917ba738f5"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-28T01:05:01.382561+00:00",
+          "text": "Iran says it will continue nuclear activities 'stronger than before'"
+        }
+      ],
+      "headline": "Iran says it will continue nuclear activities 'stronger than before'",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/iran-says-it-will-continue-nuclear-activities-stronger-than-before/article71862352.ece",
+          "title": "Iran says it will continue nuclear activities 'stronger than before'",
+          "published_at": "2026-12-27T14:42:35+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "8a917ba738f5"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.649048745747896,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "29c9a52fcc",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-27T22:33:17+00:00",
+      "updated": "2026-12-27T22:33:17+00:00",
+      "item_ids": [
+        "f6152466d264"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-28T01:05:01.382561+00:00",
+          "text": "Google rolls out safeguards to stop Gemini from being used to break cryptography"
+        }
+      ],
+      "headline": "Google rolls out safeguards to stop Gemini from being used to break cryptography",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/27/google-rolls-out-safeguards-to-stop-gemini-from-being-used-to-break-cryptography/",
+          "title": "Google rolls out safeguards to stop Gemini from being used to break cryptography",
+          "published_at": "2026-12-27T22:33:17+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "f6152466d264"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.649989253677035,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 541,
+    "items_kept": 486,
+    "stories_found": 424,
+    "printed": 14,
+    "forming": 5,
+    "sources_ok": 73,
+    "sources_unreachable": 1,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}
