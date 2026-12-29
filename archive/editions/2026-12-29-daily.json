@@ -1,0 +1,1373 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-29-daily",
+  "kind": "daily",
+  "date": "2026-12-29",
+  "release_at": "2026-12-29T08:00:00+05:30",
+  "built_at": "2026-12-29T01:06:44.617129+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "b709b3f1b6",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-28T02:29:38+00:00",
+      "updated": "2026-12-28T23:30:45+00:00",
+      "item_ids": [
+        "dc1a09d553b5",
+        "c324f4808337",
+        "faa35570d2c6",
+        "ca0b8a0617d4",
+        "f2395d92877e",
+        "5977dbae0a43",
+        "3239e2f8c1a7",
+        "18ff4994330b",
+        "52ea89eea809",
+        "24def95671c1",
+        "163abb019cb6",
+        "8ee457a03d62",
+        "50bfb3efa26d",
+        "407715e952a4"
+      ],
+      "independent_count": 11,
+      "places_found": 11,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-29T01:06:44.617129+00:00",
+          "text": "Megaspeed Charged by Singapore for Smuggling Nvidia Chips"
+        }
+      ],
+      "headline": "Megaspeed Charged by Singapore for Smuggling Nvidia Chips",
+      "bullets": [
+        "Singapore Sunday charged Megaspeed with illegally supplying servers powered by Nvidia Corp. chips to another company.",
+        "Singapore brings criminal charges against Megaspeed, a Singapore-based data center company at the center of the Nvidia scandal.",
+        "Singapore has brought criminal charges against Megaspeed, the technology firm at the centre of Nvidia's unfolding scandal."
+      ],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-28/megaspeed-granted-until-february-to-process-criminal-charges",
+          "title": "Megaspeed Charged by Singapore for Smuggling Nvidia Chips",
+          "published_at": "2026-12-28T02:29:38+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "dc1a09d553b5"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+          "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+          "published_at": "2026-12-28T03:37:58+00:00",
+          "why": "Report from BBC News",
+          "item_id": "c324f4808337"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/505f737a-3daa-4140-83c4-b9749207d811?syn-25a6b1a6=1",
+          "title": "Singapore charges Megaspeed over Nvidia chip transfers",
+          "published_at": "2026-12-28T05:54:20+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "ca0b8a0617d4"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/28/nx-s1-6093808/singapore-megaspeed-nvidia-chips",
+          "title": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips",
+          "published_at": "2026-12-28T06:31:56+00:00",
+          "why": "Report from NPR",
+          "item_id": "f2395d92877e"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/technology/megaspeed-charged-by-singapore-prosecutors-in-case-linked-to-nvidia/article71864125.ece",
+          "title": "Megaspeed charged by Singapore prosecutors in case linked to Nvidia",
+          "published_at": "2026-12-28T06:47:17+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "5977dbae0a43"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/28/nx-s1-6092782/singapore-charges-megaspeed-for-alleged-transfers-of-nvidia-ai-chips",
+          "title": "Singapore charges Megaspeed for alleged transfers of Nvidia AI chips",
+          "published_at": "2026-12-28T11:48:20+00:00",
+          "why": "Report from NPR",
+          "item_id": "18ff4994330b"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
+          "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
+          "published_at": "2026-12-28T14:35:19+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "163abb019cb6"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html",
+          "title": "Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds",
+          "published_at": "2026-12-28T17:16:45+00:00",
+          "why": "Report from CNBC",
+          "item_id": "8ee457a03d62"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/singapore-charges-megaspeed-over-alleged-transfer-of-161-8-million-nvidia-servers-101798432314583.html",
+          "title": "Singapore charges Megaspeed over alleged transfer of $161.8 million Nvidia servers",
+          "published_at": "2026-12-28T04:41:05+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "faa35570d2c6"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/singapore-charges-megaspeed-over-transfer-of-servers-with-nvidia-ai-chips-101798444273852.html",
+          "title": "Singapore Charges Megaspeed Over Transfer of Servers With Nvidia AI Chips",
+          "published_at": "2026-12-28T07:51:38+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "3239e2f8c1a7"
+        },
+        {
+          "outlet": "Politico (technology)",
+          "url": "https://www.politico.com/news/2026/12/28/singapore-charges-megaspeed-over-alleged-illegal-transfers-of-nvidia-ai-chips-01228223",
+          "title": "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips",
+          "published_at": "2026-12-28T13:16:35+00:00",
+          "why": "Report from Politico (technology)",
+          "item_id": "52ea89eea809"
+        },
+        {
+          "outlet": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/big-tech/singapore-charges-former-nvidia-customer-megaspeed-over-usd162-million-ai-server-smuggling-conspiracy-embattled-firm-faces-fines-up-to-twice-the-alleged-fraud-proceeds",
+          "title": "Megaspeed, the embattled former Nvidia customer, charged by Singapore over claimed $162 million in AI server movements",
+          "published_at": "2026-12-28T13:28:14+00:00",
+          "why": "Report from Tom's Hardware",
+          "item_id": "24def95671c1"
+        },
+        {
+          "outlet": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
+          "title": "Megaspeed now faces criminal charges in Singapore",
+          "published_at": "2026-12-28T21:24:37+00:00",
+          "why": "Report from TechCrunch",
+          "item_id": "50bfb3efa26d"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/",
+          "title": "Singapore charges Megaspeed over Nvidia server shipments",
+          "published_at": "2026-12-28T23:30:45+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "407715e952a4"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 24.139677776852196,
+      "previous_edition": null,
+      "brief": {
+        "what": "Singapore has brought criminal charges against Megaspeed, the technology firm at the centre of Nvidia's unfolding scandal. Megaspeed was a little-known firm based in Singapore until October, when it emerged that Nvidia's chief executive Jensen Huang had an affair with a former Megaspeed executive, a suspected Chinese government spy.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "fc8c5100ea",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-27T23:35:03+00:00",
+      "updated": "2026-12-28T18:38:36+00:00",
+      "item_ids": [
+        "b1dd0d440c99",
+        "b0d9cdd96370",
+        "ed3f1ce7a4ae",
+        "eff4123f7eef",
+        "78b4d70b4205",
+        "9a7129aed238",
+        "4633a6860aaa",
+        "cff45173d541",
+        "4f1aef74b07c"
+      ],
+      "independent_count": 9,
+      "places_found": 9,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-29T01:06:44.617129+00:00",
+          "text": "Trump will not sign China export controls bill but says it will become law"
+        }
+      ],
+      "headline": "Trump will not sign China export controls bill but says it will become law",
+      "bullets": [
+        "Despite his rejection of the bill, Trump did not veto it, allowing it to become law.",
+        "The claim comes shortly after Trump warned that Beijing could start World War III if the Act becomes a set of laws.",
+        "Trump called the export-control legislation \"misguided,\" warning that it would harm ties with China."
+      ],
+      "sources": [
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/120bf049-ffde-40fb-bb4c-41c19b6a989d?syn-25a6b1a6=1",
+          "title": "Trump will not sign China export controls bill but says it will become law",
+          "published_at": "2026-12-27T23:35:47+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "b0d9cdd96370"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/27/trump-chip-export-sales-china-legislation",
+          "title": "Trump says he will not veto bill to toughen controls on AI chip exports",
+          "published_at": "2026-12-28T00:39:46+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "ed3f1ce7a4ae"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/us-trump-rejects-export-controls-bill-on-ai-chips-but-allows-passage/a-80302566?maca=en-rss-en-all-1573-rdf",
+          "title": "US: Trump rejects export controls bill on AI chips, but allows passage",
+          "published_at": "2026-12-28T04:52:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "eff4123f7eef"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/donald-trump-wont-sign-china-ai-chip-bill-but-will-let-it-become-law/article71863136.ece",
+          "title": "Donald Trump won’t sign China AI chip Bill but will let it become law",
+          "published_at": "2026-12-28T06:24:03+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "78b4d70b4205"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+          "title": "Trump says he will let export control bill become law without his signature",
+          "published_at": "2026-12-28T14:21:13+00:00",
+          "why": "Report from CNBC",
+          "item_id": "4633a6860aaa"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/27/trump-flip-flops-on-chip-export-bill-says-he-wont-sign-it-after-all-but-will-allow-it-to-become-law/",
+          "title": "Trump flip-flops on chip export bill, says he won’t sign it after all, but will allow it to become law",
+          "published_at": "2026-12-27T23:35:03+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "b1dd0d440c99"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/trump-lets-china-ai-chip-restriction-bill-become-law-without-signing-warns-of-damage-to-us-china-ties-101798452048384.html",
+          "title": "Trump lets China AI chip restriction bill become law without signing, warns of damage to US-China ties",
+          "published_at": "2026-12-28T10:06:19+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "9a7129aed238"
+        },
+        {
+          "outlet": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+          "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+          "published_at": "2026-12-28T15:13:10+00:00",
+          "why": "Report from The Verge",
+          "item_id": "cff45173d541"
+        },
+        {
+          "outlet": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/donald-trump-says-he-wont-sign-or-veto-new-ai-chip-restrictions-on-china-but-its-set-to-become-law-anyway-bundled-ai-legislation-will-pass-in-2027-with-veto-proof-majority",
+          "title": "Donald Trump says he won’t sign or veto new AI chip restrictions on China, but it’s set to become law anyway",
+          "published_at": "2026-12-28T18:38:36+00:00",
+          "why": "Report from Tom's Hardware",
+          "item_id": "4f1aef74b07c"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 21.595185432621165,
+      "previous_edition": null,
+      "brief": {
+        "what": "Donald Trump said on Sunday that he will not sign new chip export control legislation, a reversal of his previous position, but will also not veto it, allowing the measure to become law.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "c6c0e260ad",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-28T07:11:53+00:00",
+      "updated": "2026-12-29T00:42:34+00:00",
+      "item_ids": [
+        "7b9424cad921",
+        "37b7f36402d8",
+        "a3f50b7828c4",
+        "1d89f2797289",
+        "a2b2c49e2298",
+        "492e3f8a1d03",
+        "2201e25c8141",
+        "4b3bf4347b8f",
+        "5b65c79ba1e5",
+        "1af7c6b82776",
+        "c513b68a37b1"
+      ],
+      "independent_count": 7,
+      "places_found": 7,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-29T01:06:44.617129+00:00",
+          "text": "Trump says US military launched strike on Cuba"
+        }
+      ],
+      "headline": "Trump says US military launched strike on Cuba",
+      "bullets": [
+        "Trump said the US military, at his direction, carried out a \"precision strike\" against Cuba on Sunday (local time).",
+        "The U.S. military struck a Cuban navy shipyard in what President Trump has called \"precision strikes\" to destroy Cuba's offensive.",
+        "President Trump said the U.S. military attacked and destroyed a Cuban drone facility and naval shipyard at the port of Havana."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/trump-says-us-military-launched-strike-on-cuba/a-80303103?maca=en-rss-en-all-1573-rdf",
+          "title": "Trump says US military launched strike on Cuba",
+          "published_at": "2026-12-28T07:36:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "37b7f36402d8"
+        },
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/world/military-facility-and-naval-shipyard-destroyed-what-trump-said-about-precision-strike-on-cuba-11798454029417.html",
+          "title": "‘Military facility and naval shipyard destroyed’: What Trump said about ‘precision strike’ on Cuba",
+          "published_at": "2026-12-28T11:30:30+00:00",
+          "why": "Report from Mint",
+          "item_id": "a3f50b7828c4"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/usa-military-strikes-on-cuba-donald-trump-december-28-2026/article71864336.ece",
+          "title": "U.S. launches military strike on Cuba, warns against retaliation",
+          "published_at": "2026-12-28T16:18:20+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "a2b2c49e2298"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba",
+          "title": "Photos: See the aftermath and reaction to U.S. strikes on Cuba",
+          "published_at": "2026-12-28T16:42:44+00:00",
+          "why": "Report from NPR",
+          "item_id": "492e3f8a1d03"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/28/trump-cuba-press-conference",
+          "title": "Trump claims Cuba posed ‘direct threat’ to US as he defends airstrikes",
+          "published_at": "2026-12-28T19:50:09+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "2201e25c8141"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+          "title": "What we know so far about US attack on Cuba",
+          "published_at": "2026-12-28T20:28:25+00:00",
+          "why": "Report from BBC News",
+          "item_id": "4b3bf4347b8f"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/28/nx-s1-6093887/cuba-vows-defiance-after-u-s-military-strikes",
+          "title": "Cuba vows defiance after U.S. military strikes",
+          "published_at": "2026-12-28T21:59:07+00:00",
+          "why": "Report from NPR",
+          "item_id": "5b65c79ba1e5"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
+          "title": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
+          "published_at": "2026-12-28T22:49:48+00:00",
+          "why": "Report from CNBC",
+          "item_id": "1af7c6b82776"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike",
+          "title": "US ‘may go all the way’, says Trump as world leaders condemn strikes on Cuba",
+          "published_at": "2026-12-29T00:42:34+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "c513b68a37b1"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/donald-trump-announces-military-strike-on-cuba-locked-and-loaded-and-ready-to-go-101798441843828.html",
+          "title": "US carries out strikes on Cuba, destroys Havana naval shipyard; Trump warns against 'offensive move'",
+          "published_at": "2026-12-28T07:11:53+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "7b9424cad921"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/trump-says-us-jets-dropped-32-precision-guided-bombs-on-cuba-every-bomb-hit-its-target-101798454398912.html",
+          "title": "Trump says US jets dropped 32 precision-guided bombs on Cuba: 'Every bomb hit its target'",
+          "published_at": "2026-12-28T11:57:53+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "1d89f2797289"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 19.224056792001182,
+      "previous_edition": null,
+      "brief": {
+        "what": "The U.S. military struck a Cuban navy shipyard in what President Trump has called \"precision strikes\" to destroy Cuba's offensive. Cuban denies it has any offensive military capability or desires.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "b03a317182",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-28T16:27:24+00:00",
+      "updated": "2026-12-28T20:20:33+00:00",
+      "item_ids": [
+        "239315d79808",
+        "6fcb8b0c9207",
+        "b3b31d977365",
+        "9b8592cd81b9",
+        "5b2342bdcf9f",
+        "9c89169a5618"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-29T01:06:44.617129+00:00",
+          "text": "Putin says missile breached Finnish airspace"
+        }
+      ],
+      "headline": "Putin says missile breached Finnish airspace",
+      "bullets": [
+        "Russia's President Vladimir Putin has acknowledged Moscow's \"responsibility\" for a cruise missile that entered Finnish airspace last week.",
+        "Vladimir Putin on Monday confirmed that a Russian cruise missile crossed into Finland last week.",
+        "The incident triggered diplomatic outrage among NATO and European allies and led Finland to summon Russia's ambassador."
+      ],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/europe/20261228-putin-blames-technical-malfunction-russian-missile-finland-airspace-president-says",
+          "title": "Putin blames 'malfunction', accepts 'responsibility' for Russian missile incursion into Finland",
+          "published_at": "2026-12-28T16:27:24+00:00",
+          "why": "Report from France 24",
+          "item_id": "239315d79808"
+        },
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/international/world-news/putin-confirms-russian-missile-breached-finnish-airspace-blames-technical-malfunction/articleshow/137118258.cms",
+          "title": "Putin says missile breached Finnish airspace",
+          "published_at": "2026-12-28T17:29:09+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "6fcb8b0c9207"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/7b66a3f1-dd5a-4e67-9bec-3a2a1e0963ed?syn-25a6b1a6=1",
+          "title": "Putin admits Russian missile strayed into Finnish airspace",
+          "published_at": "2026-12-28T17:37:09+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "b3b31d977365"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/putin-confirms-russian-missile-crossed-into-finland-last-week-in-unintentional-incident/article71866471.ece",
+          "title": "Putin confirms Russian missile crossed into Finland last week in 'unintentional' incident",
+          "published_at": "2026-12-28T18:26:46+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "9b8592cd81b9"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+          "title": "Putin admits Russian cruise missile entered Finnish airspace",
+          "published_at": "2026-12-28T20:03:17+00:00",
+          "why": "Report from BBC News",
+          "item_id": "5b2342bdcf9f"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/vladimir-putin-confirms-russian-missile-crossed-into-finland-last-week-12523825",
+          "title": "Putin Confirms Russian Missile Crossed Into Finland Last Week",
+          "published_at": "2026-12-28T20:20:33+00:00",
+          "why": "Report from NDTV",
+          "item_id": "9c89169a5618"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 18.19722111026912,
+      "previous_edition": null,
+      "brief": {
+        "what": "Russian President Vladimir Putin told his Finnish counterpart Alexander Stubb that a Russian cruise missile shot down last week over central Finland had entered the Nordic country's airspace due to a \"technical malfunction\", Finland's presidency said Monday. The incident triggered diplomatic outrage among NATO and European allies and led Finland to summon Russia's ambassador.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "51bdff9fb5",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-28T02:53:00+00:00",
+      "updated": "2026-12-28T13:59:12+00:00",
+      "item_ids": [
+        "d0743452d04d",
+        "dfc291330556",
+        "ef40aad7aa6d",
+        "089ee569878f",
+        "c7fd3b30f55a"
+      ],
+      "independent_count": 4,
+      "places_found": 4,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-29T01:06:44.617129+00:00",
+          "text": "Ousted PM Sheikh Hasina fails to cross into Bangladesh"
+        }
+      ],
+      "headline": "Ousted PM Sheikh Hasina fails to cross into Bangladesh",
+      "bullets": [
+        "Dhaka had told New Delhi that it will take back the ousted prime minister only through extradition, according to reports.",
+        "Bangladesh’s home ministry did ‌not immediately reply to an email seeking comment.",
+        "Prime minister Tarique Rahman’s government has demanded Hasina’s formal extradition from India and said she faces arrest if she returns."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/ousted-pm-sheikh-hasina-fails-to-cross-into-bangladesh/a-80302475?maca=en-rss-en-all-1573-rdf",
+          "title": "Ousted PM Sheikh Hasina fails to cross into Bangladesh",
+          "published_at": "2026-12-28T02:53:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "d0743452d04d"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/28/sheikh-hasina-arrives-india-bangladesh-border-return",
+          "title": "Sheikh Hasina arrives at India border as ousted ex-PM vows to return to Bangladesh",
+          "published_at": "2026-12-28T06:27:01+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "dfc291330556"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/sheikh-hasina-exile-timeline-from-resignation-and-exile-to-december-28-return-to-bangladesh/article71858442.ece",
+          "title": "Sheikh Hasina exile timeline: From 2024 ouster to December 28 return to Bangladesh",
+          "published_at": "2026-12-28T11:25:31+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "ef40aad7aa6d"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/28/ousted-prime-minister-sheikh-hasina-denied-entry-into-bangladesh",
+          "title": "Ousted prime minister Sheikh Hasina denied entry into Bangladesh",
+          "published_at": "2026-12-28T13:06:30+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "089ee569878f"
+        },
+        {
+          "outlet": "Scroll",
+          "url": "https://scroll.in/latest/1098020/updates-sheikh-hasina-arrives-in-kolkata-ahead-of-planned-return-to-bangladesh",
+          "title": "Updates: Sheikh Hasina turns back at border as Bangladesh denies entry, stones thrown at her",
+          "published_at": "2026-12-28T13:59:12+00:00",
+          "why": "Report from Scroll",
+          "item_id": "c7fd3b30f55a"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 12.896052602201019,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "2f9b2955f9",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-28T06:07:36+00:00",
+        "updated": "2026-12-29T00:34:30+00:00",
+        "item_ids": [
+          "a51e009e8d32",
+          "669e917458bf",
+          "731b90088ed5"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-29T01:06:44.617129+00:00",
+            "text": "One person killed and others injured in California Sikh temple shooting"
+          }
+        ],
+        "headline": "One person killed and others injured in California Sikh temple shooting",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/shooting-at-gurdwara-in-california-one-arrested/article71864024.ece",
+            "title": "Six injured in shooting at gurdwara in California; one arrested",
+            "published_at": "2026-12-28T06:07:36+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "a51e009e8d32"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/28/sikh-temple-shooting-northern-california",
+            "title": "One person killed and others injured in California Sikh temple shooting",
+            "published_at": "2026-12-29T00:34:30+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "731b90088ed5"
+          },
+          {
+            "outlet": "Scroll",
+            "url": "https://scroll.in/latest/1098032/six-injured-in-shooting-at-gurdwara-in-california",
+            "title": "Six injured in shooting at gurdwara in California",
+            "published_at": "2026-12-28T10:12:05+00:00",
+            "why": "Report from Scroll",
+            "item_id": "669e917458bf"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.453359734014368,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "ed1b210301",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-28T21:37:21+00:00",
+        "updated": "2026-12-28T23:48:39+00:00",
+        "item_ids": [
+          "b7d0be1f079c",
+          "7718c7068e14"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-29T01:06:44.617129+00:00",
+            "text": "Russia, China call for emergency UN Security Council meeting over US strikes on Cuba"
+          }
+        ],
+        "headline": "Russia, China call for emergency UN Security Council meeting over US strikes on Cuba",
+        "bullets": [
+          "Russia and China want the UN Security Council to meet urgently after the US strikes on Cuba drew anger from several countries.",
+          "Cuba has also asked for an urgent meeting."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/un-security-council-to-hold-emergency-meeting-on-cuba-on-december-29/article71867176.ece",
+            "title": "UN Security Council to hold emergency meeting on Cuba on December 29",
+            "published_at": "2026-12-28T23:48:39+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "7718c7068e14"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/russia-china-call-for-emergency-un-security-council-meeting-over-us-strikes-on-cuba-101798489161664.html",
+            "title": "Russia, China call for emergency UN Security Council meeting over US strikes on Cuba",
+            "published_at": "2026-12-28T21:37:21+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "b7d0be1f079c"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.864668025211798,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "2818c5ef16",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-28T19:08:42+00:00",
+        "updated": "2026-12-28T19:44:24+00:00",
+        "item_ids": [
+          "df791a022f7a",
+          "c50fc641ccb6"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-29T01:06:44.617129+00:00",
+            "text": "\"Focus On French Revolution\": Trump Lashes Out Macron Over Cuba Strikes"
+          }
+        ],
+        "headline": "\"Focus On French Revolution\": Trump Lashes Out Macron Over Cuba Strikes",
+        "bullets": [
+          "Donald Trump also turned to France's domestic situation and told Emmanuel Macron to direct his attention towards those issues."
+        ],
+        "sources": [
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/donald-trump-lashes-out-emmanuel-macron-over-cuba-strikes-12523728",
+            "title": "\"Focus On French Revolution\": Trump Lashes Out Macron Over Cuba Strikes",
+            "published_at": "2026-12-28T19:08:42+00:00",
+            "why": "Report from NDTV",
+            "item_id": "df791a022f7a"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/soon-to-be-former-president-trump-takes-aim-at-macron-over-cuba-strikes-criticism-101798483859003.html",
+            "title": "‘Soon to be former President’: Trump takes aim at Macron over Cuba strikes criticism",
+            "published_at": "2026-12-28T19:44:24+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "c50fc641ccb6"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.779861609885259,
+        "previous_edition": null,
+        "brief": {
+          "what": "President Donald Trump on Monday told his French counterpart Emmanuel Macron to focus on France rather than criticize US actions on Cuba, hours after US military strikes targeting the island.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "495eb04d3c",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-28T03:28:37+00:00",
+        "updated": "2026-12-28T11:04:00+00:00",
+        "item_ids": [
+          "08c5b2c6bc3c",
+          "b20be723f22d"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-29T01:06:44.617129+00:00",
+            "text": "Beau Greaves: History-making darts player aiming for world title"
+          }
+        ],
+        "headline": "Beau Greaves: History-making darts player aiming for world title",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "ABC Australia",
+            "url": "https://www.abc.net.au/news/2026-12-28/beau-greaves-first-woman-to-reach-last-16-at-world-darts-titles/107540476",
+            "title": "Beau Greaves first woman to reach last 16 at world darts titles",
+            "published_at": "2026-12-28T03:28:37+00:00",
+            "why": "Report from ABC Australia",
+            "item_id": "08c5b2c6bc3c"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/beau-greaves-history-making-darts-player-aiming-for-world-title/a-80304458?maca=en-rss-en-all-1573-rdf",
+            "title": "Beau Greaves: History-making darts player aiming for world title",
+            "published_at": "2026-12-28T11:04:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "b20be723f22d"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.405970636287066,
+        "previous_edition": null,
+        "brief": {
+          "what": "Even though she already appears to have cemented her title as the most successful woman to ever play professional darts, there is a feeling that for Beau Greaves, this is just the beginning.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "bd7d3af030",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-27T23:02:59+00:00",
+        "updated": "2026-12-27T23:16:40+00:00",
+        "item_ids": [
+          "3c631c6546f8",
+          "9696574d1f62"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-29T01:06:44.617129+00:00",
+            "text": "Serbia’s student movement says its candidate Radomir Saicic won the presidential election"
+          }
+        ],
+        "headline": "Serbia’s student movement says its candidate Radomir Saicic won the presidential election",
+        "bullets": [
+          "The president has few powers in Serbia as executive authority rests mainly with the government and prime minister."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/serbia-election-result-radomir-saicic-president-december-28-2026/article71863137.ece",
+            "title": "Serbia’s student movement says its candidate Radomir Saicic won the presidential election",
+            "published_at": "2026-12-27T23:02:59+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "3c631c6546f8"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/studentbacked-academic-radomir-saicic-emerges-victorious-in-serbia-s-presidential-election-101798412566024.html",
+            "title": "Student-backed academic Radomir Saicic emerges victorious in Serbia’s presidential election",
+            "published_at": "2026-12-27T23:16:40+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "9696574d1f62"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.337583619118952,
+        "previous_edition": null,
+        "brief": {
+          "what": "The president has few powers in Serbia as executive authority rests mainly with the government and prime minister. Serbia's Radomir Saicic won a presidential race boycotted by the main opposition party and overshadowed by a deadly munitions plant explosion earlier in December, State Election Commission vote count showed.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [
+      {
+        "id": "b0e9f941ea",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-28T12:23:41+00:00",
+        "updated": "2026-12-28T15:46:39+00:00",
+        "item_ids": [
+          "017f14f3972e",
+          "d4272dc551eb"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-29T01:06:44.617129+00:00",
+            "text": "Academic publishing giant Springer Nature hit by cyberattack"
+          }
+        ],
+        "headline": "Academic publishing giant Springer Nature hit by cyberattack",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+            "title": "Academic publishing giant Springer Nature hit by cyberattack",
+            "published_at": "2026-12-28T12:23:41+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "017f14f3972e"
+          },
+          {
+            "outlet": "The Verge",
+            "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
+            "title": "Springer Nature’s websites have been offline for days after a cyberattack",
+            "published_at": "2026-12-28T15:46:39+00:00",
+            "why": "Report from The Verge",
+            "item_id": "d4272dc551eb"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.088663613936594,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "9602420f10",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-28T02:14:40+00:00",
+        "updated": "2026-12-28T02:53:18+00:00",
+        "item_ids": [
+          "e6806ebfe670",
+          "d70db8254f55"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-29T01:06:44.617129+00:00",
+            "text": "Google rolls out Gemini safeguards to curb cryptography risks"
+          }
+        ],
+        "headline": "Google rolls out Gemini safeguards to curb cryptography risks",
+        "bullets": [
+          "Google DeepMind says its latest Gemini safeguards are designed to prevent uses that could undermine cryptographic security."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/technology/google-rolls-out-gemini-safeguards-to-curb-cryptography-risks/articleshow/137094851.cms",
+            "title": "Google rolls out Gemini safeguards to curb cryptography risks",
+            "published_at": "2026-12-28T02:14:40+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "e6806ebfe670"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/google-adds-safeguards-to-gemini-ai-models-over-encryption-risks-101798425824631.html",
+            "title": "Google adds safeguards to Gemini AI models over encryption risks",
+            "published_at": "2026-12-28T02:53:18+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "d70db8254f55"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.885648628447248,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "78b5ce21c4",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-28T02:08:52+00:00",
+        "updated": "2026-12-28T13:10:00+00:00",
+        "item_ids": [
+          "3fe545d9a632",
+          "d26e943dd3c7",
+          "e38bd9349414"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-29T01:06:44.617129+00:00",
+            "text": "SK Hynix starts HBM4E chip production as Samsung rivalry intensifies"
+          }
+        ],
+        "headline": "SK Hynix starts HBM4E chip production as Samsung rivalry intensifies",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/technology/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies/articleshow/137095479.cms",
+            "title": "SK Hynix starts HBM4E chip production as Samsung rivalry intensifies",
+            "published_at": "2026-12-28T02:59:16+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "d26e943dd3c7"
+          },
+          {
+            "outlet": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/27/sk-hynixs-next-gen-eight-layer-hbm4e-memory-chip-enters-mass-production/",
+            "title": "SK hynix’s next-gen, eight-layer HBM4E memory chip enters mass production",
+            "published_at": "2026-12-28T02:08:52+00:00",
+            "why": "Report from SiliconANGLE",
+            "item_id": "3fe545d9a632"
+          },
+          {
+            "outlet": "Tom's Hardware",
+            "url": "https://www.tomshardware.com/pc-components/dram/sk-hynix-starts-hbm4e-mass-production-months-ahead-of-samsungs-reported-march-target-32gb-stacks-use-eight-dram-dies-instead-of-12-as-ai-chipmakers-chase-supply",
+            "title": "SK hynix starts HBM4E mass production months ahead of Samsung’s reported March target",
+            "published_at": "2026-12-28T13:10:00+00:00",
+            "why": "Report from Tom's Hardware",
+            "item_id": "e38bd9349414"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.884098445463561,
+        "previous_edition": null,
+        "brief": {
+          "what": "South Korean semiconductor giant SK hynix Inc. said today it has started mass producing its next-generation high-bandwidth memory chip HBM4E as it looks to get a head start on its local rival, Samsung Electronics Co. Ltd.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ],
+    "industry_policy": [
+      {
+        "id": "024ace634e",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-28T21:36:19+00:00",
+        "updated": "2026-12-29T00:23:31+00:00",
+        "item_ids": [
+          "0ad84a5ea37e",
+          "4d53088b21ea"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-29T01:06:44.617129+00:00",
+            "text": "US Removes Chinese Memory Linchpin CXMT from Pentagon Blacklist"
+          }
+        ],
+        "headline": "US Removes Chinese Memory Linchpin CXMT from Pentagon Blacklist",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-29/us-removes-chinese-memory-linchpin-cxmt-from-pentagon-blacklist",
+            "title": "US Removes Chinese Memory Linchpin CXMT from Pentagon Blacklist",
+            "published_at": "2026-12-29T00:23:31+00:00",
+            "why": "Report from Bloomberg",
+            "item_id": "4d53088b21ea"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/us-removes-chinese-chipmaker-cxmt-from-pentagon-blacklist-following-court-ruling-101798490896108.html",
+            "title": "US removes Chinese chipmaker CXMT from Pentagon blacklist following court ruling",
+            "published_at": "2026-12-28T21:36:19+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "0ad84a5ea37e"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.114047768414312,
+        "previous_edition": null,
+        "brief": {
+          "what": "The Pentagon has removed CXMT Corp. from a blacklist of companies accused of aiding the Chinese military, a surprise decision after Beijing clashed with Washington over impending restrictions on AI chips.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "edbb930ea2",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-28T04:21:51+00:00",
+        "updated": "2026-12-28T14:13:25+00:00",
+        "item_ids": [
+          "c7db83d90f7c",
+          "2a955322f233"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-29T01:06:44.617129+00:00",
+            "text": "Electrolux Cyberattack May Have Exposed Australian Customer Data"
+          }
+        ],
+        "headline": "Electrolux Cyberattack May Have Exposed Australian Customer Data",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/sci-tech/technology/electrolux-says-cyberattack-on-australian-online-stores-may-impact-18000-customers/article71863867.ece",
+            "title": "Electrolux says cyberattack on Australian online stores may impact 18,000 customers",
+            "published_at": "2026-12-28T04:21:51+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "c7db83d90f7c"
+          },
+          {
+            "outlet": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-28/electrolux-cyberattack-may-have-exposed-australian-customer-data",
+            "title": "Electrolux Cyberattack May Have Exposed Australian Customer Data",
+            "published_at": "2026-12-28T14:13:25+00:00",
+            "why": "Report from Bloomberg",
+            "item_id": "2a955322f233"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.421259243799161,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "d95b67c0f4",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-28T14:12:56+00:00",
+      "updated": "2026-12-28T14:12:56+00:00",
+      "item_ids": [
+        "8c337a12b77f"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-29T01:06:44.617129+00:00",
+          "text": "Cyber incidents puts India's banking defences to the test"
+        }
+      ],
+      "headline": "Cyber incidents puts India's banking defences to the test",
+      "bullets": [
+        "A fresh wave of cybersecurity incidents involving Axis Bank, Bank of India and Saraswat Bank has had RBI sit up and take notice."
+      ],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/cyber-incidents-puts-indias-banking-defences-to-the-test-11798461211954.html",
+          "title": "Cyber incidents puts India's banking defences to the test",
+          "published_at": "2026-12-28T14:12:56+00:00",
+          "why": "Report from Mint",
+          "item_id": "8c337a12b77f"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.885062209747056,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "6b7e3ef13a",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-28T23:14:19+00:00",
+      "updated": "2026-12-28T23:14:19+00:00",
+      "item_ids": [
+        "84c9a722aa11"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-29T01:06:44.617129+00:00",
+          "text": "Anthropic removes Claude Desktop module that collected user device data"
+        }
+      ],
+      "headline": "Anthropic removes Claude Desktop module that collected user device data",
+      "bullets": [
+        "Anthropic PBC today removed a component of Claude’s desktop client that collected data about users’ computers without informing them."
+      ],
+      "sources": [
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/",
+          "title": "Anthropic removes Claude Desktop module that collected user device data",
+          "published_at": "2026-12-28T23:14:19+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "84c9a722aa11"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.924898137981784,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "691c06bc16",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-28T16:34:35+00:00",
+      "updated": "2026-12-28T16:34:35+00:00",
+      "item_ids": [
+        "4c552fd9e45f"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-29T01:06:44.617129+00:00",
+          "text": "US-Cuba tension unlikely to impact India, unless tension widens"
+        }
+      ],
+      "headline": "US-Cuba tension unlikely to impact India, unless tension widens",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Mint",
+          "url": "https://www.livemint.com/news/us-cuba-tension-unlikely-impact-india-11798466900916.html",
+          "title": "US-Cuba tension unlikely to impact India, unless tension widens",
+          "published_at": "2026-12-28T16:34:35+00:00",
+          "why": "Report from Mint",
+          "item_id": "4c552fd9e45f"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.700707835536633,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "a785b0db5b",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-29T00:21:14+00:00",
+      "updated": "2026-12-29T00:21:14+00:00",
+      "item_ids": [
+        "b67836449414"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-29T01:06:44.617129+00:00",
+          "text": "The Iran war tested crypto. Here's how Dubai and bitcoin fared"
+        }
+      ],
+      "headline": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
+      "bullets": [
+        "The Iran war disrupted Dubai's crypto industry, but exchange flows recovered within weeks."
+      ],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html",
+          "title": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
+          "published_at": "2026-12-29T00:21:14+00:00",
+          "why": "Report from CNBC",
+          "item_id": "b67836449414"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.718892355762152,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "7d6c72e94d",
+      "section": "research",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-28T22:40:15+00:00",
+      "updated": "2026-12-28T22:40:15+00:00",
+      "item_ids": [
+        "4074a4f7636c"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-29T01:06:44.617129+00:00",
+          "text": "Researchers take control of Amazon’s Health AI assistant with plain-English prompts"
+        }
+      ],
+      "headline": "Researchers take control of Amazon’s Health AI assistant with plain-English prompts",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/28/researchers-take-control-of-amazons-health-ai-assistant-with-plain-english-prompts/",
+          "title": "Researchers take control of Amazon’s Health AI assistant with plain-English prompts",
+          "published_at": "2026-12-28T22:40:15+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "4074a4f7636c"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 4.653274237153591,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 733,
+    "items_kept": 643,
+    "stories_found": 575,
+    "printed": 15,
+    "forming": 5,
+    "sources_ok": 71,
+    "sources_unreachable": 0,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}
