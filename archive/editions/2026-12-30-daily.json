@@ -1,0 +1,1005 @@
+{
+  "schema_version": 1,
+  "key": "2026-12-30-daily",
+  "kind": "daily",
+  "date": "2026-12-30",
+  "release_at": "2026-12-30T08:00:00+05:30",
+  "built_at": "2026-12-30T01:05:01.749413+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "29932aad15",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-29T14:38:44+00:00",
+      "updated": "2026-12-29T23:24:25+00:00",
+      "item_ids": [
+        "7e9ae8c5f6ca",
+        "61e898a4bad8",
+        "f6f85c35d8b0",
+        "29ceeac0a669",
+        "bcc0bd04d583",
+        "b8b7f260ae0b",
+        "fc9807c67535",
+        "3910e8e75237",
+        "d0e5f2f469aa",
+        "1ed4e051c94c",
+        "3e3d268b51fd",
+        "8b48dc3c2c4d",
+        "8c8a627f00b6"
+      ],
+      "independent_count": 12,
+      "places_found": 12,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-30T01:05:01.749413+00:00",
+          "text": "Google says attacker stole code of Gemini AI models"
+        }
+      ],
+      "headline": "Google says attacker stole code of Gemini AI models",
+      "bullets": [
+        "On Tuesday, Google disclosed a security incident that targeted its latest Gemini AI models.",
+        "The company has since blocked the attacker's access, but not before they obtained some part of the code for those models.",
+        "The company says the hackers didn’t access any unreleased models, customer information or training data."
+      ],
+      "sources": [
+        {
+          "outlet": "The Economic Times",
+          "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/google-says-attacker-stole-code-of-two-gemini-ai-models-in-testing-environment-breach/articleshow/137144031.cms",
+          "title": "Google says attacker stole code of Gemini AI models",
+          "published_at": "2026-12-29T14:38:44+00:00",
+          "why": "Report from The Economic Times",
+          "item_id": "7e9ae8c5f6ca"
+        },
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-29/google-system-breached-by-hacker-who-stole-gemini-ai-model-code",
+          "title": "Google System Breached by Hacker Who Stole AI Model Code",
+          "published_at": "2026-12-29T15:15:16+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "f6f85c35d8b0"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
+          "title": "Cyber-attackers steal code linked to Google’s Gemini AI models",
+          "published_at": "2026-12-29T17:50:11+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "3910e8e75237"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54?syn-25a6b1a6=1",
+          "title": "FBI investigates theft of Google’s state of the art AI model",
+          "published_at": "2026-12-29T19:11:29+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "1ed4e051c94c"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+          "title": "Google says attacker stole code of Gemini AI models in cyber breach",
+          "published_at": "2026-12-29T21:08:46+00:00",
+          "why": "Report from CNBC",
+          "item_id": "3e3d268b51fd"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/technology/google-reports-cyber-intrusion-says-attacker-copied-code-from-two-gemini-ai-models/article71870178.ece",
+          "title": "Google reports cyber intrusion, says attacker copied code from two Gemini AI models",
+          "published_at": "2026-12-29T23:22:23+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "8b48dc3c2c4d"
+        },
+        {
+          "outlet": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+          "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+          "published_at": "2026-12-29T15:00:16+00:00",
+          "why": "Report from BleepingComputer",
+          "item_id": "61e898a4bad8"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/google-faces-data-breach-says-code-of-two-gemini-ai-models-stolen-101798557244335.html",
+          "title": "Google faces data breach, says code of two Gemini AI models stolen in cyberattack",
+          "published_at": "2026-12-29T15:17:35+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "29ceeac0a669"
+        },
+        {
+          "outlet": "The Record",
+          "url": "https://therecord.media/google-gemini-cyberattack-ai",
+          "title": "Testing environment for two AI models penetrated by attacker, Google says",
+          "published_at": "2026-12-29T15:45:00+00:00",
+          "why": "Report from The Record",
+          "item_id": "bcc0bd04d583"
+        },
+        {
+          "outlet": "Engadget",
+          "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
+          "title": "Google says a hacker stole code from two of its Gemini AI models",
+          "published_at": "2026-12-29T16:10:24+00:00",
+          "why": "Report from Engadget",
+          "item_id": "b8b7f260ae0b"
+        },
+        {
+          "outlet": "CyberScoop",
+          "url": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/",
+          "title": "Hackers made off with Google’s AI code, company says in SEC disclosure",
+          "published_at": "2026-12-29T17:37:06+00:00",
+          "why": "Report from CyberScoop",
+          "item_id": "fc9807c67535"
+        },
+        {
+          "outlet": "SecurityWeek",
+          "url": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
+          "title": "Google Working to Identify Hacker Who Stole Gemini AI Code",
+          "published_at": "2026-12-29T17:58:28+00:00",
+          "why": "Report from SecurityWeek",
+          "item_id": "d0e5f2f469aa"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/29/hackers-steal-code-of-googles-carbon-and-hydrogen-models/",
+          "title": "Hackers steal code of Google’s Carbon and Hydrogen models",
+          "published_at": "2026-12-29T23:24:25+00:00",
+          "why": "Report from SiliconANGLE",
+          "item_id": "8c8a627f00b6"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 25.64731355581321,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "0460138886",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-29T16:03:02+00:00",
+      "updated": "2026-12-29T22:50:26+00:00",
+      "item_ids": [
+        "219119774dbd",
+        "b12265371d08",
+        "41bc1f5d69fd",
+        "fe9ea5175717",
+        "c2faa742a501"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-30T01:05:01.749413+00:00",
+          "text": "Tech CEOs Including Musk, Altman, Pichai to Testify at US House AI Hearing"
+        }
+      ],
+      "headline": "Tech CEOs Including Musk, Altman, Pichai to Testify at US House AI Hearing",
+      "bullets": [
+        "Sundar Pichai and Anthropic's Dario Amodei will also attend.",
+        "Members of Congress are likely to grill the CEOs on AI safety issues and cybersecurity incidents involving their companies' models.",
+        "Sanders' letter was addressed to Altman, Amodei, Musk, Pichai, Zuckerberg and Microsoft CEO Satya Nadella."
+      ],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-29/musk-altman-pichai-and-amodei-to-sit-for-house-ai-hearing",
+          "title": "Tech CEOs Including Musk, Altman, Pichai to Testify at US House AI Hearing",
+          "published_at": "2026-12-29T16:03:02+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "219119774dbd"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/95cdc2e7-8a9b-42e8-a7fa-c4ef2da41c7c?syn-25a6b1a6=1",
+          "title": "Tech CEOs to testify in Democrats’ first big hearing on AI safety",
+          "published_at": "2026-12-29T18:15:47+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "b12265371d08"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+          "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
+          "published_at": "2026-12-29T21:53:43+00:00",
+          "why": "Report from CNBC",
+          "item_id": "fe9ea5175717"
+        },
+        {
+          "outlet": "Engadget",
+          "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
+          "title": "Elon Musk, Mark Zuckerberg and Sam Altman will testify in Congress about AI safety",
+          "published_at": "2026-12-29T18:23:59+00:00",
+          "why": "Report from Engadget",
+          "item_id": "41bc1f5d69fd"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/us-congress-to-question-elon-musk-sam-altman-dario-amodei-sundar-pichai-and-mark-zuckerberg-as-democrats-seek-tougher-ai-rules-101798581527906.html",
+          "title": "US Congress to question Musk, Altman and other tech CEOs as Democrats seek tougher AI rules",
+          "published_at": "2026-12-29T22:50:26+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "c2faa742a501"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 15.686339548608515,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "570556a45f",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-29T22:39:04+00:00",
+      "updated": "2026-12-30T00:31:04+00:00",
+      "item_ids": [
+        "c2c93c1fb99a",
+        "7909fc23bcdf",
+        "5ac5f7e676cd"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-30T01:05:01.749413+00:00",
+          "text": "North Korea’s Kim says he has ‘good feelings’ towards Trump, state media reports"
+        }
+      ],
+      "headline": "North Korea’s Kim says he has ‘good feelings’ towards Trump, state media reports",
+      "bullets": [
+        "North Korea's Kim Jong Un said he still had \"excellent personal relations\" with US President Trump."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/north-koreas-kim-says-he-has-good-feelings-towards-trump-state-media-reports/article71870432.ece",
+          "title": "North Korea’s Kim says he has ‘good feelings’ towards Trump, state media reports",
+          "published_at": "2026-12-29T23:00:18+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "7909fc23bcdf"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/kim-jong-un-says-he-has-positive-feelings-toward-trump-12528270",
+          "title": "Kim Jong Un Condemns Cuba Attack, But Says Ties With Trump Are \"Excellent\"",
+          "published_at": "2026-12-29T22:39:04+00:00",
+          "why": "Report from NDTV",
+          "item_id": "c2c93c1fb99a"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/north-koreas-kim-jong-un-criticises-us-attack-on-cuba-as-violation-of-sovereignty-but-says-he-has-positive-feelings-towards-trump-101798589726753.html",
+          "title": "North Korea's Kim Jong Un criticises US' attack on Cuba as ‘violation of sovereignty’ but says he has ‘positive feelings’ towards Trump",
+          "published_at": "2026-12-30T00:31:04+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "5ac5f7e676cd"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 14.653607985727337,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "1cdcf51212",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-29T11:00:00+00:00",
+      "updated": "2026-12-29T21:03:34+00:00",
+      "item_ids": [
+        "15f472d9f0ca",
+        "efd72545497f",
+        "1116b8b16199",
+        "c7fad5c33084",
+        "ce64479b1538"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-30T01:05:01.749413+00:00",
+          "text": "Spacewalk to replace faulty pump on ISS successful"
+        }
+      ],
+      "headline": "Spacewalk to replace faulty pump on ISS successful",
+      "bullets": [
+        "NASA's Anil Menon and Canada's Joshua Kutryk restored space station's cooling system to full use.",
+        "Cooling Loop \"B\" is back in the mix to provide normal cooling capability for the International Space Station."
+      ],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/science/20261229-two-astronauts-complete-third-spacewalk-to-fix-broken-iss-pump",
+          "title": "Two astronauts complete third spacewalk to fix broken ISS pump",
+          "published_at": "2026-12-29T12:49:24+00:00",
+          "why": "Report from France 24",
+          "item_id": "efd72545497f"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/29/nx-s1-6095121/spacewalk-to-replace-faulty-pump-on-iss-successful",
+          "title": "Spacewalk to replace faulty pump on ISS successful",
+          "published_at": "2026-12-29T20:40:14+00:00",
+          "why": "Report from NPR",
+          "item_id": "c7fad5c33084"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/science/2026/dec/29/international-space-station-repairs-spacewalk",
+          "title": "Astronauts restore ISS functionality on third spacewalk to repair station’s cooling system",
+          "published_at": "2026-12-29T21:03:34+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "ce64479b1538"
+        },
+        {
+          "outlet": "Space.com",
+          "url": "https://www.space.com/space-exploration/international-space-station/watch-live-as-2-astronauts-finish-coolant-pump-fix-on-iss-spacewalk-today",
+          "title": "Astronauts successfully finish cooling system fix on 3rd of 3 ISS spacewalks",
+          "published_at": "2026-12-29T11:00:00+00:00",
+          "why": "Report from Space.com",
+          "item_id": "15f472d9f0ca"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/nasa-astronauts-successfully-replace-cooling-pump-on-space-station-12528210",
+          "title": "NASA Astronauts Successfully Replace Cooling Pump On Space Station",
+          "published_at": "2026-12-29T20:36:01+00:00",
+          "why": "Report from NDTV",
+          "item_id": "1116b8b16199"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 13.056091394462445,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "4219171ecb",
+      "section": "tech",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-29T16:16:00+00:00",
+      "updated": "2026-12-29T22:24:58+00:00",
+      "item_ids": [
+        "44b0719afa5d",
+        "a90968aa4ecc"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-30T01:05:01.749413+00:00",
+          "text": "Anthropic ends Claude data collection test from desktops after privacy backlash"
+        }
+      ],
+      "headline": "Anthropic ends Claude data collection test from desktops after privacy backlash",
+      "bullets": [
+        "Anthropic has announced that it will delete data collected during a fraud prevention test involving its Claude Desktop app."
+      ],
+      "sources": [
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
+          "title": "Anthropic ends Claude data collection test from desktops after privacy backlash",
+          "published_at": "2026-12-29T22:24:58+00:00",
+          "why": "Report from CNBC",
+          "item_id": "a90968aa4ecc"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/anthropic-to-delete-user-data-collected-in-claude-desktop-fraud-test-after-privacy-backlash-101798560335767.html",
+          "title": "Anthropic to delete user data collected in Claude Desktop fraud test after privacy backlash",
+          "published_at": "2026-12-29T16:16:00+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "44b0719afa5d"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 11.94254769110782,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "c43d2bd450",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-29T21:59:52+00:00",
+        "updated": "2026-12-30T00:45:40+00:00",
+        "item_ids": [
+          "aabe90a8dc03",
+          "17ddee86c32a",
+          "ac890e37c7f5"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-30T01:05:01.749413+00:00",
+            "text": "Selling fast access to Trump’s Truth Social posts probably unconstitutional, judge says"
+          }
+        ],
+        "headline": "Selling fast access to Trump’s Truth Social posts probably unconstitutional, judge says",
+        "bullets": [
+          "Entities that paid Truth Social’s information ransom learned about the strikes before those that didn’t."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2026/dec/29/trump-judge-truth-social-wall-street",
+            "title": "Trump likely violating constitution with Truth Social posts fed to Wall Street, judge finds",
+            "published_at": "2026-12-29T21:59:52+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "aabe90a8dc03"
+          },
+          {
+            "outlet": "Financial Times",
+            "url": "https://www.ft.com/content/6b075cd8-0712-4931-a827-9a994b77deb9?syn-25a6b1a6=1",
+            "title": "Selling fast access to Trump’s Truth Social posts probably unconstitutional, judge says",
+            "published_at": "2026-12-29T23:02:55+00:00",
+            "why": "Report from Financial Times",
+            "item_id": "17ddee86c32a"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/trump-likely-violates-constitution-with-truth-social-posts-fed-first-to-wall-street-says-judge/article71870410.ece",
+            "title": "Trump likely violates Constitution with Truth Social posts fed first to Wall Street, says Judge",
+            "published_at": "2026-12-30T00:45:40+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "ac890e37c7f5"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.879341559889589,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "778fc0b040",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-29T11:00:57+00:00",
+        "updated": "2026-12-29T17:43:02+00:00",
+        "item_ids": [
+          "ddff8831c710",
+          "c96e4b1cc0f1",
+          "91b57e9a3362"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-30T01:05:01.749413+00:00",
+            "text": "UK 'can't support' US strikes on Cuba, says Burnham"
+          }
+        ],
+        "headline": "UK 'can't support' US strikes on Cuba, says Burnham",
+        "bullets": [
+          "Burnham questions evidence to justify US strike as Russia and China stand firmly with their ally in Havana.",
+          "Miliband has revealed that Britain was not informed of American plans to strike Cuba in advance.",
+          "\"We were not involved in this strike, and we are not going to be involved in military action against Cuba,\" Miliband said."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+            "title": "UK 'can't support' US strikes on Cuba, says Burnham",
+            "published_at": "2026-12-29T15:51:58+00:00",
+            "why": "Report from BBC News",
+            "item_id": "c96e4b1cc0f1"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/cant-support-cuba-strike-not-seen-evidence-to-justify-us-action-uk-101798542058259.html",
+            "title": "Can’t support Cuba strike, not seen evidence to justify US action: UK",
+            "published_at": "2026-12-29T11:00:57+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "ddff8831c710"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/29/uk-pm-cant-support-but-avoids-condemning-us-attack-on-cuba?traffic_source=rss",
+            "title": "UK PM ‘can’t support’ but avoids condemning US attack on Cuba",
+            "published_at": "2026-12-29T17:43:02+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "91b57e9a3362"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.556458381354352,
+        "previous_edition": null,
+        "brief": {
+          "what": "Prime Minister Andy Burnham says the UK has not \"seen evidence to justify US action in Cuba and can't support it\", after a US strike on a base in Havana on Monday.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "fb0c802ac2",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-30T00:50:29+00:00",
+        "updated": "2026-12-30T00:59:52+00:00",
+        "item_ids": [
+          "e82a7708c88e",
+          "45df09265a20"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-30T01:05:01.749413+00:00",
+            "text": "Russia fires missiles on Kyiv, hours before New Year truce"
+          }
+        ],
+        "headline": "Russia fires missiles on Kyiv, hours before New Year truce",
+        "bullets": [
+          "The attacks came as Russian strikes continued to cripple Ukraine's power and heating infrastructure."
+        ],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/russia-fires-missiles-on-kyiv-hours-before-new-year-truce/article71871111.ece",
+            "title": "Russia fires missiles on Kyiv, hours before New Year truce",
+            "published_at": "2026-12-30T00:50:29+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "e82a7708c88e"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/europe/20261230-russian-missile-attack-hits-kyiv-hours-before-new-year-ceasefire",
+            "title": "Russian missile attack hits Kyiv hours before New Year ceasefire",
+            "published_at": "2026-12-30T00:59:52+00:00",
+            "why": "Report from France 24",
+            "item_id": "45df09265a20"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.989952731776555,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [
+      {
+        "id": "17235cdcae",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-29T08:14:58+00:00",
+        "updated": "2026-12-29T15:34:59+00:00",
+        "item_ids": [
+          "e19ccfcf9c60",
+          "a867c9b175e6",
+          "392164261673"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-30T01:05:01.749413+00:00",
+            "text": "Citrix discloses breach, urges customers to rotate credentials"
+          }
+        ],
+        "headline": "Citrix discloses breach, urges customers to rotate credentials",
+        "bullets": [
+          "“We are treating every credential and key stored in the service for an affected customer as exposed,” Citrix said.",
+          "Citrix said it treats every credential and key stored for an affected customer as exposed, “including values that were encrypted.”"
+        ],
+        "sources": [
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+            "title": "Citrix discloses breach, urges customers to rotate credentials",
+            "published_at": "2026-12-29T08:14:58+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "e19ccfcf9c60"
+          },
+          {
+            "outlet": "The Record",
+            "url": "https://therecord.media/citrix-cyberattack-breach-cloud",
+            "title": "Citrix says breach exposed customers’ device management credentials",
+            "published_at": "2026-12-29T13:30:00+00:00",
+            "why": "Report from The Record",
+            "item_id": "a867c9b175e6"
+          },
+          {
+            "outlet": "CyberScoop",
+            "url": "https://cyberscoop.com/citrix-endpoint-management-cloud-breach-cve-2026-90436-apache-axis/",
+            "title": "Hackers breached Citrix’s cloud service for managing work devices",
+            "published_at": "2026-12-29T15:34:59+00:00",
+            "why": "Report from CyberScoop",
+            "item_id": "392164261673"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.245876139995875,
+        "previous_edition": null,
+        "brief": {
+          "what": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys. Formerly known as XenMobile, Citrix Endpoint Management (CEM) is an enterprise solution that IT teams use to manage and deploy corporate-owned and employee-owned (BYOD) mobile devices and desktops.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "38e475e92d",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-29T16:32:43+00:00",
+        "updated": "2026-12-29T21:21:03+00:00",
+        "item_ids": [
+          "207195024306",
+          "6d4f63d751ec",
+          "ab6ffa4b4c56"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-30T01:05:01.749413+00:00",
+            "text": "Wyoming declares state of emergency after flood of cyberattacks"
+          }
+        ],
+        "headline": "Wyoming declares state of emergency after flood of cyberattacks",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+            "title": "Wyoming declares state of emergency after flood of cyberattacks",
+            "published_at": "2026-12-29T16:32:43+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "207195024306"
+          },
+          {
+            "outlet": "The Record",
+            "url": "https://therecord.media/wyoming-state-government-cyberattacks",
+            "title": "Wyoming latest state to declare state of emergency after series of cyber intrusions",
+            "published_at": "2026-12-29T21:19:00+00:00",
+            "why": "Report from The Record",
+            "item_id": "6d4f63d751ec"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/wyoming-declares-state-of-emergency-after-ai-assisted-cyberattacks-expose-personal-information-101798574320364.html",
+            "title": "Wyoming declares state of emergency after AI-assisted cyberattacks expose personal information",
+            "published_at": "2026-12-29T21:21:03+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "ab6ffa4b4c56"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.950634182581604,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "industry_policy": [
+      {
+        "id": "ebbf6ff5b3",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-29T13:57:14+00:00",
+        "updated": "2026-12-29T19:45:00+00:00",
+        "item_ids": [
+          "410813efb31a",
+          "78b87d37d63a"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2026-12-30T01:05:01.749413+00:00",
+            "text": "PlayStation has been training AI on your personal data for months"
+          }
+        ],
+        "headline": "PlayStation has been training AI on your personal data for months",
+        "bullets": [
+          "The revision does not give consumers the ability to opt out of having their data used for model training."
+        ],
+        "sources": [
+          {
+            "outlet": "The Verge",
+            "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+            "title": "PlayStation has been training AI on your personal data for months",
+            "published_at": "2026-12-29T13:57:14+00:00",
+            "why": "Report from The Verge",
+            "item_id": "410813efb31a"
+          },
+          {
+            "outlet": "The Record",
+            "url": "https://therecord.media/playstation-privacy-policy-ai",
+            "title": "Sony notifies players their data may be used for AI training, months after changing privacy policy",
+            "published_at": "2026-12-29T19:45:00+00:00",
+            "why": "Report from The Record",
+            "item_id": "78b87d37d63a"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.62892459136742,
+        "previous_edition": null,
+        "brief": {
+          "what": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "19058a9b82",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-29T16:02:00+00:00",
+      "updated": "2026-12-29T16:02:00+00:00",
+      "item_ids": [
+        "dd1b40bbd67c"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-30T01:05:01.749413+00:00",
+          "text": "The year seemingly every climate story became a data center story"
+        }
+      ],
+      "headline": "The year seemingly every climate story became a data center story",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "GeekWire",
+          "url": "https://www.geekwire.com/2026/the-year-seemingly-every-climate-story-became-a-data-center-story/",
+          "title": "The year seemingly every climate story became a data center story",
+          "published_at": "2026-12-29T16:02:00+00:00",
+          "why": "Report from GeekWire",
+          "item_id": "dd1b40bbd67c"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.435847213101713,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "048b07c73e",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-29T18:51:11+00:00",
+      "updated": "2026-12-29T18:51:11+00:00",
+      "item_ids": [
+        "656f4c3ed3f3"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-30T01:05:01.749413+00:00",
+          "text": "India says Bangladesh’s ousted PM Hasina wants to return voluntarily"
+        }
+      ],
+      "headline": "India says Bangladesh’s ousted PM Hasina wants to return voluntarily",
+      "bullets": [
+        "Protests erupt across Bangladesh as Sheikh Hasina pledges another attempt to return despite facing a death sentence."
+      ],
+      "sources": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/29/india-says-bangladeshs-ousted-pm-hasina-wants-to-return-voluntarily?traffic_source=rss",
+          "title": "India says Bangladesh’s ousted PM Hasina wants to return voluntarily",
+          "published_at": "2026-12-29T18:51:11+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "656f4c3ed3f3"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.271350833800248,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "330fec98f2",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-29T04:14:40+00:00",
+      "updated": "2026-12-29T04:14:40+00:00",
+      "item_ids": [
+        "74d9f343dd17"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-30T01:05:01.749413+00:00",
+          "text": "Polymarket bets placed before U.S. strikes on Cuba, report says"
+        }
+      ],
+      "headline": "Polymarket bets placed before U.S. strikes on Cuba, report says",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/technology/polymarket-bets-placed-before-us-strikes-on-cuba-report-says/article71867350.ece",
+          "title": "Polymarket bets placed before U.S. strikes on Cuba, report says",
+          "published_at": "2026-12-29T04:14:40+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "74d9f343dd17"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.669662651488853,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "0c9cd5ea3f",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-29T13:00:19+00:00",
+      "updated": "2026-12-29T13:00:19+00:00",
+      "item_ids": [
+        "06bb7bd258ce"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-30T01:05:01.749413+00:00",
+          "text": "Red Hat Investigating Ansible Galaxy Hack"
+        }
+      ],
+      "headline": "Red Hat Investigating Ansible Galaxy Hack",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "SecurityWeek",
+          "url": "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/",
+          "title": "Red Hat Investigating Ansible Galaxy Hack",
+          "published_at": "2026-12-29T13:00:19+00:00",
+          "why": "Report from SecurityWeek",
+          "item_id": "06bb7bd258ce"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.604550919153667,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "e0548ac24e",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-29T03:13:37+00:00",
+      "updated": "2026-12-29T03:13:37+00:00",
+      "item_ids": [
+        "06b15596fe8b"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2026-12-30T01:05:01.749413+00:00",
+          "text": "Several dead as powerful storm hits U.S. East Coast with rain and snow"
+        }
+      ],
+      "headline": "Several dead as powerful storm hits U.S. East Coast with rain and snow",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/several-dead-as-powerful-storm-hits-east-coast-with-rain-and-snow/article71867329.ece",
+          "title": "Several dead as powerful storm hits U.S. East Coast with rain and snow",
+          "published_at": "2026-12-29T03:13:37+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "06b15596fe8b"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.402242582008887,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 727,
+    "items_kept": 625,
+    "stories_found": 579,
+    "printed": 11,
+    "forming": 5,
+    "sources_ok": 70,
+    "sources_unreachable": 1,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}
