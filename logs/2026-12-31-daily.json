@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "edition": "2026-12-31-daily",
+  "started_at": "2026-12-31T01:01:33.405878+00:00",
+  "staged_at": "2026-12-31T01:05:19.725031+00:00",
+  "steps": [
+    {
+      "block": "a1_collector",
+      "started_at": "2026-12-31T01:01:45.762630+00:00",
+      "ended_at": "2026-12-31T01:03:47.962197+00:00",
+      "counts": {
+        "sources_ok": 70,
+        "sources_unreachable": 1,
+        "sources_skipped": 15,
+        "items": 724,
+        "undated": 16
+      },
+      "drops": {
+        "outside_window": 2087,
+        "duplicate_url": 3
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a2_gatekeeper",
+      "started_at": "2026-12-31T01:03:47.962307+00:00",
+      "ended_at": "2026-12-31T01:04:05.589667+00:00",
+      "counts": {
+        "items_in": 724,
+        "kept": 633,
+        "dropped": 91,
+        "unsure": 41,
+        "republished": 1,
+        "ai_calls": 0
+      },
+      "drops": {
+        "unsure_no_ai:headline_question": 30,
+        "url_pattern:/videos/": 7,
+        "url_pattern:/live/": 1,
+        "unsure_no_ai:headline_listicle": 4,
+        "url_pattern:/video/": 11,
+        "label:analysis": 4,
+        "unsure_no_ai:headline_clickbait:here's what": 3,
+        "unsure_no_ai:headline_clickbait:review:": 3,
+        "label:sponsored": 1,
+        "label:entertainment": 4,
+        "url_pattern:/podcast/": 1,
+        "label:opinion": 2,
+        "url_pattern:/commentisfree/": 1,
+        "unsure_no_ai:headline_clickbait:here's why": 1,
+        "duplicate_url": 18
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a3_grouper",
+      "started_at": "2026-12-31T01:04:05.589819+00:00",
+      "ended_at": "2026-12-31T01:04:27.050341+00:00",
+      "counts": {
+        "candidates": 582
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a4_verifier",
+      "started_at": "2026-12-31T01:04:27.050512+00:00",
+      "ended_at": "2026-12-31T01:05:18.183290+00:00",
+      "counts": {
+        "forming": 557,
+        "print": 25
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a8_auditor",
+      "started_at": "2026-12-31T01:05:18.184065+00:00",
+      "ended_at": "2026-12-31T01:05:19.695469+00:00",
+      "counts": {
+        "written": 25
+      },
+      "drops": {
+        "headline": 10
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a6_editor",
+      "started_at": "2026-12-31T01:05:19.401756+00:00",
+      "ended_at": "2026-12-31T01:05:19.695576+00:00",
+      "counts": {
+        "trending": 5,
+        "printed": 14,
+        "forming": 5
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a9_assembler",
+      "started_at": "2026-12-31T01:05:19.696270+00:00",
+      "ended_at": "2026-12-31T01:05:19.700400+00:00",
+      "counts": {
+        "printed": 14
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "publisher",
+      "started_at": "2026-12-31T01:05:19.707755+00:00",
+      "ended_at": "2026-12-31T01:05:19.724882+00:00",
+      "counts": {
+        "editions": 8,
+        "pruned": 1
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    }
+  ],
+  "quality_level": 4,
+  "errors": [
+    {
+      "at": "2026-12-31T01:05:19.707755+00:00",
+      "block": "a1_collector",
+      "type": "UnsafeXmlError",
+      "msg": "source scroll: feed is not well-formed XML: junk after document element: line 1020, column 0"
+    }
+  ]
+}
