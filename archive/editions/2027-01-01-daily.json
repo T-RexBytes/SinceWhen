@@ -1,0 +1,1281 @@
+{
+  "schema_version": 1,
+  "key": "2027-01-01-daily",
+  "kind": "daily",
+  "date": "2027-01-01",
+  "release_at": "2027-01-01T08:00:00+05:30",
+  "built_at": "2027-01-01T01:05:08.618405+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "82a829ffd7",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-31T08:29:55+00:00",
+      "updated": "2026-12-31T21:51:20+00:00",
+      "item_ids": [
+        "ee45204c26ad",
+        "656201c90900",
+        "2cc89e462e6d",
+        "3d764b20f735",
+        "e4cfeccbba30",
+        "4ac98e530067",
+        "94248fb9b173"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-01T01:05:08.618405+00:00",
+          "text": "Russia, Ukraine enter 2-day New Year ceasefire, set to swap more prisoners"
+        }
+      ],
+      "headline": "Russia, Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+      "bullets": [
+        "During past ceasefires, both sides have accused each other of numerous breaches."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/russia-ukraine-new-year-ceasefire/article71875093.ece",
+          "title": "Russia, Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+          "published_at": "2026-12-31T08:29:55+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "ee45204c26ad"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire",
+          "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+          "published_at": "2026-12-31T09:56:52+00:00",
+          "why": "Report from NPR",
+          "item_id": "656201c90900"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/russia-ukraine-exchange-350-pows-each-in-latest-swap/a-80325254?maca=en-rss-en-all-1573-rdf",
+          "title": "Russia, Ukraine exchange 350 POWs each in latest swap",
+          "published_at": "2026-12-31T12:27:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "3d764b20f735"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+          "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+          "published_at": "2026-12-31T20:15:31+00:00",
+          "why": "Report from BBC News",
+          "item_id": "4ac98e530067"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/europe/20261231-russia-and-ukraine-swap-hundreds-more-prisoners-on-first-day-of-new-year-ceasefire",
+          "title": "Russia and Ukraine swap hundreds more prisoners on first day of New Year ceasefire",
+          "published_at": "2026-12-31T21:51:20+00:00",
+          "why": "Report from France 24",
+          "item_id": "94248fb9b173"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/russia-ukraine-swap-350-prisoner-of-war-in-latest-exchange-101798713018128.html",
+          "title": "Russia, Ukraine swap 350 prisoners of war in latest exchange",
+          "published_at": "2026-12-31T10:33:46+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "2cc89e462e6d"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/russia-ukraine-swap-350-prisoners-of-war-each-in-latest-exchange-12535811",
+          "title": "Russia, Ukraine Swap 350 Prisoners Of War Each In Latest Exchange",
+          "published_at": "2026-12-31T14:59:33+00:00",
+          "why": "Report from NDTV",
+          "item_id": "e4cfeccbba30"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 16.751010835299397,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "7c52171c2b",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-31T04:08:22+00:00",
+      "updated": "2026-12-31T18:24:42+00:00",
+      "item_ids": [
+        "3c2f6be2f267",
+        "8f9b96cc8af9",
+        "d67f178c42ae",
+        "a3d8bad235c1",
+        "441383bd2023",
+        "aab87a9478a5",
+        "db2994cd4fc4",
+        "e2807964ea08",
+        "4490335dc4b8"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-01T01:05:08.618405+00:00",
+          "text": "Trump signs legislation to ban Chinese cars from US market"
+        }
+      ],
+      "headline": "Trump signs legislation to ban Chinese cars from US market",
+      "bullets": [
+        "Lawmakers argue Chinese automakers could imperil US national security because the cars collect data from American drivers.",
+        "The legislation bans the import, manufacture and sale of Chinese motor vehicles and related technology.",
+        "China, however, blamed the US for violating free market laws, adding the legislation was against the interests of US consumers."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/article71875274.ece",
+          "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+          "published_at": "2026-12-31T04:16:21+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "8f9b96cc8af9"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+          "title": "Trump signs legislation to ban Chinese cars from US market",
+          "published_at": "2026-12-31T07:20:23+00:00",
+          "why": "Report from BBC News",
+          "item_id": "d67f178c42ae"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/us-trump-signs-bill-banning-chinese-cars-until-2042/a-80324155?maca=en-rss-en-all-1573-rdf",
+          "title": "US: Trump signs bill banning Chinese cars until 2042",
+          "published_at": "2026-12-31T08:22:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "a3d8bad235c1"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/trump-signs-bill-banning-chinese-car-sales-in-us-for-15-years/article71875976.ece",
+          "title": "Trump signs bill banning Chinese car sales in U.S. for 15 years",
+          "published_at": "2026-12-31T09:45:03+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "441383bd2023"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill",
+          "title": "Trump signs bill banning Chinese car sales in US until at least 2042",
+          "published_at": "2026-12-31T10:27:05+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "aab87a9478a5"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/business/20261231-trump-signs-bill-banning-chinese-car-sales-in-us-for-15-years",
+          "title": "Trump signs bill banning Chinese car sales in US for 15 years",
+          "published_at": "2026-12-31T13:48:04+00:00",
+          "why": "Report from France 24",
+          "item_id": "db2994cd4fc4"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/donald-trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042-101798689323859.html",
+          "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+          "published_at": "2026-12-31T04:08:22+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "3c2f6be2f267"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2026/12/31/trump-signs-law-targeting-chinese-vehicle-technology-over-us-security-fears?traffic_source=rss",
+          "title": "Trump signs law targeting Chinese vehicle technology over US security fears",
+          "published_at": "2026-12-31T18:20:35+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "e2807964ea08"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/trump-signs-bill-banning-chinese-vehicles-in-us-for-15-years-expands-restrictions-to-russia-iran-north-korea-101798737661778.html",
+          "title": "Trump signs bill banning Chinese vehicles in US for 15 years, expands restrictions to Russia, Iran, North Korea",
+          "published_at": "2026-12-31T18:24:42+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "4490335dc4b8"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 16.667797048098087,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "08ed4a5282",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-31T21:38:38+00:00",
+      "updated": "2026-12-31T23:33:06+00:00",
+      "item_ids": [
+        "7fe9ac95d42d",
+        "d97a23f2bc6e",
+        "f4ac656f86d4",
+        "9fe8c766cdbb",
+        "5a372d136756"
+      ],
+      "independent_count": 5,
+      "places_found": 5,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-01T01:05:08.618405+00:00",
+          "text": "Trump names EPA chief Lee Zeldin as acting US ambassador to UN"
+        }
+      ],
+      "headline": "Trump names EPA chief Lee Zeldin as acting US ambassador to UN",
+      "bullets": [
+        "As Trump again ran for the White House, Zeldin would sometimes join him on the campaign trail.",
+        "The announcement comes after Trump appointed Mike Waltz, the outgoing UN ambassador, to become the next White House Press secretary.",
+        "Trump has appointed EPA Administrator Lee Zeldin as acting US ambassador to the United Nations after Mike Waltz's move to the White House."
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/31/trump-lee-zeldin-united-nations",
+          "title": "Trump names EPA chief Lee Zeldin as acting US ambassador to UN",
+          "published_at": "2026-12-31T22:48:10+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "f4ac656f86d4"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/trump-announces-lee-zeldin-as-acting-us-ambassador-to-the-un/article71878013.ece",
+          "title": "Trump announces Lee Zeldin as acting U.S. Ambassador to the UN",
+          "published_at": "2026-12-31T23:28:26+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "9fe8c766cdbb"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/trump-announces-lee-zeldin-as-acting-us-ambassador-to-un-12536579",
+          "title": "Trump Announces Lee Zeldin As Acting US Ambassador To UN",
+          "published_at": "2026-12-31T21:38:38+00:00",
+          "why": "Report from NDTV",
+          "item_id": "7fe9ac95d42d"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/31/trump-taps-epa-chief-lee-zeldin-as-acting-us-ambassador-to-united-nations?traffic_source=rss",
+          "title": "Trump taps EPA chief Lee Zeldin as acting US ambassador to United Nations",
+          "published_at": "2026-12-31T22:27:48+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "d97a23f2bc6e"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/trump-appoints-epa-chief-lee-zeldin-as-acting-us-ambassador-to-un-after-mike-waltzs-white-house-move-101798757205015.html",
+          "title": "Trump appoints EPA chief Lee Zeldin as acting US ambassador to UN",
+          "published_at": "2026-12-31T23:33:06+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "5a372d136756"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 13.366400814343368,
+      "previous_edition": null,
+      "brief": {
+        "what": "Donald Trump has announced that Lee Zeldin, the administrator of the Environmental Protection Agency (EPA), will also serve as acting US ambassador to the United Nations. The announcement comes after Trump appointed Mike Waltz, the outgoing UN ambassador, to become the next White House Press secretary.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    },
+    {
+      "id": "414c686c53",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-31T06:20:00+00:00",
+      "updated": "2026-12-31T19:24:54+00:00",
+      "item_ids": [
+        "f9c5c9257f96",
+        "b7a8ebb1a76e"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-01T01:05:08.618405+00:00",
+          "text": "California storm forces historic Rose Parade postponement"
+        }
+      ],
+      "headline": "California storm forces historic Rose Parade postponement",
+      "bullets": [
+        "California is reeling from unrelenting rain with a series of storms battering the state through New Years' Day."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/california-storm-forces-historic-rose-parade-postponement/a-80323754?maca=en-rss-en-all-1573-rdf",
+          "title": "California storm forces historic Rose Parade postponement",
+          "published_at": "2026-12-31T06:20:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "f9c5c9257f96"
+        },
+        {
+          "outlet": "The Verge",
+          "url": "https://www.theverge.com/news/1063877/california-storms-el-nino-rose-parade-new-year",
+          "title": "What made California storms bad enough to postpone the Rose Parade",
+          "published_at": "2026-12-31T19:24:54+00:00",
+          "why": "Report from The Verge",
+          "item_id": "b7a8ebb1a76e"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 11.707788744333023,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "75d51ae9b8",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-31T10:23:00+00:00",
+      "updated": "2026-12-31T13:32:48+00:00",
+      "item_ids": [
+        "5b1bd340cc6f",
+        "2f4eed8274e4",
+        "2b63b4a9c903"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-01T01:05:08.618405+00:00",
+          "text": "Iran 'loaded, locked' against any renewed US strikes: foreign minister"
+        }
+      ],
+      "headline": "Iran 'loaded, locked' against any renewed US strikes: foreign minister",
+      "bullets": [
+        "Although major combat operations against Iran have been on hold for several months, there have been multiple recent incidents in the region.",
+        "Just last week, following a meeting with Israeli Prime Minister Gadi Eisenkot, Trump said there was \"no immediate plan\" on Iran.",
+        "Amid concerns over fresh US strikes on Iran, Eisenkot is set to chair the security cabinet on Thursday."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/iran-loaded-locked-against-any-renewed-us-strikes-foreign-minister/a-80324554?maca=en-rss-en-all-1573-rdf",
+          "title": "Iran 'loaded, locked' against any renewed US strikes: foreign minister",
+          "published_at": "2026-12-31T10:23:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "5b1bd340cc6f"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
+          "title": "Iran says it is ‘locked and loaded’ after reports Trump is planning large-scale attack",
+          "published_at": "2026-12-31T11:43:09+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "2f4eed8274e4"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+          "title": "Iran ‘loaded, locked’ as Trump reportedly mulls new strikes",
+          "published_at": "2026-12-31T13:32:48+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "2b63b4a9c903"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.541941369258055,
+      "previous_edition": null,
+      "brief": {
+        "what": "Iran has said it is “locked and loaded” and ready to wage war if Donald Trump goes ahead with reported plans for a major attack to force Tehran back to the negotiating table on terms acceptable to Washington.",
+        "why": null,
+        "numbers": [],
+        "confirmed": [],
+        "claimed": []
+      }
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "b24264726e",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-31T09:38:00+00:00",
+        "updated": "2026-12-31T14:46:28+00:00",
+        "item_ids": [
+          "6d482f984688",
+          "4a73ef52ba5c"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-01T01:05:08.618405+00:00",
+            "text": "India news: Scores feared dead after avalanche buries Kashmir village"
+          }
+        ],
+        "headline": "India news: Scores feared dead after avalanche buries Kashmir village",
+        "bullets": [
+          "“The whole village is buried under the avalanche,” said Sujit Kumar, the inspector general of police in Kashmir."
+        ],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/india-news-scores-feared-dead-after-avalanche-buries-kashmir-village/live-80323748?maca=en-rss-en-all-1573-rdf",
+            "title": "India news: Scores feared dead after avalanche buries Kashmir village",
+            "published_at": "2026-12-31T09:38:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "6d482f984688"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/31/people-dead-in-kashmir-avalanche-gg-sheikh-heaviest-snowfall-in-decades",
+            "title": "Dozens feared dead after avalanche ‘buries’ Kashmir village",
+            "published_at": "2026-12-31T14:46:28+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "4a73ef52ba5c"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.525267586222522,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "7a5fb890a8",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-31T06:03:36+00:00",
+        "updated": "2026-12-31T08:31:00+00:00",
+        "item_ids": [
+          "736450abbe82",
+          "9f2ca5303705",
+          "5764553f7258",
+          "4f50074e50c7"
+        ],
+        "independent_count": 4,
+        "places_found": 4,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-01T01:05:08.618405+00:00",
+            "text": "23 killed, 25 others injured in tour bus crash on highway in Turkey"
+          }
+        ],
+        "headline": "23 killed, 25 others injured in tour bus crash on highway in Turkey",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/bus-crash-in-eastern-turkiye-several-killed-scored-injured/article71875591.ece",
+            "title": "23 killed, 25 injured in bus crash in eastern Turkiye",
+            "published_at": "2026-12-31T06:38:25+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "9f2ca5303705"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/food/2026/dec/31/turkey-bus-crash-tourists-killed",
+            "title": "Tour bus cliff crash kills 23 tourists in eastern Turkey",
+            "published_at": "2026-12-31T06:57:46+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "5764553f7258"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/turkey-bus-crash-kills-more-than-20-on-new-year-s-tour-to-georgia/a-80324203?maca=en-rss-en-all-1573-rdf",
+            "title": "Turkey bus crash kills more than 20 on New Year's tour to Georgia",
+            "published_at": "2026-12-31T08:31:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "4f50074e50c7"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/bus-crash-kills-23-injures-25-in-eastern-turkey-101798696309522.html",
+            "title": "23 killed, 25 others injured in tour bus crash on highway in Turkey",
+            "published_at": "2026-12-31T06:03:36+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "736450abbe82"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 10.452604615954872,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "1de3c9c925",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-31T06:12:02+00:00",
+        "updated": "2026-12-31T06:53:57+00:00",
+        "item_ids": [
+          "6f2728e7d4e7",
+          "a4fb9a579592"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-01T01:05:08.618405+00:00",
+            "text": "U.S. intelligence has not found Cuba developing missiles cited by Trump: report"
+          }
+        ],
+        "headline": "U.S. intelligence has not found Cuba developing missiles cited by Trump: report",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/us-intelligence-has-not-found-cuba-developing-missiles-cited-by-trump-report/article71875622.ece",
+            "title": "U.S. intelligence has not found Cuba developing missiles cited by Trump: report",
+            "published_at": "2026-12-31T06:53:57+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "a4fb9a579592"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-intelligence-has-not-found-that-cuba-is-developing-missiles-cited-by-president-donald-trump-report-101798697172779.html",
+            "title": "US intelligence has not found that Cuba is developing missiles cited by President Trump: Report",
+            "published_at": "2026-12-31T06:12:02+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "6f2728e7d4e7"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.205263063482636,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "83a524facf",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-31T21:54:34+00:00",
+        "updated": "2026-12-31T22:14:26+00:00",
+        "item_ids": [
+          "ba7cf52c5a7e",
+          "0396ef659ed7"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-01T01:05:08.618405+00:00",
+            "text": "Child killer Mary Bell has died"
+          }
+        ],
+        "headline": "Child killer Mary Bell has died",
+        "bullets": [
+          "Richardson said their family should have been informed when Bell died."
+        ],
+        "sources": [
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c5wyy0elmz9yo?at_medium=RSS&at_campaign=rss",
+            "title": "Child killer Mary Bell has died",
+            "published_at": "2026-12-31T21:54:34+00:00",
+            "why": "Report from BBC News",
+            "item_id": "ba7cf52c5a7e"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/uk-news/2026/dec/31/mary-bell-manslaughter-martin-brown-brian-howe-dies",
+            "title": "Mary Bell, who killed two boys in 1968 when she was 11, dies",
+            "published_at": "2026-12-31T22:14:26+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "0396ef659ed7"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.87604061184666,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "e07309a243",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-31T20:59:18+00:00",
+        "updated": "2026-12-31T23:25:00+00:00",
+        "item_ids": [
+          "0138e7b1fb80",
+          "6ecdd89c100c"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-01T01:05:08.618405+00:00",
+            "text": "In New Year Farewell Address, Macron Says \"History Will Judge\" His Tenure"
+          }
+        ],
+        "headline": "In New Year Farewell Address, Macron Says \"History Will Judge\" His Tenure",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/macron-says-in-his-farewell-new-years-eve-address-that-history-will-judge-his-10-years-in-power/article71878014.ece",
+            "title": "Macron says in his farewell New Year’s Eve address that ’history will judge’ his 10 years in power",
+            "published_at": "2026-12-31T23:25:00+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "6ecdd89c100c"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/in-new-year-address-emmanuel-macron-says-history-will-judge-his-tenure-12536528",
+            "title": "In New Year Farewell Address, Macron Says \"History Will Judge\" His Tenure",
+            "published_at": "2026-12-31T20:59:18+00:00",
+            "why": "Report from NDTV",
+            "item_id": "0138e7b1fb80"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.843055524156929,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "6c08605e79",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-31T18:24:38+00:00",
+        "updated": "2026-12-31T19:42:42+00:00",
+        "item_ids": [
+          "b03e81faba1c",
+          "c50d92bbfc8a"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-01T01:05:08.618405+00:00",
+            "text": "Cuba releases dissident arrested shortly after US attack on Havana base"
+          }
+        ],
+        "headline": "Cuba releases dissident arrested shortly after US attack on Havana base",
+        "bullets": [
+          "Cuban authorities have moved dissident Cuesta Morua from detention to indefinite house arrest, according to NGO."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2026/dec/31/cuban-authorities-release-activist-manuel-cuesta-morua",
+            "title": "Cuba releases dissident arrested shortly after US attack on Havana base",
+            "published_at": "2026-12-31T18:24:38+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "b03e81faba1c"
+          },
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/12/31/cuba-opposition-leader-released-after-57-hour-detention-ngo-says?traffic_source=rss",
+            "title": "Cuba opposition leader released after 57-hour detention, NGO says",
+            "published_at": "2026-12-31T19:42:42+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "c50d92bbfc8a"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.7571984810924866,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "e2c150f6ee",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-31T12:59:45+00:00",
+        "updated": "2026-12-31T14:52:42+00:00",
+        "item_ids": [
+          "9b47498a948f",
+          "efa00cb1537d"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-01T01:05:08.618405+00:00",
+            "text": "Delhi Metro extends services till 1 am tonight"
+          }
+        ],
+        "headline": "Delhi Metro extends services till 1 am tonight",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/industry/transportation/railways/delhi-metro-extends-services-till-1-am-on-new-years-eve-excludes-airport-express-line/articleshow/137201042.cms",
+            "title": "Delhi Metro extends services till 1 am tonight",
+            "published_at": "2026-12-31T12:59:45+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "9b47498a948f"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/india-news/delhi-metro-to-run-till-1-am-on-new-years-eve-12535421",
+            "title": "Delhi Metro To Run Till 1 am On New Year's Eve",
+            "published_at": "2026-12-31T14:52:42+00:00",
+            "why": "Report from NDTV",
+            "item_id": "efa00cb1537d"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.60426448275947,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "78d84bd095",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-31T12:11:00+00:00",
+        "updated": "2026-12-31T16:18:00+00:00",
+        "item_ids": [
+          "79beb84cd002",
+          "2e5ef82f5211"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-01T01:05:08.618405+00:00",
+            "text": "Trump signs US aviation safety bill after collision"
+          }
+        ],
+        "headline": "Trump signs US aviation safety bill after collision",
+        "bullets": [
+          "White House spokesperson Allison Schuster said in a post on X that Trump had signed the law this week."
+        ],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/news/international/world-news/trump-signs-us-aviation-safety-bill-after-fatal-air-collision/articleshow/137199675.cms",
+            "title": "Trump signs US aviation safety bill after collision",
+            "published_at": "2026-12-31T12:11:00+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "79beb84cd002"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/us-trump-signs-aviation-safety-bill-after-deadly-midair-collision/a-80327175?maca=en-rss-en-all-1573-rdf",
+            "title": "US: Trump signs aviation safety bill after deadly midair collision",
+            "published_at": "2026-12-31T16:18:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "2e5ef82f5211"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.584150012631973,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [
+      {
+        "id": "e8d683c135",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-31T20:56:54+00:00",
+        "updated": "2026-12-31T23:30:08+00:00",
+        "item_ids": [
+          "5fa0e04f46ae",
+          "455aa10eb076",
+          "5b593d362dc8"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-01T01:05:08.618405+00:00",
+            "text": "Virginia declares state of emergency over escalating AI cyberattacks"
+          }
+        ],
+        "headline": "Virginia declares state of emergency over escalating AI cyberattacks",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-31/virginia-is-fifth-state-to-declare-emergency-after-cyberattacks",
+            "title": "Virginia Is Fifth State to Declare Emergency After Cyberattacks",
+            "published_at": "2026-12-31T21:43:25+00:00",
+            "why": "Report from Bloomberg",
+            "item_id": "455aa10eb076"
+          },
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+            "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+            "published_at": "2026-12-31T20:56:54+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "5fa0e04f46ae"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/virginia-declares-state-of-emergency-after-cyberattacks-target-government-agencies-101798746727959.html",
+            "title": "Virginia declares state of emergency after cyberattacks target government agencies",
+            "published_at": "2026-12-31T23:30:08+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "5b593d362dc8"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 8.341651601876883,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "681aa2e62f",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-31T02:09:00+00:00",
+        "updated": "2026-12-31T16:14:11+00:00",
+        "item_ids": [
+          "66069de528bf",
+          "18b968b8a9a7",
+          "58c9aaacdb16"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-01T01:05:08.618405+00:00",
+            "text": "Anthropic confirms failed cyberattacks amid Google AI breach"
+          }
+        ],
+        "headline": "Anthropic confirms failed cyberattacks amid Google AI breach",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says/articleshow/137185901.cms",
+            "title": "Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
+            "published_at": "2026-12-31T02:09:00+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "66069de528bf"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/sci-tech/technology/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-person-says/article71875665.ece",
+            "title": "Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
+            "published_at": "2026-12-31T08:06:12+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "18b968b8a9a7"
+          },
+          {
+            "outlet": "BleepingComputer",
+            "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+            "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+            "published_at": "2026-12-31T16:14:11+00:00",
+            "why": "Report from BleepingComputer",
+            "item_id": "58c9aaacdb16"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 7.884560938960698,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "00c0bbae99",
+        "section": "tech",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-31T03:34:49+00:00",
+        "updated": "2026-12-31T11:38:47+00:00",
+        "item_ids": [
+          "4afbc5afae8f",
+          "f541c32283ef",
+          "216a997045e9"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-01T01:05:08.618405+00:00",
+            "text": "Judge rejects Google, Meta, TikTok bid to block California youth social media law"
+          }
+        ],
+        "headline": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/tech/technology/judge-rejects-google-meta-tiktok-bid-to-block-california-youth-social-media-law/articleshow/137187877.cms",
+            "title": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
+            "published_at": "2026-12-31T04:21:47+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "f541c32283ef"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/judge-rejects-google-meta-tiktok-bid-to-block-california-youth-social-media-law-101798687690591.html",
+            "title": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
+            "published_at": "2026-12-31T03:34:49+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "4afbc5afae8f"
+          },
+          {
+            "outlet": "Engadget",
+            "url": "https://www.engadget.com/2360828/google-meta-and-tiktok-fail-to-block-california-social-media-law-intended-to-protect-kids/",
+            "title": "Google, Meta and TikTok fail to block California social media law intended to protect kids",
+            "published_at": "2026-12-31T11:38:47+00:00",
+            "why": "Report from Engadget",
+            "item_id": "216a997045e9"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.6581754770047334,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "5d99e297b4",
+        "section": "tech",
+        "status": "new",
+        "important": false,
+        "first_seen": "2026-12-31T01:57:20+00:00",
+        "updated": "2026-12-31T05:06:20+00:00",
+        "item_ids": [
+          "2231b545deee",
+          "d27c88682406"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-01T01:05:08.618405+00:00",
+            "text": "Trump signs Death Bets Act banning prediction market wagers on wars and death"
+          }
+        ],
+        "headline": "Trump signs Death Bets Act banning prediction market wagers on wars and death",
+        "bullets": [
+          "The new law explicitly prohibits wars, assassinations, terrorism and deaths of individuals.",
+          "President Donald Trump has signed the Death Bets Act into law.",
+          "The Commodity Futures Trading Commission (CFTC) can already block bets related to wars, terrorism and assassinations."
+        ],
+        "sources": [
+          {
+            "outlet": "SiliconANGLE",
+            "url": "https://siliconangle.com/2026/12/30/trump-signs-the-death-bets-act-outlawing-prediction-markets-on-war-terrorism-and-people-dying/",
+            "title": "Trump signs the DEATH BETS Act, outlawing prediction markets on war, terrorism and people dying",
+            "published_at": "2026-12-31T01:57:20+00:00",
+            "why": "Report from SiliconANGLE",
+            "item_id": "2231b545deee"
+          },
+          {
+            "outlet": "Engadget",
+            "url": "https://www.engadget.com/2360764/trump-signs-death-bets-act/",
+            "title": "Trump signs Death Bets Act banning prediction market wagers on wars and death",
+            "published_at": "2026-12-31T05:06:20+00:00",
+            "why": "Report from Engadget",
+            "item_id": "d27c88682406"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.381457870479556,
+        "previous_edition": null,
+        "brief": {
+          "what": "U.S. President Donald Trump today put his signature on a bipartisan bill that outlaws prediction markets from accepting wagers on outcomes relating to war, terrorism, assassinations, U.S. military activities or anyone’s death.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      }
+    ],
+    "industry_policy": []
+  },
+  "forming": [
+    {
+      "id": "68916eef96",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-31T23:49:15+00:00",
+      "updated": "2026-12-31T23:49:15+00:00",
+      "item_ids": [
+        "15372f75db46"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-01T01:05:08.618405+00:00",
+          "text": "Trump raises US auto tariffs on Canada in trade war escalation"
+        }
+      ],
+      "headline": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+          "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+          "published_at": "2026-12-31T23:49:15+00:00",
+          "why": "Report from BBC News",
+          "item_id": "15372f75db46"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 12.198663027720498,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "a87286d658",
+      "section": "tools_agents",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-31T21:00:01+00:00",
+      "updated": "2026-12-31T21:00:01+00:00",
+      "item_ids": [
+        "158ff34ecea5"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-01T01:05:08.618405+00:00",
+          "text": "The Year Ahead in AI: More Agents, IPOs and Wake-Up Calls"
+        }
+      ],
+      "headline": "The Year Ahead in AI: More Agents, IPOs and Wake-Up Calls",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/newsletters/2026-12-31/the-year-ahead-in-ai-more-agents-ipos-and-wake-up-calls",
+          "title": "The Year Ahead in AI: More Agents, IPOs and Wake-Up Calls",
+          "published_at": "2026-12-31T21:00:01+00:00",
+          "why": "Report from Bloomberg",
+          "item_id": "158ff34ecea5"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 7.093475204827353,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "f69dbe13b1",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-31T11:00:00+00:00",
+      "updated": "2026-12-31T11:00:00+00:00",
+      "item_ids": [
+        "a32b0c92eec9"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-01T01:05:08.618405+00:00",
+          "text": "The velocity gap: AI’s cybersecurity risk is hiding in plain sight"
+        }
+      ],
+      "headline": "The velocity gap: AI’s cybersecurity risk is hiding in plain sight",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "CyberScoop",
+          "url": "https://cyberscoop.com/ai-velocity-gap-legacy-tech-post-quantum-cryptography-cisco-op-ed/",
+          "title": "The velocity gap: AI’s cybersecurity risk is hiding in plain sight",
+          "published_at": "2026-12-31T11:00:00+00:00",
+          "why": "Report from CyberScoop",
+          "item_id": "a32b0c92eec9"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.806046689826012,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "7fa8f0e4e1",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-31T23:45:46+00:00",
+      "updated": "2026-12-31T23:45:46+00:00",
+      "item_ids": [
+        "6169d6a7cec3"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-01T01:05:08.618405+00:00",
+          "text": "DR Congo, rebel alliance announce ‘humanitarian pause’ in fighting"
+        }
+      ],
+      "headline": "DR Congo, rebel alliance announce ‘humanitarian pause’ in fighting",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/31/dr-congo-rebel-alliance-announce-humanitarian-pause-in-fighting?traffic_source=rss",
+          "title": "DR Congo, rebel alliance announce ‘humanitarian pause’ in fighting",
+          "published_at": "2026-12-31T23:45:46+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "6169d6a7cec3"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.946371002724929,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "b35918a386",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2026-12-31T23:03:47+00:00",
+      "updated": "2026-12-31T23:03:47+00:00",
+      "item_ids": [
+        "035f7b8e9d7e"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-01T01:05:08.618405+00:00",
+          "text": "Oil and Treasury yields jump as Trump weighs new strikes on Iran"
+        }
+      ],
+      "headline": "Oil and Treasury yields jump as Trump weighs new strikes on Iran",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893?syn-25a6b1a6=1",
+          "title": "Oil and Treasury yields jump as Trump weighs new strikes on Iran",
+          "published_at": "2026-12-31T23:03:47+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "035f7b8e9d7e"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.919177804816572,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 652,
+    "items_kept": 566,
+    "stories_found": 507,
+    "printed": 17,
+    "forming": 5,
+    "sources_ok": 68,
+    "sources_unreachable": 3,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}
