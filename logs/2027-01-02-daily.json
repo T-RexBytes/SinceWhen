@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "edition": "2027-01-02-daily",
+  "started_at": "2027-01-02T01:01:29.244930+00:00",
+  "staged_at": "2027-01-02T01:04:42.070096+00:00",
+  "steps": [
+    {
+      "block": "a1_collector",
+      "started_at": "2027-01-02T01:01:39.502378+00:00",
+      "ended_at": "2027-01-02T01:03:41.695320+00:00",
+      "counts": {
+        "sources_ok": 66,
+        "sources_unreachable": 5,
+        "sources_skipped": 15,
+        "items": 577,
+        "undated": 15
+      },
+      "drops": {
+        "outside_window": 1893,
+        "duplicate_url": 2
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a2_gatekeeper",
+      "started_at": "2027-01-02T01:03:41.695410+00:00",
+      "ended_at": "2027-01-02T01:03:54.274150+00:00",
+      "counts": {
+        "items_in": 577,
+        "kept": 500,
+        "dropped": 77,
+        "unsure": 41,
+        "republished": 1,
+        "ai_calls": 0
+      },
+      "drops": {
+        "url_pattern:/videos/": 7,
+        "unsure_no_ai:headline_question": 18,
+        "url_pattern:/live/": 1,
+        "url_pattern:/video/": 15,
+        "label:analysis": 1,
+        "unsure_no_ai:headline_clickbait:review:": 3,
+        "label:entertainment": 2,
+        "unsure_no_ai:headline_listicle": 20,
+        "url_pattern:/commentisfree/": 1,
+        "duplicate_url": 9
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a3_grouper",
+      "started_at": "2027-01-02T01:03:54.274281+00:00",
+      "ended_at": "2027-01-02T01:04:09.427789+00:00",
+      "counts": {
+        "candidates": 453
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a4_verifier",
+      "started_at": "2027-01-02T01:04:09.427956+00:00",
+      "ended_at": "2027-01-02T01:04:41.222932+00:00",
+      "counts": {
+        "forming": 433,
+        "print": 20
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a8_auditor",
+      "started_at": "2027-01-02T01:04:41.223577+00:00",
+      "ended_at": "2027-01-02T01:04:42.045615+00:00",
+      "counts": {
+        "written": 23
+      },
+      "drops": {
+        "headline": 9
+      },
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a6_editor",
+      "started_at": "2027-01-02T01:04:41.868132+00:00",
+      "ended_at": "2027-01-02T01:04:42.045711+00:00",
+      "counts": {
+        "trending": 5,
+        "printed": 16,
+        "forming": 5
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "a9_assembler",
+      "started_at": "2027-01-02T01:04:42.046294+00:00",
+      "ended_at": "2027-01-02T01:04:42.049794+00:00",
+      "counts": {
+        "printed": 16
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    },
+    {
+      "block": "publisher",
+      "started_at": "2027-01-02T01:04:42.056416+00:00",
+      "ended_at": "2027-01-02T01:04:42.069921+00:00",
+      "counts": {
+        "editions": 8,
+        "pruned": 1
+      },
+      "drops": {},
+      "ai": {
+        "calls": 0,
+        "tokens": 0,
+        "by_provider": {}
+      }
+    }
+  ],
+  "quality_level": 4,
+  "errors": [
+    {
+      "at": "2027-01-02T01:04:42.056416+00:00",
+      "block": "a1_collector",
+      "type": "UnsafeXmlError",
+      "msg": "source scroll: feed is not well-formed XML: junk after document element: line 1020, column 0"
+    },
+    {
+      "at": "2027-01-02T01:04:42.056416+00:00",
+      "block": "a1_collector",
+      "type": "UnsafeXmlError",
+      "msg": "source mittr: feed is not well-formed XML: not well-formed (invalid token): line 262, column 245"
+    },
+    {
+      "at": "2027-01-02T01:04:42.056416+00:00",
+      "block": "a1_collector",
+      "type": "HttpStatusError",
+      "msg": "source arxiv-ai: HTTP 429 from https://export.arxiv.org/api/query?search_query=cat%3Acs.AI&sortBy=submittedDate&sortOrder=descending&max_results=100"
+    },
+    {
+      "at": "2027-01-02T01:04:42.056416+00:00",
+      "block": "a1_collector",
+      "type": "HttpStatusError",
+      "msg": "source arxiv-cl: HTTP 429 from https://export.arxiv.org/api/query?search_query=cat%3Acs.CL&sortBy=submittedDate&sortOrder=descending&max_results=100"
+    },
+    {
+      "at": "2027-01-02T01:04:42.056416+00:00",
+      "block": "a1_collector",
+      "type": "HttpStatusError",
+      "msg": "source arxiv-lg: HTTP 429 from https://export.arxiv.org/api/query?search_query=cat%3Acs.LG&sortBy=submittedDate&sortOrder=descending&max_results=100"
+    }
+  ]
+}

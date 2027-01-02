@@ -1,0 +1,1202 @@
+{
+  "schema_version": 1,
+  "key": "2027-01-02-daily",
+  "kind": "daily",
+  "date": "2027-01-02",
+  "release_at": "2027-01-02T08:00:00+05:30",
+  "built_at": "2027-01-02T01:04:42.045763+00:00",
+  "quality_level": 4,
+  "trending": [
+    {
+      "id": "967c41f370",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2027-01-01T22:46:00+00:00",
+      "updated": "2027-01-02T00:10:39+00:00",
+      "item_ids": [
+        "533642283e5f",
+        "375640837c3c",
+        "15f903dc9d4a",
+        "32148a5dfc90",
+        "f88adf4ae3fd",
+        "4ae260e79d36",
+        "69a568254105"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-02T01:04:42.045763+00:00",
+          "text": "US, Israel launch strikes on Iran, Trump and Israeli military say"
+        }
+      ],
+      "headline": "US, Israel launch strikes on Iran, Trump and Israeli military say",
+      "bullets": [
+        "The US and Israel launch fresh air strikes on Iran as explosions rock cities across the country, including Tehran.",
+        "The United States and Israel launched new military strikes against Iran on Friday, prompting a wave of Iranian attacks in response.",
+        "Iranian state media reported explosions across the country, including in Tehran, amid rising tensions with the US."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/us-israel-launch-strikes-on-iran-trump-and-israeli-military-say/a-80333203?maca=en-rss-en-all-1573-rdf",
+          "title": "US, Israel launch strikes on Iran, Trump and Israeli military say",
+          "published_at": "2027-01-01T22:46:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "533642283e5f"
+        },
+        {
+          "outlet": "Financial Times",
+          "url": "https://www.ft.com/content/374f9b50-d1ec-422e-ad4b-47c06352010b",
+          "title": "US and Israel launch new strikes on Iran as Middle East war reignites",
+          "published_at": "2027-01-01T23:14:46+00:00",
+          "why": "Report from Financial Times",
+          "item_id": "15f903dc9d4a"
+        },
+        {
+          "outlet": "NPR",
+          "url": "https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran",
+          "title": "The U.S. and Israel have launched new strikes against Iran",
+          "published_at": "2027-01-01T23:48:46+00:00",
+          "why": "Report from NPR",
+          "item_id": "32148a5dfc90"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/us-israel-launch-new-strikes-on-iran/live-80333504?maca=en-rss-en-all-1573-rdf",
+          "title": "US, Israel launch new strikes on Iran",
+          "published_at": "2027-01-01T23:52:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "f88adf4ae3fd"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/us-israel-launch-fresh-strikes-on-iran-as-explosions-reported-in-tehran-and-mashhad-report-101798844252922.html",
+          "title": "US, Israel launch fresh strikes on Iran as explosions reported in Tehran and Mashhad: Report",
+          "published_at": "2027-01-01T23:05:00+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "375640837c3c"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?traffic_source=rss",
+          "title": "Iran war live: US, Israel launch fresh air strikes as blasts rock Iran",
+          "published_at": "2027-01-02T00:00:00+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "4ae260e79d36"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/explosions-heard-in-tehran-isfahan-amid-growing-tensions-with-us-12540109",
+          "title": "Multiple Explosions Heard Across Iran As US, Israel Launch New Strikes",
+          "published_at": "2027-01-02T00:10:39+00:00",
+          "why": "Report from NDTV",
+          "item_id": "69a568254105"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 18.408175240582302,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "d55d28d474",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2027-01-01T11:43:12+00:00",
+      "updated": "2027-01-01T22:20:53+00:00",
+      "item_ids": [
+        "c9b205230a83",
+        "9dc34fdc9e70",
+        "184f82efe21c",
+        "22d724466b2c",
+        "18d7b47be35f",
+        "929d9a983c07",
+        "0f1d1b94c6bd"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-02T01:04:42.045763+00:00",
+          "text": "Family killed as Israeli strikes on Gaza continue"
+        }
+      ],
+      "headline": "Family killed as Israeli strikes on Gaza continue",
+      "bullets": [
+        "There have been near daily Israeli attacks since new Prime Minister Gadi Eisenkot took office vowing to end Hamas rule in Gaza."
+      ],
+      "sources": [
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/14-killed-in-israeli-strikes-on-gaza",
+          "title": "14 killed in Israeli strikes on Gaza",
+          "published_at": "2027-01-01T11:43:12+00:00",
+          "why": "Report from France 24",
+          "item_id": "c9b205230a83"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/family-killed-as-israeli-strikes-on-gaza-continue/a-80331052?maca=en-rss-en-all-1573-rdf",
+          "title": "Family killed as Israeli strikes on Gaza continue",
+          "published_at": "2027-01-01T12:49:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "9dc34fdc9e70"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/middle-east/20270101-israeli-strikes-in-gaza-kill-15-including-two-children-in-grisly-start-to-2027",
+          "title": "Israeli strikes in Gaza kill at least 18, including two children, in grisly start to 2027",
+          "published_at": "2027-01-01T13:34:34+00:00",
+          "why": "Report from France 24",
+          "item_id": "184f82efe21c"
+        },
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
+          "title": "Israeli strikes in Gaza kill at least 20 Palestinians",
+          "published_at": "2027-01-01T15:56:35+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "22d724466b2c"
+        },
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+          "title": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
+          "published_at": "2027-01-01T22:20:53+00:00",
+          "why": "Report from BBC News",
+          "item_id": "0f1d1b94c6bd"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/gaza-officials-say-israeli-strikes-kill-at-least-18-including-two-children-101798834387276.html",
+          "title": "Gaza officials say Israeli strikes kill at least 18 including two children",
+          "published_at": "2027-01-01T20:13:06+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "18d7b47be35f"
+        },
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/gaza-officials-say-israeli-strikes-kill-at-least-18-including-two-children-12540047",
+          "title": "18 Killed, Including 2 Children, In Israeli Strikes On Gaza",
+          "published_at": "2027-01-01T22:20:27+00:00",
+          "why": "Report from NDTV",
+          "item_id": "929d9a983c07"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 16.82315694425705,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "da45ad08fd",
+      "section": "industry_policy",
+      "status": "new",
+      "important": true,
+      "first_seen": "2026-12-31T23:20:27+00:00",
+      "updated": "2027-01-01T15:07:29+00:00",
+      "item_ids": [
+        "848f7901c679",
+        "0de4a4ed8071",
+        "db8ee56c5b9d",
+        "503679cbbc90",
+        "44e03b31e09b",
+        "b0f7b62fd3d2",
+        "da9e01c6ea45"
+      ],
+      "independent_count": 6,
+      "places_found": 6,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-02T01:04:42.045763+00:00",
+          "text": "US raises tariffs on Canadian vehicles, auto parts"
+        }
+      ],
+      "headline": "US raises tariffs on Canadian vehicles, auto parts",
+      "bullets": [
+        "Trump announced the move, accusing Canada of taking advantage of the United States for decades.",
+        "For vehicles and parts covered by the US-Mexico-Canada Agreement (USMCA), the duties will apply to non-US content.",
+        "Canada will quickly respond if the new tariffs take effect, he added."
+      ],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
+          "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+          "published_at": "2026-12-31T23:20:27+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "848f7901c679"
+        },
+        {
+          "outlet": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+          "title": "Trump hikes Canada auto tariffs to 35%",
+          "published_at": "2026-12-31T23:22:08+00:00",
+          "why": "Report from CNBC",
+          "item_id": "0de4a4ed8071"
+        },
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/trump-boosts-tariff-on-autos-from-canada-to-35-from-25-in-latest-protectionist-move/article71878826.ece",
+          "title": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move",
+          "published_at": "2027-01-01T05:23:16+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "44e03b31e09b"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/us-raises-tariffs-on-canadian-vehicles-auto-parts/a-80329986?maca=en-rss-en-all-1573-rdf",
+          "title": "US raises tariffs on Canadian vehicles, auto parts",
+          "published_at": "2027-01-01T08:37:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "b0f7b62fd3d2"
+        },
+        {
+          "outlet": "France 24",
+          "url": "https://www.france24.com/en/trump-escalates-trade-war-with-canada-over-vehicle-tariffs",
+          "title": "Trump escalates trade war with Canada over vehicle tariffs",
+          "published_at": "2027-01-01T15:07:29+00:00",
+          "why": "Report from France 24",
+          "item_id": "da9e01c6ea45"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/us-news/trump-raises-tariffs-on-canadian-cars-and-auto-parts-from-25-to-35-offers-lower-rates-for-us-production-101798758944474.html",
+          "title": "Trump raises tariffs on Canadian cars and auto parts from 25% to 35%, offers lower rates for US production",
+          "published_at": "2026-12-31T23:57:50+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "db8ee56c5b9d"
+        },
+        {
+          "outlet": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/world-news/entirely-unjustified-canada-pm-carney-hits-out-at-trump-over-35-tariffs-on-cars-auto-parts-101798771970792.html",
+          "title": "‘Entirely unjustified’: Canada PM Carney hits out at Trump over 35% tariffs on cars, auto parts",
+          "published_at": "2027-01-01T04:58:05+00:00",
+          "why": "Report from Hindustan Times",
+          "item_id": "503679cbbc90"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 15.342188230530756,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "c729bbb3fc",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2027-01-01T22:25:33+00:00",
+      "updated": "2027-01-01T23:37:25+00:00",
+      "item_ids": [
+        "8b4d735fcee3",
+        "44e80630de19"
+      ],
+      "independent_count": 2,
+      "places_found": 2,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-02T01:04:42.045763+00:00",
+          "text": "New Year Ceasefire Between Russia And Ukraine Ends"
+        }
+      ],
+      "headline": "New Year Ceasefire Between Russia And Ukraine Ends",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "NDTV",
+          "url": "https://www.ndtv.com/world-news/new-year-ceasefire-between-russia-and-ukraine-ends-12540067",
+          "title": "New Year Ceasefire Between Russia And Ukraine Ends",
+          "published_at": "2027-01-01T22:25:33+00:00",
+          "why": "Report from NDTV",
+          "item_id": "8b4d735fcee3"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/1/missile-alerts-issued-across-ukraine-after-new-year-ceasefire-ends?traffic_source=rss",
+          "title": "Missile alerts issued across Ukraine after New Year ceasefire ends",
+          "published_at": "2027-01-01T23:37:25+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "44e80630de19"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.895369038964464,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "a688045d27",
+      "section": "world",
+      "status": "new",
+      "important": true,
+      "first_seen": "2027-01-01T17:34:40+00:00",
+      "updated": "2027-01-01T20:18:34+00:00",
+      "item_ids": [
+        "0ecc197e2aae",
+        "e90d6d8c620b",
+        "5f9dc7460a20"
+      ],
+      "independent_count": 3,
+      "places_found": 3,
+      "verified": true,
+      "bar": "print",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-02T01:04:42.045763+00:00",
+          "text": "UN force begins ‘orderly’ withdrawal from Lebanon"
+        }
+      ],
+      "headline": "UN force begins ‘orderly’ withdrawal from Lebanon",
+      "bullets": [
+        "Lebanese authorities are expected to assume greater security responsibilities as UNIFIL withdraws."
+      ],
+      "sources": [
+        {
+          "outlet": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/un-force-begins-orderly-withdrawal-from-lebanon/article71881411.ece",
+          "title": "UN force begins ‘orderly’ withdrawal from Lebanon",
+          "published_at": "2027-01-01T17:34:40+00:00",
+          "why": "Report from The Hindu",
+          "item_id": "0ecc197e2aae"
+        },
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/un-peacekeepers-begin-withdrawal-from-lebanon-amid-security-tensions/a-80332302?maca=en-rss-en-all-1573-rdf",
+          "title": "UN peacekeepers begin withdrawal from Lebanon amid security tensions",
+          "published_at": "2027-01-01T18:44:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "e90d6d8c620b"
+        },
+        {
+          "outlet": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/1/un-peacekeepers-begin-phased-withdrawal-from-lebanon-after-mandate-ends?traffic_source=rss",
+          "title": "UN peacekeepers begin withdrawal from Lebanon after mandate ends",
+          "published_at": "2027-01-01T20:18:34+00:00",
+          "why": "Report from Al Jazeera",
+          "item_id": "5f9dc7460a20"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 9.481599806854348,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "sections": {
+    "world": [
+      {
+        "id": "b4c76b4824",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2027-01-01T09:30:32+00:00",
+        "updated": "2027-01-01T15:08:50+00:00",
+        "item_ids": [
+          "b094b87e1368",
+          "ee00518ddeb7",
+          "297d89977fb5",
+          "5f2ac082909d"
+        ],
+        "independent_count": 3,
+        "places_found": 3,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-02T01:04:42.045763+00:00",
+            "text": "Survivors, bereaved mark anniversary of deadly Crans-Montana bar fire"
+          }
+        ],
+        "headline": "Survivors, bereaved mark anniversary of deadly Crans-Montana bar fire",
+        "bullets": [
+          "“You have a right to the truth,” said Cassis, who took over the rotating Swiss presidency hours earlier."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/crans-montana-swiss-bar-fire-remembered-one-year-on",
+            "title": "Crans Montana: Swiss bar fire remembered one year on",
+            "published_at": "2027-01-01T09:30:32+00:00",
+            "why": "Report from France 24",
+            "item_id": "b094b87e1368"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/switzerland-remembers-crans-montana-bar-fire-victims-1-year-on/a-80330454?maca=en-rss-en-all-1573-rdf",
+            "title": "Switzerland remembers Crans-Montana bar fire victims 1 year on",
+            "published_at": "2027-01-01T11:11:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "ee00518ddeb7"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2027/jan/01/crans-montana-fire-anniversary-switzerland",
+            "title": "Crans-Montana bereaved have ‘right to justice’, says Swiss president on anniversary of fire",
+            "published_at": "2027-01-01T13:49:01+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "297d89977fb5"
+          },
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/survivors-bereaved-mark-anniversary-of-deadly-crans-montana-bar-fire",
+            "title": "Survivors, bereaved mark anniversary of deadly Crans-Montana bar fire",
+            "published_at": "2027-01-01T15:08:50+00:00",
+            "why": "Report from France 24",
+            "item_id": "5f2ac082909d"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.272711637046498,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "5e9d43b0fc",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2027-01-01T05:22:00+00:00",
+        "updated": "2027-01-01T18:28:40+00:00",
+        "item_ids": [
+          "5a31ff75a671",
+          "cd8cabc2f9eb"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-02T01:04:42.045763+00:00",
+            "text": "Deep snow hampers rescue efforts in avalanche-hit Kashmir region"
+          }
+        ],
+        "headline": "Deep snow hampers rescue efforts in avalanche-hit Kashmir region",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/india-news-race-to-find-dozens-missing-under-snow-in-kashmir/live-80329519?maca=en-rss-en-all-1573-rdf",
+            "title": "India news: Race to find dozens missing under snow in Kashmir",
+            "published_at": "2027-01-01T05:22:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "5a31ff75a671"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2027/jan/01/rescue-efforts-avalanche-gund-gul-sheikh-kashmir",
+            "title": "Deep snow hampers rescue efforts in avalanche-hit Kashmir region",
+            "published_at": "2027-01-01T18:28:40+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "cd8cabc2f9eb"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 9.189851581930958,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "3ad783dbc6",
+        "section": "world",
+        "status": "new",
+        "important": true,
+        "first_seen": "2027-01-01T14:39:32+00:00",
+        "updated": "2027-01-01T20:04:00+00:00",
+        "item_ids": [
+          "9d6566c1a32e",
+          "adb79f3da1d2"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-02T01:04:42.045763+00:00",
+            "text": "Storm Eric disrupts New Year travel, cuts power across France"
+          }
+        ],
+        "headline": "Storm Eric disrupts New Year travel, cuts power across France",
+        "bullets": [
+          "Storm Eric ‌also affected the United Kingdom, where authorities urged people to avoid non-essential travel."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/france/20270101-france-hit-with-travel-disruptions-as-storm-eric-brings-blast-of-wind-rain-and-snow",
+            "title": "France hit with travel disruptions as Storm Eric leaves half a million without power",
+            "published_at": "2027-01-01T14:39:32+00:00",
+            "why": "Report from France 24",
+            "item_id": "9d6566c1a32e"
+          },
+          {
+            "outlet": "Deutsche Welle",
+            "url": "https://www.dw.com/en/storm-eric-disrupts-new-year-travel-cuts-power-across-france/a-80332519?maca=en-rss-en-all-1573-rdf",
+            "title": "Storm Eric disrupts New Year travel, cuts power across France",
+            "published_at": "2027-01-01T20:04:00+00:00",
+            "why": "Report from Deutsche Welle",
+            "item_id": "adb79f3da1d2"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.897820260523946,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "98b004791a",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2027-01-01T08:45:27+00:00",
+        "updated": "2027-01-01T13:24:26+00:00",
+        "item_ids": [
+          "bb301bf88a10",
+          "fdb3b0938526"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-02T01:04:42.045763+00:00",
+            "text": "Raul Castro says Cuba will 'overcome obstacles' as Trump predicts Castro family's exit"
+          }
+        ],
+        "headline": "Raul Castro says Cuba will 'overcome obstacles' as Trump predicts Castro family's exit",
+        "bullets": [
+          "In Florida, Donald Trump kept up the pressure by predicting the Castro family would leave."
+        ],
+        "sources": [
+          {
+            "outlet": "France 24",
+            "url": "https://www.france24.com/en/americas/20270101-raul-castro-says-cuba-can-overcome-as-trump-warns-castros-will-leave",
+            "title": "Raul Castro says Cuba will 'overcome obstacles' as Trump predicts Castro family's exit",
+            "published_at": "2027-01-01T08:45:27+00:00",
+            "why": "Report from France 24",
+            "item_id": "bb301bf88a10"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/world/2027/jan/01/raul-castro-confidence-cubans-overcome-obstacles",
+            "title": "Raúl Castro expresses confidence that Cubans can ‘overcome all obstacles’",
+            "published_at": "2027-01-01T13:24:26+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "fdb3b0938526"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 6.756600172685065,
+        "previous_edition": null,
+        "brief": {
+          "what": "Former Cuban president Raul Castro said in a New Year address on Friday that the Caribbean island could \"overcome all obstacles\" hours after US President Donald Trump said that he expected the family of communist leaders would have to leave Cuba.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "604a596f32",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2027-01-02T00:17:54+00:00",
+        "updated": "2027-01-02T00:45:43+00:00",
+        "item_ids": [
+          "508870bd60eb",
+          "7bb1f611fc97"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-02T01:04:42.045763+00:00",
+            "text": "JetBlue plane slides partially off Florida runway after nose gear failure"
+          }
+        ],
+        "headline": "JetBlue plane slides partially off Florida runway after nose gear failure",
+        "bullets": [
+          "A JetBlue plane slid partially off a Florida airport runway on Friday after landing with a nose gear failure, authorities said."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2027/jan/01/jetblue-plane-florida-nose-gear-failure",
+            "title": "JetBlue plane slides partially off Florida runway after nose gear failure",
+            "published_at": "2027-01-02T00:17:54+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "508870bd60eb"
+          },
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/five-taken-to-hospital-after-jetblue-plane-slides-off-florida-runway-after-landing-gear-failure/article71882500.ece",
+            "title": "Five taken to hospital after JetBlue plane slides off Florida runway after landing gear failure",
+            "published_at": "2027-01-02T00:45:43+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "7bb1f611fc97"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.968023922851126,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "bd87006828",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2027-01-01T22:16:44+00:00",
+        "updated": "2027-01-01T22:47:15+00:00",
+        "item_ids": [
+          "8116cd807020",
+          "bb1c7215d371"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-02T01:04:42.045763+00:00",
+            "text": "UK Withdraws Diplomatic Staff From Iran Over Security Concerns"
+          }
+        ],
+        "headline": "UK Withdraws Diplomatic Staff From Iran Over Security Concerns",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/uk-embassy-pulls-staff-from-iran-amid-fresh-strike-fears-as-trump-says-tehran-is-misbehaving-101798838203926.html",
+            "title": "UK embassy pulls staff from Iran amid fresh strike fears as Trump says Tehran is ‘misbehaving’",
+            "published_at": "2027-01-01T22:16:44+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "8116cd807020"
+          },
+          {
+            "outlet": "NDTV",
+            "url": "https://www.ndtv.com/world-news/uk-withdraws-diplomatic-staff-from-iran-over-security-concerns-12540089",
+            "title": "UK Withdraws Diplomatic Staff From Iran Over Security Concerns",
+            "published_at": "2027-01-01T22:47:15+00:00",
+            "why": "Report from NDTV",
+            "item_id": "bb1c7215d371"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.889903724487614,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "491da05577",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2027-01-01T19:15:02+00:00",
+        "updated": "2027-01-01T21:52:34+00:00",
+        "item_ids": [
+          "1e64777a64c6",
+          "470b4e726b27"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-02T01:04:42.045763+00:00",
+            "text": "Venezuelan opposition leader Machado calls for protests demanding elections"
+          }
+        ],
+        "headline": "Venezuelan opposition leader Machado calls for protests demanding elections",
+        "bullets": [
+          "Maria Corina Machado is seeking to pressure the country's interim government to commit to a presidential vote.",
+          "Venezuela has since been run by interim leader Delcy Rodriguez, who was Maduro's vice president."
+        ],
+        "sources": [
+          {
+            "outlet": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2027/1/1/venezuelan-opposition-leader-machado-calls-for-protests-demanding-elections?traffic_source=rss",
+            "title": "Venezuelan opposition leader Machado calls for protests demanding elections",
+            "published_at": "2027-01-01T19:15:02+00:00",
+            "why": "Report from Al Jazeera",
+            "item_id": "1e64777a64c6"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/venezuela-opposition-leader-machado-calls-for-january-23-protests-demanding-2027-presidential-election-101798836849227.html",
+            "title": "Venezuela opposition leader Machado calls for January 23 protests demanding 2027 presidential election",
+            "published_at": "2027-01-01T21:52:34+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "470b4e726b27"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.784410693220856,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "ea8f60632b",
+        "section": "world",
+        "status": "new",
+        "important": false,
+        "first_seen": "2027-01-01T16:54:55+00:00",
+        "updated": "2027-01-01T19:33:30+00:00",
+        "item_ids": [
+          "183d7e01af41",
+          "2edb7fe315e1"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-02T01:04:42.045763+00:00",
+            "text": "Nigel Farage marries partner Laure Ferrari with Reform ally George Cottrell as best man"
+          }
+        ],
+        "headline": "Nigel Farage marries partner Laure Ferrari with Reform ally George Cottrell as best man",
+        "bullets": [
+          "Reform UK leader Nigel Farage has married his long-term partner Laure Ferrari in Farage's constituency of Clacton in Essex.",
+          "The paper also reported that the best man was George Cottrell, a long-standing ally of Farage and convicted fraudster."
+        ],
+        "sources": [
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/politics/2027/jan/01/nigel-farage-marries-laure-ferrari-george-cottrell-best-man",
+            "title": "Nigel Farage marries partner Laure Ferrari with Reform ally George Cottrell as best man",
+            "published_at": "2027-01-01T16:54:55+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "183d7e01af41"
+          },
+          {
+            "outlet": "BBC News",
+            "url": "https://www.bbc.co.uk/news/articles/c6pww7dl7ldgo?at_medium=RSS&at_campaign=rss",
+            "title": "Nigel Farage marries long-term partner Laure Ferrari",
+            "published_at": "2027-01-01T19:33:30+00:00",
+            "why": "Report from BBC News",
+            "item_id": "2edb7fe315e1"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.711680792572449,
+        "previous_edition": null,
+        "brief": null
+      }
+    ],
+    "tools_agents": [],
+    "research": [],
+    "tech": [],
+    "industry_policy": [
+      {
+        "id": "f38a56b204",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2027-01-01T11:18:36+00:00",
+        "updated": "2027-01-01T14:03:55+00:00",
+        "item_ids": [
+          "0df7f8e2a144",
+          "8789db29389c"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-02T01:04:42.045763+00:00",
+            "text": "Sunil Kumar Singh takes charge as CBDT chair"
+          }
+        ],
+        "headline": "Sunil Kumar Singh takes charge as CBDT chair",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Economic Times",
+            "url": "https://economictimes.indiatimes.com/industry/banking/finance/sunil-kumar-singh-takes-charge-as-cbdt-chairman-succeeds-agrawal/articleshow/137222941.cms",
+            "title": "Sunil Kumar Singh takes charge as CBDT chair",
+            "published_at": "2027-01-01T11:18:36+00:00",
+            "why": "Report from The Economic Times",
+            "item_id": "0df7f8e2a144"
+          },
+          {
+            "outlet": "Mint",
+            "url": "https://www.livemint.com/news/sunil-kumar-singh-takes-charge-as-cbdt-chairman-ahead-of-union-budget-11798804358626.html",
+            "title": "Sunil Kumar Singh takes charge as CBDT chairman ahead of Union budget",
+            "published_at": "2027-01-01T14:03:55+00:00",
+            "why": "Report from Mint",
+            "item_id": "8789db29389c"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.563448674038318,
+        "previous_edition": null,
+        "brief": {
+          "what": "Singh takes charge a month before the FY28 Union budget, with implementing the new Income Tax Act, advancing direct tax reforms, and strengthening technology-led tax administration among the department’s key priorities.",
+          "why": null,
+          "numbers": [],
+          "confirmed": [],
+          "claimed": []
+        }
+      },
+      {
+        "id": "aab5e7b1b9",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2027-01-01T05:22:10+00:00",
+        "updated": "2027-01-01T21:32:45+00:00",
+        "item_ids": [
+          "8a405a92eb3c",
+          "779c0b76d8c5"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-02T01:04:42.045763+00:00",
+            "text": "California supreme court blocks Newsom’s mass commutations for death row inmates"
+          }
+        ],
+        "headline": "California supreme court blocks Newsom’s mass commutations for death row inmates",
+        "bullets": [
+          "In a letter signed by Chief Justice Patricia Guerrero, the court notified Newsom that it would not issue the required recommendation."
+        ],
+        "sources": [
+          {
+            "outlet": "NPR",
+            "url": "https://www.npr.org/2027/01/01/nx-s1-6098528/california-high-court-rejects-governors-request-commute-hundreds-death-row-sentences",
+            "title": "California high court rejects governor's request to commute hundreds of death row sentences",
+            "published_at": "2027-01-01T05:22:10+00:00",
+            "why": "Report from NPR",
+            "item_id": "8a405a92eb3c"
+          },
+          {
+            "outlet": "The Guardian",
+            "url": "https://www.theguardian.com/us-news/2027/jan/01/california-supreme-court-gavin-newsom-mass-commutations-death-row",
+            "title": "California supreme court blocks Newsom’s mass commutations for death row inmates",
+            "published_at": "2027-01-01T21:32:45+00:00",
+            "why": "Report from The Guardian",
+            "item_id": "779c0b76d8c5"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.4399024936250875,
+        "previous_edition": null,
+        "brief": null
+      },
+      {
+        "id": "2a152cd9e7",
+        "section": "industry_policy",
+        "status": "new",
+        "important": true,
+        "first_seen": "2026-12-31T23:30:08+00:00",
+        "updated": "2027-01-01T03:01:41+00:00",
+        "item_ids": [
+          "5b593d362dc8",
+          "3d3f07249225"
+        ],
+        "independent_count": 2,
+        "places_found": 2,
+        "verified": true,
+        "bar": "print",
+        "facts": [],
+        "timeline": [
+          {
+            "at": "2027-01-02T01:04:42.045763+00:00",
+            "text": "Virginia declares state of emergency after cyberattacks target government agencies"
+          }
+        ],
+        "headline": "Virginia declares state of emergency after cyberattacks target government agencies",
+        "bullets": [],
+        "sources": [
+          {
+            "outlet": "The Hindu",
+            "url": "https://www.thehindu.com/news/international/virginia-governor-declares-state-of-emergency-in-response-to-escalating-cyber-threats-and-attacks/article71877863.ece",
+            "title": "Virginia Governor declares state of emergency in response to escalating cyber threats and attacks",
+            "published_at": "2027-01-01T03:01:41+00:00",
+            "why": "Report from The Hindu",
+            "item_id": "3d3f07249225"
+          },
+          {
+            "outlet": "Hindustan Times",
+            "url": "https://www.hindustantimes.com/world-news/us-news/virginia-declares-state-of-emergency-after-cyberattacks-target-government-agencies-101798746727959.html",
+            "title": "Virginia declares state of emergency after cyberattacks target government agencies",
+            "published_at": "2026-12-31T23:30:08+00:00",
+            "why": "Report from Hindustan Times",
+            "item_id": "5b593d362dc8"
+          }
+        ],
+        "written_by": "plain",
+        "ai_provider": null,
+        "rank_score": 5.34449704210482,
+        "previous_edition": null,
+        "brief": null
+      }
+    ]
+  },
+  "forming": [
+    {
+      "id": "732dda665f",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2027-01-01T22:38:00+00:00",
+      "updated": "2027-01-01T22:38:00+00:00",
+      "item_ids": [
+        "e5d6e0fb2203"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-02T01:04:42.045763+00:00",
+          "text": "Severe storm washes out New Year celebrations across California"
+        }
+      ],
+      "headline": "Severe storm washes out New Year celebrations across California",
+      "bullets": [
+        "A powerful storm battered California, triggering flash floods, mudslides, power outages and heavy snowfall."
+      ],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/severe-storm-washes-out-new-year-celebrations-across-california/a-80333176?maca=en-rss-en-all-1573-rdf",
+          "title": "Severe storm washes out New Year celebrations across California",
+          "published_at": "2027-01-01T22:38:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "e5d6e0fb2203"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 10.903143811711288,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "dab4422ea0",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2027-01-01T20:48:00+00:00",
+      "updated": "2027-01-01T20:48:00+00:00",
+      "item_ids": [
+        "80e0ea03f07d"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-02T01:04:42.045763+00:00",
+          "text": "Cuba marks revolution anniversary amid questions over US strikes"
+        }
+      ],
+      "headline": "Cuba marks revolution anniversary amid questions over US strikes",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Deutsche Welle",
+          "url": "https://www.dw.com/en/cuba-marks-revolution-anniversary-amid-questions-over-us-strikes/a-80332345?maca=en-rss-en-all-1573-rdf",
+          "title": "Cuba marks revolution anniversary amid questions over US strikes",
+          "published_at": "2027-01-01T20:48:00+00:00",
+          "why": "Report from Deutsche Welle",
+          "item_id": "80e0ea03f07d"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 8.33672286604324,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "e39b917d90",
+      "section": "tech",
+      "status": "new",
+      "important": false,
+      "first_seen": "2027-01-01T14:11:33+00:00",
+      "updated": "2027-01-01T14:11:33+00:00",
+      "item_ids": [
+        "75c77e50ae18"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-02T01:04:42.045763+00:00",
+          "text": "China proposes law to curb runaway AI models, raising hope of US safety pact"
+        }
+      ],
+      "headline": "China proposes law to curb runaway AI models, raising hope of US safety pact",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+          "title": "China proposes law to curb runaway AI models, raising hope of US safety pact",
+          "published_at": "2027-01-01T14:11:33+00:00",
+          "why": "Report from The Guardian",
+          "item_id": "75c77e50ae18"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.885352785139672,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "ec3658543d",
+      "section": "world",
+      "status": "new",
+      "important": false,
+      "first_seen": "2027-01-01T11:47:07+00:00",
+      "updated": "2027-01-01T11:47:07+00:00",
+      "item_ids": [
+        "794e4c354d44"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-02T01:04:42.045763+00:00",
+          "text": "In pictures: World rings in new year with spectacular celebrations"
+        }
+      ],
+      "headline": "In pictures: World rings in new year with spectacular celebrations",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/crgjj845g0ewo?at_medium=RSS&at_campaign=rss",
+          "title": "In pictures: World rings in new year with spectacular celebrations",
+          "published_at": "2027-01-01T11:47:07+00:00",
+          "why": "Report from BBC News",
+          "item_id": "794e4c354d44"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 6.824718000076607,
+      "previous_edition": null,
+      "brief": null
+    },
+    {
+      "id": "31a4fe7533",
+      "section": "industry_policy",
+      "status": "new",
+      "important": false,
+      "first_seen": "2027-01-01T18:12:26+00:00",
+      "updated": "2027-01-01T18:12:26+00:00",
+      "item_ids": [
+        "ba76f652a576"
+      ],
+      "independent_count": 1,
+      "places_found": 1,
+      "verified": true,
+      "bar": "forming",
+      "facts": [],
+      "timeline": [
+        {
+          "at": "2027-01-02T01:04:42.045763+00:00",
+          "text": "Jeffries calls for ‘slow down’ in AI development"
+        }
+      ],
+      "headline": "Jeffries calls for ‘slow down’ in AI development",
+      "bullets": [],
+      "sources": [
+        {
+          "outlet": "Politico (technology)",
+          "url": "https://www.politico.com/news/2027/01/01/hakeem-jeffries-ai-slowdown-01232368",
+          "title": "Jeffries calls for ‘slow down’ in AI development",
+          "published_at": "2027-01-01T18:12:26+00:00",
+          "why": "Report from Politico (technology)",
+          "item_id": "ba76f652a576"
+        }
+      ],
+      "written_by": "plain",
+      "ai_provider": null,
+      "rank_score": 5.7510411954323875,
+      "previous_edition": null,
+      "brief": null
+    }
+  ],
+  "week": null,
+  "sections_unreachable": [],
+  "stats": {
+    "items_collected": 577,
+    "items_kept": 500,
+    "stories_found": 453,
+    "printed": 16,
+    "forming": 5,
+    "sources_ok": 66,
+    "sources_unreachable": 5,
+    "ai_calls": 0,
+    "ai_tokens": 0
+  }
+}
